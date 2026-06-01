@@ -1,0 +1,79 @@
+hardware:
+  peak_memory_gb: 16.0
+  target_platform: mac_metal    # mac_metal | nvidia_cuda
+  max_batch_size: 1
+  target_seq_len: 2048
+
+model:
+  model_name_or_path: ""        # HF model id or local path
+  num_layers: 32
+  hidden_size: 4096
+  num_heads: 32
+  num_kv_heads: 8
+  head_dim: 128
+  intermediate_size: 14336
+  vocab_size: 128256
+
+search_space:
+  weight_bits: [2, 3, 4, 8, 16]
+  kv_bits: [4, 8, 16]
+  methods:
+    - gptq          # Hessian 权重量化, 精度最高, 需校准数据
+    - awq           # 激活感知权重量化, 速度/精度均衡
+    - rtn           # Round-to-Nearest, 最快, 精度最低
+    - smoothquant   # 激活平滑 + W8A8, 适合 outlier 多的模型
+    - bnb_nf4       # NormalFloat4, QLoRA 标配
+    - gguf          # llama.cpp 格式, 端侧部署
+  gguf_types: [q4_k_m, q5_k_m, q6_k, q8_0]
+  activation_scheme: null    # null | w8a8 | w4a16 | dynamic_per_token
+  kv_quant_granularity: per_tensor  # per_tensor | per_head | per_channel
+  skip_layers: [embed, lm_head]
+  sensitive_layer_min_bits: 8
+
+training:
+  enabled: true
+  strategy: qlora              # qlora | distillation | qat
+  lora_rank: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  lora_target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+  learning_rate: 0.0002
+  num_epochs: 3
+  batch_size: 4
+  max_seq_len: 2048
+  warmup_ratio: 0.1
+  gradient_accumulation_steps: 4
+  distill_temperature: 2.0
+  distill_alpha: 0.5
+  min_samples_to_train: 50     # 至少积累 50 条才开始训练
+  max_train_samples: 10000
+  validation_ratio: 0.1
+  merge_lora_before_quant: true
+
+eval:
+  ppl_datasets: [wikitext2]
+  ppl_max_samples: 128
+  mmlu_categories: [stem, humanities, social_sciences, other]
+  mmlu_max_samples: 200
+  task_eval_enabled: false
+
+governor:
+  ppl_degradation_max: 0.05     # ≤ 5% vs FP16
+  mmlu_drop_max: 2.0            # 绝对 ≤ 2pt
+  task_score_drop_max: 0.01     # ≤ 1%
+  require_gain_vs_prev: true
+  canary_ratio: 0.05
+  canary_monitor_seconds: 300
+
+trigger:
+  drift_threshold: 0.1
+  periodic_interval_hours: 24.0
+  min_samples_for_drift: 100
+  new_cluster_auto_trigger: true
+
+registry_dir: ./registry
+log_dir: ./logs
+calib_data_dir: ./calib_data
+
+llm_enabled: false
+llm_model: null
