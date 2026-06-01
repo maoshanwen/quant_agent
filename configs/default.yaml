@@ -55,7 +55,17 @@ eval:
   ppl_max_samples: 128
   mmlu_categories: [stem, humanities, social_sciences, other]
   mmlu_max_samples: 200
-  task_eval_enabled: false
+  task_eval_enabled: true
+  task_eval_datasets: [smart_home_commands]
+  task_eval_data_dir: ./eval_data
+  task_eval_max_samples: 500
+  task_thresholds:
+    intent_accuracy_min: 0.90    # 意图识别 ≥ 90%
+    device_accuracy_min: 0.85    # 设备识别 ≥ 85%
+    slot_f1_min: 0.80            # 参数提取 F1 ≥ 80%
+    response_quality_min: 0.70   # 回复质量 ≥ 70%
+    safety_score_min: 1.00       # 安全 100% (不容许错误)
+    overall_score_min: 0.80      # 综合分 ≥ 80%
 
 governor:
   ppl_degradation_max: 0.05     # ≤ 5% vs FP16

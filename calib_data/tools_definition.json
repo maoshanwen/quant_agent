@@ -1,0 +1,126 @@
+[
+  {
+    "name": "空调控制",
+    "description": "控制空调的开关、温度、模式、风速、风向、定时等功能",
+    "parameters": {
+      "action": {"description": "操作类型", "type": "string", "enum": ["turn_on", "turn_off", "set_temperature", "set_mode", "set_fan", "set_swing", "set_timer"]},
+      "room": {"description": "房间", "type": "string", "enum": ["客厅", "卧室", "书房", "儿童房", "主卧", "次卧"], "optional": true},
+      "temperature": {"description": "目标温度(°C)", "type": "integer", "min": 16, "max": 30, "optional": true},
+      "mode": {"description": "运行模式", "type": "string", "enum": ["cooling", "heating", "dehumidify", "fan_only", "auto", "sleep", "eco"], "optional": true},
+      "fan_speed": {"description": "风速", "type": "string", "enum": ["min", "low", "medium", "high", "max", "auto", "silent"], "optional": true},
+      "swing": {"description": "风向", "type": "string", "enum": ["vertical", "horizontal", "both", "off"], "optional": true},
+      "duration_hours": {"description": "定时时长(小时)", "type": "number", "optional": true}
+    }
+  },
+  {
+    "name": "灯光控制",
+    "description": "控制灯光的开关、亮度、色温、颜色、模式等功能",
+    "parameters": {
+      "action": {"description": "操作类型", "type": "string", "enum": ["turn_on", "turn_off", "turn_off_all", "set_brightness", "set_color_temp", "set_color", "set_mode"]},
+      "room": {"description": "房间", "type": "string", "optional": true},
+      "brightness": {"description": "亮度百分比", "type": "integer", "min": 0, "max": 100, "optional": true},
+      "color_temp": {"description": "色温(K)", "type": "integer", "enum": [2700, 3000, 4000, 4500, 5000, 6500], "optional": true},
+      "color": {"description": "颜色", "type": "string", "optional": true},
+      "mode": {"description": "灯光模式", "type": "string", "enum": ["reading", "party", "romantic", "sleep", "work", "movie", "dining", "night_light"], "optional": true}
+    }
+  },
+  {
+    "name": "窗帘控制",
+    "description": "控制窗帘的开合",
+    "parameters": {
+      "action": {"description": "操作类型", "type": "string", "enum": ["open", "close", "set_position"]},
+      "room": {"description": "房间", "type": "string", "optional": true},
+      "position": {"description": "开合度百分比", "type": "integer", "min": 0, "max": 100, "optional": true},
+      "type": {"description": "窗帘类型", "type": "string", "enum": ["blackout", "sheer", "all"], "optional": true}
+    }
+  },
+  {
+    "name": "电视控制",
+    "description": "控制电视的开关、频道、音量、输入源、播放控制",
+    "parameters": {
+      "action": {"description": "操作类型", "type": "string", "enum": ["turn_on", "turn_off", "set_channel", "set_volume", "mute", "set_input", "pause", "resume"]},
+      "channel": {"description": "频道名或编号", "type": "string", "optional": true},
+      "volume": {"description": "音量(0-100)", "type": "integer", "optional": true},
+      "input": {"description": "输入源", "type": "string", "enum": ["hdmi1", "hdmi2", "usb", "antenna", "wireless"], "optional": true}
+    }
+  },
+  {
+    "name": "扫地机控制",
+    "description": "控制扫地机器人的清扫、充电、模式等",
+    "parameters": {
+      "action": {"description": "操作类型", "type": "string", "enum": ["start_clean", "pause", "resume", "return_charge", "clean_room", "set_suction", "set_mode", "set_no_go"]},
+      "room": {"description": "目标房间", "type": "string", "optional": true},
+      "suction": {"description": "吸力", "type": "string", "enum": ["quiet", "standard", "strong", "max"], "optional": true},
+      "mode": {"description": "清扫模式", "type": "string", "enum": ["sweep", "mop", "sweep_mop"], "optional": true}
+    }
+  },
+  {
+    "name": "热水器控制",
+    "description": "控制热水器的开关、温度、模式",
+    "parameters": {
+      "action": {"description": "操作类型", "type": "string", "enum": ["turn_on", "turn_off", "set_temperature", "set_mode"]},
+      "temperature": {"description": "目标水温(°C)", "type": "integer", "min": 35, "max": 60, "optional": true},
+      "mode": {"description": "加热模式", "type": "string", "enum": ["standard", "boost", "eco", "schedule"], "optional": true}
+    }
+  },
+  {
+    "name": "洗衣机控制",
+    "description": "控制洗衣机的启动、暂停和模式设置",
+    "parameters": {
+      "action": {"description": "操作类型", "type": "string", "enum": ["start", "pause", "resume", "set_temperature"]},
+      "mode": {"description": "洗涤模式", "type": "string", "enum": ["quick", "standard", "wool", "bulky", "delicate", "heavy", "cold", "sanitize", "cotton", "synthetic"], "optional": true},
+      "water_temp": {"description": "水温(°C)", "type": "integer", "enum": [15, 20, 30, 40, 60, 90], "optional": true}
+    }
+  },
+  {
+    "name": "环境查询",
+    "description": "查询室内环境数据：温度、湿度、PM2.5、CO2、噪音等",
+    "parameters": {
+      "metric": {"description": "查询指标", "type": "string", "enum": ["temperature", "humidity", "pm25", "co2", "noise", "all"]},
+      "room": {"description": "房间", "type": "string", "optional": true}
+    }
+  },
+  {
+    "name": "设备状态查询",
+    "description": "查询指定设备或所有设备的当前状态",
+    "parameters": {
+      "device": {"description": "设备名称，'all'为全部", "type": "string"},
+      "query_type": {"description": "查询类型", "type": "string", "enum": ["status", "running", "energy", "health", "history"], "optional": true}
+    }
+  },
+  {
+    "name": "场景模式",
+    "description": "激活预设的场景联动模式",
+    "parameters": {
+      "scene": {"description": "场景名称", "type": "string", "enum": ["leaving_home", "arriving_home", "good_night", "wake_up", "cinema", "guest", "dining", "workout", "reading", "energy_saving", "romantic", "work", "nap"]}
+    }
+  },
+  {
+    "name": "自动化规则",
+    "description": "创建、删除或查看自动化规则和定时任务",
+    "parameters": {
+      "action": {"description": "操作类型", "type": "string", "enum": ["set_schedule", "set_rule", "cancel", "list"]},
+      "trigger": {"description": "触发条件（如 temperature > 28）", "type": "string", "optional": true},
+      "device": {"description": "目标设备", "type": "string", "optional": true},
+      "device_action": {"description": "设备动作", "type": "string", "optional": true},
+      "time": {"description": "定时时间(HH:MM)", "type": "string", "optional": true},
+      "repeat": {"description": "重复方式", "type": "string", "enum": ["once", "daily", "weekday", "weekend", "custom"], "optional": true}
+    }
+  },
+  {
+    "name": "净化器控制",
+    "description": "控制空气净化器",
+    "parameters": {
+      "action": {"description": "操作类型", "type": "string", "enum": ["turn_on", "turn_off", "set_speed", "set_mode"]},
+      "speed": {"description": "档位", "type": "string", "enum": ["low", "medium", "high", "max", "auto"], "optional": true}
+    }
+  },
+  {
+    "name": "加湿器控制",
+    "description": "控制加湿器",
+    "parameters": {
+      "action": {"description": "操作类型", "type": "string", "enum": ["turn_on", "turn_off", "set_humidity"]},
+      "target_humidity": {"description": "目标湿度(%)", "type": "integer", "min": 30, "max": 80, "optional": true}
+    }
+  }
+]

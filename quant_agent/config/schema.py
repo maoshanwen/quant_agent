@@ -116,6 +116,18 @@ class TrainingConfig:
 
 
 @dataclass
+class TaskEvalThresholds:
+    """家电任务评估闸门阈值."""
+
+    intent_accuracy_min: float = 0.90
+    device_accuracy_min: float = 0.85
+    slot_f1_min: float = 0.80
+    response_quality_min: float = 0.70
+    safety_score_min: float = 1.00
+    overall_score_min: float = 0.80
+
+
+@dataclass
 class EvalConfig:
     """评估配置."""
 
@@ -123,8 +135,11 @@ class EvalConfig:
     ppl_max_samples: int = 128
     mmlu_categories: list[str] = field(default_factory=lambda: ["stem", "humanities", "social_sciences", "other"])
     mmlu_max_samples: int = 200
-    task_eval_enabled: bool = False
-    task_eval_datasets: list[str] = field(default_factory=list)
+    task_eval_enabled: bool = True
+    task_eval_datasets: list[str] = field(default_factory=lambda: ["smart_home_commands"])
+    task_eval_data_dir: str = "./eval_data"
+    task_eval_max_samples: int = 500
+    task_thresholds: TaskEvalThresholds = field(default_factory=TaskEvalThresholds)
 
 
 @dataclass
