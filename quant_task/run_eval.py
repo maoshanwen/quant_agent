@@ -121,6 +121,14 @@ def aggregate_results(results: list[EvalResult]) -> dict[str, float]:
     return {k: v / len(results) for k, v in score_sums.items()}
 
 
+def _group_by_difficulty(results: list[EvalResult]) -> dict[str, list[EvalResult]]:
+    groups: dict[str, list[EvalResult]] = {}
+    for r in results:
+        level = r.metadata.get("difficulty", "all")
+        groups.setdefault(level, []).append(r)
+    return groups
+
+
 def print_report(all_results: dict[str, list[EvalResult]]):
     print("\n" + "=" * 65)
     print("  quant_task Evaluation Report")
@@ -130,10 +138,21 @@ def print_report(all_results: dict[str, list[EvalResult]]):
         if not results:
             print(f"\n  {task_name}: no results (dry-run / disabled / error)")
             continue
+
+        groups = _group_by_difficulty(results)
+        has_levels = len(groups) > 1 or "all" not in groups
+
         agg = aggregate_results(results)
         print(f"\n  {task_name} ({len(results)} samples):")
         for k, v in agg.items():
             print(f"    {k:25s} {v:.1%}")
+
+        if has_levels:
+            for level in sorted(groups.keys()):
+                level_results = groups[level]
+                level_agg = aggregate_results(level_results)
+                metrics = "  ".join(f"{k}={v:.0%}" for k, v in level_agg.items())
+                print(f"      {level:6s} ({len(level_results):2d}):  {metrics}")
 
     all_scores = []
     for results in all_results.values():
@@ -185,6 +204,8 @@ def main():
                         help="Run only a specific task")
     parser.add_argument("--dry-run", action="store_true",
                         help="Only load data and build prompts, don't call LLM")
+    parser.add_argument("--model-path", type=str, default=None,
+                        help="Override model path (forces backend=local)")
     args = parser.parse_args()
 
     config = load_config(args.config)
@@ -192,8 +213,11 @@ def main():
     llm_cfg = config.get("llm", {})
     backend = llm_cfg.get("backend", "api")
 
+    if args.model_path:
+        backend = "local"
+
     if backend == "local":
-        model_path = llm_cfg.get("model_path", llm_cfg.get("model", ""))
+        model_path = args.model_path or llm_cfg.get("model_path", llm_cfg.get("model", ""))
         llm_client = LocalModelClient(
             model_path=model_path,
             temperature=llm_cfg.get("temperature", 0),

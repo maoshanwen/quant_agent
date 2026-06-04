@@ -205,32 +205,67 @@ def _match_goals(predicted: list[dict], goals: list[dict]) -> float:
 class SimuHomeTask(BaseTask):
     name = "simuhome"
 
+    DIFFICULTY_MAP = {
+        "L1": ["qt1"],
+        "L2": ["qt2"],
+        "L3": ["qt3"],
+        "L4": ["qt4-1", "qt4-2", "qt4-3"],
+    }
+
     def load_data(
         self,
         data_path: str,
         num_samples: int = 50,
         query_types: list[str] | None = None,
         cases: list[str] | None = None,
+        difficulty: str = "all",
         **kwargs,
     ) -> list[dict]:
-        if query_types is None:
-            query_types = ["qt1", "qt2", "qt3"]
+        if difficulty != "all" and difficulty in self.DIFFICULTY_MAP:
+            level_dirs = {difficulty: self.DIFFICULTY_MAP[difficulty]}
+        elif difficulty == "all" and os.path.isdir(os.path.join(data_path, "L1_query")):
+            level_dirs = {
+                "L1": None, "L2": None, "L3": None, "L4": None,
+            }
+        else:
+            level_dirs = {None: query_types or ["qt1", "qt2", "qt3"]}
+
         if cases is None:
             cases = ["feasible"]
 
+        subdir_map = {"L1": "L1_query", "L2": "L2_single_action",
+                      "L3": "L3_multi_action", "L4": "L4_complex"}
+
         items = []
-        for qt in query_types:
-            for case in cases:
-                pattern = os.path.join(data_path, f"{qt}_{case}_seed_*.json")
-                files = sorted(glob(pattern))
-                per_group = max(1, num_samples // (len(query_types) * len(cases)))
-                for fpath in files[:per_group]:
+        for level, qt_override in level_dirs.items():
+            subdir = subdir_map.get(level, "")
+            if level and subdir and os.path.isdir(os.path.join(data_path, subdir)):
+                scan_dir = os.path.join(data_path, subdir)
+                files = sorted(glob(os.path.join(scan_dir, "*.json")))
+                per_level = num_samples // len(level_dirs) if len(level_dirs) > 1 else num_samples
+                for fpath in files[:per_level]:
                     with open(fpath, "r", encoding="utf-8") as f:
                         data = json.load(f)
                     data["_source_file"] = os.path.basename(fpath)
+                    data["_difficulty"] = level
                     items.append(data)
+            else:
+                qts = qt_override or query_types or ["qt1", "qt2", "qt3"]
+                per_group = max(1, num_samples // (len(qts) * len(cases)))
+                for qt in qts:
+                    qt_level = next((k for k, v in self.DIFFICULTY_MAP.items() if qt in v), None)
+                    for case in cases:
+                        pattern = os.path.join(data_path, f"{qt}_{case}_seed_*.json")
+                        files = sorted(glob(pattern))
+                        for fpath in files[:per_group]:
+                            with open(fpath, "r", encoding="utf-8") as f:
+                                data = json.load(f)
+                            data["_source_file"] = os.path.basename(fpath)
+                            if qt_level:
+                                data["_difficulty"] = qt_level
+                            items.append(data)
 
-        logger.info("Loaded %d SimuHome tasks (types=%s, cases=%s)", len(items), query_types, cases)
+        logger.info("Loaded %d SimuHome tasks (difficulty=%s)", len(items), difficulty)
         return items
 
     def build_prompt(self, item: dict) -> list[dict]:
@@ -285,5 +320,6 @@ class SimuHomeTask(BaseTask):
                 "case": case,
                 "mode": mode,
                 "error_type": eval_result.get("error_type"),
+                "difficulty": item.get("_difficulty", "all"),
             },
         )

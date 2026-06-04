@@ -98,27 +98,50 @@ def _run_code_in_sandbox(code: str, work_dir: str, data_files: list[str]) -> dic
 class MatPlotTask(BaseTask):
     name = "matplot"
 
-    def load_data(self, data_path: str, num_samples: int = 100, **kwargs) -> list[dict]:
-        json_path = os.path.join(data_path, "benchmark_instructions.json")
-        with open(json_path, "r", encoding="utf-8") as f:
-            data = json.load(f)
+    def load_data(self, data_path: str, num_samples: int = 100,
+                  difficulty: str = "all", **kwargs) -> list[dict]:
+        level_files = {
+            "L1": "L1_basic.json",
+            "L2": "L2_data_driven.json",
+            "L3": "L3_complex.json",
+        }
+        if difficulty != "all" and difficulty in level_files:
+            levels = [difficulty]
+        elif difficulty == "all" and os.path.exists(os.path.join(data_path, "L1_basic.json")):
+            levels = ["L1", "L2", "L3"]
+        else:
+            levels = [None]
 
         items = []
-        for entry in data[:num_samples]:
-            data_dir = os.path.join(data_path, "data", str(entry["id"]))
-            csv_files = []
-            if os.path.isdir(data_dir):
-                csv_files = [
-                    os.path.join(data_dir, f)
-                    for f in os.listdir(data_dir)
-                    if f.endswith(".csv") or f.endswith(".json")
-                ]
-            items.append({
-                "id": entry["id"],
-                "simple_instruction": entry["simple_instruction"],
-                "expert_instruction": entry["expert_instruction"],
-                "data_files": csv_files,
-            })
+        for level in levels:
+            if level and level in level_files:
+                json_path = os.path.join(data_path, level_files[level])
+            else:
+                json_path = os.path.join(data_path, "benchmark_instructions.json")
+                level = None
+
+            with open(json_path, "r", encoding="utf-8") as f:
+                data = json.load(f)
+
+            per_level = num_samples // len(levels) if len(levels) > 1 else num_samples
+            for entry in data[:per_level]:
+                data_dir = os.path.join(data_path, "data", str(entry["id"]))
+                csv_files = []
+                if os.path.isdir(data_dir):
+                    csv_files = [
+                        os.path.join(data_dir, f)
+                        for f in os.listdir(data_dir)
+                        if f.endswith(".csv") or f.endswith(".json")
+                    ]
+                item = {
+                    "id": entry["id"],
+                    "simple_instruction": entry["simple_instruction"],
+                    "expert_instruction": entry["expert_instruction"],
+                    "data_files": csv_files,
+                }
+                if level:
+                    item["_difficulty"] = level
+                items.append(item)
         return items
 
     def build_prompt(self, item: dict) -> list[dict]:
@@ -172,6 +195,7 @@ class MatPlotTask(BaseTask):
             metadata={
                 "code_length": len(code),
                 "stderr": result["stderr"],
+                "difficulty": item.get("_difficulty", "all"),
             },
         )
 

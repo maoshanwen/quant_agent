@@ -1,0 +1,51 @@
+# ============================================================
+# 分层评测配置 — 每个任务按难度 L1/L2/L3(/L4) 分组评估
+# ============================================================
+# 用法:
+#   # Dry run
+#   python quant_task/run_eval.py --config quant_task/config_stratified.yaml --dry-run
+#
+#   # 用 config 里的模型跑
+#   python quant_task/run_eval.py --config quant_task/config_stratified.yaml
+#
+#   # 用 --model-path 覆盖模型（方便量化前后对比）
+#   python quant_task/run_eval.py --config quant_task/config_stratified.yaml \
+#       --model-path /path/to/quantized_model
+#
+#   # 只跑某个任务
+#   python quant_task/run_eval.py --config quant_task/config_stratified.yaml --task simuhome
+# ============================================================
+
+llm:
+  backend: "local"
+  model_path: "/home/admin/workspace/aop_lab/app_data/Qwen3-8B"
+  temperature: 0
+  max_tokens: 4096
+  device: "auto"
+
+tasks:
+  matplot:
+    enabled: true
+    data_path: "quant_task/eval_stratified/matplot"
+    difficulty: "all"          # L1 | L2 | L3 | all
+    num_samples: 60            # 20 per level × 3 levels
+    workspace: "quant_task/results/matplot_workspace"
+
+  chinatravel:
+    enabled: true
+    data_path: "quant_task/eval_stratified/chinatravel"
+    difficulty: "all"          # L1 | L2 | L3 | all
+    num_samples: 60            # 20 per level × 3 levels
+    lang: "zh"
+
+  simuhome:
+    enabled: true
+    data_path: "quant_task/eval_stratified/simuhome"
+    difficulty: "all"          # L1 | L2 | L3 | L4 | all
+    num_samples: 80            # 20 per level × 4 levels
+    cases: ["feasible", "infeasible"]
+    simulator_port: 8080
+    strategy: "react"
+    max_steps: 20
+
+output_dir: "quant_task/results"

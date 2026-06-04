@@ -235,26 +235,45 @@ class ChinaTravelTask(BaseTask):
                 self._schema = {}
         return self._schema
 
+    DIFFICULTY_FILES = {
+        "L1": "L1_easy.jsonl",
+        "L2": "L2_medium.jsonl",
+        "L3": "L3_hard.jsonl",
+    }
+
     def load_data(
         self, data_path: str, num_samples: int = 50,
-        splits: str = "easy", lang: str = "zh", **kwargs,
+        splits: str = "easy", lang: str = "zh",
+        difficulty: str = "all", **kwargs,
     ) -> list[dict]:
-        query_ids, query_data = _load_query_data(data_path, splits, lang)
-
-        if not query_ids:
-            logger.error(
-                "No ChinaTravel data loaded. "
-                "Install: pip install datasets json-repair"
-            )
-            return []
+        if difficulty != "all" and difficulty in self.DIFFICULTY_FILES:
+            levels = [difficulty]
+        elif difficulty == "all" and os.path.isfile(os.path.join(data_path, "L1_easy.jsonl")):
+            levels = ["L1", "L2", "L3"]
+        else:
+            levels = [None]
 
         items = []
-        for qid in query_ids[:num_samples]:
-            if qid in query_data:
-                entry = query_data[qid]
-                entry["_query_id"] = qid
-                entry["_lang"] = lang
-                items.append(entry)
+        for level in levels:
+            if level and level in self.DIFFICULTY_FILES:
+                jsonl_path = os.path.join(data_path, self.DIFFICULTY_FILES[level])
+                qids, qdata = _load_from_local_jsonl(jsonl_path)
+            else:
+                qids, qdata = _load_query_data(data_path, splits, lang)
+
+            if not qids:
+                logger.error("No ChinaTravel data loaded for level=%s", level)
+                continue
+
+            per_level = num_samples // len(levels) if len(levels) > 1 else num_samples
+            for qid in qids[:per_level]:
+                if qid in qdata:
+                    entry = qdata[qid]
+                    entry["_query_id"] = qid
+                    entry["_lang"] = lang
+                    if level:
+                        entry["_difficulty"] = level
+                    items.append(entry)
 
         logger.info("Loaded %d ChinaTravel tasks (splits=%s)", len(items), splits)
         return items
@@ -281,12 +300,15 @@ class ChinaTravelTask(BaseTask):
                     except json.JSONDecodeError:
                         continue
 
+        difficulty = item.get("_difficulty", "all")
+
         if not plan:
             return EvalResult(
                 task_name=self.name,
                 task_id=query_id,
                 scores={"parseable": 0.0, "schema_pass": 0.0,
                         "commonsense_pass": 0.0, "logical_pass": 0.0, "all_pass": 0.0},
+                metadata={"difficulty": difficulty},
             )
 
         schema = self._load_schema()
@@ -297,4 +319,5 @@ class ChinaTravelTask(BaseTask):
             task_name=self.name,
             task_id=query_id,
             scores=scores,
+            metadata={"difficulty": difficulty},
         )
