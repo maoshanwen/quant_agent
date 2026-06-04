@@ -1,4 +1,4 @@
-"""Local LLM client — OpenAI-compatible API, no API key required."""
+"""LLM client — supports both local model (transformers) and API server (OpenAI-compatible)."""
 
 from __future__ import annotations
 
@@ -6,9 +6,112 @@ import json
 import logging
 from typing import Optional
 
-from openai import OpenAI
-
 logger = logging.getLogger(__name__)
+
+
+class LocalModelClient:
+    """Direct local model inference via transformers — no server needed."""
+
+    def __init__(
+        self,
+        model_path: str,
+        temperature: float = 0,
+        max_tokens: int = 4096,
+        device: str = "auto",
+    ):
+        self.model_path = model_path
+        self.model = model_path
+        self.temperature = temperature
+        self.max_tokens = max_tokens
+        self._device = device
+        self.tokenizer = None
+        self._model = None
+
+    def _ensure_loaded(self):
+        if self._model is not None:
+            return
+        import torch
+        from transformers import AutoModelForCausalLM, AutoTokenizer
+
+        logger.info("Loading model from %s ...", self.model_path)
+        self.tokenizer = AutoTokenizer.from_pretrained(
+            self.model_path, trust_remote_code=True,
+        )
+        self._model = AutoModelForCausalLM.from_pretrained(
+            self.model_path,
+            torch_dtype=torch.bfloat16,
+            device_map=self._device,
+            trust_remote_code=True,
+        )
+        self._model.eval()
+        logger.info("Model loaded: %s", self.model_path)
+
+    def chat(
+        self,
+        messages: list[dict],
+        json_mode: bool = False,
+        stop: Optional[list[str]] = None,
+    ) -> str:
+        import torch
+        self._ensure_loaded()
+
+        try:
+            text = self.tokenizer.apply_chat_template(
+                messages, tokenize=False, add_generation_prompt=True,
+            )
+        except Exception:
+            text = ""
+            for m in messages:
+                role, content = m["role"], m["content"]
+                if role == "system":
+                    text += f"<|im_start|>system\n{content}<|im_end|>\n"
+                elif role == "user":
+                    text += f"<|im_start|>user\n{content}<|im_end|>\n"
+                elif role == "assistant":
+                    text += f"<|im_start|>assistant\n{content}<|im_end|>\n"
+            text += "<|im_start|>assistant\n"
+
+        inputs = self.tokenizer(text, return_tensors="pt").to(self._model.device)
+
+        gen_kwargs = {
+            "max_new_tokens": self.max_tokens,
+            "do_sample": self.temperature > 0,
+        }
+        if self.temperature > 0:
+            gen_kwargs["temperature"] = self.temperature
+            gen_kwargs["top_p"] = 0.9
+
+        if stop:
+            from transformers import StoppingCriteria, StoppingCriteriaList
+
+            stop_ids = [self.tokenizer.encode(s, add_special_tokens=False) for s in stop]
+
+            class StopOnTokens(StoppingCriteria):
+                def __call__(self, input_ids, scores, **kwargs):
+                    for sid in stop_ids:
+                        if input_ids[0][-len(sid):].tolist() == sid:
+                            return True
+                    return False
+
+            gen_kwargs["stopping_criteria"] = StoppingCriteriaList([StopOnTokens()])
+
+        try:
+            with torch.no_grad():
+                outputs = self._model.generate(**inputs, **gen_kwargs)
+            new_tokens = outputs[0][inputs["input_ids"].shape[1]:]
+            content = self.tokenizer.decode(new_tokens, skip_special_tokens=True)
+            return content.strip()
+        except Exception as e:
+            logger.error("Local model inference failed: %s", e)
+            return ""
+
+    def chat_json(self, messages: list[dict]) -> dict:
+        raw = self.chat(messages, json_mode=True)
+        try:
+            return json.loads(raw)
+        except json.JSONDecodeError:
+            logger.warning("Failed to parse JSON response: %s", raw[:200])
+            return {}
 
 
 class LocalLLMClient:
@@ -21,6 +124,8 @@ class LocalLLMClient:
         temperature: float = 0,
         max_tokens: int = 4096,
     ):
+        from openai import OpenAI
+
         self.model = model
         self.temperature = temperature
         self.max_tokens = max_tokens

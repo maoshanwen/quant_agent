@@ -1,0 +1,52 @@
+# ============================================================
+# 离线评测配置 — transformers 直接加载模型, 不需要 API 服务
+# ============================================================
+# 用法:
+#   # 先解除模型嵌套:
+#   cd /home/admin/workspace/aop_lab/app_data/Qwen3-8B
+#   mv Qwen/Qwen3-8B/* . && rm -rf Qwen/
+#
+#   # Dry run (不加载模型, 只验证数据)
+#   python quant_task/run_eval.py --config quant_task/config_offline.yaml --dry-run
+#
+#   # 跑全部
+#   python quant_task/run_eval.py --config quant_task/config_offline.yaml
+#
+#   # 跑单个任务
+#   python quant_task/run_eval.py --config quant_task/config_offline.yaml --task matplot
+# ============================================================
+
+llm:
+  backend: "local"                  # "local" = transformers 直接加载, "api" = OpenAI-compatible server
+  model_path: "/home/admin/workspace/aop_lab/app_data/Qwen3-8B"
+  temperature: 0
+  max_tokens: 4096
+  device: "auto"                    # "auto" | "cuda:0" | "cpu"
+
+tasks:
+  matplot:
+    enabled: true
+    data_path: "quant_task/MatPlotAgent/eval_mini"
+    model_type: "local"
+    num_samples: 20
+    workspace: "quant_task/results/matplot_workspace"
+
+  chinatravel:
+    enabled: true
+    data_path: "quant_task/ChinaTravel/eval_mini"
+    splits: "easy"
+    num_samples: 20
+    lang: "zh"
+    agent: "ReAct"
+
+  simuhome:
+    enabled: true
+    data_path: "quant_task/SimuHome/eval_mini"
+    query_types: ["qt1", "qt2", "qt3"]
+    cases: ["feasible", "infeasible"]
+    num_samples: 24
+    simulator_port: 8080
+    strategy: "react"
+    max_steps: 20
+
+output_dir: "quant_task/results"

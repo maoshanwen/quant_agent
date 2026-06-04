@@ -32,7 +32,7 @@ import yaml
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(PROJECT_ROOT))
 
-from quant_task.llm_client import LocalLLMClient
+from quant_task.llm_client import LocalLLMClient, LocalModelClient
 from quant_task.tasks.base import BaseTask, EvalResult
 from quant_task.tasks.matplot_task import MatPlotTask
 from quant_task.tasks.chinatravel_task import ChinaTravelTask
@@ -190,12 +190,23 @@ def main():
     config = load_config(args.config)
 
     llm_cfg = config.get("llm", {})
-    llm_client = LocalLLMClient(
-        api_base=llm_cfg.get("api_base", "http://localhost:8000/v1"),
-        model=llm_cfg.get("model", "Qwen/Qwen2.5-7B-Instruct"),
-        temperature=llm_cfg.get("temperature", 0),
-        max_tokens=llm_cfg.get("max_tokens", 4096),
-    )
+    backend = llm_cfg.get("backend", "api")
+
+    if backend == "local":
+        model_path = llm_cfg.get("model_path", llm_cfg.get("model", ""))
+        llm_client = LocalModelClient(
+            model_path=model_path,
+            temperature=llm_cfg.get("temperature", 0),
+            max_tokens=llm_cfg.get("max_tokens", 4096),
+            device=llm_cfg.get("device", "auto"),
+        )
+    else:
+        llm_client = LocalLLMClient(
+            api_base=llm_cfg.get("api_base", "http://localhost:8000/v1"),
+            model=llm_cfg.get("model", "Qwen/Qwen2.5-7B-Instruct"),
+            temperature=llm_cfg.get("temperature", 0),
+            max_tokens=llm_cfg.get("max_tokens", 4096),
+        )
 
     output_dir = resolve_path(config.get("output_dir", "quant_task/results"))
     all_results: dict[str, list[EvalResult]] = {}
