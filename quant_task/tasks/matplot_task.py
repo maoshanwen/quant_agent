@@ -178,4 +178,6 @@ class MatPlotTask(BaseTask):
     def run_item(self, item: dict, llm_client, **kwargs) -> EvalResult:
         messages = self.build_prompt(item)
         response = llm_client.chat(messages)
+        logger.warning("[matplot #%s] Response length=%d, first 200 chars: %s",
+                       item["id"], len(response), response[:200].replace("\n", "\\n"))
         return self.evaluate(item, response, workspace=kwargs.get("workspace", ""))
