@@ -189,7 +189,7 @@ def _evaluate_plan(
         macro, micro, _, comm_pass_ids = evaluate_commonsense_constraints(
             [query_id], {query_id: query_data}, {query_id: plan}, verbose=False
         )
-        scores["commonsense_micro"] = micro
+        scores["commonsense_micro"] = micro / 100.0 if micro > 1.0 else micro
         scores["commonsense_pass"] = 1.0 if query_id in comm_pass_ids else 0.0
     except Exception as e:
         logger.warning("Commonsense eval failed for %s: %s", query_id, e)
@@ -203,7 +203,7 @@ def _evaluate_plan(
             [query_id], {query_id: query_data}, {query_id: plan},
             env_pass_id=comm_pass, verbose=False,
         )
-        scores["logical_micro"] = micro
+        scores["logical_micro"] = micro / 100.0 if micro > 1.0 else micro
         scores["logical_pass"] = 1.0 if query_id in logi_pass_ids else 0.0
     except Exception as e:
         logger.warning("Hard constraint eval failed for %s: %s", query_id, e)
