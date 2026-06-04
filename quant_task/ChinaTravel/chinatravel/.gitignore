@@ -1,4 +1,4 @@
-environment/database/*
+# environment/database/* — needed for evaluation (5MB, 10 cities)
 environment/database_en/*
 local_llm/*
 data/*
