@@ -141,11 +141,26 @@ class MatPlotTask(BaseTask):
     def evaluate(self, item: dict, response: str, workspace: str = "") -> EvalResult:
         code = _extract_code(response)
 
+        if not code:
+            logger.warning("[matplot #%s] No code extracted. Response preview: %s",
+                           item["id"], response[:300])
+        else:
+            logger.debug("[matplot #%s] Extracted %d chars of code", item["id"], len(code))
+
         work_dir = ""
         if workspace:
             work_dir = os.path.join(workspace, f"example_{item['id']}")
+            os.makedirs(work_dir, exist_ok=True)
+            with open(os.path.join(work_dir, "code.py"), "w") as f:
+                f.write(code)
+            with open(os.path.join(work_dir, "response.txt"), "w") as f:
+                f.write(response)
 
         result = _run_code_in_sandbox(code, work_dir, item.get("data_files", []))
+
+        if not result["exec_success"]:
+            logger.warning("[matplot #%s] Exec failed. stderr: %s",
+                           item["id"], result["stderr"][:300])
 
         return EvalResult(
             task_name=self.name,
