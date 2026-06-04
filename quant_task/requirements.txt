@@ -1,0 +1,19 @@
+# === Core (all tasks) ===
+openai                  # LLM client (OpenAI-compatible API)
+pyyaml                  # config loading
+
+# === MatPlotAgent ===
+matplotlib              # code execution sandbox needs this
+numpy                   # almost all plot scripts use numpy
+
+# === ChinaTravel ===
+datasets                # load benchmark data from HuggingFace
+pandas                  # WorldEnv tools + evaluation
+geopy                   # distance calculations in environment
+jsonschema              # schema constraint evaluation
+json-repair             # parse malformed LLM JSON output
+tqdm                    # progress bars
+
+# === SimuHome ===
+fastapi                 # simulator server
+uvicorn                 # ASGI server for simulator

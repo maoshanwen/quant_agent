@@ -1,0 +1,105 @@
+# ============================================================
+# NVIDIA B200 192GB — Qwen2.5-7B 家电场景（全能配置）
+# ============================================================
+# 显存预算：192 GB（单卡）
+# 优势：显存充裕，可以做 A10 上做不了的事：
+#   1. FP16 全模型加载无压力 (~16GB，仅占 8%)
+#   2. 蒸馏训练：teacher + student 同时在卡上 (~32GB)
+#   3. 全方法对比实验：所有量化方法都能跑
+#   4. 大 batch / 长序列训练
+#   5. 可同时跑多个量化方案的评测（并行对比）
+# 策略：充分利用显存做更多实验，追求最优质量
+# ============================================================
+
+hardware:
+  peak_memory_gb: 192.0
+  target_platform: nvidia_cuda
+  compute_flops_tflops: 5000       # B200 FP8: 5 PFLOPS = 5000 TFLOPS
+  memory_bandwidth_gbs: 8000       # B200 HBM3e: 8 TB/s
+  max_batch_size: 32               # 192GB 可以跑大 batch
+  target_seq_len: 4096             # 可以用更长序列
+
+model:
+  model_name_or_path: Qwen/Qwen2.5-7B-Instruct
+  num_layers: 28
+  hidden_size: 3584
+  num_heads: 28
+  num_kv_heads: 4
+  head_dim: 128
+  intermediate_size: 18944
+  vocab_size: 152064
+
+search_space:
+  weight_bits: [2, 3, 4, 8, 16]   # B200 有余量做 2-bit / 3-bit 极限实验
+  kv_bits: [2, 4, 8, 16]          # KV cache 也可以试 2-bit
+  methods:                         # 全部方法都跑，做对比实验
+    - gptq
+    - awq
+    - rtn
+    - smoothquant
+    - bnb_nf4
+    - gguf
+  gguf_types: [q2_k, q3_k_m, q4_k_m, q5_k_m, q6_k, q8_0]
+  activation_scheme: w8a8          # B200 有 FP8 原生支持，可以开 W8A8
+  kv_quant_granularity: per_head   # 显存够，用更细粒度的 per-head KV 量化
+  skip_layers: [embed, lm_head]
+  sensitive_layer_min_bits: 8
+
+training:
+  enabled: true
+  strategy: distillation           # B200 有足够显存同时放 teacher + student
+  lora_rank: 32                    # 更大的 rank 捕获更多任务信息
+  lora_alpha: 64
+  lora_dropout: 0.05
+  lora_target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+  learning_rate: 0.0002
+  num_epochs: 5                    # 更多 epoch，显存不是瓶颈
+  batch_size: 16                   # 大 batch 训练更稳定
+  max_seq_len: 2048
+  warmup_ratio: 0.1
+  gradient_accumulation_steps: 2   # 有效 bs = 16 × 2 = 32
+  distill_temperature: 2.0
+  distill_alpha: 0.5
+  teacher_model_path: null         # null = 用 FP16 原始模型做 teacher
+  min_samples_to_train: 50
+  max_train_samples: 10000
+  validation_ratio: 0.1
+  merge_lora_before_quant: true
+
+eval:
+  ppl_datasets: [wikitext2]
+  ppl_max_samples: 256             # B200 可以跑更多样本，评测更准
+  mmlu_categories: [stem, humanities, social_sciences, other]
+  mmlu_max_samples: 500
+  task_eval_enabled: true
+  task_eval_datasets: [smart_home_commands]
+  task_eval_data_dir: ./eval_data
+  task_eval_max_samples: 500       # 全量评测
+  task_thresholds:
+    intent_accuracy_min: 0.90
+    device_accuracy_min: 0.85
+    slot_f1_min: 0.80
+    response_quality_min: 0.70
+    safety_score_min: 1.00
+    overall_score_min: 0.80
+
+governor:
+  ppl_degradation_max: 0.05
+  mmlu_drop_max: 2.0
+  task_score_drop_max: 0.01
+  require_gain_vs_prev: true
+  canary_ratio: 0.05
+  canary_monitor_seconds: 300
+
+trigger:
+  drift_threshold: 0.1
+  periodic_interval_hours: 12.0    # B200 算得快，可以更频繁触发
+  min_samples_for_drift: 100
+  new_cluster_auto_trigger: true
+
+registry_dir: ./registry
+log_dir: ./logs
+calib_data_dir: ./calib_data
+
+llm_enabled: false
+llm_model: null

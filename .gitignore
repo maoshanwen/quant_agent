@@ -7,3 +7,6 @@ build/
 *.gguf
 registry/
 logs/
+.claude/
+quant_task/results/
+quant_task/SimuHome/data/vector_db/

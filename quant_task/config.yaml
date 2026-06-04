@@ -1,0 +1,33 @@
+llm:
+  api_base: "http://localhost:8000/v1"
+  model: "Qwen/Qwen2.5-7B-Instruct"
+  temperature: 0
+  max_tokens: 4096
+
+tasks:
+  matplot:
+    enabled: true
+    data_path: "quant_task/MatPlotAgent/benchmark_data"
+    model_type: "local"
+    num_samples: 100
+    workspace: "quant_task/results/matplot_workspace"
+
+  chinatravel:
+    enabled: true
+    data_path: "quant_task/ChinaTravel"
+    splits: "easy"
+    num_samples: 50
+    lang: "zh"
+    agent: "ReAct"
+
+  simuhome:
+    enabled: true
+    data_path: "quant_task/SimuHome/data/benchmark"
+    query_types: ["qt1", "qt2", "qt3"]
+    cases: ["feasible"]
+    num_samples: 50
+    simulator_port: 8080
+    strategy: "react"
+    max_steps: 20
+
+output_dir: "quant_task/results"

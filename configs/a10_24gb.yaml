@@ -1,0 +1,97 @@
+# ============================================================
+# NVIDIA A10 24GB — Qwen2.5-7B 家电场景
+# ============================================================
+# 显存预算：23 GB 可用（24GB - 1GB 系统开销）
+# 瓶颈：FP16 全模型 ~16GB，QLoRA ~14GB，量化后 INT4 ~6GB
+# 策略：QLoRA 用 NF4 加载省显存，量化优先用 AWQ（峰值比 GPTQ 低）
+# ============================================================
+
+hardware:
+  peak_memory_gb: 23.0
+  target_platform: nvidia_cuda
+  compute_flops_tflops: 62.5      # A10 FP16 Tensor Core: 62.5 TFLOPS
+  memory_bandwidth_gbs: 600       # A10 HBM: 600 GB/s
+  max_batch_size: 4               # INT4 推理时可以跑 bs=4
+  target_seq_len: 2048
+
+model:
+  model_name_or_path: Qwen/Qwen2.5-7B-Instruct
+  num_layers: 28
+  hidden_size: 3584
+  num_heads: 28
+  num_kv_heads: 4
+  head_dim: 128
+  intermediate_size: 18944
+  vocab_size: 152064
+
+search_space:
+  weight_bits: [4, 8]             # A10 不建议 2/3-bit（FP16 加载已经紧张，没余量做对比实验）
+  kv_bits: [4, 8]
+  methods:
+    - awq                          # 首选：峰值显存比 GPTQ 低 ~2GB
+    - gptq                         # 备选：精度最高但峰值 ~20GB 接近上限
+    - rtn                          # 快速原型
+    - bnb_nf4                      # QLoRA 基座
+  gguf_types: [q4_k_m, q8_0]
+  activation_scheme: null
+  kv_quant_granularity: per_tensor
+  skip_layers: [embed, lm_head]
+  sensitive_layer_min_bits: 8
+
+training:
+  enabled: true
+  strategy: qlora                  # NF4 加载基座 ~5GB，LoRA 梯度 ~3GB，总计 ~14GB，A10 够用
+  lora_rank: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  lora_target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+  learning_rate: 0.0002
+  num_epochs: 3
+  batch_size: 2                    # A10 上 QLoRA bs=2 安全，bs=4 可能 OOM
+  max_seq_len: 1024                # 缩短到 1024 省激活内存（家电指令通常 <512 token）
+  warmup_ratio: 0.1
+  gradient_accumulation_steps: 8   # 有效 bs = 2 × 8 = 16
+  distill_temperature: 2.0
+  distill_alpha: 0.5
+  min_samples_to_train: 50
+  max_train_samples: 10000
+  validation_ratio: 0.1
+  merge_lora_before_quant: true
+
+eval:
+  ppl_datasets: [wikitext2]
+  ppl_max_samples: 64              # A10 上减少样本数加快评测
+  mmlu_categories: [stem, humanities, social_sciences, other]
+  mmlu_max_samples: 100
+  task_eval_enabled: true
+  task_eval_datasets: [smart_home_commands]
+  task_eval_data_dir: ./eval_data
+  task_eval_max_samples: 200
+  task_thresholds:
+    intent_accuracy_min: 0.90
+    device_accuracy_min: 0.85
+    slot_f1_min: 0.80
+    response_quality_min: 0.70
+    safety_score_min: 1.00
+    overall_score_min: 0.80
+
+governor:
+  ppl_degradation_max: 0.05
+  mmlu_drop_max: 2.0
+  task_score_drop_max: 0.01
+  require_gain_vs_prev: true
+  canary_ratio: 0.05
+  canary_monitor_seconds: 300
+
+trigger:
+  drift_threshold: 0.1
+  periodic_interval_hours: 24.0
+  min_samples_for_drift: 100
+  new_cluster_auto_trigger: true
+
+registry_dir: ./registry
+log_dir: ./logs
+calib_data_dir: ./calib_data
+
+llm_enabled: false
+llm_model: null

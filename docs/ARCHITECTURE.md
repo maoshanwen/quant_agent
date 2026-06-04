@@ -2,7 +2,7 @@
 
 | 字段 | 内容 |
 |------|------|
-| 版本 | v0.3 Draft |
+| 版本 | v0.4 Draft |
 | 关联 | [quant_agent_todo.md](quant_agent_todo.md) |
 
 ---
@@ -203,6 +203,170 @@ stateDiagram-v2
 | 动态池 | 从 trace 按簇采样，脱敏、去重、长度分层 |
 | 混合策略 | 每簇至少 30% 通用样本，降低过拟合风险 |
 | 版本化 | `calib_id` 与每次量化绑定，支持复现 |
+| 量化引导进化 | 参考 QRPE，用量化损失反馈筛选/进化校准数据 |
+
+#### 8.5.1 QRPE 校准数据进化策略（待集成）
+
+> 参考论文：QRPE: Taming Quantization Errors via Quantization-guided Relative Prompt Evolution (ACL 2025 submission)
+>
+> 核心发现：校准数据的质量对量化精度的影响大于量化方法本身的选择。QRPE 在 Qwen3-8B INT4 上将精度损失从 2.69% 降至 1.50%（降幅 44%），且不修改任何模型参数。
+
+**与本 Agent 的关系**
+
+QRPE 解决的是"同一个模型怎么量化得更好"（天花板 = FP16），本 Agent 解决的是"模型在任务上越来越强且越来越小"（天花板不断提升）。两者互补：QRPE 的校准进化策略可增强本 Agent 的 `CalibCurator` 模块，使每轮迭代的量化步骤本身也更优。
+
+**QRPE 四步循环（可集成到 CalibCurator）**
+
+```text
+1. Homologous Rollout — 用同族模型集合生成多组候选校准文本
+2. Quantization-guided Reward — 对每组候选做"试量化"，用量化重建损失当 reward
+3. Semantic Advantage Extraction — 对比 best vs worst，LLM 反思"为什么这组校准数据更好"
+4. Experience Library Evolution — 将反思结论更新到经验库，下轮生成更优校准数据
+```
+
+**集成要点**
+
+| 要点 | 说明 |
+|------|------|
+| 位置 | `CalibCurator.prepare()` 内部，在加载原始校准数据后增加进化步骤 |
+| 奖励信号 | 用 GPTQ 的 Hessian 重建损失（HW-MSE），量化一次即可获得 |
+| 生成器 | 用目标模型自身 (self-homologous) 或同族更大模型 |
+| 开销 | 每轮进化需 K 次试量化（K = 候选数，通常 3-5），可接受 |
+| 与微调的配合 | 先 QLoRA 微调 → 再用 QRPE 进化校准数据 → 再量化，两步收益叠加 |
+
+#### 8.5.2 最小 Token 覆盖集 × 差异化 Embedding 量化（边缘场景优化）
+
+> 核心观察：边缘任务只使用词表中很小一部分 token。一个 128K 词表的 8B 模型，Embedding + LM head 占约 2GB（FP16），但家电控制场景实际涉及的 token 可能只有几千个。对于任务不涉及的 token，其 embedding 向量可以被激进量化甚至剪枝，因为推理时这些 token 几乎不会被激活。
+
+**思路：从 token 级别做差异化量化**
+
+```text
+全量词表: 128,256 tokens
+  Embedding 层: 128,256 × 4,096 × 2 bytes ≈ 1.0 GB (FP16)
+  LM head 层:   128,256 × 4,096 × 2 bytes ≈ 1.0 GB (FP16)
+  合计 ≈ 2.0 GB，占 8B 模型 FP16 体积的 ~12%
+
+    │
+    ▼  统计任务数据中实际出现的 token
+    │
+任务 token 覆盖集 T_task (比如 3000 个 token)
+  "打开" "关闭" "空调" "温度" "度" "客厅" "卧室"
+  数字 0-9, 标点, 常用连接词, tool_call 格式符号...
+
+    │
+    ▼  差异化精度分配
+    │
+  ┌─ T_task 内的 embedding (3K tokens):  保 FP16 / INT8
+  │    这些 token 的表示精度直接决定任务准确率
+  │
+  └─ T_task 外的 embedding (125K tokens): 激进量化 INT2 / 剪枝
+       这些 token 在任务中几乎不被激活
+       极端情况: 直接裁剪词表，只保留 T_task
+
+结果:
+  Embedding: 3K × 4096 × 2 + 125K × 4096 × 0.25 ≈ 0.15 GB (原 1.0 GB → 节省 85%)
+  LM head:   同理
+  合计节省 ≈ 1.7 GB
+```
+
+**最小 Token 覆盖集的构建**
+
+```python
+def build_token_cover(task_data, tokenizer, coverage=0.999):
+    """从任务数据中提取最小 token 覆盖集.
+
+    Args:
+        task_data: 所有任务文本 (训练+评测)
+        tokenizer: 模型的 tokenizer
+        coverage: 覆盖率阈值 (0.999 = 覆盖 99.9% 的 token 出现)
+
+    Returns:
+        essential_ids: 必须保留高精度的 token id 集合
+    """
+    from collections import Counter
+    token_freq = Counter()
+    for sample in task_data:
+        ids = tokenizer.encode(sample["text"])
+        token_freq.update(ids)
+
+    # 按频率降序排列
+    sorted_tokens = sorted(token_freq.items(), key=lambda x: -x[1])
+    total = sum(token_freq.values())
+
+    # 贪心选取直到覆盖 99.9%
+    cumulative = 0
+    essential_ids = set()
+    for token_id, freq in sorted_tokens:
+        essential_ids.add(token_id)
+        cumulative += freq
+        if cumulative / total >= coverage:
+            break
+
+    # 加入结构性必须 token (BOS, EOS, pad, tool_call 标记等)
+    for special in tokenizer.all_special_ids:
+        essential_ids.add(special)
+
+    return essential_ids
+```
+
+**差异化量化的实现方式**
+
+| 方式 | 做法 | 节省 | 风险 |
+|------|------|------|------|
+| **分级量化** | T_task 内 INT8，T_task 外 INT2 | ~70% embedding 体积 | 最安全，罕见 token 仍可用但精度低 |
+| **词表裁剪** | 直接删除 T_task 外的 token，重建 embedding 矩阵 | ~95% embedding 体积 | 模型无法处理任何 OOV token |
+| **低秩近似** | T_task 外的 embedding 用 SVD 压缩到 rank-16 | ~80% embedding 体积 | 折中方案，保留语义近似 |
+| **聚类共享** | T_task 外的 token 按语义聚类，每簇共享一个 embedding | ~85% embedding 体积 | 簇内 token 不可区分 |
+
+**推荐方案：分级量化（最安全）**
+
+```text
+Layer              │ T_task token      │ 其余 token
+───────────────────┼───────────────────┼──────────────────
+Embedding          │ FP16 / INT8       │ INT2 / INT4
+Transformer layers │ 按 sensitivity 混合精度 (现有 Planner 逻辑)
+LM head            │ FP16 / INT8       │ INT2 / INT4
+```
+
+**扩展到中间层：激活路径感知量化**
+
+最小 token 覆盖集的思路可以从 embedding 层扩展到中间层：
+
+1. 在覆盖集数据上做前向传播，记录每层每个神经元的激活频率
+2. 高频激活的神经元（任务热路径）保高精度
+3. 低频/零激活的神经元（任务冷路径）激进量化
+
+```text
+任务数据前向 → 采集每层激活统计
+    │
+    ├─ 热路径 (激活频率 > p99): INT8
+    ├─ 温路径 (激活频率 p50-p99): INT4
+    └─ 冷路径 (激活频率 < p50): INT2 / 剪枝
+```
+
+这与现有 `sensitivity.py` 的分析可以结合：sensitivity 分析告诉你"哪层重要"，激活路径分析告诉你"那层里哪些神经元对任务重要"。
+
+**与现有模块的关系**
+
+| 模块 | 变更 |
+|------|------|
+| `CalibCurator` | 新增 `build_token_cover()` 方法，输出 `essential_token_ids` |
+| `ModelArchConfig` | 新增 `task_vocab_size` 字段，记录任务实际词表大小 |
+| `LayerQuantSpec` | `EmbeddingQuantSpec` 新增 `essential_token_ids` + `non_essential_bits` 字段 |
+| `memory_calc` | `compute_weight_memory()` 中 embedding 体积按分级精度计算 |
+| `DeterministicPlanner` | 在分配精度前先做 token 覆盖分析，embedding 层单独处理 |
+| `sensitivity` | 新增 `analyze_activation_path()` 用覆盖集数据分析中间层热/冷路径 |
+
+**预期收益（8B 模型 + 家电场景）**
+
+| 组件 | FP16 | 全 INT4 | Token 覆盖集分级量化 |
+|------|------|---------|-------------------|
+| Embedding | 1.0 GB | 0.25 GB | **~0.15 GB**（3K token FP16 + 125K token INT2） |
+| LM head | 1.0 GB | 0.25 GB | **~0.15 GB** |
+| Transformer 层 | 14.0 GB | 3.5 GB | 3.5 GB（不变，由 Planner 决定） |
+| **合计** | **16.0 GB** | **4.0 GB** | **~3.8 GB** |
+
+单看 embedding/LM head 的节省不算巨大（~0.2 GB），但这个思路的真正价值在于**扩展到中间层的激活路径感知量化**——如果任务只激活 30% 的神经元，理论上 70% 的参数可以量化到 INT2，这才是大头。
 
 ### 8.6 硬件与推理栈
 
@@ -422,3 +586,4 @@ kvsim 不涉及量化敏感度，此部分需全新建设。
 | v0.1 Draft | 2026-05-18 | 初稿；确认混合智能原则 |
 | v0.2 Draft | 2026-05-27 | 移除 PRD；合并工具与方法、依赖等技术内容 |
 | v0.3 Draft | 2026-05-27 | 新增 §9 Profiler 指标体系；peak_memory 改为可配置；kvsim 复用映射 |
+| v0.4 Draft | 2026-06-03 | §8.5 新增 QRPE 校准数据进化策略；Finetuning 阶段补入 FSM |
