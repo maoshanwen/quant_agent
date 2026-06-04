@@ -169,6 +169,9 @@ def _evaluate_plan(
     """Run ChinaTravel's original evaluators on a plan."""
     _ensure_chinatravel_path()
 
+    prev_cwd = os.getcwd()
+    os.chdir(str(CHINATRAVEL_ROOT / "chinatravel" / "environment" / "tools"))
+
     scores = {}
 
     try:
@@ -206,6 +209,8 @@ def _evaluate_plan(
         logger.warning("Hard constraint eval failed for %s: %s", query_id, e)
         scores["logical_micro"] = 0.0
         scores["logical_pass"] = 0.0
+
+    os.chdir(prev_cwd)
 
     all_pass = all(scores.get(k, 0) > 0 for k in ["schema_pass", "commonsense_pass", "logical_pass"])
     scores["all_pass"] = 1.0 if all_pass else 0.0
