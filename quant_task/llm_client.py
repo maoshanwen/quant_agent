@@ -46,6 +46,12 @@ class LocalModelClient:
         self._model.eval()
         logger.info("Model loaded: %s", self.model_path)
 
+    @staticmethod
+    def _strip_think(text: str) -> str:
+        """Remove Qwen3-style <think>...</think> blocks from output."""
+        import re
+        return re.sub(r"<think>.*?</think>\s*", "", text, flags=re.DOTALL).strip()
+
     def chat(
         self,
         messages: list[dict],
@@ -58,28 +64,39 @@ class LocalModelClient:
         try:
             text = self.tokenizer.apply_chat_template(
                 messages, tokenize=False, add_generation_prompt=True,
+                enable_thinking=False,
             )
-        except Exception:
-            text = ""
-            for m in messages:
-                role, content = m["role"], m["content"]
-                if role == "system":
-                    text += f"<|im_start|>system\n{content}<|im_end|>\n"
-                elif role == "user":
-                    text += f"<|im_start|>user\n{content}<|im_end|>\n"
-                elif role == "assistant":
-                    text += f"<|im_start|>assistant\n{content}<|im_end|>\n"
-            text += "<|im_start|>assistant\n"
+        except TypeError:
+            try:
+                text = self.tokenizer.apply_chat_template(
+                    messages, tokenize=False, add_generation_prompt=True,
+                )
+            except Exception:
+                text = ""
+                for m in messages:
+                    role, content = m["role"], m["content"]
+                    if role == "system":
+                        text += f"<|im_start|>system\n{content}<|im_end|>\n"
+                    elif role == "user":
+                        text += f"<|im_start|>user\n{content}<|im_end|>\n"
+                    elif role == "assistant":
+                        text += f"<|im_start|>assistant\n{content}<|im_end|>\n"
+                text += "<|im_start|>assistant\n"
 
         inputs = self.tokenizer(text, return_tensors="pt").to(self._model.device)
 
         gen_kwargs = {
             "max_new_tokens": self.max_tokens,
-            "do_sample": self.temperature > 0,
         }
         if self.temperature > 0:
+            gen_kwargs["do_sample"] = True
             gen_kwargs["temperature"] = self.temperature
             gen_kwargs["top_p"] = 0.9
+        else:
+            gen_kwargs["do_sample"] = False
+            gen_kwargs["temperature"] = None
+            gen_kwargs["top_p"] = None
+            gen_kwargs["top_k"] = None
 
         if stop:
             from transformers import StoppingCriteria, StoppingCriteriaList
@@ -100,7 +117,7 @@ class LocalModelClient:
                 outputs = self._model.generate(**inputs, **gen_kwargs)
             new_tokens = outputs[0][inputs["input_ids"].shape[1]:]
             content = self.tokenizer.decode(new_tokens, skip_special_tokens=True)
-            return content.strip()
+            return self._strip_think(content)
         except Exception as e:
             logger.error("Local model inference failed: %s", e)
             return ""
