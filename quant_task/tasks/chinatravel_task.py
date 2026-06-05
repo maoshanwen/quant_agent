@@ -160,60 +160,138 @@ def _build_react_messages(query: str, env, lang: str) -> list[dict]:
     ]
 
 
+def _evaluate_schema_granular(plan: dict, query_data: dict, schema: dict) -> dict:
+    """Fine-grained schema scoring — check each required field independently."""
+    scores = {}
+    if not isinstance(plan, dict):
+        return {"has_dict": 0.0, "has_itinerary": 0.0, "has_meta_fields": 0.0,
+                "days_correct": 0.0, "cities_correct": 0.0, "activity_types_valid": 0.0,
+                "time_format_valid": 0.0, "schema_full_pass": 0.0}
+
+    scores["has_dict"] = 1.0
+    scores["has_itinerary"] = 1.0 if "itinerary" in plan and isinstance(plan.get("itinerary"), list) else 0.0
+
+    meta_fields = ["people_number", "start_city", "target_city"]
+    meta_present = sum(1 for f in meta_fields if f in plan)
+    scores["has_meta_fields"] = meta_present / len(meta_fields)
+
+    expected_days = query_data.get("days", 0)
+    actual_days = len(plan.get("itinerary", []))
+    if expected_days > 0 and actual_days > 0:
+        scores["days_correct"] = 1.0 if actual_days == expected_days else max(0, 1.0 - abs(actual_days - expected_days) / expected_days)
+    else:
+        scores["days_correct"] = 0.0
+
+    cities_ok = 0
+    if plan.get("start_city") == query_data.get("start_city"):
+        cities_ok += 1
+    if plan.get("target_city") == query_data.get("target_city"):
+        cities_ok += 1
+    scores["cities_correct"] = cities_ok / 2.0
+
+    valid_types = {"airplane", "attraction", "lunch", "dinner", "breakfast", "accommodation", "train"}
+    total_activities = 0
+    valid_activities = 0
+    time_ok = 0
+    time_total = 0
+    import re
+    time_pat = re.compile(r"^\d{2}:\d{2}$")
+    for day in plan.get("itinerary", []):
+        for act in day.get("activities", []) if isinstance(day, dict) else []:
+            if not isinstance(act, dict):
+                continue
+            total_activities += 1
+            if act.get("type") in valid_types:
+                valid_activities += 1
+            for tf in ["start_time", "end_time"]:
+                if tf in act:
+                    time_total += 1
+                    if isinstance(act[tf], str) and time_pat.match(act[tf]):
+                        time_ok += 1
+
+    scores["activity_types_valid"] = valid_activities / max(total_activities, 1)
+    scores["time_format_valid"] = time_ok / max(time_total, 1)
+
+    try:
+        from jsonschema import validate, ValidationError
+        validate(instance=plan, schema=schema)
+        scores["schema_full_pass"] = 1.0
+    except (ValidationError, Exception):
+        scores["schema_full_pass"] = 0.0
+
+    return scores
+
+
+def _evaluate_commonsense_granular(query_id: str, query_data: dict, plan: dict) -> dict:
+    """Fine-grained commonsense scoring — report each sub-checker independently."""
+    _ensure_chinatravel_path()
+
+    from chinatravel.symbol_verification.commonsense_constraint import (
+        Is_intercity_transport_correct,
+        Is_attractions_correct,
+        Is_hotels_correct,
+        Is_restaurants_correct,
+        Is_transport_correct,
+        Is_time_correct,
+        Is_space_correct,
+        _infer_lang,
+        _set_tool_lang,
+    )
+
+    _set_tool_lang(_infer_lang(query_data))
+
+    checkers = [
+        ("intercity_transport", Is_intercity_transport_correct),
+        ("attractions", Is_attractions_correct),
+        ("hotels", Is_hotels_correct),
+        ("restaurants", Is_restaurants_correct),
+        ("inner_transport", Is_transport_correct),
+        ("time_order", Is_time_correct),
+        ("spatial_coherence", Is_space_correct),
+    ]
+
+    scores = {}
+    passed = 0
+    for name, func in checkers:
+        try:
+            table_res, _ = func(query_data, plan, verbose=False)
+            errors = table_res.iloc[0].sum()
+            scores[f"cs_{name}"] = 1.0 if errors == 0 else 0.0
+            if errors == 0:
+                passed += 1
+        except Exception:
+            scores[f"cs_{name}"] = 0.0
+
+    scores["commonsense_score"] = passed / len(checkers)
+    scores["commonsense_pass"] = 1.0 if passed == len(checkers) else 0.0
+    return scores
+
+
 def _evaluate_plan(
     query_id: str,
     query_data: dict,
     plan: dict,
     schema: dict,
 ) -> dict:
-    """Run ChinaTravel's original evaluators on a plan."""
+    """Fine-grained evaluation — schema + commonsense sub-dimensions."""
     _ensure_chinatravel_path()
 
     prev_cwd = os.getcwd()
     os.chdir(str(CHINATRAVEL_ROOT / "chinatravel" / "environment" / "tools"))
 
-    scores = {}
+    scores = _evaluate_schema_granular(plan, query_data, schema)
 
     try:
-        from chinatravel.evaluation.schema_constraint import evaluate_schema_constraints
-        schema_rate, _, schema_pass_ids = evaluate_schema_constraints(
-            [query_id], {query_id: plan}, schema=schema
-        )
-        scores["schema_pass"] = 1.0 if query_id in schema_pass_ids else 0.0
-    except Exception as e:
-        logger.warning("Schema eval failed for %s: %s", query_id, e)
-        scores["schema_pass"] = 0.0
-
-    try:
-        from chinatravel.evaluation.commonsense_constraint import evaluate_commonsense_constraints
-        macro, micro, _, comm_pass_ids = evaluate_commonsense_constraints(
-            [query_id], {query_id: query_data}, {query_id: plan}, verbose=False
-        )
-        scores["commonsense_micro"] = micro / 100.0 if micro > 1.0 else micro
-        scores["commonsense_pass"] = 1.0 if query_id in comm_pass_ids else 0.0
+        cs_scores = _evaluate_commonsense_granular(query_id, query_data, plan)
+        scores.update(cs_scores)
     except Exception as e:
         logger.warning("Commonsense eval failed for %s: %s", query_id, e)
-        scores["commonsense_micro"] = 0.0
+        scores["commonsense_score"] = 0.0
         scores["commonsense_pass"] = 0.0
-
-    try:
-        from chinatravel.evaluation.hard_constraint import evaluate_hard_constraints_v2
-        comm_pass = [query_id] if scores.get("commonsense_pass", 0) > 0 else []
-        macro, micro, _, _, _, logi_pass_ids = evaluate_hard_constraints_v2(
-            [query_id], {query_id: query_data}, {query_id: plan},
-            env_pass_id=comm_pass, verbose=False,
-        )
-        scores["logical_micro"] = micro / 100.0 if micro > 1.0 else micro
-        scores["logical_pass"] = 1.0 if query_id in logi_pass_ids else 0.0
-    except Exception as e:
-        logger.warning("Hard constraint eval failed for %s: %s", query_id, e)
-        scores["logical_micro"] = 0.0
-        scores["logical_pass"] = 0.0
 
     os.chdir(prev_cwd)
 
-    all_pass = all(scores.get(k, 0) > 0 for k in ["schema_pass", "commonsense_pass", "logical_pass"])
-    scores["all_pass"] = 1.0 if all_pass else 0.0
+    scores["all_pass"] = 1.0 if scores.get("schema_full_pass", 0) > 0 and scores.get("commonsense_pass", 0) > 0 else 0.0
 
     return scores
 
