@@ -125,35 +125,138 @@ def _run_agent(query_data: dict, llm_client, agent_type: str, lang: str) -> dict
     return plan
 
 
+_SYSTEM_ZH = """\
+你是一个旅行规划助手。根据用户需求，生成严格符合以下 JSON Schema 的旅行计划。只输出 JSON，不要输出其他内容。
+
+## 输出格式要求
+
+```json
+{
+  "people_number": 2,
+  "start_city": "北京",
+  "target_city": "上海",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "train",
+          "start": "北京",
+          "end": "上海",
+          "TrainID": "G1",
+          "start_time": "08:00",
+          "end_time": "12:30",
+          "price": 553,
+          "tickets": 2,
+          "cost": 1106,
+          "transports": []
+        },
+        {
+          "type": "attraction",
+          "position": "外滩",
+          "start_time": "14:00",
+          "end_time": "16:00",
+          "price": 0,
+          "tickets": 2,
+          "cost": 0,
+          "transports": []
+        },
+        {
+          "type": "dinner",
+          "position": "南京大牌档(外滩店)",
+          "start_time": "18:00",
+          "end_time": "19:30",
+          "price": 80,
+          "cost": 160,
+          "transports": []
+        },
+        {
+          "type": "accommodation",
+          "position": "全季酒店(上海外滩店)",
+          "start_time": "20:00",
+          "end_time": "08:00",
+          "price": 400,
+          "room_type": 1,
+          "rooms": 1,
+          "cost": 400,
+          "transports": []
+        }
+      ]
+    }
+  ]
+}
+```
+
+## 字段规则
+
+- **type** 只能是以下枚举值之一: airplane, train, attraction, breakfast, lunch, dinner, accommodation
+- **start_time / end_time** 必须是 "HH:MM" 格式（24小时制），如 "08:00", "14:30", "23:00"
+- **price** 是单人/单间价格（数字）
+- **cost** 是该活动总费用: 交通/景点 cost=price×tickets, 餐饮 cost=price×人数, 住宿 cost=price×rooms
+- **tickets** 是购票人数（交通和景点用）
+- **rooms** 是房间数（住宿用）
+- **transports** 是市内交通数组，可为空数组 []
+- 城际交通（火车/飞机）必须作为第一天第一个活动和最后一天最后一个活动
+- 火车需要 TrainID 字段，飞机需要 FlightID 字段
+- 用餐时间范围: 早餐 06:00-09:00, 午餐 11:00-14:00, 晚餐 17:00-20:00
+- 多日行程每天必须安排住宿"""
+
+_SYSTEM_EN = """\
+You are a travel planning assistant. Generate a travel plan strictly following the JSON schema below. Output only JSON.
+
+## Required JSON format
+
+```json
+{
+  "people_number": 2,
+  "start_city": "Beijing",
+  "target_city": "Shanghai",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "train",
+          "start": "Beijing",
+          "end": "Shanghai",
+          "TrainID": "G1",
+          "start_time": "08:00",
+          "end_time": "12:30",
+          "price": 553,
+          "tickets": 2,
+          "cost": 1106,
+          "transports": []
+        },
+        {
+          "type": "attraction",
+          "position": "The Bund",
+          "start_time": "14:00",
+          "end_time": "16:00",
+          "price": 0,
+          "tickets": 2,
+          "cost": 0,
+          "transports": []
+        }
+      ]
+    }
+  ]
+}
+```
+
+## Field rules
+
+- **type**: one of: airplane, train, attraction, breakfast, lunch, dinner, accommodation
+- **start_time / end_time**: "HH:MM" 24-hour format, e.g. "08:00", "14:30"
+- **cost**: total cost. Transport/attraction: price×tickets. Meal: price×people. Hotel: price×rooms
+- Intercity transport must be the first activity on day 1 and last activity on the final day
+- Train requires TrainID, airplane requires FlightID
+- Meal times: breakfast 06:00-09:00, lunch 11:00-14:00, dinner 17:00-20:00
+- Multi-day trips must include accommodation each night"""
+
+
 def _build_react_messages(query: str, env, lang: str) -> list[dict]:
     """Build messages for a single-shot plan generation."""
-    if lang == "en":
-        system = (
-            "You are a travel planning assistant. Given a travel query and available tools, "
-            "generate a complete travel itinerary in JSON format.\n\n"
-            "Available information sources:\n"
-            "- attractions_keys(city): list attraction fields\n"
-            "- attractions_select(city, key, filter_func): search attractions\n"
-            "- accommodations_select(city, key, filter_func): search hotels\n"
-            "- restaurants_select(city, key, filter_func): search restaurants\n"
-            "- intercity_transport_select(type, from, to, date): search flights/trains\n"
-            "- goto(from_place, to_place, city): get local transport options\n\n"
-            "Output a JSON travel plan with: people_number, start_city, target_city, "
-            "and itinerary (list of days with activities)."
-        )
-    else:
-        system = (
-            "你是一个旅行规划助手。根据旅行需求和可用工具，生成完整的旅行计划（JSON格式）。\n\n"
-            "可用信息源：\n"
-            "- attractions_keys(城市): 查询景点字段\n"
-            "- attractions_select(城市, 字段, 筛选函数): 搜索景点\n"
-            "- accommodations_select(城市, 字段, 筛选函数): 搜索酒店\n"
-            "- restaurants_select(城市, 字段, 筛选函数): 搜索餐厅\n"
-            "- intercity_transport_select(类型, 出发地, 目的地, 日期): 搜索交通\n"
-            "- goto(出发地, 目的地, 城市): 查询市内交通\n\n"
-            "输出 JSON 旅行计划，包含：people_number, start_city, target_city, "
-            "itinerary（每天的活动列表）。只输出 JSON。"
-        )
+    system = _SYSTEM_EN if lang == "en" else _SYSTEM_ZH
     return [
         {"role": "system", "content": system},
         {"role": "user", "content": query},
@@ -222,6 +325,17 @@ def _evaluate_schema_granular(plan: dict, query_data: dict, schema: dict) -> dic
     return scores
 
 
+def _count_activity_types(plan: dict) -> dict[str, int]:
+    """Count how many activities of each type the plan contains."""
+    counts: dict[str, int] = {}
+    for day in plan.get("itinerary", []):
+        for act in day.get("activities", []) if isinstance(day, dict) else []:
+            if isinstance(act, dict) and "type" in act:
+                t = act["type"]
+                counts[t] = counts.get(t, 0) + 1
+    return counts
+
+
 def _evaluate_commonsense_granular(query_id: str, query_data: dict, plan: dict) -> dict:
     """Fine-grained commonsense scoring — report each sub-checker independently."""
     _ensure_chinatravel_path()
@@ -240,19 +354,36 @@ def _evaluate_commonsense_granular(query_id: str, query_data: dict, plan: dict) 
 
     _set_tool_lang(_infer_lang(query_data))
 
+    type_counts = _count_activity_types(plan)
+    has_transport = type_counts.get("airplane", 0) + type_counts.get("train", 0) > 0
+    has_attractions = type_counts.get("attraction", 0) > 0
+    has_hotels = type_counts.get("accommodation", 0) > 0
+    has_meals = sum(type_counts.get(t, 0) for t in ["breakfast", "lunch", "dinner"]) > 0
+    has_inner_transport = any(
+        "transports" in act and len(act.get("transports", [])) > 0
+        for day in plan.get("itinerary", [])
+        for act in (day.get("activities", []) if isinstance(day, dict) else [])
+        if isinstance(act, dict)
+    )
+
     checkers = [
-        ("intercity_transport", Is_intercity_transport_correct),
-        ("attractions", Is_attractions_correct),
-        ("hotels", Is_hotels_correct),
-        ("restaurants", Is_restaurants_correct),
-        ("inner_transport", Is_transport_correct),
-        ("time_order", Is_time_correct),
-        ("spatial_coherence", Is_space_correct),
+        ("intercity_transport", Is_intercity_transport_correct, has_transport),
+        ("attractions", Is_attractions_correct, has_attractions),
+        ("hotels", Is_hotels_correct, has_hotels),
+        ("restaurants", Is_restaurants_correct, has_meals),
+        ("inner_transport", Is_transport_correct, has_inner_transport),
+        ("time_order", Is_time_correct, True),
+        ("spatial_coherence", Is_space_correct, True),
     ]
 
     scores = {}
     passed = 0
-    for name, func in checkers:
+    checked = 0
+    for name, func, has_content in checkers:
+        if not has_content:
+            scores[f"cs_{name}"] = 0.0
+            continue
+        checked += 1
         try:
             table_res, _ = func(query_data, plan, verbose=False)
             errors = table_res.iloc[0].sum()
@@ -262,8 +393,8 @@ def _evaluate_commonsense_granular(query_id: str, query_data: dict, plan: dict) 
         except Exception:
             scores[f"cs_{name}"] = 0.0
 
-    scores["commonsense_score"] = passed / len(checkers)
-    scores["commonsense_pass"] = 1.0 if passed == len(checkers) else 0.0
+    scores["commonsense_score"] = passed / max(checked, 1)
+    scores["commonsense_pass"] = 1.0 if checked == len(checkers) and passed == checked else 0.0
     return scores
 
 
