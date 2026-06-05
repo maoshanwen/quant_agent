@@ -44,6 +44,8 @@ def _extract_code(response: str) -> str:
 
 def _run_code_in_sandbox(code: str, work_dir: str, data_files: list[str]) -> dict:
     """Execute generated code in a temp directory, return execution results."""
+    import shutil as _shutil
+
     with tempfile.TemporaryDirectory() as tmpdir:
         for src in data_files:
             dst = os.path.join(tmpdir, os.path.basename(src))
@@ -60,9 +62,9 @@ def _run_code_in_sandbox(code: str, work_dir: str, data_files: list[str]) -> dic
 
         exec_success = False
         stderr_output = ""
+        stdout_output = ""
         try:
-            import shutil
-            python_bin = shutil.which("python") or sys.executable
+            python_bin = _shutil.which("python") or sys.executable
             result = subprocess.run(
                 [python_bin, script_path],
                 cwd=tmpdir,
@@ -73,6 +75,7 @@ def _run_code_in_sandbox(code: str, work_dir: str, data_files: list[str]) -> dic
             )
             exec_success = result.returncode == 0
             stderr_output = result.stderr
+            stdout_output = result.stdout
         except subprocess.TimeoutExpired:
             stderr_output = "Timeout after 60s"
         except Exception as e:
@@ -81,12 +84,13 @@ def _run_code_in_sandbox(code: str, work_dir: str, data_files: list[str]) -> dic
         output_png = os.path.join(tmpdir, "output.png")
         plot_generated = os.path.exists(output_png) and os.path.getsize(output_png) > 100
 
-        if plot_generated and work_dir:
+        if work_dir:
             os.makedirs(work_dir, exist_ok=True)
-            import shutil
-            shutil.copy2(output_png, os.path.join(work_dir, "output.png"))
-            with open(os.path.join(work_dir, "code.py"), "w") as f:
-                f.write(code)
+            if plot_generated:
+                _shutil.copy2(output_png, os.path.join(work_dir, "output.png"))
+            if stderr_output:
+                with open(os.path.join(work_dir, "stderr.txt"), "w") as f:
+                    f.write(stderr_output)
 
     return {
         "exec_success": exec_success,
@@ -167,8 +171,6 @@ class MatPlotTask(BaseTask):
         if not code:
             logger.warning("[matplot #%s] No code extracted. Response preview: %s",
                            item["id"], response[:300])
-        else:
-            logger.debug("[matplot #%s] Extracted %d chars of code", item["id"], len(code))
 
         work_dir = ""
         if workspace:
@@ -178,6 +180,13 @@ class MatPlotTask(BaseTask):
                 f.write(code)
             with open(os.path.join(work_dir, "response.txt"), "w") as f:
                 f.write(response)
+            gt_path = os.path.join(
+                str(MATPLOT_ROOT), "benchmark_data", "ground_truth",
+                f"example_{item['id']}.png",
+            )
+            if os.path.exists(gt_path):
+                import shutil
+                shutil.copy2(gt_path, os.path.join(work_dir, "ground_truth.png"))
 
         result = _run_code_in_sandbox(code, work_dir, item.get("data_files", []))
 
@@ -202,6 +211,5 @@ class MatPlotTask(BaseTask):
     def run_item(self, item: dict, llm_client, **kwargs) -> EvalResult:
         messages = self.build_prompt(item)
         response = llm_client.chat(messages)
-        logger.warning("[matplot #%s] Response length=%d, first 200 chars: %s",
-                       item["id"], len(response), response[:200].replace("\n", "\\n"))
+        logger.debug("[matplot #%s] Response length=%d", item["id"], len(response))
         return self.evaluate(item, response, workspace=kwargs.get("workspace", ""))
