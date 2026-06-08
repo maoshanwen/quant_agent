@@ -33,7 +33,14 @@ echo ""
 # ---- 1. 检查环境 ----
 echo -e "${YELLOW}[1/5] 检查环境...${NC}"
 
-python -c "import torch; assert torch.cuda.is_available(), 'CUDA not available'; print(f'  GPU: {torch.cuda.get_device_name(0)}'); print(f'  显存: {torch.cuda.get_device_properties(0).total_memory / 1024**3:.1f} GB')"
+python -c "
+import torch
+assert torch.cuda.is_available(), 'CUDA not available'
+props = torch.cuda.get_device_properties(0)
+mem_bytes = getattr(props, 'total_memory', None) or getattr(props, 'total_mem')
+print(f'  GPU: {torch.cuda.get_device_name(0)}')
+print(f'  显存: {mem_bytes / 1024**3:.1f} GB')
+"
 
 python -c "
 import importlib, sys
