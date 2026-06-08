@@ -37,6 +37,8 @@ class AgentLoop:
         self.fsm = FSM()
 
         self.world_model = WorldModel()
+        # Seed the default task cluster so standalone runs can start immediately.
+        self.world_model.get_or_create_cluster("default")
         self.trigger = IterationTrigger(config.trigger)
         self.router = TaskRouter()
         self.sensitivity_analyzer = SensitivityAnalyzer()
