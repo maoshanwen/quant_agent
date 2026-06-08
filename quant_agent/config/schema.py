@@ -113,6 +113,8 @@ class TrainingConfig:
     validation_ratio: float = 0.1
     # LoRA 合并策略
     merge_lora_before_quant: bool = True  # True: 合并后再量化 (推荐)
+    # 断点续跑: 若已存在同版本微调产物则复用, 跳过重复微调
+    reuse_finetuned: bool = True
 
 
 @dataclass

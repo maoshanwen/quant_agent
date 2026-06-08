@@ -122,6 +122,14 @@ class AgentLoop:
 
         output_dir = f"{self.config.log_dir}/finetune_{self._current_cluster}_v{self.registry.next_version(self._current_cluster)}"
 
+        # 断点续跑: 已有同版本微调产物则直接复用, 避免重复微调
+        if self.config.training.reuse_finetuned:
+            existing = self._find_existing_finetuned(output_dir)
+            if existing:
+                self._finetuned_model_path = existing
+                logger.info(f"Reusing existing finetuned model → {existing}")
+                return "finetune_done"
+
         self._finetuned_model_path = self.trainer.train(
             base_model_path=self.config.model.model_name_or_path,
             train_data_path=train_data_dir,
@@ -129,6 +137,16 @@ class AgentLoop:
         )
         logger.info(f"Finetuning done → {self._finetuned_model_path}")
         return "finetune_done"
+
+    @staticmethod
+    def _find_existing_finetuned(output_dir: str) -> Optional[str]:
+        """查找已存在的微调产物 (merged 优先), 用于断点续跑."""
+        from pathlib import Path
+
+        for candidate in (Path(output_dir) / "merged", Path(output_dir)):
+            if (candidate / "config.json").exists():
+                return str(candidate)
+        return None
 
     def _handle_planning(self) -> Optional[str]:
         # 用微调后的模型做敏感度分析 (如果有)
