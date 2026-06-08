@@ -102,6 +102,7 @@ class Trainer:
             device_map="auto",
             trust_remote_code=True,
         )
+        model.config.use_cache = False
         model = prepare_model_for_kbit_training(model)
 
         lora_config = LoraConfig(
@@ -133,6 +134,9 @@ class Trainer:
             bf16=True,
             optim="paged_adamw_8bit",
             max_grad_norm=0.3,
+            gradient_checkpointing=True,
+            gradient_checkpointing_kwargs={"use_reentrant": False},
+            label_names=["labels"],
         )
 
         trainer = HFTrainer(

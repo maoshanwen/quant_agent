@@ -26,6 +26,7 @@ RED='\033[0;31m'
 NC='\033[0m'
 
 MODEL_PATH="/home/admin/workspace/aop_lab/app_data/Qwen3-8B"
+export PYTORCH_CUDA_ALLOC_CONF="${PYTORCH_CUDA_ALLOC_CONF:-expandable_segments:True}"
 
 echo -e "${GREEN}=== Qwen3-8B 量化 Agent — 24GB NVIDIA GPU ===${NC}"
 echo ""

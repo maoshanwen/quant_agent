@@ -48,10 +48,10 @@ training:
   lora_target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
   learning_rate: 0.0002
   num_epochs: 3
-  batch_size: 4
-  max_seq_len: 2048
+  batch_size: 1
+  max_seq_len: 1024
   warmup_ratio: 0.1
-  gradient_accumulation_steps: 4
+  gradient_accumulation_steps: 16
   distill_temperature: 2.0
   distill_alpha: 0.5
   min_samples_to_train: 50
