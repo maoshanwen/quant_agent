@@ -118,6 +118,19 @@ class EvalRunner:
             logger.warning(f"Cannot load wikitext2: {e}. Using empty eval.")
             return None
 
+    def _tokenize_for_ppl(self, text: str, tokenizer) -> "torch.Tensor":
+        """分块 tokenize, 避免整篇语料一次性编码导致超长序列."""
+        import torch
+
+        token_ids: list[int] = []
+        chunk_size = 50_000
+        for start in range(0, len(text), chunk_size):
+            chunk = text[start : start + chunk_size]
+            token_ids.extend(
+                tokenizer.encode(chunk, add_special_tokens=False)
+            )
+        return torch.tensor([token_ids], dtype=torch.long)
+
     def _eval_ppl(
         self, model, tokenizer, device, stride: int = 512
     ) -> float:
@@ -127,20 +140,27 @@ class EvalRunner:
         text = self._load_wikitext_text()
         if not text:
             return 0.0
-        encodings = tokenizer(text, return_tensors="pt")
-        input_ids = encodings.input_ids.to(device)
 
-        max_length = getattr(model.config, "max_position_embeddings", 2048)
+        # 整段语料只保留在 CPU; 每次 forward 仅搬运一个窗口到 GPU
+        input_ids = self._tokenize_for_ppl(text, tokenizer)
+        model_max = getattr(model.config, "max_position_embeddings", 2048)
+        window_size = min(2048, model_max)
         seq_len = input_ids.size(1)
         max_samples = self.config.ppl_max_samples
+
+        logger.info(
+            f"PPL eval: {seq_len} tokens, window={window_size}, stride={stride}"
+        )
 
         nlls = []
         count = 0
         for begin in range(0, seq_len - 1, stride):
-            end = min(begin + max_length, seq_len)
+            end = min(begin + window_size, seq_len)
             target_len = end - begin - 1
+            if target_len <= 0:
+                break
 
-            ids = input_ids[:, begin:end]
+            ids = input_ids[:, begin:end].to(device)
             targets = ids.clone()
             # 只对 stride 范围内的 token 计 loss
             if begin > 0:
