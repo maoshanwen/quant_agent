@@ -155,6 +155,10 @@ class BaselineCompareRunner:
         from transformers import AutoModelForCausalLM, AutoTokenizer
 
         logger.info(f"=== Evaluating [{label}] {model_path} ===")
+        logger.info(
+            f"[{label}] 逐条生成评测中 ({max_samples} 条), "
+            "每条约 10-20s, 日志会每 10 条打印一次进度..."
+        )
         tokenizer = AutoTokenizer.from_pretrained(model_path, trust_remote_code=True)
         model = AutoModelForCausalLM.from_pretrained(
             model_path,
@@ -175,6 +179,7 @@ class BaselineCompareRunner:
 
         ppl = 0.0
         if run_ppl:
+            logger.info(f"[{label}] 计算 PPL (wikitext2)...")
             ppl = self.eval_runner._eval_ppl(model, tokenizer, device)
 
         del model
@@ -184,6 +189,7 @@ class BaselineCompareRunner:
         decode_tps = 0.0
         peak_mem = 0.0
         if run_bench:
+            logger.info(f"[{label}] 运行推理速度 benchmark...")
             bench = self.bench.benchmark(
                 model_path,
                 num_tokens=64,

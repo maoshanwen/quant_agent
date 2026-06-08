@@ -8,8 +8,8 @@
 #   同一评测集: eval_data/smart_home_test.jsonl
 #
 # 用法:
-#   bash scripts/compare_baseline.sh
-#   EVAL_MAX_SAMPLES=20 bash scripts/compare_baseline.sh   # 快速 smoke
+#   bash scripts/compare_baseline.sh                      # 默认 20 条, ~15min
+#   EVAL_MAX_SAMPLES=0 bash scripts/compare_baseline.sh   # 全量 170 条, ~2h+
 #   AGENT_MODEL=/path/to/merged_quant_xxx bash scripts/compare_baseline.sh
 # ==============================================================
 
@@ -25,7 +25,7 @@ export HF_DATASETS_OFFLINE="${HF_DATASETS_OFFLINE:-1}"
 export TRANSFORMERS_OFFLINE="${TRANSFORMERS_OFFLINE:-1}"
 
 CONFIG="${CONFIG:-configs/nvidia_24g.yaml}"
-MAX_SAMPLES="${EVAL_MAX_SAMPLES:-0}"
+MAX_SAMPLES="${EVAL_MAX_SAMPLES:-20}"
 BENCH_ROUNDS="${BENCH_ROUNDS:-3}"
 
 ARGS=(--config "$CONFIG" --bench-rounds "$BENCH_ROUNDS")
@@ -50,7 +50,18 @@ fi
 
 echo "=== 量化对比实验: Baseline vs Agent ==="
 echo "  配置: $CONFIG"
-echo "  评测样本: ${MAX_SAMPLES:-全部}"
+if [ "$MAX_SAMPLES" = "0" ]; then
+  echo "  评测样本: 全部 (~170 条, 预计 2h+)"
+else
+  echo "  评测样本: $MAX_SAMPLES 条 (预计 ~15min)"
+fi
+echo ""
+echo "  步骤:"
+echo "    [1/5] Baseline 直接 bnb_nf4 量化 (首次 ~1min, 之后复用缓存)"
+echo "    [2/5] 加载 Baseline 模型 + 逐条生成评测"
+echo "    [3/5] Baseline PPL + 速度测试"
+echo "    [4/5] 加载 Agent 模型 + 逐条生成评测"
+echo "    [5/5] Agent PPL + 速度测试 → 输出对比表"
 echo ""
 
 python -m quant_agent.compare_baseline "${ARGS[@]}"

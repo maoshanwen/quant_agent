@@ -113,7 +113,9 @@ class TaskEvaluator:
         per_device = {}
 
         model.eval()
-        for sample in samples:
+        total = len(samples)
+        logger.info(f"Task eval started: {total} samples")
+        for idx, sample in enumerate(samples, start=1):
             user_input = sample["input"]
             expected = sample
 
@@ -123,9 +125,10 @@ class TaskEvaluator:
 
             with torch.no_grad():
                 output = model.generate(
-                    input_ids, max_new_tokens=256,
-                    do_sample=False, temperature=0.1,
+                    input_ids, max_new_tokens=256, do_sample=False,
                 )
+            if idx == 1 or idx % 10 == 0 or idx == total:
+                logger.info(f"Task eval progress: {idx}/{total}")
             generated = tokenizer.decode(
                 output[0][input_ids.shape[1]:], skip_special_tokens=True
             ).strip()
