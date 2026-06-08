@@ -45,7 +45,12 @@ print(f'  显存: {mem_bytes / 1024**3:.1f} GB')
 python -c "
 import importlib, sys
 required = ['transformers', 'peft', 'trl', 'bitsandbytes', 'datasets']
-missing = [m for m in required if importlib.util.find_spec(m) is None]
+missing = []
+for m in required:
+    try:
+        importlib.import_module(m)
+    except Exception:
+        missing.append(m)
 if missing:
     print(f'  缺少依赖: {missing}')
     print(f'  运行: pip install {\" \".join(missing)}')
@@ -74,7 +79,13 @@ echo -e "${YELLOW}[3/5] 检查量化后端...${NC}"
 python -c "
 import importlib
 backends = {'auto_gptq': 'GPTQ', 'awq': 'AWQ'}
-available = {k: v for k, v in backends.items() if importlib.util.find_spec(k)}
+available = {}
+for k, v in backends.items():
+    try:
+        importlib.import_module(k)
+        available[k] = v
+    except Exception:
+        pass
 if not available:
     print('  警告: 无量化后端 (auto-gptq 或 autoawq), 将只能用 RTN/BnB')
     print('  建议: pip install auto-gptq  或  pip install autoawq')
