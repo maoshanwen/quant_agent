@@ -135,7 +135,7 @@ echo "  模型: Qwen3-8B"
 echo "  路径: $MODEL_PATH"
 echo "  任务: 智能家居命令理解"
 echo "  策略: QLoRA 微调 → GPTQ/AWQ 混合精度量化"
-echo "  迭代: ${MAX_ITERATIONS:-3} 轮"
+echo "  迭代: ${MAX_ITERATIONS:-1} 轮"
 echo "  输出: ${MODEL_PATH}_quant_*/"
 echo ""
 
@@ -146,5 +146,5 @@ mkdir -p /home/admin/workspace/aop_lab/app_data/quant_agent_logs
 echo -e "${GREEN}============================================================${NC}"
 python -m quant_agent \
     --config configs/nvidia_24g.yaml \
-    --max-iterations "${MAX_ITERATIONS:-3}" \
+    --max-iterations "${MAX_ITERATIONS:-1}" \
     --log-level "${LOG_LEVEL:-INFO}"

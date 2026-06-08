@@ -88,7 +88,7 @@ governor:
 
 trigger:
   drift_threshold: 0.1
-  periodic_interval_hours: 0.001   # 立即触发 (测试用)
+  periodic_interval_hours: 24.0    # 定时触发间隔; 最小 loop 用 MAX_ITERATIONS=1
   min_samples_for_drift: 100
   new_cluster_auto_trigger: true
 
