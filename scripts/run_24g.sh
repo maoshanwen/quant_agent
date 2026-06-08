@@ -46,11 +46,22 @@ python -c "
 import importlib, sys
 required = ['transformers', 'peft', 'trl', 'bitsandbytes', 'datasets']
 missing = []
+broken = {}
 for m in required:
     try:
         importlib.import_module(m)
-    except Exception:
-        missing.append(m)
+    except ModuleNotFoundError as e:
+        if e.name == m:
+            missing.append(m)
+        else:
+            broken[m] = f'{type(e).__name__}: {e}'
+    except Exception as e:
+        broken[m] = f'{type(e).__name__}: {e}'
+if broken:
+    print('  依赖已安装但导入失败:')
+    for m, err in broken.items():
+        print(f'    {m}: {err}')
+    sys.exit(1)
 if missing:
     print(f'  缺少依赖: {missing}')
     print(f'  运行: pip install {\" \".join(missing)}')
