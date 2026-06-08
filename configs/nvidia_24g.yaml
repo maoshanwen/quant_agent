@@ -1,0 +1,99 @@
+# ==============================================================
+# NVIDIA 24GB GPU — Qwen3-8B 智能家居场景
+#
+# 硬件: 24GB NVIDIA GPU (3090/4090/A5000 等)
+# 模型: Qwen3-8B (36 层, hidden 4096, GQA 32/8)
+# 任务: 智能家居命令理解
+#
+# 运行:
+#   bash scripts/run_24g.sh
+#   # 或手动:
+#   python -m quant_agent --config configs/nvidia_24g.yaml --max-iterations 3
+# ==============================================================
+
+hardware:
+  peak_memory_gb: 24.0
+  target_platform: nvidia_cuda
+  max_batch_size: 4
+  target_seq_len: 2048
+
+model:
+  model_name_or_path: /home/admin/workspace/aop_lab/app_data/Qwen3-8B
+  num_layers: 36
+  hidden_size: 4096
+  num_heads: 32
+  num_kv_heads: 8
+  head_dim: 128
+  intermediate_size: 12288
+  vocab_size: 151936
+
+search_space:
+  weight_bits: [4, 8]
+  kv_bits: [4, 8]
+  methods:
+    - gptq
+    - awq
+  gguf_types: [q4_k_m, q5_k_m]
+  activation_scheme: null
+  kv_quant_granularity: per_tensor
+  skip_layers: [embed, lm_head]
+  sensitive_layer_min_bits: 8
+
+training:
+  enabled: true
+  strategy: qlora
+  lora_rank: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  lora_target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+  learning_rate: 0.0002
+  num_epochs: 3
+  batch_size: 4
+  max_seq_len: 2048
+  warmup_ratio: 0.1
+  gradient_accumulation_steps: 4
+  distill_temperature: 2.0
+  distill_alpha: 0.5
+  min_samples_to_train: 50
+  max_train_samples: 10000
+  validation_ratio: 0.1
+  merge_lora_before_quant: true
+
+eval:
+  ppl_datasets: [wikitext2]
+  ppl_max_samples: 128
+  mmlu_categories: [stem, humanities, social_sciences, other]
+  mmlu_max_samples: 200
+  task_eval_enabled: true
+  task_eval_datasets: [smart_home_commands]
+  task_eval_data_dir: ./eval_data
+  task_eval_max_samples: 500
+  task_thresholds:
+    intent_accuracy_min: 0.90
+    device_accuracy_min: 0.85
+    slot_f1_min: 0.80
+    response_quality_min: 0.70
+    safety_score_min: 1.00
+    overall_score_min: 0.80
+
+governor:
+  ppl_degradation_max: 0.05
+  mmlu_drop_max: 2.0
+  task_score_drop_max: 0.01
+  require_gain_vs_prev: true
+  canary_ratio: 0.05
+  canary_monitor_seconds: 300
+
+trigger:
+  drift_threshold: 0.1
+  periodic_interval_hours: 0.001   # 立即触发 (测试用)
+  min_samples_for_drift: 100
+  new_cluster_auto_trigger: true
+
+# 输出路径 — 量化模型、日志、版本记录都放在模型同级目录
+registry_dir: /home/admin/workspace/aop_lab/app_data/quant_agent_registry
+log_dir: /home/admin/workspace/aop_lab/app_data/quant_agent_logs
+calib_data_dir: ./calib_data
+
+llm_enabled: false
+llm_model: null

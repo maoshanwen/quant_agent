@@ -1,0 +1,114 @@
+#!/bin/bash
+# ==============================================================
+# 24GB NVIDIA GPU 上运行 Qwen3-8B 智能家居量化 Agent
+#
+# 硬件要求: NVIDIA GPU 24GB (3090 / 4090 / A5000 等)
+# 模型: Qwen3-8B (/home/admin/workspace/aop_lab/app_data/Qwen3-8B)
+# 任务: 智能家居命令理解 (59 条训练 + 80 条评测)
+#
+# Agent 完整 Loop:
+#   数据收集 → QLoRA 微调 → 敏感度分析 → GPTQ/AWQ 量化 → 评测 → 发布
+#
+# 量化后模型输出:
+#   /home/admin/workspace/aop_lab/app_data/Qwen3-8B_quant_*/
+# ==============================================================
+
+set -e
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PROJECT_DIR="$(dirname "$SCRIPT_DIR")"
+cd "$PROJECT_DIR"
+
+# ---- 颜色 ----
+GREEN='\033[0;32m'
+YELLOW='\033[1;33m'
+RED='\033[0;31m'
+NC='\033[0m'
+
+MODEL_PATH="/home/admin/workspace/aop_lab/app_data/Qwen3-8B"
+
+echo -e "${GREEN}=== Qwen3-8B 量化 Agent — 24GB NVIDIA GPU ===${NC}"
+echo ""
+
+# ---- 1. 检查环境 ----
+echo -e "${YELLOW}[1/5] 检查环境...${NC}"
+
+python -c "import torch; assert torch.cuda.is_available(), 'CUDA not available'; print(f'  GPU: {torch.cuda.get_device_name(0)}'); print(f'  显存: {torch.cuda.get_device_properties(0).total_mem / 1024**3:.1f} GB')"
+
+python -c "
+import importlib, sys
+required = ['transformers', 'peft', 'trl', 'bitsandbytes', 'datasets']
+missing = [m for m in required if importlib.util.find_spec(m) is None]
+if missing:
+    print(f'  缺少依赖: {missing}')
+    print(f'  运行: pip install {\" \".join(missing)}')
+    sys.exit(1)
+print('  核心依赖: OK')
+"
+
+echo ""
+
+# ---- 2. 检查模型 ----
+echo -e "${YELLOW}[2/5] 检查模型...${NC}"
+if [ -d "$MODEL_PATH" ]; then
+    echo "  模型路径: $MODEL_PATH"
+    SAFETENSORS=$(ls "$MODEL_PATH"/*.safetensors 2>/dev/null | wc -l)
+    echo "  safetensors 文件: $SAFETENSORS"
+else
+    echo -e "  ${RED}模型不存在: $MODEL_PATH${NC}"
+    echo "  请先下载: huggingface-cli download Qwen/Qwen3-8B --local-dir $MODEL_PATH"
+    exit 1
+fi
+
+echo ""
+
+# ---- 3. 检查量化后端 ----
+echo -e "${YELLOW}[3/5] 检查量化后端...${NC}"
+python -c "
+import importlib
+backends = {'auto_gptq': 'GPTQ', 'awq': 'AWQ'}
+available = {k: v for k, v in backends.items() if importlib.util.find_spec(k)}
+if not available:
+    print('  警告: 无量化后端 (auto-gptq 或 autoawq), 将只能用 RTN/BnB')
+    print('  建议: pip install auto-gptq  或  pip install autoawq')
+else:
+    print(f'  量化后端: {list(available.values())}')
+"
+
+echo ""
+
+# ---- 4. 验证配置 + 模块 ----
+echo -e "${YELLOW}[4/5] 验证配置...${NC}"
+python -m quant_agent --config configs/nvidia_24g.yaml --dry-run
+
+python -c "
+from quant_agent.executor import ModifierRegistry
+ModifierRegistry.discover()
+print(f'  可用 Modifiers: {ModifierRegistry.available()}')
+
+from quant_agent.profiler.observer_base import Observer
+from quant_agent.profiler.observers import *
+print(f'  可用 Observers: {Observer.available()}')
+"
+echo ""
+
+# ---- 5. 启动 Agent Loop ----
+echo -e "${YELLOW}[5/5] 启动 Agent Loop...${NC}"
+echo ""
+echo "  模型: Qwen3-8B"
+echo "  路径: $MODEL_PATH"
+echo "  任务: 智能家居命令理解"
+echo "  策略: QLoRA 微调 → GPTQ/AWQ 混合精度量化"
+echo "  迭代: ${MAX_ITERATIONS:-3} 轮"
+echo "  输出: ${MODEL_PATH}_quant_*/"
+echo ""
+
+# 创建输出目录
+mkdir -p /home/admin/workspace/aop_lab/app_data/quant_agent_registry
+mkdir -p /home/admin/workspace/aop_lab/app_data/quant_agent_logs
+
+echo -e "${GREEN}============================================================${NC}"
+python -m quant_agent \
+    --config configs/nvidia_24g.yaml \
+    --max-iterations "${MAX_ITERATIONS:-3}" \
+    --log-level "${LOG_LEVEL:-INFO}"
