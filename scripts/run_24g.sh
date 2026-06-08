@@ -28,6 +28,12 @@ NC='\033[0m'
 MODEL_PATH="/home/admin/workspace/aop_lab/app_data/Qwen3-8B"
 export PYTORCH_CUDA_ALLOC_CONF="${PYTORCH_CUDA_ALLOC_CONF:-expandable_segments:True}"
 
+# 离线模式: 无外网时让 HF 立即失败并跳过下载, 避免反复重试卡死
+# (本地模型/数据均已就绪; 如需联网评测可显式 export 这些变量为 0)
+export HF_HUB_OFFLINE="${HF_HUB_OFFLINE:-1}"
+export HF_DATASETS_OFFLINE="${HF_DATASETS_OFFLINE:-1}"
+export TRANSFORMERS_OFFLINE="${TRANSFORMERS_OFFLINE:-1}"
+
 echo -e "${GREEN}=== Qwen3-8B 量化 Agent — 24GB NVIDIA GPU ===${NC}"
 echo ""
 

@@ -61,7 +61,9 @@ training:
 
 eval:
   ppl_datasets: [wikitext2]
+  ppl_data_dir: ./eval_data/wikitext2
   ppl_max_samples: 128
+  mmlu_enabled: false
   mmlu_categories: [stem, humanities, social_sciences, other]
   mmlu_max_samples: 200
   task_eval_enabled: true

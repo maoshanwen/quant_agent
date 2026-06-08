@@ -8,6 +8,8 @@ from __future__ import annotations
 
 import logging
 import math
+import os
+from pathlib import Path
 from typing import Optional
 
 from ..config.schema import EvalConfig
@@ -43,7 +45,11 @@ class EvalRunner:
         actual_device = next(model.parameters()).device
 
         ppl = self._eval_ppl(model, tokenizer, actual_device)
-        mmlu = self._eval_mmlu(model, tokenizer, actual_device)
+        mmlu = (
+            self._eval_mmlu(model, tokenizer, actual_device)
+            if self.config.mmlu_enabled
+            else 0.0
+        )
 
         ppl_baseline = baseline_result.ppl_baseline if baseline_result else ppl
         mmlu_baseline = baseline_result.mmlu_baseline if baseline_result else mmlu
@@ -74,18 +80,53 @@ class EvalRunner:
 
     # ---- PPL ----
 
+    def _load_wikitext_text(self) -> Optional[str]:
+        """优先从本地加载 WikiText-2, 避免离线环境反复请求 HuggingFace."""
+        base = Path(self.config.ppl_data_dir)
+
+        disk_marker = base / "dataset_dict.json"
+        split_dir = base / "test"
+        if disk_marker.exists() or split_dir.exists():
+            try:
+                from datasets import load_from_disk
+                ds = load_from_disk(str(base))
+                test = ds["test"] if "test" in ds else ds
+                logger.info(f"Loaded wikitext2 from local disk: {base}")
+                return "\n\n".join(test["text"])
+            except Exception as e:
+                logger.warning(f"Failed to load local wikitext2 disk dataset: {e}")
+
+        raw_dir = base / "raw"
+        for name in ("test.txt", "wiki.test.raw"):
+            path = raw_dir / name
+            if path.exists():
+                logger.info(f"Loaded wikitext2 from local file: {path}")
+                return path.read_text(encoding="utf-8")
+
+        if os.environ.get("HF_DATASETS_OFFLINE") == "1":
+            logger.warning(
+                f"No local wikitext2 found under {base}; skipping PPL in offline mode."
+            )
+            return None
+
+        try:
+            from datasets import load_dataset
+            ds = load_dataset("wikitext", "wikitext-2-raw-v1", split="test")
+            logger.info("Loaded wikitext2 from HuggingFace Hub")
+            return "\n\n".join(ds["text"])
+        except Exception as e:
+            logger.warning(f"Cannot load wikitext2: {e}. Using empty eval.")
+            return None
+
     def _eval_ppl(
         self, model, tokenizer, device, stride: int = 512
     ) -> float:
         """在 WikiText-2 上计算困惑度."""
-        try:
-            from datasets import load_dataset
-            ds = load_dataset("wikitext", "wikitext-2-raw-v1", split="test")
-        except Exception as e:
-            logger.warning(f"Cannot load wikitext2: {e}. Using empty eval.")
-            return 0.0
+        import torch
 
-        text = "\n\n".join(ds["text"])
+        text = self._load_wikitext_text()
+        if not text:
+            return 0.0
         encodings = tokenizer(text, return_tensors="pt")
         input_ids = encodings.input_ids.to(device)
 
@@ -122,6 +163,10 @@ class EvalRunner:
 
     def _eval_mmlu(self, model, tokenizer, device) -> float:
         """MMLU-lite 评测 — 多选题准确率."""
+        if os.environ.get("HF_DATASETS_OFFLINE") == "1":
+            logger.warning("MMLU skipped in offline mode.")
+            return 0.0
+
         try:
             from datasets import load_dataset
             ds = load_dataset("cais/mmlu", "all", split="test")

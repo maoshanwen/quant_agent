@@ -134,7 +134,9 @@ class EvalConfig:
     """评估配置."""
 
     ppl_datasets: list[str] = field(default_factory=lambda: ["wikitext2"])
+    ppl_data_dir: str = "./eval_data/wikitext2"
     ppl_max_samples: int = 128
+    mmlu_enabled: bool = True
     mmlu_categories: list[str] = field(default_factory=lambda: ["stem", "humanities", "social_sciences", "other"])
     mmlu_max_samples: int = 200
     task_eval_enabled: bool = True
