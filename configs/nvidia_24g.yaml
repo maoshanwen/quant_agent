@@ -31,8 +31,8 @@ search_space:
   weight_bits: [4, 8]
   kv_bits: [4, 8]
   methods:
-    - gptq
-    - awq
+    - bnb_nf4
+    - rtn
   gguf_types: [q4_k_m, q5_k_m]
   activation_scheme: null
   kv_quant_granularity: per_tensor
