@@ -137,11 +137,13 @@ class Trainer:
         )
 
         trainer = SFTTrainer(
-            model=model,
-            train_dataset=dataset,
-            args=training_args,
-            tokenizer=tokenizer,
-            max_seq_length=self.config.max_seq_len,
+            **self._build_sft_trainer_kwargs(
+                SFTTrainer,
+                model=model,
+                train_dataset=dataset,
+                args=training_args,
+                tokenizer=tokenizer,
+            )
         )
         trainer.train()
 
@@ -157,6 +159,23 @@ class Trainer:
         model.save_pretrained(output_dir)
         tokenizer.save_pretrained(output_dir)
         return output_dir
+
+    def _build_sft_trainer_kwargs(self, trainer_cls, **kwargs):
+        """Build kwargs compatible with both old and new TRL SFTTrainer APIs."""
+        import inspect
+
+        params = inspect.signature(trainer_cls.__init__).parameters
+        tokenizer = kwargs.pop("tokenizer")
+
+        if "tokenizer" in params:
+            kwargs["tokenizer"] = tokenizer
+        elif "processing_class" in params:
+            kwargs["processing_class"] = tokenizer
+
+        if "max_seq_length" in params:
+            kwargs["max_seq_length"] = self.config.max_seq_len
+
+        return kwargs
 
     # ============================================================
     # Knowledge Distillation
