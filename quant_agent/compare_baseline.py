@@ -69,15 +69,15 @@ class CompareReport:
         }
 
     def summary(self) -> dict:
-        b, a = self.baseline.task, self.agent.task
+        b_task, a_task = self.baseline.task, self.agent.task
         return {
-            "overall_delta": a.overall_score - b.overall_score,
-            "intent_delta": a.intent_accuracy - b.intent_accuracy,
-            "device_delta": a.device_accuracy - b.device_accuracy,
-            "slot_f1_delta": a.slot_f1 - b.slot_f1,
-            "ppl_delta": a.ppl - b.ppl,
+            "overall_delta": a_task.overall_score - b_task.overall_score,
+            "intent_delta": a_task.intent_accuracy - b_task.intent_accuracy,
+            "device_delta": a_task.device_accuracy - b_task.device_accuracy,
+            "slot_f1_delta": a_task.slot_f1 - b_task.slot_f1,
+            "ppl_delta": self.agent.ppl - self.baseline.ppl,
             "decode_tok_per_s_delta": self.agent.decode_tok_per_s - self.baseline.decode_tok_per_s,
-            "agent_wins_overall": a.overall_score > b.overall_score,
+            "agent_wins_overall": a_task.overall_score > b_task.overall_score,
         }
 
 
