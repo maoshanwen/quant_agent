@@ -28,9 +28,12 @@ pip install pyyaml
 
 # 完整功能需要（按需安装）
 pip install torch transformers datasets    # 模型加载与评测
-pip install peft trl bitsandbytes          # QLoRA 微调
+pip install peft trl bitsandbytes          # QLoRA 微调 + RTN/NF4 量化
 pip install auto-gptq                       # GPTQ 量化
 pip install autoawq                         # AWQ 量化
+
+# GGUF 导出 (Mac Metal / CPU 部署)
+# git clone https://github.com/ggerganov/llama.cpp && cd llama.cpp && make
 ```
 
 ### 验证安装
@@ -160,18 +163,101 @@ IDLE → COLLECTING → FINETUNING → PLANNING → QUANTIZING → EVALUATING �
 - 不满足 → 放宽重试（最多 3 次）
 - 3 次都不过 → 放弃本轮，保留上一版
 
-## 量化方法
+## 量化方法 (Modifier 架构)
 
-| 方法 | 包 | 特点 | 适用 |
-|------|-----|------|------|
-| `gptq` | auto-gptq | Hessian 权重量化，精度最高 | 精度优先，有校准数据 |
-| `awq` | autoawq | 保护 salient channels | 通用 4-bit |
-| `rtn` | bitsandbytes | Round-to-Nearest，最快 | 快速原型 |
-| `smoothquant` | 自实现 | 激活 outlier 转移 + W8A8 | 激活 outlier 多的模型 |
-| `bnb_nf4` | bitsandbytes | NormalFloat4 | QLoRA 场景 |
-| `gguf` | llama.cpp | Q4_K_M / Q5_K_M / Q8_0 | Mac Metal / CPU 端侧部署 |
+量化方法采用 **Modifier/Recipe 架构**（参考 vLLM llm-compressor），每种方法是独立的 `QuantModifier` 子类，通过 `ModifierRegistry` 自动发现和注册：
+
+| 方法 | Modifier 类 | 特点 | 适用 |
+|------|-------------|------|------|
+| `gptq` | `GPTQModifier` | Hessian 权重量化，精度最高 | 精度优先，有校准数据 |
+| `awq` | `AWQModifier` | 保护 salient channels | 通用 4-bit |
+| `rtn` | `RTNModifier` | Round-to-Nearest，最快 | 快速原型 |
+| `smoothquant` | `SmoothQuantModifier` | 激活 outlier 转移 + W8A8 | 激活 outlier 多的模型 |
+| `bnb_nf4` | `BnBNF4Modifier` | NormalFloat4 + 双重量化 | QLoRA 场景 |
+| `gguf` | `GGUFModifier` | Q4_K_M / Q5_K_M / Q8_0 | Mac Metal / CPU 端侧部署 |
+
+### Recipe 多步组合
+
+支持 `QuantRecipe` 声明式多步量化 pipeline，每步的输出是下步的输入：
+
+```python
+from quant_agent.core.types import QuantRecipe, RecipeStep, ModifierConfig
+
+recipe = QuantRecipe(
+    recipe_id="smooth_then_gptq",
+    steps=[
+        RecipeStep(modifier_name="smoothquant", config=ModifierConfig(smoothing_alpha=0.5)),
+        RecipeStep(modifier_name="gptq", config=ModifierConfig(bits=4, group_size=128)),
+    ],
+)
+engine = QuantEngine()
+output = engine.quantize_recipe(model_path, recipe, calib_data_dir)
+```
 
 Planner 会根据每层敏感度分析，给不同层分配不同的方法和精度（混合精度），在内存预算内最大化任务表现。
+
+## 敏感度分析 (Observer 架构)
+
+敏感度分析采用 **Observer 模式**（参考 llm-compressor），通过 PyTorch forward hook 统一收集统计量：
+
+| Observer | 统计量 | 需要校准数据 | 说明 |
+|----------|--------|:------:|------|
+| `magnitude` | L2 / Linf 范数 | 否 | 权重幅度，快速筛选 |
+| `outlier` | ±3σ 比例 | 否 | 异常值多 → 需高精度 |
+| `min_max` | min / max / p999 | 是 | 激活动态范围 |
+| `kv_variance` | KV head CV | 是 | 高 → per-head 量化更优 |
+| `hessian` | Hessian trace | 是 | Fisher information，最准确 |
+
+分三级深入，`SensitivityAnalyzer.analyze(level=N)`:
+
+- **Level 1**: 仅权重统计（MagnitudeObserver + OutlierObserver），无需校准数据，最快
+- **Level 2**: + 激活分析（MinMaxObserver + KVVarianceObserver），需校准数据
+- **Level 3**: + Hessian 累积（HessianObserver），使用 `H += √2 · x @ xᵀ` 增量累积，float32 精度
+
+### Hessian 数学核心
+
+参考 llm-compressor GPTQ 实现的 Hessian 累积：
+
+```python
+from quant_agent.profiler.hessian import make_empty_hessian, accumulate_hessian, finalize_hessian
+
+H = make_empty_hessian(hidden_dim, device="cpu")
+H, n = accumulate_hessian(inp, H, n)          # H += sqrt(2) * x @ x^T
+H = finalize_hessian(H, n, damp_percent=0.01) # 归一化 + dampening
+```
+
+## Sequential Pipeline (低内存模式)
+
+针对 16GB Mac Metal 等内存受限设备，提供逐层量化 pipeline（参考 llm-compressor SequentialPipeline）：
+
+- **ActivationCache**: 中间激活 CPU offload，显存只保留当前层
+- **SequentialQuantPipeline**: 逐层 onload → 量化 → offload
+
+```python
+engine = QuantEngine()
+output = engine.quantize(model_path, plan, calib_data_dir, use_sequential_pipeline=True)
+```
+
+## 校准数据管道
+
+校准数据管道（参考 llm-compressor `get_calibration_dataloader`）提供标准化处理：
+
+- **DataCollatorWithTruncation**: 截断到 batch 内最短长度，避免 padding 浪费
+- **LengthAwareSampler**: 按长度降序排列，相似长度放一个 batch
+- **concatenate_data**: 拼接短文本填满 max_seq_length，避免短文本浪费 context
+- 默认 512 samples（llm-compressor 经验值）
+
+```python
+curator = CalibCurator(config)
+dataloader = curator.prepare_dataloader(
+    cluster_id="default",
+    tokenizer=tokenizer,
+    max_seq_length=2048,
+    num_samples=512,
+    concatenate_data=True,    # 拼接短文本
+    collator="truncation",    # 截断到最短
+)
+```
 
 ## 项目结构
 
@@ -190,9 +276,9 @@ quant_agent/
 │   │   ├── schema.py                 # 9 个 dataclass 定义
 │   │   └── loader.py                 # YAML 加载
 │   ├── core/                         # 核心引擎
-│   │   ├── types.py                  # 数据类型 (QuantPlan, EvalResult, ...)
+│   │   ├── types.py                  # 数据类型 (QuantPlan, ModifierConfig, QuantRecipe, ...)
 │   │   ├── fsm.py                    # 11 状态 FSM
-│   │   └── agent_loop.py            # 主循环
+│   │   └── agent_loop.py             # 主循环
 │   ├── world/                        # 世界模型
 │   │   ├── world_model.py            # 簇统计 + 漂移检测
 │   │   ├── trigger.py                # 迭代触发 (漂移/定时/新簇)
@@ -201,21 +287,39 @@ quant_agent/
 │   │   ├── model_arch.py             # 架构解析 + FLOPs 分拆
 │   │   ├── memory_calc.py            # 内存计算 (权重/KV/activation)
 │   │   ├── perf_predict.py           # 性能预测 (prefill/decode)
-│   │   └── sensitivity.py           # 6 种敏感度分析
+│   │   ├── sensitivity.py            # Observer 驱动的敏感度分析 (3 级深度)
+│   │   ├── observer_base.py          # Observer 基类 + 注册表
+│   │   ├── hessian.py                # Hessian 累积数学核心 (参考 llm-compressor GPTQ)
+│   │   └── observers/                # Observer 实现
+│   │       ├── min_max_observer.py   # 激活 min/max/p999
+│   │       ├── magnitude_observer.py # 权重 L2/Linf 范数
+│   │       ├── outlier_observer.py   # ±3σ 异常值比例
+│   │       ├── kv_variance_observer.py # KV head 离散度
+│   │       └── hessian_observer.py   # Hessian trace (Fisher information)
 │   ├── planner/                      # 规划层
 │   │   ├── deterministic.py          # 贪心混合精度 Planner
 │   │   └── llm_advisor.py            # LLM 候选 (预留)
 │   ├── executor/                     # 执行层
-│   │   ├── quant_engine.py           # 6 种量化后端
+│   │   ├── quant_engine.py           # ModifierRegistry 调度器 + Recipe 执行
+│   │   ├── modifier_base.py          # QuantModifier 基类 (initialize/quantize/finalize)
+│   │   ├── modifier_registry.py      # 自动发现注册表 (pkgutil.walk_packages)
+│   │   ├── modifiers/                # Modifier 实现 (自动注册)
+│   │   │   ├── gptq_modifier.py      # GPTQ — Hessian 权重量化
+│   │   │   ├── awq_modifier.py       # AWQ — salient channel 保护
+│   │   │   ├── rtn_modifier.py       # RTN — Round-to-Nearest
+│   │   │   ├── smoothquant_modifier.py # SmoothQuant — 激活平滑 + W8A8
+│   │   │   ├── bnb_modifier.py       # BnB NF4 — NormalFloat4 + 双重量化
+│   │   │   └── gguf_modifier.py      # GGUF — llama.cpp 格式导出
+│   │   ├── pipeline.py               # ActivationCache + SequentialQuantPipeline
 │   │   ├── trainer.py                # QLoRA / 蒸馏 / QAT 微调
-│   │   └── calib_curator.py          # 校准集管理
+│   │   └── calib_curator.py          # 校准数据管道 (DataLoader + Collator + Sampler)
 │   ├── evaluator/                    # 评估层
 │   │   ├── eval_runner.py            # PPL + MMLU
 │   │   ├── task_eval.py              # 任务专项 7 维度评测
 │   │   └── hardware_bench.py         # Mac/NVIDIA 实测
 │   ├── governor/                     # 安全治理
 │   │   ├── safety.py                 # 4 道闸门裁决
-│   │   └── registry.py              # JSON 版本管理
+│   │   └── registry.py               # JSON 版本管理
 │   └── online/                       # 在线运行时 (预留)
 └── registry/                         # 版本记录 (自动生成)
 ```
@@ -296,9 +400,48 @@ fsm.transition("finetune_done") # → PLANNING
 
 ### 添加新量化方法
 
-1. 在 `executor/quant_engine.py` 中添加 `_run_xxx()` 方法
-2. 在 `config/schema.py` 的 `QuantSearchSpace.methods` 中注册
-3. 更新 `configs/default.yaml`
+创建一个 `QuantModifier` 子类，设置 `name` 属性即可自动注册：
+
+```python
+# executor/modifiers/my_modifier.py
+from ..modifier_base import QuantModifier
+
+class MyModifier(QuantModifier):
+    name = "my_method"                # 自动注册到 ModifierRegistry
+    requires_calibration = True
+    requires_gpu = True
+
+    def initialize(self, model_path, config):
+        self._config = config
+
+    def quantize(self, model_path, layer_specs, calib_data_dir, output_dir):
+        # 量化逻辑
+        return output_dir
+
+    def finalize(self, output_dir):
+        pass
+```
+
+在 `executor/modifiers/__init__.py` 中导入即可：
+
+```python
+from .my_modifier import MyModifier
+```
+
+### 添加新 Observer
+
+```python
+# profiler/observers/my_observer.py
+from ..observer_base import Observer
+
+@Observer.register("my_metric")
+class MyObserver(Observer):
+    def update(self, observed, module_name=""):
+        # 收集统计
+        pass
+    def get_statistics(self):
+        return self._stats
+```
 
 ### 添加新硬件平台
 

@@ -179,3 +179,46 @@ class ArtifactRecord:
     created_at: str = field(default_factory=lambda: datetime.now().isoformat())
     promoted_at: Optional[str] = None
     decision_log: list[str] = field(default_factory=list)
+
+
+# ============================================================
+# Modifier / Recipe 系统 (参考 llm-compressor Modifier 架构)
+# ============================================================
+
+@dataclass
+class ModifierConfig:
+    """单个量化 Modifier 的配置."""
+
+    bits: int = 4
+    group_size: int = 128
+    symmetric: bool = True
+    desc_act: bool = True           # GPTQ: activation ordering
+    damp_percent: float = 0.01      # GPTQ: Hessian dampening
+    num_calibration_samples: int = 128
+    max_seq_length: int = 2048
+    # SmoothQuant 特有
+    smoothing_alpha: float = 0.5
+    # GGUF 特有
+    gguf_type: Optional[str] = None  # q4_k_m, q5_k_m, ...
+
+
+@dataclass
+class RecipeStep:
+    """Recipe 中的一个步骤 — 指定 modifier + config + 目标层."""
+
+    modifier_name: str = "rtn"      # gptq | awq | rtn | smoothquant | bnb_nf4 | gguf
+    config: ModifierConfig = field(default_factory=ModifierConfig)
+    target_layers: Optional[list[int]] = None  # None = 全部层
+
+
+@dataclass
+class QuantRecipe:
+    """声明式的多步量化 pipeline.
+
+    支持组合策略, 如: SmoothQuant 平滑 → GPTQ 量化权重。
+    steps 按顺序执行, 后一步在前一步的结果上继续。
+    """
+
+    recipe_id: str = ""
+    steps: list[RecipeStep] = field(default_factory=list)
+    created_at: str = field(default_factory=lambda: datetime.now().isoformat())
