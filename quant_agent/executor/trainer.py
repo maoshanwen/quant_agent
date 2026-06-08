@@ -82,10 +82,9 @@ class Trainer:
         import torch
         from transformers import (
             AutoModelForCausalLM, AutoTokenizer,
-            TrainingArguments, BitsAndBytesConfig,
+            TrainingArguments, BitsAndBytesConfig, Trainer as HFTrainer,
         )
         from peft import LoraConfig, get_peft_model, prepare_model_for_kbit_training
-        from trl import SFTTrainer
 
         tokenizer = AutoTokenizer.from_pretrained(base_model_path, trust_remote_code=True)
         if tokenizer.pad_token is None:
@@ -136,14 +135,10 @@ class Trainer:
             max_grad_norm=0.3,
         )
 
-        trainer = SFTTrainer(
-            **self._build_sft_trainer_kwargs(
-                SFTTrainer,
-                model=model,
-                train_dataset=dataset,
-                args=training_args,
-                tokenizer=tokenizer,
-            )
+        trainer = HFTrainer(
+            model=model,
+            train_dataset=dataset,
+            args=training_args,
         )
         trainer.train()
 
@@ -159,23 +154,6 @@ class Trainer:
         model.save_pretrained(output_dir)
         tokenizer.save_pretrained(output_dir)
         return output_dir
-
-    def _build_sft_trainer_kwargs(self, trainer_cls, **kwargs):
-        """Build kwargs compatible with both old and new TRL SFTTrainer APIs."""
-        import inspect
-
-        params = inspect.signature(trainer_cls.__init__).parameters
-        tokenizer = kwargs.pop("tokenizer")
-
-        if "tokenizer" in params:
-            kwargs["tokenizer"] = tokenizer
-        elif "processing_class" in params:
-            kwargs["processing_class"] = tokenizer
-
-        if "max_seq_length" in params:
-            kwargs["max_seq_length"] = self.config.max_seq_len
-
-        return kwargs
 
     # ============================================================
     # Knowledge Distillation
