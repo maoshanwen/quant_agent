@@ -62,14 +62,14 @@ training:
 eval:
   ppl_datasets: [wikitext2]
   ppl_data_dir: ./eval_data/wikitext2
-  ppl_max_samples: 128
+  ppl_max_samples: 20          # 最小 loop: 只评测前 20 个 PPL 窗口
   mmlu_enabled: false
   mmlu_categories: [stem, humanities, social_sciences, other]
-  mmlu_max_samples: 200
+  mmlu_max_samples: 20
   task_eval_enabled: true
   task_eval_datasets: [smart_home_commands]
   task_eval_data_dir: ./eval_data
-  task_eval_max_samples: 500
+  task_eval_max_samples: 20    # 最小 loop: 只评测前 20 条任务样本
   task_thresholds:
     intent_accuracy_min: 0.90
     device_accuracy_min: 0.85

@@ -252,6 +252,22 @@ class EvalRunner:
 
     def _eval_task(self, model, tokenizer, dataset_name: str, device) -> float:
         """任务专项评测 — 按数据集类型分发."""
+        if dataset_name in ("smart_home_commands", "smart_home"):
+            from .task_eval import TaskEvaluator
+
+            data_path = Path(self.config.task_eval_data_dir) / "smart_home_test.jsonl"
+            result = TaskEvaluator().evaluate(
+                model,
+                tokenizer,
+                str(data_path),
+                device=str(device),
+                max_samples=self.config.task_eval_max_samples,
+            )
+            logger.info(
+                f"Task eval ({dataset_name}): overall={result.overall_score:.3f} "
+                f"({result.total_samples} samples)"
+            )
+            return result.overall_score
         if dataset_name in ("humaneval", "code"):
             return self._eval_code(model, tokenizer, device)
         if dataset_name in ("summarization", "xsum"):
