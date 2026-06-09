@@ -379,7 +379,7 @@ class Trainer:
 
         if self.config.data_source == "quant_task":
             from ..data.quant_task_train import load_quant_task_texts
-            texts = load_quant_task_texts(self.config)
+            texts = load_quant_task_texts(self.config, tokenizer=tokenizer)
         else:
             texts = []
             data_path = Path(data_path)

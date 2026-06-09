@@ -39,6 +39,7 @@ def evaluate_simuhome(
     from quant_agent.data.quant_task_train import (
         SIMUHOME_SYSTEM_PROMPT,
         _build_simuhome_user_msg,
+        _build_simuhome_messages,
     )
     from quant_task.tasks import simuhome_task as sim_mod
 
@@ -54,9 +55,42 @@ def evaluate_simuhome(
         logger.warning(f"No SimuHome episodes found under {data_path}")
         return SimuHomeEvalResult()
 
+    import re
     import torch
 
     model.eval()
+
+    use_chat_template = bool(getattr(tokenizer, "chat_template", None))
+    if use_chat_template:
+        logger.info("SimuHome eval: using tokenizer.apply_chat_template")
+    else:
+        logger.info("SimuHome eval: tokenizer has no chat_template, falling back to raw prompt")
+
+    def _build_prompt(episode: dict) -> tuple[str, str]:
+        """Return (display_user_msg, tokenizer-ready prompt string)."""
+        user_msg = _build_simuhome_user_msg(episode)
+        if use_chat_template:
+            messages = _build_simuhome_messages(episode, include_assistant=False)
+            try:
+                prompt = tokenizer.apply_chat_template(
+                    messages,
+                    tokenize=False,
+                    add_generation_prompt=True,
+                    enable_thinking=False,    # Qwen3: turn off reasoning
+                )
+            except TypeError:
+                prompt = tokenizer.apply_chat_template(
+                    messages, tokenize=False, add_generation_prompt=True,
+                )
+        else:
+            prompt = f"{SIMUHOME_SYSTEM_PROMPT}\n\n{user_msg}\nAssistant:"
+        return user_msg, prompt
+
+    _THINK_RE = re.compile(r"<think>.*?</think>", re.DOTALL | re.IGNORECASE)
+
+    def _strip_thinking(text: str) -> str:
+        """Remove Qwen3-style <think>...</think> tags before parsing."""
+        return _THINK_RE.sub("", text).strip()
     scores = []
     action_scores = []
     goal_scores = []
@@ -73,15 +107,15 @@ def evaluate_simuhome(
     total = len(episodes)
     logger.info(f"SimuHome eval started: {total} episodes")
     for idx, episode in enumerate(episodes, start=1):
-        user_msg = _build_simuhome_user_msg(episode)
-        prompt = f"{SIMUHOME_SYSTEM_PROMPT}\n\n{user_msg}\nAssistant:"
+        user_msg, prompt = _build_prompt(episode)
         input_ids = tokenizer(prompt, return_tensors="pt").input_ids.to(device)
 
         with torch.no_grad():
             output = model.generate(input_ids, max_new_tokens=256, do_sample=False)
-        response = tokenizer.decode(
+        raw_response = tokenizer.decode(
             output[0][input_ids.shape[1]:], skip_special_tokens=True
         )
+        response = _strip_thinking(raw_response)
 
         predicted = sim_mod._parse_actions(response)
         expected = episode.get("eval", {}).get("required_actions", [])

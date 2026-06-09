@@ -59,15 +59,57 @@ def _default_response(episode: dict) -> str:
     return "I will execute the required smart home actions."
 
 
-def simuhome_episode_to_text(episode: dict) -> str:
-    """SimuHome episode → 与 quant_task 离线评测一致的 SFT 文本."""
+def _build_simuhome_messages(
+    episode: dict, include_assistant: bool = True,
+) -> list[dict]:
+    """OpenAI/Qwen 风格的 messages 列表.
+
+    include_assistant=True  -> SFT 训练用 (含 assistant 回复)
+    include_assistant=False -> eval/inference 用 (仅 system+user, 依赖
+                              ``add_generation_prompt=True`` 让模型接着写)
+    """
+    user_msg = _build_simuhome_user_msg(episode)
+    messages = [
+        {"role": "system", "content": SIMUHOME_SYSTEM_PROMPT},
+        {"role": "user", "content": user_msg},
+    ]
+    if include_assistant:
+        actions = episode.get("eval", {}).get("required_actions", [])
+        assistant = json.dumps(
+            {"actions": actions, "response": _default_response(episode)},
+            ensure_ascii=False,
+        )
+        messages.append({"role": "assistant", "content": assistant})
+    return messages
+
+
+def simuhome_episode_to_text(episode: dict, tokenizer=None) -> str:
+    """SimuHome episode → SFT 文本.
+
+    优先走 ``tokenizer.apply_chat_template`` (包含 Qwen3 的 thinking 控制),
+    这样训练-推理格式一致; 没提供 tokenizer 或模型不带 chat_template
+    则退回传统纯文本拼接 (老行为, 保证向后兼容)。
+    """
+    if tokenizer is not None and getattr(tokenizer, "chat_template", None):
+        messages = _build_simuhome_messages(episode, include_assistant=True)
+        try:
+            return tokenizer.apply_chat_template(
+                messages,
+                tokenize=False,
+                add_generation_prompt=False,
+                enable_thinking=False,    # Qwen3 关闭 reasoning, JSON 输出才可靠
+            )
+        except TypeError:
+            # 老版本 tokenizer 没有 enable_thinking 参数
+            return tokenizer.apply_chat_template(
+                messages, tokenize=False, add_generation_prompt=False,
+            )
+
+    # Fallback: 原始拼接
     user_msg = _build_simuhome_user_msg(episode)
     actions = episode.get("eval", {}).get("required_actions", [])
     assistant = json.dumps(
-        {
-            "actions": actions,
-            "response": _default_response(episode),
-        },
+        {"actions": actions, "response": _default_response(episode)},
         ensure_ascii=False,
     )
     return (
@@ -82,6 +124,7 @@ def load_simuhome_texts(
     max_samples: int = 10_000,
     query_types: list[str] | None = None,
     cases: list[str] | None = None,
+    tokenizer=None,
 ) -> list[str]:
     _ensure_quant_task_import()
     from quant_task.tasks.simuhome_task import SimuHomeTask
@@ -94,14 +137,16 @@ def load_simuhome_texts(
         cases=cases or ["feasible", "infeasible"],
         difficulty="all",
     )
-    texts = [simuhome_episode_to_text(ep) for ep in episodes]
+    texts = [simuhome_episode_to_text(ep, tokenizer=tokenizer) for ep in episodes]
     logger.info(
         f"Loaded {len(texts)} SimuHome training samples from {data_path}"
     )
     return texts[:max_samples]
 
 
-def load_quant_task_texts(training_config, limit: int | None = None) -> list[str]:
+def load_quant_task_texts(
+    training_config, limit: int | None = None, tokenizer=None,
+) -> list[str]:
     """按 training 配置加载 quant_task 训练文本."""
     source = getattr(training_config, "data_source", "calib_dir")
     if source != "quant_task":
@@ -121,6 +166,7 @@ def load_quant_task_texts(training_config, limit: int | None = None) -> list[str
             max_samples=max_samples,
             query_types=getattr(training_config, "quant_task_query_types", None),
             cases=getattr(training_config, "quant_task_cases", None),
+            tokenizer=tokenizer,
         )
     raise ValueError(f"Unsupported quant_task: {task_name}")
 

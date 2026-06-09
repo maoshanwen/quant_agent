@@ -148,7 +148,49 @@ def _run_offline(episode: dict, llm_client) -> dict:
     }
 
 
+def _strip_thinking(text: str) -> str:
+    """Remove Qwen3-style <think>...</think> wrappers before JSON parsing."""
+    return re.sub(r"<think>.*?</think>", "", text, flags=re.DOTALL | re.IGNORECASE)
+
+
+def _scan_balanced_json_objects(text: str):
+    """Yield candidate JSON object substrings using a brace-depth scan.
+
+    Tracks string literals (including escapes) so braces inside strings are
+    ignored. Yields each top-level ``{...}`` block in source order.
+    """
+    depth = 0
+    start = -1
+    in_string = False
+    escape = False
+    for i, ch in enumerate(text):
+        if in_string:
+            if escape:
+                escape = False
+            elif ch == "\\":
+                escape = True
+            elif ch == '"':
+                in_string = False
+            continue
+        if ch == '"':
+            in_string = True
+            continue
+        if ch == "{":
+            if depth == 0:
+                start = i
+            depth += 1
+        elif ch == "}":
+            if depth > 0:
+                depth -= 1
+                if depth == 0 and start >= 0:
+                    yield text[start : i + 1]
+                    start = -1
+
+
 def _parse_actions(response: str) -> list[dict]:
+    response = _strip_thinking(response)
+
+    # 1) Fenced ```json``` / ``` blocks
     for pat in [r"```json\s*\n(.*?)```", r"```\s*\n(.*?)```"]:
         m = re.search(pat, response, re.DOTALL)
         if m:
@@ -157,11 +199,26 @@ def _parse_actions(response: str) -> list[dict]:
                 return parsed.get("actions", []) if isinstance(parsed, dict) else []
             except json.JSONDecodeError:
                 continue
+
+    # 2) Whole response is valid JSON
     try:
         parsed = json.loads(response.strip())
         return parsed.get("actions", []) if isinstance(parsed, dict) else []
     except json.JSONDecodeError:
-        return []
+        pass
+
+    # 3) Fallback: walk balanced {...} blocks, pick the first one that contains
+    #    an ``actions`` key. Tolerates prose-mixed output ("Sure! Here it is: {...}.").
+    for candidate in _scan_balanced_json_objects(response):
+        try:
+            parsed = json.loads(candidate)
+        except json.JSONDecodeError:
+            continue
+        if isinstance(parsed, dict) and "actions" in parsed:
+            actions = parsed.get("actions", [])
+            return actions if isinstance(actions, list) else []
+
+    return []
 
 
 def _match_actions(predicted: list[dict], expected: list[dict]) -> float:
