@@ -99,7 +99,7 @@ trigger:
 
 registry_dir: ./registry
 log_dir: ./logs
-calib_data_dir: ./calib_data
+calib_data_dir: null
 
 llm_enabled: false
 llm_model: null

@@ -102,7 +102,7 @@ trigger:
 # 输出路径 — 量化模型、日志、版本记录都放在模型同级目录
 registry_dir: /home/admin/workspace/aop_lab/app_data/quant_agent_registry
 log_dir: /home/admin/workspace/aop_lab/app_data/quant_agent_logs
-calib_data_dir: ./calib_data
+calib_data_dir: null
 
 llm_enabled: false
 llm_model: null

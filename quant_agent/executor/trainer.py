@@ -400,7 +400,7 @@ class Trainer:
 
         return TextDataset(texts, tokenizer, self.config.max_seq_len)
 
-    def has_enough_data(self, data_path: str) -> bool:
+    def has_enough_data(self, data_path: Optional[str]) -> bool:
         """检查是否有足够的训练数据."""
         if self.config.data_source == "quant_task":
             from ..data.quant_task_train import count_quant_task_samples
@@ -411,8 +411,15 @@ class Trainer:
                 >= self.config.min_samples_to_train
             )
 
+        if not data_path:
+            return False
+
         count = 0
-        for jsonl in Path(data_path).glob("*.jsonl"):
+        data_dir = Path(data_path)
+        if not data_dir.exists():
+            return False
+
+        for jsonl in data_dir.glob("*.jsonl"):
             with open(jsonl, "r", encoding="utf-8") as f:
                 for _ in f:
                     count += 1

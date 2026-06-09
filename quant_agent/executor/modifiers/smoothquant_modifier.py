@@ -47,6 +47,8 @@ class SmoothQuantModifier(QuantModifier):
             model_path, torch_dtype=torch.float16, trust_remote_code=True,
         )
         calib_data = _load_calib_texts(calib_data_dir, tokenizer, max_samples=64)
+        if not calib_data:
+            raise ValueError("SmoothQuant requires calibration data, but calib_data_dir is empty or missing.")
 
         act_scales = _collect_activation_scales(model, tokenizer, calib_data)
 
@@ -107,7 +109,13 @@ def _collect_activation_scales(model, tokenizer, calib_data) -> dict:
 
 
 def _load_calib_texts(calib_dir, tokenizer, max_samples=64) -> list:
+    if not calib_dir:
+        return []
+
     calib_path = Path(calib_dir)
+    if not calib_path.exists():
+        return []
+
     texts = []
     for jsonl in calib_path.glob("*.jsonl"):
         with open(jsonl, "r", encoding="utf-8") as f:

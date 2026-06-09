@@ -111,7 +111,11 @@ class AgentLoop:
             self._finetuned_model_path = None
             return "skip_finetune"
 
-        train_data_dir = self.config.calib_data_dir
+        if self.config.training.data_source == "quant_task":
+            train_data_dir = self.config.training.quant_task_data_path
+        else:
+            train_data_dir = self.config.calib_data_dir
+
         if not self.trainer.has_enough_data(train_data_dir):
             logger.info(
                 f"Not enough training data (need {self.config.training.min_samples_to_train}), "

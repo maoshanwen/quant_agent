@@ -185,7 +185,13 @@ class SequentialQuantPipeline:
         import torch
         from pathlib import Path
 
+        if not calib_data_dir:
+            return []
+
         calib_path = Path(calib_data_dir)
+        if not calib_path.exists():
+            return []
+
         texts = []
         for jsonl in calib_path.glob("*.jsonl"):
             with open(jsonl, "r", encoding="utf-8") as f:

@@ -27,10 +27,14 @@ class CalibCurator:
 
     def __init__(self, config: AgentConfig) -> None:
         self.config = config
-        self.data_dir = Path(config.calib_data_dir)
+        self.data_dir = Path(config.calib_data_dir) if config.calib_data_dir else None
 
     def prepare(self, cluster_id: str) -> Optional[list]:
         """原始接口 — 返回 JSON 对象列表."""
+        if self.data_dir is None or not self.data_dir.exists():
+            logger.info("Calibration data directory is not configured; skipping calib load.")
+            return []
+
         static_path = self.data_dir / f"{cluster_id}.jsonl"
         default_path = self.data_dir / "default.jsonl"
 

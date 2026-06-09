@@ -191,7 +191,7 @@ class AgentConfig:
     # 路径
     registry_dir: str = "./registry"
     log_dir: str = "./logs"
-    calib_data_dir: str = "./calib_data"
+    calib_data_dir: Optional[str] = None
     # LLM (M2+ 预留)
     llm_enabled: bool = False
     llm_model: Optional[str] = None

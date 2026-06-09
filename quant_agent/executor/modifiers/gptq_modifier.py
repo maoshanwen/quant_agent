@@ -43,6 +43,8 @@ class GPTQModifier(QuantModifier):
 
         tokenizer = AutoTokenizer.from_pretrained(model_path, trust_remote_code=True)
         calib_data = _load_calib_texts(calib_data_dir, tokenizer, max_samples=128)
+        if not calib_data:
+            raise ValueError("GPTQ quantization requires calibration data, but calib_data_dir is empty or missing.")
 
         quantize_config = BaseQuantizeConfig(
             bits=bits,
@@ -65,7 +67,13 @@ class GPTQModifier(QuantModifier):
 
 
 def _load_calib_texts(calib_dir, tokenizer, max_samples=128) -> list:
+    if not calib_dir:
+        return []
+
     calib_path = Path(calib_dir)
+    if not calib_path.exists():
+        return []
+
     texts = []
     for jsonl in calib_path.glob("*.jsonl"):
         with open(jsonl, "r", encoding="utf-8") as f:
