@@ -51,8 +51,9 @@ class EvalRunner:
             else 0.0
         )
 
-        ppl_baseline = baseline_result.ppl_baseline if baseline_result else ppl
-        mmlu_baseline = baseline_result.mmlu_baseline if baseline_result else mmlu
+        # 与上一版 stable 对比（quant_task 模拟线上请求的任务分）
+        ppl_baseline = baseline_result.ppl if baseline_result else ppl
+        mmlu_baseline = baseline_result.mmlu_score if baseline_result else mmlu
         ppl_delta = (ppl - ppl_baseline) / ppl_baseline if ppl_baseline > 0 else 0
         mmlu_drop = mmlu_baseline - mmlu
 
@@ -62,7 +63,12 @@ class EvalRunner:
             for dataset in self.config.task_eval_datasets:
                 score = self._eval_task(model, tokenizer, dataset, actual_device)
                 task_scores[dataset] = score
-                task_baselines[dataset] = score
+                if baseline_result and baseline_result.task_scores:
+                    task_baselines[dataset] = baseline_result.task_scores.get(
+                        dataset, score
+                    )
+                else:
+                    task_baselines[dataset] = score
 
         del model
         torch.cuda.empty_cache() if torch.cuda.is_available() else None

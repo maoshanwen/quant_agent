@@ -4,7 +4,8 @@
 1. peak_memory_actual ≤ peak_memory_gb (可配置)
 2. ppl_delta ≤ 阈值
 3. mmlu_drop ≤ 阈值
-4. 相对 v{n-1}: 更快 OR 更准
+4. 任务分相对基线跌幅 ≤ 阈值 (基线 = 上一版 stable 的 quant_task 评测)
+5. 相对 v{n-1}: 任务分提升 OR PPL 更低 OR 解码更快
 """
 
 from __future__ import annotations
@@ -69,15 +70,48 @@ class SafetyGovernor:
                         f"{self.thresholds.task_score_drop_max:.4f}"
                     )
 
-        # Gate 4: vs prev stable
+        # Gate 4: vs prev stable — quant_task 模拟线上任务分必须纳入晋升判断
         if self.thresholds.require_gain_vs_prev and prev_stable is not None:
+            prev_eval = prev_stable.eval_result
             prev_bench = prev_stable.bench_result
-            if prev_bench is not None:
-                faster = bench_result.decode_tok_per_s >= prev_bench.decode_tok_per_s
-                more_accurate = eval_result.ppl <= (prev_stable.eval_result.ppl if prev_stable.eval_result else float("inf"))
-                if not (faster or more_accurate):
-                    failed_gates.append("gain_vs_prev")
-                    reasons.append("No gain vs previous stable (neither faster nor more accurate)")
+
+            faster = (
+                prev_bench is not None
+                and bench_result.decode_tok_per_s > prev_bench.decode_tok_per_s
+            )
+            better_ppl = (
+                prev_eval is not None
+                and eval_result.ppl < prev_eval.ppl
+            )
+            better_task = False
+            task_regressed = False
+
+            if prev_eval is not None and eval_result.task_scores:
+                for task, score in eval_result.task_scores.items():
+                    prev_score = prev_eval.task_scores.get(task)
+                    if prev_score is None:
+                        continue
+                    if score > prev_score:
+                        better_task = True
+                    rel_drop = (
+                        (prev_score - score) / prev_score if prev_score > 0 else 0.0
+                    )
+                    if rel_drop > self.thresholds.task_score_drop_max:
+                        task_regressed = True
+                        reasons.append(
+                            f"Task '{task}' regressed {prev_score:.4f} -> {score:.4f} "
+                            f"(drop {rel_drop:.4f} > "
+                            f"{self.thresholds.task_score_drop_max:.4f})"
+                        )
+
+            if task_regressed:
+                failed_gates.append("task_vs_prev")
+            elif not (better_task or better_ppl or faster):
+                failed_gates.append("gain_vs_prev")
+                reasons.append(
+                    "No gain vs previous stable "
+                    "(need higher task score, lower PPL, or faster decode)"
+                )
 
         if failed_gates:
             return Verdict(

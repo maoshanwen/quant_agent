@@ -217,8 +217,20 @@ class AgentLoop:
     def _handle_evaluating(self) -> Optional[str]:
         if self._current_artifact is None:
             return None
-        eval_result = self.eval_runner.evaluate(self._current_artifact.model_path)
+        prev_stable = self.registry.get_stable(self._current_cluster)
+        baseline = prev_stable.eval_result if prev_stable else None
+        eval_result = self.eval_runner.evaluate(
+            self._current_artifact.model_path,
+            baseline_result=baseline,
+        )
         self._current_artifact.eval_result = eval_result
+        if baseline and eval_result.task_scores:
+            for task, score in eval_result.task_scores.items():
+                prev = baseline.task_scores.get(task)
+                if prev is not None:
+                    logger.info(
+                        f"Task '{task}' vs prev stable: {prev:.4f} -> {score:.4f}"
+                    )
         ppl_ok = eval_result.ppl_delta <= self.config.governor.ppl_degradation_max
         mmlu_ok = eval_result.mmlu_drop <= self.config.governor.mmlu_drop_max
         if ppl_ok and mmlu_ok:
