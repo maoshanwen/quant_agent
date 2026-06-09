@@ -6,9 +6,16 @@
   compute/memory-bound 交叉点、带宽瓶颈识别
 
 全新实现, 适配量化场景, 支持量化前后对比。
+
+附加: ``predict_decode_with_kernel_lut`` 接受 ``KernelBenchLUT`` 实测
+数据, 把"权重读取时间"这一项从解析公式替换为实测延迟之和, 形成
+"算子融合 / 内核选择 → 计划器代价函数"的硬件感知闭环。
 """
 
 from __future__ import annotations
+
+import logging
+from typing import Optional
 
 from ..config.schema import ModelArchConfig, HardwareConfig
 from ..core.types import QuantPlan, PerfEstimate
@@ -20,6 +27,8 @@ from .memory_calc import (
     compute_weight_memory, compute_kv_memory,
     compute_h_kb_per_token, compute_activation_memory,
 )
+
+logger = logging.getLogger(__name__)
 
 
 # ============================================================
@@ -200,3 +209,91 @@ def predict_quantization_gain(
             "tpot_improvement": fp16_decode.decode_tpot_ms / q_decode.decode_tpot_ms if q_decode.decode_tpot_ms > 0 else 0,
         },
     }
+
+
+# ============================================================
+# Kernel-LUT 感知的 decode 预测 (硬件感知闭环)
+# ============================================================
+
+def predict_decode_with_kernel_lut(
+    arch: ModelArchConfig,
+    hardware: HardwareConfig,
+    plan: QuantPlan,
+    lut,                     # KernelBenchLUT (避免循环 import, 用鸭子类型)
+    backend: Optional[str] = None,
+) -> PerfEstimate:
+    """用实测内核延迟修正 decode 预测.
+
+    对每层 Linear 查 LUT 拿到该 (M, N, K, bits, group, backend) 的实测延迟,
+    把"内存搬运/计算"那一项替换成实测之和。LUT 缺项时退回到解析公式
+    (``predict_decode``)。
+
+    这个函数让 Planner 能够基于"该层真实跑出来多快"做决策, 而不是
+    只看带宽和 FLOPs 的理论上限。
+    """
+    # 没有 LUT 时直接退回解析估算
+    if lut is None or not getattr(lut, "entries", None):
+        return predict_decode(arch, hardware, plan)
+
+    M = 1                                            # decode 默认 batch=1
+    hidden = arch.hidden_size
+    n_kv = arch.num_kv_heads * arch.head_dim
+    ffn = arch.intermediate_size
+
+    # 每层 Linear 形状 (output_dim, input_dim) — 与 HF Llama 风格一致
+    shapes = {
+        "q_proj":   (hidden, hidden),
+        "k_proj":   (n_kv,   hidden),
+        "v_proj":   (n_kv,   hidden),
+        "o_proj":   (hidden, hidden),
+        "gate_proj":(ffn,    hidden),
+        "up_proj":  (ffn,    hidden),
+        "down_proj":(hidden, ffn),
+    }
+
+    total_ms = 0.0
+    hits = 0
+    misses = 0
+    for spec in plan.layers:
+        for comp, (N, K) in shapes.items():
+            bits = spec.get_component_bits(comp.replace("_proj", "_proj"))
+            be = backend or _pick_lut_backend(lut, M, N, K, bits, spec.group_size)
+            if be is None:
+                misses += 1
+                continue
+            e = lut.lookup(
+                backend=be, M=M, N=N, K=K, bits=bits, group_size=spec.group_size,
+            )
+            if e is None:
+                misses += 1
+                continue
+            total_ms += e.latency_ms
+            hits += 1
+
+    if hits == 0:
+        logger.info("LUT had no matching entries; falling back to analytic predict_decode.")
+        return predict_decode(arch, hardware, plan)
+
+    tpot_ms = total_ms       # 单 token 全部 Linear 耗时之和 ≈ 单步延迟
+    tps = (1000.0 / tpot_ms) if tpot_ms > 0 else 0.0
+
+    logger.info(
+        f"LUT-aware decode: hits={hits} misses={misses} tpot={tpot_ms:.2f}ms tps={tps:.1f}"
+    )
+
+    base = predict_decode(arch, hardware, plan)
+    return PerfEstimate(
+        prefill_tok_per_s=base.prefill_tok_per_s,
+        prefill_latency_ms=base.prefill_latency_ms,
+        decode_max_batch=base.decode_max_batch,
+        decode_tps=tps,
+        decode_tpot_ms=tpot_ms,
+    )
+
+
+def _pick_lut_backend(lut, M, N, K, bits, group_size) -> Optional[str]:
+    """从 LUT 里找一个能匹配 (M, N, K, bits, group) 的 backend 名."""
+    for e in lut.entries.values():
+        if (e.M, e.N, e.K, e.bits, e.group_size) == (M, N, K, bits, group_size):
+            return e.backend
+    return None

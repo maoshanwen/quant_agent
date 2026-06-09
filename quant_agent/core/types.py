@@ -83,6 +83,8 @@ class QuantPlan:
     # 预估指标
     predicted_memory_gb: float = 0.0
     predicted_ppl_delta: float = 0.0
+    predicted_tpot_ms: float = 0.0      # LUT-aware decode 单 token 延迟 (无 LUT 时为 0)
+    predicted_decode_tps: float = 0.0   # 由 predicted_tpot_ms 推导
     # 元数据
     created_at: str = field(default_factory=lambda: datetime.now().isoformat())
     source: str = "deterministic"  # deterministic | llm_candidate

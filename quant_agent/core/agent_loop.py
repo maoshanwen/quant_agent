@@ -20,6 +20,8 @@ from .types import QuantPlan, ArtifactRecord
 from ..world import WorldModel, IterationTrigger, TaskRouter
 from ..profiler.sensitivity import SensitivityAnalyzer
 from ..profiler.memory_calc import compute_total_memory
+from ..profiler.hardware_metrics import MetricsReporter
+from ..profiler.kernel_bench import KernelBench, KernelBenchLUT
 from ..planner.deterministic import DeterministicPlanner
 from ..planner.llm_advisor import LLMAdvisor
 from ..executor import QuantEngine, CalibCurator, Trainer
@@ -51,11 +53,17 @@ class AgentLoop:
         self.bench = HardwareBench(config.hardware)
         self.governor = SafetyGovernor(config.governor)
         self.registry = ArtifactRegistry(config.registry_dir)
+        self.metrics = MetricsReporter(config.hardware)
+        self.kernel_bench = KernelBench(config.hardware)
 
         self._current_cluster: str = "default"
         self._current_plan: Optional[QuantPlan] = None
         self._current_artifact: Optional[ArtifactRecord] = None
         self._finetuned_model_path: Optional[str] = None
+        self._current_arch = config.model  # ModelArchConfig used for metrics
+
+        # 启动时打印硬件规格 + 自动选的 kernel
+        self.metrics.report_boot()
 
     def run(self, max_iterations: int = 0) -> None:
         logger.info(f"Agent started. State: {self.fsm.state.value}")
@@ -185,6 +193,9 @@ class AgentLoop:
                 f"Plan created: predicted memory {mem.total_gb:.2f} GB "
                 f"(budget {mem.budget_gb:.2f} GB)"
             )
+            # 量化前快照: 计划 + 预测内存 + 预测吞吐 + roofline
+            self._current_arch = model_for_analysis
+            self.metrics.report_pre_quant(model_for_analysis, self._current_plan)
             return "plan_ok"
         return None
 
@@ -216,7 +227,37 @@ class AgentLoop:
             ],
         )
         logger.info(f"Artifact built: {self._current_artifact.artifact_id}")
+        # 量化后立即跑 KernelBench, 把实测延迟写进 LUT, 供下一轮 planner 用
+        self._refresh_kernel_lut()
+        # 量化后快照: artifact 文件大小 + LUT-aware 修正
+        self.metrics.report_post_quant(
+            self._current_arch, self._current_plan, self._current_artifact,
+        )
         return "artifact_built"
+
+    def _refresh_kernel_lut(self) -> None:
+        """对当前 plan 涉及的 (M, N, K, bits, group) 跑微基准, 增量写 LUT."""
+        if self._current_plan is None:
+            return
+        lut_path = self.config.hardware.kernel_lut_path
+        if not lut_path:
+            return
+        try:
+            existing = KernelBenchLUT.load(lut_path)
+            before = len(existing.entries)
+            lut = self.kernel_bench.sweep_for_plan(
+                arch=self._current_arch,
+                plan=self._current_plan,
+                existing_lut=existing,
+            )
+            added = len(lut.entries) - before
+            lut.save(lut_path)
+            logger.info(
+                f"KernelBench LUT updated: +{added} entries "
+                f"(total {len(lut.entries)}) -> {lut_path}"
+            )
+        except Exception as e:  # pragma: no cover - defensive
+            logger.warning(f"KernelBench sweep failed: {e}")
 
     def _handle_evaluating(self) -> Optional[str]:
         if self._current_artifact is None:
@@ -255,6 +296,10 @@ class AgentLoop:
             prev_stable=prev_stable,
         )
         self._current_artifact.verdict = verdict
+        # 发布前快照: 评估 + 实测 bench + 闸门判决
+        self.metrics.report_pre_publish(
+            self._current_artifact.eval_result, bench_result, verdict,
+        )
         if verdict.decision == "publish_canary":
             logger.info("Benchmark passed, publishing canary.")
             return "gain_ok"
@@ -282,6 +327,8 @@ class AgentLoop:
         if self._current_artifact is not None:
             self.registry.promote(self._current_artifact.artifact_id)
             logger.info(f"Promoted to stable: {self._current_artifact.artifact_id}")
+            # 发布后快照: 最终决策 + 注册表状态
+            self.metrics.report_post_publish(self._current_artifact, "promoted_to_stable")
         self._current_plan = None
         self._current_artifact = None
         self._finetuned_model_path = None
@@ -291,6 +338,7 @@ class AgentLoop:
         if self._current_artifact is not None:
             self.registry.rollback(self._current_artifact.artifact_id)
             logger.warning(f"Rolled back: {self._current_artifact.artifact_id}")
+            self.metrics.report_post_publish(self._current_artifact, "rolled_back")
         self._current_plan = None
         self._current_artifact = None
         self._finetuned_model_path = None
