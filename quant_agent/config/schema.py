@@ -108,6 +108,15 @@ class TrainingConfig:
     distill_alpha: float = 0.5      # task_loss × α + kd_loss × (1-α)
     teacher_model_path: Optional[str] = None  # None = 用原始 FP16 模型
     # 数据
+    data_source: str = "calib_dir"   # calib_dir | quant_task
+    quant_task: str = "simuhome"     # simuhome | chinatravel | matplot
+    quant_task_data_path: str = "./quant_task/SimuHome/data/benchmark"
+    quant_task_query_types: list[str] = field(
+        default_factory=lambda: ["qt1", "qt2", "qt3"]
+    )
+    quant_task_cases: list[str] = field(
+        default_factory=lambda: ["feasible", "infeasible"]
+    )
     min_samples_to_train: int = 50  # 至少积累这么多样本才启动训练
     max_train_samples: int = 10000
     validation_ratio: float = 0.1

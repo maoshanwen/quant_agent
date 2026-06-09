@@ -42,6 +42,12 @@ search_space:
 training:
   enabled: true
   strategy: qlora
+  # 微调数据来自 quant_task/SimuHome, 不再使用 calib_data/
+  data_source: quant_task
+  quant_task: simuhome
+  quant_task_data_path: ./quant_task/SimuHome/data/benchmark
+  quant_task_query_types: [qt1, qt2, qt3]
+  quant_task_cases: [feasible, infeasible]
   lora_rank: 16
   lora_alpha: 32
   lora_dropout: 0.05
@@ -58,6 +64,7 @@ training:
   max_train_samples: 10000
   validation_ratio: 0.1
   merge_lora_before_quant: true
+  reuse_finetuned: false   # 切换 quant_task 数据源后需重新微调
 
 eval:
   ppl_datasets: [wikitext2]
@@ -67,8 +74,8 @@ eval:
   mmlu_categories: [stem, humanities, social_sciences, other]
   mmlu_max_samples: 20
   task_eval_enabled: true
-  task_eval_datasets: [smart_home_commands]
-  task_eval_data_dir: ./eval_data
+  task_eval_datasets: [simuhome]
+  task_eval_data_dir: ./quant_task/SimuHome/eval_mini
   task_eval_max_samples: 20    # 最小 loop: 只评测前 20 条任务样本
   task_thresholds:
     intent_accuracy_min: 0.90

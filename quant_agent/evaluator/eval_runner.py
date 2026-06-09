@@ -252,6 +252,22 @@ class EvalRunner:
 
     def _eval_task(self, model, tokenizer, dataset_name: str, device) -> float:
         """任务专项评测 — 按数据集类型分发."""
+        if dataset_name in ("simuhome",):
+            from .simuhome_eval import evaluate_simuhome
+
+            result = evaluate_simuhome(
+                model,
+                tokenizer,
+                device,
+                self.config.task_eval_data_dir,
+                max_samples=self.config.task_eval_max_samples,
+            )
+            logger.info(
+                f"Task eval ({dataset_name}): score={result.score:.3f} "
+                f"action={result.action_match:.3f} goal={result.goal_coverage:.3f} "
+                f"({result.total_samples} episodes)"
+            )
+            return result.score
         if dataset_name in ("smart_home_commands", "smart_home"):
             from .task_eval import TaskEvaluator
 

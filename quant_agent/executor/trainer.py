@@ -377,25 +377,40 @@ class Trainer:
             def __getitem__(self, idx):
                 return self.encodings[idx]
 
-        texts = []
-        data_path = Path(data_path)
-        for jsonl in data_path.glob("*.jsonl"):
-            with open(jsonl, "r", encoding="utf-8") as f:
-                for line in f:
-                    obj = json.loads(line.strip())
-                    if "text" in obj:
-                        texts.append(obj["text"])
-                    elif "instruction" in obj:
-                        texts.append(f"{obj['instruction']}\n{obj.get('output', '')}")
-            if len(texts) >= self.config.max_train_samples:
-                break
+        if self.config.data_source == "quant_task":
+            from ..data.quant_task_train import load_quant_task_texts
+            texts = load_quant_task_texts(self.config)
+        else:
+            texts = []
+            data_path = Path(data_path)
+            for jsonl in data_path.glob("*.jsonl"):
+                with open(jsonl, "r", encoding="utf-8") as f:
+                    for line in f:
+                        obj = json.loads(line.strip())
+                        if "text" in obj:
+                            texts.append(obj["text"])
+                        elif "instruction" in obj:
+                            texts.append(
+                                f"{obj['instruction']}\n{obj.get('output', '')}"
+                            )
+                if len(texts) >= self.config.max_train_samples:
+                    break
+            texts = texts[:self.config.max_train_samples]
+            logger.info(f"Loaded {len(texts)} training samples from {data_path}")
 
-        texts = texts[:self.config.max_train_samples]
-        logger.info(f"Loaded {len(texts)} training samples from {data_path}")
         return TextDataset(texts, tokenizer, self.config.max_seq_len)
 
     def has_enough_data(self, data_path: str) -> bool:
         """检查是否有足够的训练数据."""
+        if self.config.data_source == "quant_task":
+            from ..data.quant_task_train import count_quant_task_samples
+            return (
+                count_quant_task_samples(
+                    self.config, self.config.min_samples_to_train
+                )
+                >= self.config.min_samples_to_train
+            )
+
         count = 0
         for jsonl in Path(data_path).glob("*.jsonl"):
             with open(jsonl, "r", encoding="utf-8") as f:

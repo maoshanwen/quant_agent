@@ -169,13 +169,34 @@ class BaselineCompareRunner:
         model.eval()
         device = next(model.parameters()).device
 
-        task = TaskEvaluator().evaluate(
-            model,
-            tokenizer,
-            eval_data_path,
-            device=str(device),
-            max_samples=max_samples,
-        )
+        datasets = self.config.eval.task_eval_datasets
+        if datasets and datasets[0] == "simuhome":
+            from .evaluator.simuhome_eval import evaluate_simuhome
+            from .evaluator.task_eval import TaskEvalResult
+
+            sh = evaluate_simuhome(
+                model,
+                tokenizer,
+                device,
+                self.config.eval.task_eval_data_dir,
+                max_samples=max_samples,
+            )
+            task = TaskEvalResult(
+                overall_score=sh.score,
+                intent_accuracy=sh.action_match,
+                device_accuracy=sh.goal_coverage,
+                total_samples=sh.total_samples,
+            )
+        else:
+            from .evaluator.task_eval import TaskEvaluator
+
+            task = TaskEvaluator().evaluate(
+                model,
+                tokenizer,
+                eval_data_path,
+                device=str(device),
+                max_samples=max_samples,
+            )
 
         ppl = 0.0
         if run_ppl:
@@ -279,9 +300,12 @@ def main(argv: Optional[list[str]] = None) -> int:
     config = load_config(args.config)
     runner = BaselineCompareRunner(config)
 
-    eval_data = args.eval_data or str(
-        Path(config.eval.task_eval_data_dir) / "smart_home_test.jsonl"
-    )
+    if args.eval_data:
+        eval_data = args.eval_data
+    elif config.eval.task_eval_datasets and config.eval.task_eval_datasets[0] == "simuhome":
+        eval_data = config.eval.task_eval_data_dir
+    else:
+        eval_data = str(Path(config.eval.task_eval_data_dir) / "smart_home_test.jsonl")
     if not Path(eval_data).exists():
         raise FileNotFoundError(f"Eval data not found: {eval_data}")
 
