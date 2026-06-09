@@ -152,7 +152,9 @@ class BaselineCompareRunner:
         bench_rounds: int,
     ) -> ModelCompareMetrics:
         import torch
-        from transformers import AutoModelForCausalLM, AutoTokenizer
+        from transformers import AutoTokenizer
+
+        from .evaluator.model_loader import load_causal_lm_for_inference
 
         logger.info(f"=== Evaluating [{label}] {model_path} ===")
         logger.info(
@@ -160,12 +162,7 @@ class BaselineCompareRunner:
             "每条约 10-20s, 日志会每 10 条打印一次进度..."
         )
         tokenizer = AutoTokenizer.from_pretrained(model_path, trust_remote_code=True)
-        model = AutoModelForCausalLM.from_pretrained(
-            model_path,
-            torch_dtype=torch.float16,
-            device_map="auto",
-            trust_remote_code=True,
-        )
+        model = load_causal_lm_for_inference(model_path, device="auto")
         model.eval()
         device = next(model.parameters()).device
 

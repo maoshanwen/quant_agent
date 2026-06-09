@@ -34,13 +34,12 @@ class EvalRunner:
         logger.info(f"Evaluating model: {model_path}")
 
         import torch
-        from transformers import AutoModelForCausalLM, AutoTokenizer
+        from transformers import AutoTokenizer
+
+        from .model_loader import load_causal_lm_for_inference
 
         tokenizer = AutoTokenizer.from_pretrained(model_path, trust_remote_code=True)
-        model = AutoModelForCausalLM.from_pretrained(
-            model_path, torch_dtype=torch.float16,
-            device_map=device, trust_remote_code=True,
-        )
+        model = load_causal_lm_for_inference(model_path, device=device)
         model.eval()
         actual_device = next(model.parameters()).device
 

@@ -225,7 +225,9 @@ class HardwareBench:
     def _bench_torch(self, model_path, prompt, num_tokens, warmup, rounds, device_type) -> BenchResult:
         """PyTorch 通用 benchmark (CUDA / MPS / CPU)."""
         import torch
-        from transformers import AutoModelForCausalLM, AutoTokenizer
+        from transformers import AutoTokenizer
+
+        from .model_loader import is_bnb_quantized, load_causal_lm_for_inference
 
         if device_type == "cuda" and not torch.cuda.is_available():
             logger.warning("CUDA not available, falling back to CPU")
@@ -237,10 +239,11 @@ class HardwareBench:
         device = torch.device(device_type)
 
         tokenizer = AutoTokenizer.from_pretrained(model_path, trust_remote_code=True)
-        model = AutoModelForCausalLM.from_pretrained(
-            model_path, torch_dtype=torch.float16,
-            device_map=device_type if device_type != "cpu" else None,
-            trust_remote_code=True,
+        if is_bnb_quantized(model_path) and device_type != "cuda":
+            raise RuntimeError("BnB quantized model requires CUDA for benchmarking")
+        model = load_causal_lm_for_inference(
+            model_path,
+            device="auto" if device_type == "cuda" else "cpu",
         )
         model.eval()
 

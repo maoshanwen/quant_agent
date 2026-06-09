@@ -44,9 +44,14 @@ class BnBNF4Modifier(QuantModifier):
             bnb_4bit_use_double_quant=True,
         )
         model = AutoModelForCausalLM.from_pretrained(
-            model_path, quantization_config=bnb_config, trust_remote_code=True,
+            model_path,
+            quantization_config=bnb_config,
+            device_map={"": 0},
+            trust_remote_code=True,
         )
         model.save_pretrained(output_dir)
+        del model
+        torch.cuda.empty_cache()
         tokenizer.save_pretrained(output_dir)
         logger.info(f"BnB NF4 done -> {output_dir}")
         return output_dir
