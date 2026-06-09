@@ -60,6 +60,15 @@ def evaluate_simuhome(
     scores = []
     action_scores = []
     goal_scores = []
+    sample_dumps: list[str] = []      # 前 3 条 + 失败前 3 条
+    failed_dumps: list[str] = []
+    PREVIEW_HEAD = 3
+    PREVIEW_FAIL = 3
+    DUMP_MAX_CHARS = 800
+
+    def _truncate(s: str, n: int = DUMP_MAX_CHARS) -> str:
+        s = s.replace("\n", "\\n")
+        return s if len(s) <= n else s[:n] + f"...(+{len(s)-n} chars)"
 
     total = len(episodes)
     logger.info(f"SimuHome eval started: {total} episodes")
@@ -85,8 +94,40 @@ def evaluate_simuhome(
         action_scores.append(action_score)
         goal_scores.append(goal_score)
 
+        # 调试可视化: 前 3 条全留, 后面只留失败前 3 条
+        if idx <= PREVIEW_HEAD or (
+            score == 0.0 and len(failed_dumps) < PREVIEW_FAIL
+        ):
+            dump = (
+                f"--- episode #{idx} (action={action_score:.2f} "
+                f"goal={goal_score:.2f} score={score:.1f}) ---\n"
+                f"  user_msg : {_truncate(user_msg, 300)}\n"
+                f"  response : {_truncate(response)}\n"
+                f"  parsed   : {_truncate(json.dumps(predicted, ensure_ascii=False))}\n"
+                f"  expected : {_truncate(json.dumps(expected, ensure_ascii=False))}\n"
+                f"  goals    : {_truncate(json.dumps(goals, ensure_ascii=False))}"
+            )
+            if idx <= PREVIEW_HEAD:
+                sample_dumps.append(dump)
+            else:
+                failed_dumps.append(dump)
+
         if idx == 1 or idx % 10 == 0 or idx == total:
             logger.info(f"SimuHome eval progress: {idx}/{total}")
+
+    # 打印样本 — 头部样本无论好坏都打, 失败样本帮你定位为啥 0 分
+    for d in sample_dumps:
+        for line in d.split("\n"):
+            logger.info(line)
+    if failed_dumps:
+        logger.info("--- additional failed samples ---")
+        for d in failed_dumps:
+            for line in d.split("\n"):
+                logger.info(line)
+
+    # 解析失败率: 模型有输出但 _parse_actions 返回 [] 的比例
+    empty_predicted = sum(1 for s in action_scores if s == 0.0)
+    parse_fail_rate = empty_predicted / max(total, 1)
 
     result = SimuHomeEvalResult(
         score=sum(scores) / len(scores),
@@ -95,10 +136,12 @@ def evaluate_simuhome(
         total_samples=total,
     )
     logger.info(
-        "SimuHome eval: score=%.3f action_match=%.3f goal_coverage=%.3f (%d episodes)",
+        "SimuHome eval: score=%.3f action_match=%.3f goal_coverage=%.3f "
+        "parse_fail_rate=%.2f (%d episodes)",
         result.score,
         result.action_match,
         result.goal_coverage,
+        parse_fail_rate,
         result.total_samples,
     )
     return result
