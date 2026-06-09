@@ -6,6 +6,7 @@ from typing import get_type_hints, Union
 
 import yaml
 
+from .hardware_detect import autodetect
 from .schema import (
     AgentConfig, HardwareConfig, ModelArchConfig, QuantSearchSpace,
     EvalConfig, GovernorThresholds, TriggerConfig,
@@ -40,7 +41,19 @@ def load_config(path: Union[str, Path]) -> AgentConfig:
     with open(path, "r", encoding="utf-8") as f:
         raw = yaml.safe_load(f) or {}
 
-    return _apply_dict_to_dataclass(AgentConfig, raw)
+    cfg = _apply_dict_to_dataclass(AgentConfig, raw)
+
+    # ---- 自动补全 ----
+    # 1. 硬件参数 (平台 / compute capability / 显存 / TFLOPS / 带宽)
+    autodetect(cfg.hardware)
+
+    # 2. KernelBench LUT 默认放到 registry_dir, 不需要用户手填
+    if not cfg.hardware.kernel_lut_path:
+        cfg.hardware.kernel_lut_path = str(
+            Path(cfg.registry_dir) / f"kernel_lut_{cfg.hardware.target_platform}.json"
+        )
+
+    return cfg
 
 
 def save_default_config(path: Union[str, Path]) -> None:

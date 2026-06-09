@@ -12,7 +12,9 @@
 # ==============================================================
 
 hardware:
-  peak_memory_gb: 24.0
+  # 仅保留模型/任务相关的"硬约束"; 其余 (compute_capability / TFLOPS /
+  # bandwidth / kernel 偏好 / LUT 路径) 全部由 hardware_detect.autodetect
+  # 自动探测填充, 不再手动配置.
   target_platform: nvidia_cuda
   max_batch_size: 4
   target_seq_len: 2048

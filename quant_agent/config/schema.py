@@ -8,14 +8,26 @@ from typing import Optional
 
 @dataclass
 class HardwareConfig:
-    """目标硬件约束."""
+    """目标硬件约束.
+
+    凡是设为 None / 默认值的字段, ``config.hardware_detect.autodetect``
+    会在 ``load_config`` 时自动探测并填充, 用户无需手填。
+    显式在 YAML 里写过的值不会被覆盖, 仍可手动 override。
+    """
 
     peak_memory_gb: float = 16.0
-    target_platform: str = "mac_metal"  # mac_metal | nvidia_cuda
-    compute_flops_tflops: Optional[float] = None
-    memory_bandwidth_gbs: Optional[float] = None
+    target_platform: str = "mac_metal"        # 自动: nvidia_cuda / mac_metal
+    compute_flops_tflops: Optional[float] = None   # 自动: 由 device name 查表
+    memory_bandwidth_gbs: Optional[float] = None   # 自动: 由 device name 查表
     max_batch_size: int = 1
     target_seq_len: int = 2048
+    # ---- 算子融合 / 内核选择 (kernel_backend 子系统使用) ----
+    # 自动: torch.cuda.get_device_capability() → "8.7" / "8.6" / ...
+    compute_capability: Optional[str] = None
+    # 可选 override; None 时由 select_kernel 按 (已安装 + 批大小甜区 + 融合特性数) 自动排序
+    kernel_backend_preference: Optional[list[str]] = None
+    # 自动: 默认 <registry_dir>/kernel_lut_<platform>.json
+    kernel_lut_path: Optional[str] = None
 
 
 @dataclass
