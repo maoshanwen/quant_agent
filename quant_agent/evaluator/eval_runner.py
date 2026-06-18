@@ -1,7 +1,11 @@
-"""评估运行器 — PPL / MMLU / 任务评测.
+"""评估运行器 — PPL / MMLU / 任务评测 / 通用评测 / 端侧任务统一入口.
 
 完整实现, 使用 HuggingFace transformers 加载模型,
 在标准数据集上计算各指标。
+
+统一评测体系:
+  通用能力: PPL, MMLU (quick), General Bench (MMLU/MNLI/QNLI/AdvGLUE/TruthfulQA)
+  端侧任务: SimuHome, MatPlot, ChinaTravel
 """
 
 from __future__ import annotations
@@ -9,6 +13,7 @@ from __future__ import annotations
 import logging
 import math
 import os
+import re
 from pathlib import Path
 from typing import Optional
 
@@ -16,6 +21,53 @@ from ..config.schema import EvalConfig
 from ..core.types import EvalResult
 
 logger = logging.getLogger(__name__)
+
+
+class _ModelChatAdapter:
+    """将已加载的 model+tokenizer 封装为 quant_task BaseTask 兼容的 chat 接口."""
+
+    def __init__(self, model, tokenizer, device, max_tokens: int = 4096):
+        self._model = model
+        self.tokenizer = tokenizer
+        self.device = device
+        self.temperature = 0
+        self.max_tokens = max_tokens
+        self.model = "local"
+
+    def chat(self, messages: list[dict], **kwargs) -> str:
+        import torch
+
+        try:
+            text = self.tokenizer.apply_chat_template(
+                messages, tokenize=False, add_generation_prompt=True,
+                enable_thinking=False,
+            )
+        except TypeError:
+            try:
+                text = self.tokenizer.apply_chat_template(
+                    messages, tokenize=False, add_generation_prompt=True,
+                )
+            except Exception:
+                text = ""
+                for m in messages:
+                    role, content = m["role"], m["content"]
+                    if role == "system":
+                        text += f"<|im_start|>system\n{content}<|im_end|>\n"
+                    elif role == "user":
+                        text += f"<|im_start|>user\n{content}<|im_end|>\n"
+                    elif role == "assistant":
+                        text += f"<|im_start|>assistant\n{content}<|im_end|>\n"
+                text += "<|im_start|>assistant\n"
+
+        inputs = self.tokenizer(text, return_tensors="pt").to(self.device)
+        with torch.no_grad():
+            outputs = self._model.generate(
+                **inputs, max_new_tokens=self.max_tokens, do_sample=False,
+            )
+        new_tokens = outputs[0][inputs["input_ids"].shape[1]:]
+        response = self.tokenizer.decode(new_tokens, skip_special_tokens=True)
+        response = re.sub(r"<think>.*?</think>\s*", "", response, flags=re.DOTALL).strip()
+        return response
 
 
 class EvalRunner:
@@ -69,6 +121,20 @@ class EvalRunner:
                 else:
                     task_baselines[dataset] = score
 
+        general_bench_scores: dict[str, float] = {}
+        if self.config.general_bench_enabled:
+            from .general_bench import run_general_bench
+
+            bench = run_general_bench(
+                model, tokenizer, actual_device,
+                data_dir=self.config.general_bench_data_dir,
+                ntrain=self.config.general_bench_mmlu_ntrain,
+                seqlen=self.config.general_bench_seqlen,
+                max_samples=self.config.general_bench_max_samples,
+            )
+            general_bench_scores = bench.to_dict()
+            logger.info("General bench results: %s", general_bench_scores)
+
         del model
         torch.cuda.empty_cache() if torch.cuda.is_available() else None
 
@@ -81,6 +147,7 @@ class EvalRunner:
             mmlu_drop=mmlu_drop,
             task_scores=task_scores,
             task_baselines=task_baselines,
+            general_bench=general_bench_scores,
         )
 
     # ---- PPL ----
@@ -289,12 +356,86 @@ class EvalRunner:
                 f"({result.total_samples} samples)"
             )
             return result.overall_score
+        if dataset_name in ("matplot",):
+            return self._eval_matplot(model, tokenizer, device)
+        if dataset_name in ("chinatravel",):
+            return self._eval_chinatravel(model, tokenizer, device)
         if dataset_name in ("humaneval", "code"):
             return self._eval_code(model, tokenizer, device)
         if dataset_name in ("summarization", "xsum"):
             return self._eval_summarization(model, tokenizer, device)
         logger.warning(f"Unknown task dataset: {dataset_name}")
         return 0.0
+
+    def _eval_matplot(self, model, tokenizer, device) -> float:
+        """MatPlot 端侧任务评测 — 代码生成 + 执行."""
+        import sys
+        root = str(Path(__file__).resolve().parents[2])
+        if root not in sys.path:
+            sys.path.insert(0, root)
+
+        from quant_task.tasks.matplot_task import MatPlotTask
+
+        task = MatPlotTask()
+        data_dir = self.config.matplot_data_dir
+        max_samples = self.config.task_eval_max_samples
+
+        items = task.load_data(data_dir, num_samples=max_samples)
+        if not items:
+            logger.warning("No MatPlot data found under %s", data_dir)
+            return 0.0
+
+        adapter = _ModelChatAdapter(model, tokenizer, device)
+        scores = []
+        for i, item in enumerate(items):
+            try:
+                result = task.run_item(item, adapter, workspace="")
+                main_score = result.scores.get("exec_success", 0.0)
+                scores.append(main_score)
+                if (i + 1) % 5 == 0 or i == len(items) - 1:
+                    logger.info("MatPlot progress: %d/%d", i + 1, len(items))
+            except Exception as e:
+                logger.error("MatPlot #%s error: %s", item.get("id", i), e)
+                scores.append(0.0)
+
+        avg = sum(scores) / len(scores) if scores else 0.0
+        logger.info("Task eval (matplot): exec_success=%.3f (%d samples)", avg, len(scores))
+        return avg
+
+    def _eval_chinatravel(self, model, tokenizer, device) -> float:
+        """ChinaTravel 端侧任务评测 — 旅行规划 + 约束满足."""
+        import sys
+        root = str(Path(__file__).resolve().parents[2])
+        if root not in sys.path:
+            sys.path.insert(0, root)
+
+        from quant_task.tasks.chinatravel_task import ChinaTravelTask
+
+        task = ChinaTravelTask()
+        data_dir = self.config.chinatravel_data_dir
+        max_samples = self.config.task_eval_max_samples
+
+        items = task.load_data(data_dir, num_samples=max_samples)
+        if not items:
+            logger.warning("No ChinaTravel data found under %s", data_dir)
+            return 0.0
+
+        adapter = _ModelChatAdapter(model, tokenizer, device)
+        scores = []
+        for i, item in enumerate(items):
+            try:
+                result = task.run_item(item, adapter)
+                main_score = result.scores.get("all_pass", result.scores.get("schema_full_pass", 0.0))
+                scores.append(main_score)
+                if (i + 1) % 5 == 0 or i == len(items) - 1:
+                    logger.info("ChinaTravel progress: %d/%d", i + 1, len(items))
+            except Exception as e:
+                logger.error("ChinaTravel #%s error: %s", item.get("_query_id", i), e)
+                scores.append(0.0)
+
+        avg = sum(scores) / len(scores) if scores else 0.0
+        logger.info("Task eval (chinatravel): all_pass=%.3f (%d samples)", avg, len(scores))
+        return avg
 
     def _eval_code(self, model, tokenizer, device) -> float:
         """代码生成评测 (简化版 HumanEval pass@1)."""

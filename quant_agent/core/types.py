@@ -142,6 +142,7 @@ class EvalResult:
     mmlu_drop: float = 0.0             # baseline - score
     task_scores: dict[str, float] = field(default_factory=dict)
     task_baselines: dict[str, float] = field(default_factory=dict)
+    general_bench: dict[str, float] = field(default_factory=dict)
 
 
 @dataclass

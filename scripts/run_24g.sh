@@ -1,13 +1,16 @@
 #!/bin/bash
 # ==============================================================
-# 24GB NVIDIA GPU 上运行 Qwen3-8B 智能家居量化 Agent
+# 24GB NVIDIA GPU 上运行 Qwen3-8B 量化 Agent (统一评测)
 #
 # 硬件要求: NVIDIA GPU 24GB (3090 / 4090 / A5000 等)
 # 模型: Qwen3-8B (/home/admin/workspace/aop_lab/app_data/Qwen3-8B)
-# 任务: 智能家居命令理解 (59 条训练 + 80 条评测)
 #
 # Agent 完整 Loop:
-#   数据收集 → QLoRA 微调 → 敏感度分析 → GPTQ/AWQ 量化 → 评测 → 发布
+#   数据收集 → QLoRA 微调 → 敏感度分析 → GPTQ/AWQ 量化 → 统一评测 → 发布
+#
+# 统一评测体系 (每个数据集 10 条):
+#   通用能力: PPL / MMLU / MNLI / QNLI / AdvGLUE / TruthfulQA
+#   端侧任务: SimuHome / MatPlot / ChinaTravel
 #
 # 量化后模型输出:
 #   /home/admin/workspace/aop_lab/app_data/Qwen3-8B_quant_*/
@@ -129,13 +132,15 @@ print(f'  可用 Observers: {Observer.available()}')
 echo ""
 
 # ---- 5. 启动 Agent Loop ----
-echo -e "${YELLOW}[5/5] 启动 Agent Loop...${NC}"
+echo -e "${YELLOW}[5/5] 启动 Agent Loop (统一评测)...${NC}"
 echo ""
 echo "  模型: Qwen3-8B"
 echo "  路径: $MODEL_PATH"
-echo "  任务: 智能家居命令理解"
 echo "  策略: QLoRA 微调 → GPTQ/AWQ 混合精度量化"
 echo "  迭代: ${MAX_ITERATIONS:-1} 轮"
+echo "  评测: 通用能力 (PPL/MMLU/MNLI/QNLI/AdvGLUE/TruthfulQA)"
+echo "        端侧任务 (SimuHome/MatPlot/ChinaTravel)"
+echo "  每个数据集: 10 条样本"
 echo "  输出: ${MODEL_PATH}_quant_*/"
 echo ""
 

@@ -69,16 +69,20 @@ training:
   reuse_finetuned: false   # 切换 quant_task 数据源后需重新微调
 
 eval:
+  # ---- 通用能力 ----
   ppl_datasets: [wikitext2]
   ppl_data_dir: ./eval_data/wikitext2
-  ppl_max_samples: 20          # 最小 loop: 只评测前 20 个 PPL 窗口
-  mmlu_enabled: false
+  ppl_max_samples: 10
+  mmlu_enabled: false            # quick MMLU (从 HF 下载), general_bench 里有完整版
   mmlu_categories: [stem, humanities, social_sciences, other]
-  mmlu_max_samples: 20
+  mmlu_max_samples: 10
+  # ---- 端侧任务 (统一入口, 每个数据集 10 条) ----
   task_eval_enabled: true
-  task_eval_datasets: [simuhome]
+  task_eval_datasets: [simuhome, matplot, chinatravel]
   task_eval_data_dir: ./quant_task/SimuHome/eval_mini
-  task_eval_max_samples: 20    # 最小 loop: 只评测前 20 条任务样本
+  task_eval_max_samples: 10
+  matplot_data_dir: ./quant_task/MatPlotAgent/eval_mini
+  chinatravel_data_dir: ./quant_task/ChinaTravel/eval_mini
   task_thresholds:
     intent_accuracy_min: 0.90
     device_accuracy_min: 0.85
@@ -86,6 +90,12 @@ eval:
     response_quality_min: 0.70
     safety_score_min: 1.00
     overall_score_min: 0.80
+  # ---- 通用压缩评测 (MMLU/MNLI/QNLI/AdvGLUE/TruthfulQA, 每个 10 条) ----
+  general_bench_enabled: true
+  general_bench_data_dir: ./eval_data/general_bench
+  general_bench_mmlu_ntrain: 0
+  general_bench_seqlen: 2048
+  general_bench_max_samples: 10
 
 governor:
   ppl_degradation_max: 0.05

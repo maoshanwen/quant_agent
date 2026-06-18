@@ -165,6 +165,15 @@ class EvalConfig:
     task_eval_data_dir: str = "./eval_data"
     task_eval_max_samples: int = 500
     task_thresholds: TaskEvalThresholds = field(default_factory=TaskEvalThresholds)
+    # 端侧任务评测 (MatPlot / ChinaTravel) 的数据路径
+    matplot_data_dir: str = "./quant_task/MatPlotAgent/eval_mini"
+    chinatravel_data_dir: str = "./quant_task/ChinaTravel/eval_mini"
+    # 通用压缩评测 (MMLU/MNLI/QNLI/AdvGLUE/TruthfulQA)
+    general_bench_enabled: bool = True
+    general_bench_data_dir: str = "./eval_data/general_bench"
+    general_bench_mmlu_ntrain: int = 0
+    general_bench_seqlen: int = 2048
+    general_bench_max_samples: int = 0  # 每个子评测最大样本数, 0=全部
 
 
 @dataclass
