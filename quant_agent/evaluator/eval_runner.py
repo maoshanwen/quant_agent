@@ -62,7 +62,8 @@ class _ModelChatAdapter:
         inputs = self.tokenizer(text, return_tensors="pt").to(self.device)
         with torch.no_grad():
             outputs = self._model.generate(
-                **inputs, max_new_tokens=self.max_tokens, do_sample=False,
+                **inputs, max_new_tokens=self.max_tokens,
+                do_sample=False, temperature=None, top_p=None, top_k=None,
             )
         new_tokens = outputs[0][inputs["input_ids"].shape[1]:]
         response = self.tokenizer.decode(new_tokens, skip_special_tokens=True)

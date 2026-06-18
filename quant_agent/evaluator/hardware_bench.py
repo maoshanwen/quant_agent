@@ -258,7 +258,10 @@ class HardwareBench:
         # Warmup
         for _ in range(warmup):
             with torch.no_grad():
-                model.generate(input_ids, max_new_tokens=16, do_sample=False)
+                model.generate(
+                    input_ids, max_new_tokens=16,
+                    do_sample=False, temperature=None, top_p=None, top_k=None,
+                )
 
         # Prefill benchmark
         prefill_times = []
@@ -281,7 +284,8 @@ class HardwareBench:
             t0 = time.perf_counter()
             with torch.no_grad():
                 output = model.generate(
-                    input_ids, max_new_tokens=num_tokens, do_sample=False,
+                    input_ids, max_new_tokens=num_tokens,
+                    do_sample=False, temperature=None, top_p=None, top_k=None,
                 )
             if device_type == "cuda":
                 torch.cuda.synchronize()

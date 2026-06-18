@@ -111,7 +111,10 @@ def evaluate_simuhome(
         input_ids = tokenizer(prompt, return_tensors="pt").input_ids.to(device)
 
         with torch.no_grad():
-            output = model.generate(input_ids, max_new_tokens=256, do_sample=False)
+            output = model.generate(
+                input_ids, max_new_tokens=256,
+                do_sample=False, temperature=None, top_p=None, top_k=None,
+            )
         raw_response = tokenizer.decode(
             output[0][input_ids.shape[1]:], skip_special_tokens=True
         )
