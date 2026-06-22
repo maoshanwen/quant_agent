@@ -44,10 +44,10 @@ search_space:
 training:
   enabled: true
   strategy: qlora
-  # 微调数据来自 quant_task/SimuHome, 不再使用 calib_data/
+  # 微调数据来自 eval/edge_task/SimuHome, 不再使用 calib_data/
   data_source: quant_task
   quant_task: simuhome
-  quant_task_data_path: ./quant_task/SimuHome/data/benchmark
+  quant_task_data_path: ./eval/edge_task/SimuHome/data/benchmark
   quant_task_query_types: [qt1, qt2, qt3]
   quant_task_cases: [feasible, infeasible]
   lora_rank: 16
@@ -71,7 +71,7 @@ training:
 eval:
   # ---- 通用能力 ----
   ppl_datasets: [wikitext2]
-  ppl_data_dir: ./eval_data/wikitext2
+  ppl_data_dir: ./eval/general/wikitext2
   ppl_max_samples: 10
   mmlu_enabled: false            # quick MMLU (从 HF 下载), general_bench 里有完整版
   mmlu_categories: [stem, humanities, social_sciences, other]
@@ -79,10 +79,10 @@ eval:
   # ---- 端侧任务 (统一入口, 每个数据集 10 条) ----
   task_eval_enabled: true
   task_eval_datasets: [simuhome, matplot, chinatravel]
-  task_eval_data_dir: ./quant_task/SimuHome/eval_mini
+  task_eval_data_dir: ./eval/edge_task/SimuHome/eval_mini
   task_eval_max_samples: 10
-  matplot_data_dir: ./quant_task/MatPlotAgent/eval_mini
-  chinatravel_data_dir: ./quant_task/ChinaTravel/eval_mini
+  matplot_data_dir: ./eval/edge_task/MatPlotAgent/eval_mini
+  chinatravel_data_dir: ./eval/edge_task/ChinaTravel/eval_mini
   task_thresholds:
     intent_accuracy_min: 0.90
     device_accuracy_min: 0.85
@@ -92,7 +92,7 @@ eval:
     overall_score_min: 0.80
   # ---- 通用压缩评测 (MMLU/MNLI/QNLI/AdvGLUE/TruthfulQA, 每个 10 条) ----
   general_bench_enabled: true
-  general_bench_data_dir: ./eval_data/general_bench
+  general_bench_data_dir: ./eval/general/general_bench
   general_bench_mmlu_ntrain: 0
   general_bench_seqlen: 2048
   general_bench_max_samples: 10

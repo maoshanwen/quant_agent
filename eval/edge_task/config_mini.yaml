@@ -2,8 +2,8 @@
 # 最小评测配置 — 每个场景 20 条, 离线可跑 (dry-run 不需要 LLM)
 # ============================================================
 # 用法:
-#   python quant_task/run_eval.py --config quant_task/config_mini.yaml --dry-run
-#   python quant_task/run_eval.py --config quant_task/config_mini.yaml
+#   python eval/edge_task/run_eval.py --config eval/edge_task/config_mini.yaml --dry-run
+#   python eval/edge_task/run_eval.py --config eval/edge_task/config_mini.yaml
 # ============================================================
 
 llm:
@@ -15,14 +15,14 @@ llm:
 tasks:
   matplot:
     enabled: true
-    data_path: "quant_task/MatPlotAgent/eval_mini"
+    data_path: "eval/edge_task/MatPlotAgent/eval_mini"
     model_type: "local"
     num_samples: 20
-    workspace: "quant_task/results/matplot_workspace"
+    workspace: "eval/edge_task/results/matplot_workspace"
 
   chinatravel:
     enabled: true
-    data_path: "quant_task/ChinaTravel/eval_mini"
+    data_path: "eval/edge_task/ChinaTravel/eval_mini"
     splits: "easy"
     num_samples: 20
     lang: "zh"
@@ -30,7 +30,7 @@ tasks:
 
   simuhome:
     enabled: true
-    data_path: "quant_task/SimuHome/eval_mini"
+    data_path: "eval/edge_task/SimuHome/eval_mini"
     query_types: ["qt1", "qt2", "qt3"]
     cases: ["feasible", "infeasible"]
     num_samples: 24
@@ -38,4 +38,4 @@ tasks:
     strategy: "react"
     max_steps: 20
 
-output_dir: "quant_task/results"
+output_dir: "eval/edge_task/results"

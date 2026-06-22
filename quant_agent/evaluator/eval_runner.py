@@ -371,11 +371,11 @@ class EvalRunner:
     def _eval_matplot(self, model, tokenizer, device) -> float:
         """MatPlot 端侧任务评测 — 代码生成 + 执行."""
         import sys
-        root = str(Path(__file__).resolve().parents[2])
-        if root not in sys.path:
-            sys.path.insert(0, root)
+        eval_dir = str(Path(__file__).resolve().parents[2] / "eval")
+        if eval_dir not in sys.path:
+            sys.path.insert(0, eval_dir)
 
-        from quant_task.tasks.matplot_task import MatPlotTask
+        from edge_task.tasks.matplot_task import MatPlotTask
 
         task = MatPlotTask()
         data_dir = self.config.matplot_data_dir
@@ -406,11 +406,11 @@ class EvalRunner:
     def _eval_chinatravel(self, model, tokenizer, device) -> float:
         """ChinaTravel 端侧任务评测 — 旅行规划 + 约束满足."""
         import sys
-        root = str(Path(__file__).resolve().parents[2])
-        if root not in sys.path:
-            sys.path.insert(0, root)
+        eval_dir = str(Path(__file__).resolve().parents[2] / "eval")
+        if eval_dir not in sys.path:
+            sys.path.insert(0, eval_dir)
 
-        from quant_task.tasks.chinatravel_task import ChinaTravelTask
+        from edge_task.tasks.chinatravel_task import ChinaTravelTask
 
         task = ChinaTravelTask()
         data_dir = self.config.chinatravel_data_dir

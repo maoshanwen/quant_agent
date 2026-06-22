@@ -28,9 +28,9 @@ def _project_root() -> Path:
 
 
 def _ensure_quant_task_import() -> None:
-    root = str(_project_root())
-    if root not in sys.path:
-        sys.path.insert(0, root)
+    eval_dir = str(Path(_project_root()) / "eval")
+    if eval_dir not in sys.path:
+        sys.path.insert(0, eval_dir)
 
 
 def _build_simuhome_user_msg(episode: dict) -> str:
@@ -127,7 +127,7 @@ def load_simuhome_texts(
     tokenizer=None,
 ) -> list[str]:
     _ensure_quant_task_import()
-    from quant_task.tasks.simuhome_task import SimuHomeTask
+    from edge_task.tasks.simuhome_task import SimuHomeTask
 
     task = SimuHomeTask()
     episodes = task.load_data(
@@ -156,7 +156,7 @@ def load_quant_task_texts(
     data_path = getattr(
         training_config,
         "quant_task_data_path",
-        "./quant_task/SimuHome/data/benchmark",
+        "./eval/edge_task/SimuHome/data/benchmark",
     )
     max_samples = limit or training_config.max_train_samples
 

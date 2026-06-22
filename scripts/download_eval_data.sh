@@ -4,7 +4,7 @@ set -e
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_DIR="$(dirname "$SCRIPT_DIR")"
-OUT_DIR="$PROJECT_DIR/eval_data/wikitext2/raw"
+OUT_DIR="$PROJECT_DIR/eval/general/wikitext2/raw"
 mkdir -p "$OUT_DIR"
 
 BASE_URL="https://raw.githubusercontent.com/pytorch/examples/main/word_language_model/data/wikitext-2"

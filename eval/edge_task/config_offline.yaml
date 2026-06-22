@@ -7,13 +7,13 @@
 #   mv Qwen/Qwen3-8B/* . && rm -rf Qwen/
 #
 #   # Dry run (不加载模型, 只验证数据)
-#   python quant_task/run_eval.py --config quant_task/config_offline.yaml --dry-run
+#   python eval/edge_task/run_eval.py --config eval/edge_task/config_offline.yaml --dry-run
 #
 #   # 跑全部
-#   python quant_task/run_eval.py --config quant_task/config_offline.yaml
+#   python eval/edge_task/run_eval.py --config eval/edge_task/config_offline.yaml
 #
 #   # 跑单个任务
-#   python quant_task/run_eval.py --config quant_task/config_offline.yaml --task matplot
+#   python eval/edge_task/run_eval.py --config eval/edge_task/config_offline.yaml --task matplot
 # ============================================================
 
 llm:
@@ -26,14 +26,14 @@ llm:
 tasks:
   matplot:
     enabled: true
-    data_path: "quant_task/MatPlotAgent/eval_mini"
+    data_path: "eval/edge_task/MatPlotAgent/eval_mini"
     model_type: "local"
     num_samples: 20
-    workspace: "quant_task/results/matplot_workspace"
+    workspace: "eval/edge_task/results/matplot_workspace"
 
   chinatravel:
     enabled: true
-    data_path: "quant_task/ChinaTravel/eval_mini"
+    data_path: "eval/edge_task/ChinaTravel/eval_mini"
     splits: "easy"
     num_samples: 20
     lang: "zh"
@@ -41,7 +41,7 @@ tasks:
 
   simuhome:
     enabled: true
-    data_path: "quant_task/SimuHome/eval_mini"
+    data_path: "eval/edge_task/SimuHome/eval_mini"
     query_types: ["qt1", "qt2", "qt3"]
     cases: ["feasible", "infeasible"]
     num_samples: 24
@@ -49,4 +49,4 @@ tasks:
     strategy: "react"
     max_steps: 20
 
-output_dir: "quant_task/results"
+output_dir: "eval/edge_task/results"

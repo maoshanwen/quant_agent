@@ -5,7 +5,7 @@
 # 实验设计:
 #   A. Baseline — 原始 Qwen3-8B 直接 bnb_nf4 量化 (无微调)
 #   B. Agent    — QLoRA 微调后 bnb_nf4 量化 (registry stable / 最新产物)
-#   同一评测集: eval_data/smart_home_test.jsonl
+#   同一评测集: eval/general/smart_home_test.jsonl
 #
 # 用法:
 #   bash scripts/compare_baseline.sh                      # 默认 20 条, ~15min

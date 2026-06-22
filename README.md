@@ -67,20 +67,20 @@ model:
 
 ### 准备数据
 
-训练数据默认来自 `quant_task/`；只有在使用 GPTQ、SmoothQuant 这类依赖校准集的方法时，才需要额外提供 JSONL 校准数据并配置 `calib_data_dir`：
+训练数据默认来自 `eval/edge_task/`；只有在使用 GPTQ、SmoothQuant 这类依赖校准集的方法时，才需要额外提供 JSONL 校准数据并配置 `calib_data_dir`：
 
 ```jsonl
 {"text": "用户：打开客厅空调\n助手：好的，已为您打开客厅空调，制冷模式，温度26°C。"}
 {"text": "用户：把灯调暗一些\n助手：已将客厅灯光亮度从80%调低至50%。"}
 ```
 
-评测数据放在 `eval_data/` 目录：
+评测数据放在 `eval/general/` 目录：
 
 ```jsonl
 {"input": "打开卧室空调调到25度", "expected_intent": "device_control", "expected_device": "空调", "expected_params": {"temperature": 25}, "reference_output": "已打开卧室空调，温度25°C。"}
 ```
 
-项目已包含一个智能家居场景的示例评测集，并内置了 `quant_task` 训练数据路径配置。
+项目已包含一个智能家居场景的示例评测集，并内置了 `eval/edge_task` 训练数据路径配置。
 
 ### 启动
 
@@ -264,8 +264,14 @@ dataloader = curator.prepare_dataloader(
 ```
 quant_agent/
 ├── configs/default.yaml              # Agent 配置
-├── eval_data/                        # 评测数据 (JSONL)
-│   └── smart_home_test.jsonl         # 家电评测 80 条 (7 维度)
+├── eval/                             # 评测数据
+│   ├── general/                      # 通用评估 (PPL, MMLU, MNLI, ...)
+│   │   ├── wikitext2/                # PPL 评测数据
+│   │   └── general_bench/            # 通用压缩评测 (MMLU/MNLI/QNLI/AdvGLUE/TruthfulQA)
+│   └── edge_task/                    # 特异评估 (端侧任务)
+│       ├── SimuHome/                 # 智能家居场景
+│       ├── MatPlotAgent/             # 代码生成 + 执行
+│       └── ChinaTravel/              # 旅行规划 + 约束满足
 ├── docs/ARCHITECTURE.md              # 架构设计文档
 ├── quant_agent/
 │   ├── __main__.py                   # 入口: python -m quant_agent
@@ -390,8 +396,8 @@ fsm.transition("finetune_done") # → PLANNING
 
 ### 添加新任务
 
-1. 准备训练数据 → 放到 `quant_task/` 对应任务目录，或单独提供 JSONL 并在配置里设置 `training.data_source` / `calib_data_dir`
-2. 准备评测数据 → `eval_data/your_task_test.jsonl`
+1. 准备训练数据 → 放到 `eval/edge_task/` 对应任务目录，或单独提供 JSONL 并在配置里设置 `training.data_source` / `calib_data_dir`
+2. 准备评测数据 → `eval/general/your_task_test.jsonl`
 3. 在 `task_eval.py` 中添加对应的意图/设备关键词映射
 4. 修改 `configs/default.yaml` 中的 `task_eval_datasets`
 

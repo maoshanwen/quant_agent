@@ -57,7 +57,7 @@ eval:
   mmlu_max_samples: 200
   task_eval_enabled: true
   task_eval_datasets: [smart_home_commands]
-  task_eval_data_dir: ./eval_data
+  task_eval_data_dir: ./eval/general
   task_eval_max_samples: 500
   task_thresholds:
     intent_accuracy_min: 0.90    # 意图识别 ≥ 90%

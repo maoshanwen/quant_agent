@@ -31,17 +31,17 @@ def evaluate_simuhome(
     max_samples: int = 500,
 ) -> SimuHomeEvalResult:
     """在 SimuHome JSON episodes 上评测 action/goal 匹配率."""
-    root = str(_project_root())
-    if root not in sys.path:
-        sys.path.insert(0, root)
+    eval_dir = str(Path(_project_root()) / "eval")
+    if eval_dir not in sys.path:
+        sys.path.insert(0, eval_dir)
 
-    from quant_task.tasks.simuhome_task import SimuHomeTask
+    from edge_task.tasks.simuhome_task import SimuHomeTask
     from quant_agent.data.quant_task_train import (
         SIMUHOME_SYSTEM_PROMPT,
         _build_simuhome_user_msg,
         _build_simuhome_messages,
     )
-    from quant_task.tasks import simuhome_task as sim_mod
+    from edge_task.tasks import simuhome_task as sim_mod
 
     task = SimuHomeTask()
     episodes = task.load_data(

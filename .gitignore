@@ -8,5 +8,5 @@ build/
 registry/
 logs/
 .claude/
-quant_task/results/
-quant_task/SimuHome/data/vector_db/
+eval/edge_task/results/
+eval/edge_task/SimuHome/data/vector_db/

@@ -28,8 +28,8 @@ from .base import BaseTask, EvalResult
 
 logger = logging.getLogger(__name__)
 
-PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
-QUANT_TASK_ROOT = PROJECT_ROOT / "quant_task"
+PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent.parent
+QUANT_TASK_ROOT = PROJECT_ROOT / "eval" / "edge_task"
 SIMUHOME_ROOT = QUANT_TASK_ROOT / "SimuHome"
 
 

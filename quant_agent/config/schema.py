@@ -122,7 +122,7 @@ class TrainingConfig:
     # 数据
     data_source: str = "calib_dir"   # calib_dir | quant_task
     quant_task: str = "simuhome"     # simuhome | chinatravel | matplot
-    quant_task_data_path: str = "./quant_task/SimuHome/data/benchmark"
+    quant_task_data_path: str = "./eval/edge_task/SimuHome/data/benchmark"
     quant_task_query_types: list[str] = field(
         default_factory=lambda: ["qt1", "qt2", "qt3"]
     )
@@ -155,22 +155,22 @@ class EvalConfig:
     """评估配置."""
 
     ppl_datasets: list[str] = field(default_factory=lambda: ["wikitext2"])
-    ppl_data_dir: str = "./eval_data/wikitext2"
+    ppl_data_dir: str = "./eval/general/wikitext2"
     ppl_max_samples: int = 128
     mmlu_enabled: bool = True
     mmlu_categories: list[str] = field(default_factory=lambda: ["stem", "humanities", "social_sciences", "other"])
     mmlu_max_samples: int = 200
     task_eval_enabled: bool = True
     task_eval_datasets: list[str] = field(default_factory=lambda: ["smart_home_commands"])
-    task_eval_data_dir: str = "./eval_data"
+    task_eval_data_dir: str = "./eval/general"
     task_eval_max_samples: int = 500
     task_thresholds: TaskEvalThresholds = field(default_factory=TaskEvalThresholds)
     # 端侧任务评测 (MatPlot / ChinaTravel) 的数据路径
-    matplot_data_dir: str = "./quant_task/MatPlotAgent/eval_mini"
-    chinatravel_data_dir: str = "./quant_task/ChinaTravel/eval_mini"
+    matplot_data_dir: str = "./eval/edge_task/MatPlotAgent/eval_mini"
+    chinatravel_data_dir: str = "./eval/edge_task/ChinaTravel/eval_mini"
     # 通用压缩评测 (MMLU/MNLI/QNLI/AdvGLUE/TruthfulQA)
     general_bench_enabled: bool = True
-    general_bench_data_dir: str = "./eval_data/general_bench"
+    general_bench_data_dir: str = "./eval/general/general_bench"
     general_bench_mmlu_ntrain: int = 0
     general_bench_seqlen: int = 2048
     general_bench_max_samples: int = 0  # 每个子评测最大样本数, 0=全部

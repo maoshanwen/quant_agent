@@ -29,14 +29,14 @@ from pathlib import Path
 
 import yaml
 
-PROJECT_ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(PROJECT_ROOT))
+PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
+sys.path.insert(0, str(PROJECT_ROOT / "eval"))
 
-from quant_task.llm_client import LocalLLMClient, LocalModelClient
-from quant_task.tasks.base import BaseTask, EvalResult
-from quant_task.tasks.matplot_task import MatPlotTask
-from quant_task.tasks.chinatravel_task import ChinaTravelTask
-from quant_task.tasks.simuhome_task import SimuHomeTask
+from edge_task.llm_client import LocalLLMClient, LocalModelClient
+from edge_task.tasks.base import BaseTask, EvalResult
+from edge_task.tasks.matplot_task import MatPlotTask
+from edge_task.tasks.chinatravel_task import ChinaTravelTask
+from edge_task.tasks.simuhome_task import SimuHomeTask
 
 logging.basicConfig(
     level=logging.INFO,
@@ -91,7 +91,7 @@ def run_task(
             extra_kwargs = {}
             if task.name == "matplot":
                 extra_kwargs["workspace"] = resolve_path(
-                    task_cfg.get("workspace", "quant_task/results/matplot_workspace")
+                    task_cfg.get("workspace", "eval/edge_task/results/matplot_workspace")
                 )
             elif task.name == "simuhome":
                 extra_kwargs["simulator_port"] = task_cfg.get("simulator_port", 8080)
@@ -198,7 +198,7 @@ def save_results(all_results: dict[str, list[EvalResult]], output_dir: str):
 
 def main():
     parser = argparse.ArgumentParser(description="quant_task unified evaluator")
-    parser.add_argument("--config", type=str, default="quant_task/config.yaml")
+    parser.add_argument("--config", type=str, default="eval/edge_task/config.yaml")
     parser.add_argument("--task", type=str, default=None,
                         choices=list(TASK_REGISTRY.keys()),
                         help="Run only a specific task")
@@ -232,7 +232,7 @@ def main():
             max_tokens=llm_cfg.get("max_tokens", 4096),
         )
 
-    output_dir = resolve_path(config.get("output_dir", "quant_task/results"))
+    output_dir = resolve_path(config.get("output_dir", "eval/edge_task/results"))
     all_results: dict[str, list[EvalResult]] = {}
 
     tasks_config = config.get("tasks", {})

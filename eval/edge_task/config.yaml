@@ -7,14 +7,14 @@ llm:
 tasks:
   matplot:
     enabled: true
-    data_path: "quant_task/MatPlotAgent/benchmark_data"
+    data_path: "eval/edge_task/MatPlotAgent/benchmark_data"
     model_type: "local"
     num_samples: 100
-    workspace: "quant_task/results/matplot_workspace"
+    workspace: "eval/edge_task/results/matplot_workspace"
 
   chinatravel:
     enabled: true
-    data_path: "quant_task/ChinaTravel"
+    data_path: "eval/edge_task/ChinaTravel"
     splits: "easy"
     num_samples: 50
     lang: "zh"
@@ -22,7 +22,7 @@ tasks:
 
   simuhome:
     enabled: true
-    data_path: "quant_task/SimuHome/data/benchmark"
+    data_path: "eval/edge_task/SimuHome/data/benchmark"
     query_types: ["qt1", "qt2", "qt3"]
     cases: ["feasible"]
     num_samples: 50
@@ -30,4 +30,4 @@ tasks:
     strategy: "react"
     max_steps: 20
 
-output_dir: "quant_task/results"
+output_dir: "eval/edge_task/results"
