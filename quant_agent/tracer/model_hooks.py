@@ -248,7 +248,7 @@ class AtomicQuantizationHooks:
             量化后的权重
         """
         if self._atomic_ops is None:
-            from ..atomic.quant_ops import QuantOps
+            from ..atomic.ops import AtomicOps as QuantOps
             self._atomic_ops = QuantOps()
 
         # 获取该层的神经元重要性

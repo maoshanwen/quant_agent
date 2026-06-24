@@ -27,11 +27,38 @@ from ..profiler.lifecycle_tracer import LifecycleTrace
 logger = logging.getLogger(__name__)
 
 
+def create_default_atomic_config() -> AtomicQuantConfig:
+    """默认策略 — 平衡精度与压缩."""
+    return AtomicQuantConfig(
+        initial_bits=8, target_bits=4, min_bits=2,
+        protect_ratio=0.05, outlier_threshold_sigma=3.0,
+        smooth_alpha=0.5, jump_detection_method="iqr",
+    )
+
+
+def create_aggressive_atomic_config() -> AtomicQuantConfig:
+    """激进策略 — 更强压缩, 容忍更多误差."""
+    return AtomicQuantConfig(
+        initial_bits=8, target_bits=3, min_bits=2,
+        protect_ratio=0.03, outlier_threshold_sigma=4.0,
+        smooth_alpha=0.3, jump_detection_method="3sigma",
+    )
+
+
+def create_conservative_atomic_config() -> AtomicQuantConfig:
+    """保守策略 — 保真优先, 更多保护."""
+    return AtomicQuantConfig(
+        initial_bits=8, target_bits=4, min_bits=4,
+        protect_ratio=0.10, outlier_threshold_sigma=2.5,
+        smooth_alpha=0.7, jump_detection_method="mad",
+    )
+
+
 class AtomicPolicyEngine:
     """原子策略引擎 — 渐进压缩."""
 
-    def __init__(self, config: AtomicQuantConfig) -> None:
-        self.config = config
+    def __init__(self, config: AtomicQuantConfig | None = None) -> None:
+        self.config = config or create_default_atomic_config()
 
     def plan(
         self,

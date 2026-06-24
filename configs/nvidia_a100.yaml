@@ -111,6 +111,22 @@ trigger:
   min_samples_for_drift: 100
   new_cluster_auto_trigger: true
 
+# 原子量化闭环 (渐进压缩 + 跳变检测 + per-neuron 修复)
+atomic:
+  enabled: true
+  initial_bits: 8
+  target_bits: 4
+  min_bits: 2
+  max_compress_iterations: 5
+  protect_ratio: 0.05
+  outlier_threshold_sigma: 3.0
+  smooth_alpha: 0.5
+  jump_detection_method: iqr
+  trace_sample_count: 1
+  kv_initial_bits: 8
+  kv_target_bits: 4
+  kv_default_granularity: per_head
+
 # 输出路径
 registry_dir: /home/wangsf/maosw/used/model/quant_agent_registry
 log_dir: /home/wangsf/maosw/used/model/quant_agent_logs

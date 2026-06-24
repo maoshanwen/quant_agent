@@ -13,7 +13,8 @@ import logging
 from pathlib import Path
 from typing import Optional
 
-from .sample_id import SampleId, SampleTrace
+from .sample_id import SampleId
+from .trace_recorder import SampleTrace
 from .trace_recorder import TraceRecorder
 
 logger = logging.getLogger(__name__)

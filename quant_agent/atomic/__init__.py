@@ -1,99 +1,43 @@
 """Atomic — 原子级量化操作库.
 
-提供细粒度的、可组合的量化操作。
-
-核心组件:
-    - QuantOps: Token/Channel/Neuron 级量化算子
-    - PolicyEngine: 策略编排器，根据诊断组合操作
-    - OutlierHandler: 异常值检测和处理
-    - ChannelOps: 通道级专用操作
-    - QuantPrimitives: 基础量化工具的原子级应用（outliers、scaling、smooth quant、AWQ等）
+核心组件 (Architecture A):
+    - AtomicOps: 量化算子 (uniform, neuron_mixed, outlier_split)
+    - AtomicPrimitives: 基础分析 (outlier 检测, 神经元重要性, selective smooth)
+    - AtomicPolicyEngine: 策略引擎 (渐进压缩 + 神经元级修复)
+    - AtomicQuantizer: 量化执行引擎 (5 阶段管线 + 生命追踪)
 
 使用示例:
-    >>> from quant_agent.atomic import QuantOps, PolicyEngine, AtomicDiagnostics
+    >>> from quant_agent.atomic import AtomicPolicyEngine, AtomicQuantizer
     >>>
-    >>> # 创建诊断
-    >>> diagnostics = AtomicDiagnostics(
-    ...     neuron_importance=[[...], [...]],  # 每层的神经元重要性
-    ...     layer_sensitivity=[0.8, 0.5, ...],
-    ... )
-    >>>
-    >>> # 编排策略
-    >>> engine = PolicyEngine()
-    >>> plan = engine.compose_plan(diagnostics, num_layers=32, hidden_size=4096)
-    >>>
-    >>> # 应用原子操作
-    >>> result = QuantOps.quantize_neurons(weights, neuron_importance)
+    >>> engine = AtomicPolicyEngine()
+    >>> plan = engine.plan(model_path, sensitivity, hardware)
+    >>> quantizer = AtomicQuantizer(config)
+    >>> output_dir, trace = quantizer.quantize(model_path, plan, calib_dir)
 """
 
-from .quant_ops import QuantOps, QuantResult
-from .policy_engine import (
-    PolicyEngine,
-    AtomicDiagnostics,
-    QuantPolicy,
-    create_default_policy,
-    create_aggressive_policy,
-    create_conservative_policy,
+from .ops import AtomicOps, QuantizedWeight
+from .primitives import AtomicPrimitives, OutlierMap, CompensationPlan
+from .policy import (
+    AtomicPolicyEngine,
+    create_default_atomic_config,
+    create_aggressive_atomic_config,
+    create_conservative_atomic_config,
 )
-from .outlier_handler import (
-    OutlierDetector,
-    OutlierHandler,
-    OutlierGroup,
-)
-from .channel_ops import (
-    ChannelMetrics,
-    compute_channel_snr,
-    compute_channel_importance,
-    quantize_by_channel,
-    analyze_attention_heads,
-)
-
-# 基础量化工具的原子级应用
-from .quant_primitives import (
-    OutlierInfo,
-    ScalingInfo,
-    AtomicQuantSpec,
-    QuantMethod,
-    OutlierDetector as PrimitiveOutlierDetector,
-    PerChannelScaling,
-    SmoothQuantTransformer,
-    ActivationAwareQuantizer,
-    GPTQHessianGuide,
-    AtomicQuantizationEngine,
-    create_quantization_plan,
-)
+from .quantizer import AtomicQuantizer
 
 __all__ = [
-    # QuantOps
-    "QuantOps",
-    "QuantResult",
-    # PolicyEngine
-    "PolicyEngine",
-    "AtomicDiagnostics",
-    "QuantPolicy",
-    "create_default_policy",
-    "create_aggressive_policy",
-    "create_conservative_policy",
-    # OutlierHandler
-    "OutlierDetector",
-    "OutlierHandler",
-    "OutlierGroup",
-    # ChannelOps
-    "ChannelMetrics",
-    "compute_channel_snr",
-    "compute_channel_importance",
-    "quantize_by_channel",
-    "analyze_attention_heads",
-    # QuantPrimitives
-    "OutlierInfo",
-    "ScalingInfo",
-    "AtomicQuantSpec",
-    "QuantMethod",
-    "PrimitiveOutlierDetector",
-    "PerChannelScaling",
-    "SmoothQuantTransformer",
-    "ActivationAwareQuantizer",
-    "GPTQHessianGuide",
-    "AtomicQuantizationEngine",
-    "create_quantization_plan",
+    # Ops
+    "AtomicOps",
+    "QuantizedWeight",
+    # Primitives
+    "AtomicPrimitives",
+    "OutlierMap",
+    "CompensationPlan",
+    # Policy
+    "AtomicPolicyEngine",
+    "create_default_atomic_config",
+    "create_aggressive_atomic_config",
+    "create_conservative_atomic_config",
+    # Quantizer
+    "AtomicQuantizer",
 ]

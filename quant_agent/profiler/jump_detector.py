@@ -13,11 +13,20 @@ from __future__ import annotations
 import logging
 import math
 from dataclasses import dataclass, field
+from enum import Enum
 from typing import Optional
 
 from .lifecycle_tracer import LifecycleTrace
 
 logger = logging.getLogger(__name__)
+
+
+class JumpType(Enum):
+    """跳变类型分类."""
+    GRADUAL = "gradual"        # 渐进式: 误差逐层缓慢积累
+    SUDDEN = "sudden"          # 突变式: 某层误差陡增
+    CUMULATIVE = "cumulative"  # 累积式: 多层连续小跳变叠加
+    CASCADING = "cascading"    # 级联式: 一层跳变引发后续层放大
 
 
 @dataclass
@@ -39,6 +48,7 @@ class JumpEvent:
     threshold: float = 0.0
     severity: float = 0.0     # error_gradient / threshold
     signal_source: str = ""   # activation | kv_cache | parameter
+    jump_type: JumpType = JumpType.SUDDEN
     neuron_jumps: list[NeuronJump] = field(default_factory=list)
     error_amplification: float = 1.0
 
@@ -95,6 +105,23 @@ class JumpDetector:
                 neuron_jumps, key=lambda nj: nj.severity, reverse=True,
             )
             jump.error_amplification = snap.error_amplification
+
+        # 跳变类型分类
+        amp_chains = self.find_amplification_chains(trace.amplification_curve)
+        chain_layers = set()
+        for start, end in amp_chains:
+            for l in range(start, end + 1):
+                chain_layers.add(l)
+
+        for layer_idx, jump in jumps.items():
+            if jump.error_amplification > 1.5 and layer_idx in chain_layers:
+                jump.jump_type = JumpType.CASCADING
+            elif jump.severity > 3.0:
+                jump.jump_type = JumpType.SUDDEN
+            elif layer_idx in chain_layers:
+                jump.jump_type = JumpType.CUMULATIVE
+            else:
+                jump.jump_type = JumpType.GRADUAL
 
         result = sorted(jumps.values(), key=lambda j: j.severity, reverse=True)
 

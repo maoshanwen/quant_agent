@@ -122,7 +122,7 @@ class QuantEngine:
         use_sequential_pipeline: bool,
     ) -> str:
         """使用原子级量化."""
-        from ..atomic.quant_ops import QuantOps
+        from ..atomic.ops import AtomicOps as QuantOps
 
         if self._atomic_ops is None:
             self._atomic_ops = QuantOps()

@@ -72,10 +72,31 @@ class LifecycleTrace:
 
 
 class LifecycleTracer:
-    """单样本生命流程追踪器."""
+    """单样本生命流程追踪器.
 
-    def __init__(self) -> None:
+    支持 context manager 自动清理 hooks:
+        with LifecycleTracer() as tracer:
+            fp_snaps = tracer.trace_fp(model, sample)
+            trace = tracer.trace_quant(model, sample, fp_snapshots=fp_snaps)
+    """
+
+    def __init__(self, interval: int = 1) -> None:
         self._injected_weight_errors: dict[int, dict[str, list[float]]] = {}
+        self._hooks: list = []
+        self._interval = interval
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, exc_type, exc_val, exc_tb):
+        self.remove_hooks()
+        return False
+
+    def remove_hooks(self) -> None:
+        """清理所有注册的 forward hooks."""
+        for h in self._hooks:
+            h.remove()
+        self._hooks.clear()
 
     def inject_neuron_weight_errors(
         self,

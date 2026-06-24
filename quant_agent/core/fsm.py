@@ -1,16 +1,19 @@
 """有限状态机 — 驱动 Agent 主循环.
 
-核心流程 (链式追踪版本):
-Idle → Collecting → Tracing → AtomicDiag → Planning → Quantizing → Evaluating
-→ ABTesting → Deploying → Stable → Idle
-                → Attributing → Planning (retry)
-          Deploying → RollingBack → Idle
+核心流程 (原子量化闭环版):
+  Idle → Collecting → Finetuning → Planning → Quantizing → Tracing
+       → Diagnosing → Evaluating → Benchmarking → ABTesting → Deploying → Stable
+                   ↗ Compressing ↘ (渐进压缩循环)
+       Diagnosing → Remediating → Planning (retry)
+       Deploying → RollingBack → Idle
 
-新增状态:
-    - TRACING: 单样本链式追踪
-    - ATOMIC_DIAG: 原子级诊断 (神经元/通道/Token)
-    - AB_TESTING: 同样本 A/B 测试
-    - DEPLOYING: 增量部署
+状态说明:
+    TRACING     — AtomicQuantizer 执行量化 + 生命追踪, 输出 LifecycleTrace
+    DIAGNOSING  — JumpDetector 跳变检测 + per-neuron 归因
+    COMPRESSING — 渐进压缩: eval 通过后继续降 bits
+    REMEDIATING — 闭环修复: eval/bench 失败后定向补救
+    AB_TESTING  — 同样本 A/B 测试 (来自 deployment 模块)
+    DEPLOYING   — 增量部署 + 版本快照 (来自 deployment 模块)
 """
 
 from __future__ import annotations
@@ -24,17 +27,17 @@ logger = logging.getLogger(__name__)
 class State(Enum):
     IDLE = "idle"
     COLLECTING = "collecting"
-    TRACING = "tracing"           # NEW: 链式追踪
-    ATOMIC_DIAG = "atomic_diag"  # NEW: 原子级诊断
     FINETUNING = "finetuning"
     PLANNING = "planning"
     QUANTIZING = "quantizing"
+    TRACING = "tracing"
+    DIAGNOSING = "diagnosing"
+    COMPRESSING = "compressing"
     EVALUATING = "evaluating"
     BENCHMARKING = "benchmarking"
-    AB_TESTING = "ab_testing"    # NEW: A/B 测试
-    DEPLOYING = "deploying"      # NEW: 增量部署
-    ATTRIBUTING = "attributing"
-    CANARY = "canary"
+    AB_TESTING = "ab_testing"
+    DEPLOYING = "deploying"
+    REMEDIATING = "remediating"
     ROLLING_BACK = "rolling_back"
     STABLE = "stable"
 
@@ -44,13 +47,7 @@ TRANSITIONS: dict[State, dict[str, State]] = {
         "trigger": State.COLLECTING,
     },
     State.COLLECTING: {
-        "calib_ready": State.TRACING,  # 先追踪再诊断
-    },
-    State.TRACING: {
-        "trace_done": State.ATOMIC_DIAG,  # 追踪完成后做原子诊断
-    },
-    State.ATOMIC_DIAG: {
-        "diag_done": State.FINETUNING,  # 诊断完成后微调
+        "calib_ready": State.FINETUNING,
     },
     State.FINETUNING: {
         "finetune_done": State.PLANNING,
@@ -60,31 +57,38 @@ TRANSITIONS: dict[State, dict[str, State]] = {
         "plan_ok": State.QUANTIZING,
     },
     State.QUANTIZING: {
-        "artifact_built": State.EVALUATING,
+        "artifact_built": State.TRACING,
+    },
+    State.TRACING: {
+        "trace_done": State.DIAGNOSING,
+    },
+    State.DIAGNOSING: {
+        "no_jumps": State.EVALUATING,
+        "jumps_found": State.EVALUATING,
     },
     State.EVALUATING: {
         "floor_pass": State.BENCHMARKING,
-        "floor_fail": State.ATTRIBUTING,
+        "floor_fail": State.REMEDIATING,
     },
     State.BENCHMARKING: {
-        "gain_ok": State.AB_TESTING,  # 先 A/B 测试
-        "gain_fail": State.ATTRIBUTING,
+        "gain_ok": State.AB_TESTING,
+        "gain_fail": State.REMEDIATING,
     },
     State.AB_TESTING: {
-        "ab_pass": State.DEPLOYING,   # 测试通过后部署
-        "ab_fail": State.ATTRIBUTING,
+        "ab_pass": State.DEPLOYING,
+        "ab_fail": State.REMEDIATING,
     },
     State.DEPLOYING: {
-        "deploy_ok": State.STABLE,
+        "deploy_ok": State.COMPRESSING,
         "deploy_fail": State.ROLLING_BACK,
     },
-    State.ATTRIBUTING: {
-        "relax_retry": State.PLANNING,
-        "give_up": State.IDLE,
+    State.COMPRESSING: {
+        "can_compress": State.QUANTIZING,
+        "fully_compressed": State.STABLE,
     },
-    State.CANARY: {
-        "ok": State.STABLE,
-        "fail": State.ROLLING_BACK,
+    State.REMEDIATING: {
+        "remediate_retry": State.PLANNING,
+        "give_up": State.IDLE,
     },
     State.ROLLING_BACK: {
         "done": State.IDLE,
@@ -98,30 +102,11 @@ TRANSITIONS: dict[State, dict[str, State]] = {
 class FSM:
     """Agent 状态机."""
 
-    def __init__(self, use_atomic_pipeline: bool = False) -> None:
-        """
-        Args:
-            use_atomic_pipeline: 是否启用原子级管道（链式追踪+原子诊断）
-        """
+    def __init__(self) -> None:
         self.state = State.IDLE
         self._retry_count = 0
         self._max_retries = 3
-        self._use_atomic_pipeline = use_atomic_pipeline
-
-        # 如果启用原子管道，修改部分转换
-        if use_atomic_pipeline:
-            # 覆盖 COLLECTING → TRACING
-            TRANSITIONS[State.COLLECTING] = {"calib_ready": State.TRACING}
-            # TRACING → ATOMIC_DIAG
-            TRANSITIONS[State.TRACING] = {"trace_done": State.ATOMIC_DIAG}
-            # ATOMIC_DIAG → FINETUNING
-            TRANSITIONS[State.ATOMIC_DIAG] = {"diag_done": State.FINETUNING}
-            # BENCHMARKING → AB_TESTING
-            TRANSITIONS[State.BENCHMARKING] = {"gain_ok": State.AB_TESTING, "gain_fail": State.ATTRIBUTING}
-            # AB_TESTING → DEPLOYING
-            TRANSITIONS[State.AB_TESTING] = {"ab_pass": State.DEPLOYING, "ab_fail": State.ATTRIBUTING}
-            # DEPLOYING → STABLE
-            TRANSITIONS[State.DEPLOYING] = {"deploy_ok": State.STABLE, "deploy_fail": State.ROLLING_BACK}
+        self._compress_count = 0
 
     def can_transition(self, event: str) -> bool:
         return event in TRANSITIONS.get(self.state, {})
@@ -135,10 +120,13 @@ class FSM:
             )
         old = self.state
         self.state = allowed[event]
-        if self.state == State.ATTRIBUTING:
+        if self.state == State.REMEDIATING:
             self._retry_count += 1
         if self.state == State.IDLE:
             self._retry_count = 0
+            self._compress_count = 0
+        if self.state == State.COMPRESSING:
+            self._compress_count += 1
         logger.info(f"FSM: {old.value} --{event}--> {self.state.value}")
         return self.state
 
@@ -149,15 +137,4 @@ class FSM:
     def reset(self) -> None:
         self.state = State.IDLE
         self._retry_count = 0
-
-    def enable_atomic_pipeline(self) -> None:
-        """启用原子级管道."""
-        self._use_atomic_pipeline = True
-        # 更新转换
-        TRANSITIONS[State.COLLECTING] = {"calib_ready": State.TRACING}
-        TRANSITIONS[State.TRACING] = {"trace_done": State.ATOMIC_DIAG}
-        TRANSITIONS[State.ATOMIC_DIAG] = {"diag_done": State.FINETUNING}
-        TRANSITIONS[State.BENCHMARKING] = {"gain_ok": State.AB_TESTING, "gain_fail": State.ATTRIBUTING}
-        TRANSITIONS[State.AB_TESTING] = {"ab_pass": State.DEPLOYING, "ab_fail": State.ATTRIBUTING}
-        TRANSITIONS[State.DEPLOYING] = {"deploy_ok": State.STABLE, "deploy_fail": State.ROLLING_BACK}
-        logger.info("Atomic pipeline enabled: TRACING → ATOMIC_DIAG → AB_TESTING → DEPLOYING")
+        self._compress_count = 0

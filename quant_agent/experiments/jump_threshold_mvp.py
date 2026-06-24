@@ -41,8 +41,7 @@ try:
 except ImportError:
     NUMPY_AVAILABLE = False
 
-from quant_agent.profiler.chain_trace import ChainTraceRecorder, SampleTrace
-from quant_agent.profiler.quantization_jump import QuantizationJumpDetector, JumpType
+from quant_agent.profiler.jump_detector import JumpDetector, JumpType
 
 logger = logging.getLogger(__name__)
 
