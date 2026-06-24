@@ -28,6 +28,10 @@ class HardwareConfig:
     kernel_backend_preference: Optional[list[str]] = None
     # 自动: 默认 <registry_dir>/kernel_lut_<platform>.json
     kernel_lut_path: Optional[str] = None
+    # ---- 多 GPU / 互联 (可选, 自动检测) ----
+    num_gpus: Optional[int] = None            # GPU 数量
+    nvlink_bandwidth_gbs: Optional[float] = None  # NVLink 带宽 (GB/s)
+    pcie_bandwidth_gbs: Optional[float] = None    # PCIe 带宽 (GB/s)
 
 
 @dataclass
@@ -216,3 +220,5 @@ class AgentConfig:
     # LLM (M2+ 预留)
     llm_enabled: bool = False
     llm_model: Optional[str] = None
+    # 原子管道 (链式追踪)
+    use_atomic_pipeline: bool = False  # 是否启用链式追踪+原子量化管道

@@ -1,0 +1,120 @@
+# ==============================================================
+# NVIDIA A100 GPU — Qwen3-14B 智能家居场景
+#
+# 硬件: A100 40GB/80GB
+# 模型: Qwen3-14B (40 层, hidden 5120, GQA 40/8)
+# 任务: 智能家居命令理解
+#
+# 运行:
+#   bash scripts/run_a100.sh
+#   # 或手动:
+#   python -m quant_agent --config configs/nvidia_a100.yaml --max-iterations 3
+# ==============================================================
+
+hardware:
+  target_platform: nvidia_cuda
+  peak_memory_gb: 40.0           # A100 40GB / 80GB 显存
+  max_batch_size: 8              # A100 可用更大 batch size
+  target_seq_len: 4096           # A100 支持更长序列
+  # A100 性能参数 (可选, 不设置则用默认值)
+  compute_flops_tflops: 312.0   # A100 40GB: 312 TFLOPS (FP16 Tensor Core)
+  memory_bandwidth_gbs: 1555.0   # A100 40GB: 1.55 TB/s HBM bandwidth
+
+model:
+  model_name_or_path: /home/wangsf/maosw/used/model/qwen3_14B
+  num_layers: 40                 # Qwen3-14B 层数
+  hidden_size: 5120              # Qwen3-14B hidden size
+  num_heads: 40                  # Qwen3-14B attention heads
+  num_kv_heads: 8                # GQA KV heads
+  head_dim: 128
+  intermediate_size: 15360       # 4 * hidden_size * 3/4
+  vocab_size: 152064
+
+search_space:
+  weight_bits: [4, 8]
+  kv_bits: [4, 8]
+  methods:
+    - bnb_nf4
+    - rtn
+  gguf_types: [q4_k_m, q5_k_m]
+  activation_scheme: null
+  kv_quant_granularity: per_tensor
+  skip_layers: [embed, lm_head]
+  sensitive_layer_min_bits: 8
+
+training:
+  enabled: true
+  strategy: qlora
+  data_source: quant_task
+  quant_task: simuhome
+  quant_task_data_path: ./eval/edge_task/SimuHome/data/benchmark
+  quant_task_query_types: [qt1, qt2, qt3]
+  quant_task_cases: [feasible, infeasible]
+  lora_rank: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  lora_target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+  learning_rate: 0.0002
+  num_epochs: 3
+  batch_size: 2                  # A100 可用更大 batch size
+  max_seq_len: 2048
+  warmup_ratio: 0.1
+  gradient_accumulation_steps: 8
+  distill_temperature: 2.0
+  distill_alpha: 0.5
+  min_samples_to_train: 50
+  max_train_samples: 10000
+  validation_ratio: 0.1
+  merge_lora_before_quant: true
+  reuse_finetuned: false
+
+eval:
+  # ---- 通用能力 ----
+  ppl_datasets: [wikitext2]
+  ppl_data_dir: ./eval/general/wikitext2
+  ppl_max_samples: 10
+  mmlu_enabled: false
+  mmlu_categories: [stem, humanities, social_sciences, other]
+  mmlu_max_samples: 10
+  # ---- 端侧任务 (统一入口, 每个数据集 10 条) ----
+  task_eval_enabled: true
+  task_eval_datasets: [simuhome, matplot, chinatravel]
+  task_eval_data_dir: ./eval/edge_task/SimuHome/eval_mini
+  task_eval_max_samples: 10
+  matplot_data_dir: ./eval/edge_task/MatPlotAgent/eval_mini
+  chinatravel_data_dir: ./eval/edge_task/ChinaTravel/eval_mini
+  task_thresholds:
+    intent_accuracy_min: 0.90
+    device_accuracy_min: 0.85
+    slot_f1_min: 0.80
+    response_quality_min: 0.70
+    safety_score_min: 1.00
+    overall_score_min: 0.80
+  # ---- 通用压缩评测 (MMLU/MNLI/QNLI/AdvGLUE/TruthfulQA, 每个 10 条) ----
+  general_bench_enabled: true
+  general_bench_data_dir: ./eval/general/general_bench
+  general_bench_mmlu_ntrain: 0
+  general_bench_seqlen: 2048
+  general_bench_max_samples: 10
+
+governor:
+  ppl_degradation_max: 0.05
+  mmlu_drop_max: 2.0
+  task_score_drop_max: 0.01
+  require_gain_vs_prev: true
+  canary_ratio: 0.05
+  canary_monitor_seconds: 300
+
+trigger:
+  drift_threshold: 0.1
+  periodic_interval_hours: 24.0
+  min_samples_for_drift: 100
+  new_cluster_auto_trigger: true
+
+# 输出路径
+registry_dir: /home/wangsf/maosw/used/model/quant_agent_registry
+log_dir: /home/wangsf/maosw/used/model/quant_agent_logs
+calib_data_dir: null
+
+llm_enabled: false
+llm_model: null

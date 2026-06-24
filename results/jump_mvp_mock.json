@@ -1,0 +1,368 @@
+{
+  "model_name": "mock_transformer_16x512",
+  "target_bits": 4,
+  "sample_id": "mock_sample",
+  "most_sensitive_layers": [
+    0,
+    1,
+    2
+  ],
+  "robust_layers": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "total_layers_with_jumps": 0,
+  "avg_jump_threshold": 0.0,
+  "layer_results": [
+    {
+      "layer_idx": 0,
+      "layer_name": "model.layers.0",
+      "jump_threshold": null,
+      "sensitivity": "low",
+      "ratio_results": [
+        {
+          "quant_ratio": 0.2,
+          "accuracy": 1.0001957416534424,
+          "jump_detected": false,
+          "max_error_gradient": 0.00019598007202148438,
+          "output_similarity": 1.0001957416534424
+        },
+        {
+          "quant_ratio": 0.4,
+          "accuracy": 1.0001957416534424,
+          "jump_detected": false,
+          "max_error_gradient": 0.00019598007202148438,
+          "output_similarity": 1.0001957416534424
+        },
+        {
+          "quant_ratio": 0.6,
+          "accuracy": 1.000195026397705,
+          "jump_detected": false,
+          "max_error_gradient": 0.0001952648162841797,
+          "output_similarity": 1.000195026397705
+        },
+        {
+          "quant_ratio": 0.8,
+          "accuracy": 1.000193476676941,
+          "jump_detected": false,
+          "max_error_gradient": 0.00019371509552001953,
+          "output_similarity": 1.000193476676941
+        },
+        {
+          "quant_ratio": 1.0,
+          "accuracy": 1.0001941919326782,
+          "jump_detected": false,
+          "max_error_gradient": 0.00019443035125732422,
+          "output_similarity": 1.0001941919326782
+        }
+      ]
+    },
+    {
+      "layer_idx": 1,
+      "layer_name": "model.layers.1",
+      "jump_threshold": null,
+      "sensitivity": "low",
+      "ratio_results": [
+        {
+          "quant_ratio": 0.2,
+          "accuracy": 1.0002002716064453,
+          "jump_detected": false,
+          "max_error_gradient": 0.00020051002502441406,
+          "output_similarity": 1.0002002716064453
+        },
+        {
+          "quant_ratio": 0.4,
+          "accuracy": 1.000196099281311,
+          "jump_detected": false,
+          "max_error_gradient": 0.00019675493240356445,
+          "output_similarity": 1.000196099281311
+        },
+        {
+          "quant_ratio": 0.6,
+          "accuracy": 1.0001866817474365,
+          "jump_detected": false,
+          "max_error_gradient": 0.000186920166015625,
+          "output_similarity": 1.0001866817474365
+        },
+        {
+          "quant_ratio": 0.8,
+          "accuracy": 1.000191330909729,
+          "jump_detected": false,
+          "max_error_gradient": 0.00019156932830810547,
+          "output_similarity": 1.000191330909729
+        },
+        {
+          "quant_ratio": 1.0,
+          "accuracy": 1.0001940727233887,
+          "jump_detected": false,
+          "max_error_gradient": 0.00019431114196777344,
+          "output_similarity": 1.0001940727233887
+        }
+      ]
+    },
+    {
+      "layer_idx": 2,
+      "layer_name": "model.layers.2",
+      "jump_threshold": null,
+      "sensitivity": "low",
+      "ratio_results": [
+        {
+          "quant_ratio": 0.2,
+          "accuracy": 1.0001908540725708,
+          "jump_detected": false,
+          "max_error_gradient": 0.00019109249114990234,
+          "output_similarity": 1.0001908540725708
+        },
+        {
+          "quant_ratio": 0.4,
+          "accuracy": 1.0001956224441528,
+          "jump_detected": false,
+          "max_error_gradient": 0.0001958608627319336,
+          "output_similarity": 1.0001956224441528
+        },
+        {
+          "quant_ratio": 0.6,
+          "accuracy": 1.0001949071884155,
+          "jump_detected": false,
+          "max_error_gradient": 0.0001951456069946289,
+          "output_similarity": 1.0001949071884155
+        },
+        {
+          "quant_ratio": 0.8,
+          "accuracy": 1.000194787979126,
+          "jump_detected": false,
+          "max_error_gradient": 0.00019502639770507812,
+          "output_similarity": 1.000194787979126
+        },
+        {
+          "quant_ratio": 1.0,
+          "accuracy": 1.000190258026123,
+          "jump_detected": false,
+          "max_error_gradient": 0.00019049644470214844,
+          "output_similarity": 1.000190258026123
+        }
+      ]
+    },
+    {
+      "layer_idx": 3,
+      "layer_name": "model.layers.3",
+      "jump_threshold": null,
+      "sensitivity": "low",
+      "ratio_results": [
+        {
+          "quant_ratio": 0.2,
+          "accuracy": 1.0001963376998901,
+          "jump_detected": false,
+          "max_error_gradient": 0.00019657611846923828,
+          "output_similarity": 1.0001963376998901
+        },
+        {
+          "quant_ratio": 0.4,
+          "accuracy": 1.0001938343048096,
+          "jump_detected": false,
+          "max_error_gradient": 0.00019407272338867188,
+          "output_similarity": 1.0001938343048096
+        },
+        {
+          "quant_ratio": 0.6,
+          "accuracy": 1.000200867652893,
+          "jump_detected": false,
+          "max_error_gradient": 0.00020110607147216797,
+          "output_similarity": 1.000200867652893
+        },
+        {
+          "quant_ratio": 0.8,
+          "accuracy": 1.000198483467102,
+          "jump_detected": false,
+          "max_error_gradient": 0.00019872188568115234,
+          "output_similarity": 1.000198483467102
+        },
+        {
+          "quant_ratio": 1.0,
+          "accuracy": 1.0001932382583618,
+          "jump_detected": false,
+          "max_error_gradient": 0.00019365549087524414,
+          "output_similarity": 1.0001932382583618
+        }
+      ]
+    },
+    {
+      "layer_idx": 4,
+      "layer_name": "model.layers.4",
+      "jump_threshold": null,
+      "sensitivity": "low",
+      "ratio_results": [
+        {
+          "quant_ratio": 0.2,
+          "accuracy": 1.0001858472824097,
+          "jump_detected": false,
+          "max_error_gradient": 0.00018608570098876953,
+          "output_similarity": 1.0001858472824097
+        },
+        {
+          "quant_ratio": 0.4,
+          "accuracy": 1.000193476676941,
+          "jump_detected": false,
+          "max_error_gradient": 0.00019371509552001953,
+          "output_similarity": 1.000193476676941
+        },
+        {
+          "quant_ratio": 0.6,
+          "accuracy": 1.0001899003982544,
+          "jump_detected": false,
+          "max_error_gradient": 0.0001901388168334961,
+          "output_similarity": 1.0001899003982544
+        },
+        {
+          "quant_ratio": 0.8,
+          "accuracy": 1.00019371509552,
+          "jump_detected": false,
+          "max_error_gradient": 0.0001939535140991211,
+          "output_similarity": 1.00019371509552
+        },
+        {
+          "quant_ratio": 1.0,
+          "accuracy": 1.0001863241195679,
+          "jump_detected": false,
+          "max_error_gradient": 0.00018656253814697266,
+          "output_similarity": 1.0001863241195679
+        }
+      ]
+    },
+    {
+      "layer_idx": 5,
+      "layer_name": "model.layers.5",
+      "jump_threshold": null,
+      "sensitivity": "low",
+      "ratio_results": [
+        {
+          "quant_ratio": 0.2,
+          "accuracy": 1.0001949071884155,
+          "jump_detected": false,
+          "max_error_gradient": 0.0001951456069946289,
+          "output_similarity": 1.0001949071884155
+        },
+        {
+          "quant_ratio": 0.4,
+          "accuracy": 1.0001912117004395,
+          "jump_detected": false,
+          "max_error_gradient": 0.00019150972366333008,
+          "output_similarity": 1.0001912117004395
+        },
+        {
+          "quant_ratio": 0.6,
+          "accuracy": 1.0001927614212036,
+          "jump_detected": false,
+          "max_error_gradient": 0.00019299983978271484,
+          "output_similarity": 1.0001927614212036
+        },
+        {
+          "quant_ratio": 0.8,
+          "accuracy": 1.0001980066299438,
+          "jump_detected": false,
+          "max_error_gradient": 0.00019824504852294922,
+          "output_similarity": 1.0001980066299438
+        },
+        {
+          "quant_ratio": 1.0,
+          "accuracy": 1.0001987218856812,
+          "jump_detected": false,
+          "max_error_gradient": 0.0001989603042602539,
+          "output_similarity": 1.0001987218856812
+        }
+      ]
+    },
+    {
+      "layer_idx": 6,
+      "layer_name": "model.layers.6",
+      "jump_threshold": null,
+      "sensitivity": "low",
+      "ratio_results": [
+        {
+          "quant_ratio": 0.2,
+          "accuracy": 1.0001897811889648,
+          "jump_detected": false,
+          "max_error_gradient": 0.0001900196075439453,
+          "output_similarity": 1.0001897811889648
+        },
+        {
+          "quant_ratio": 0.4,
+          "accuracy": 1.0001957416534424,
+          "jump_detected": false,
+          "max_error_gradient": 0.00019598007202148438,
+          "output_similarity": 1.0001957416534424
+        },
+        {
+          "quant_ratio": 0.6,
+          "accuracy": 1.0001884698867798,
+          "jump_detected": false,
+          "max_error_gradient": 0.00018870830535888672,
+          "output_similarity": 1.0001884698867798
+        },
+        {
+          "quant_ratio": 0.8,
+          "accuracy": 1.000190258026123,
+          "jump_detected": false,
+          "max_error_gradient": 0.00019049644470214844,
+          "output_similarity": 1.000190258026123
+        },
+        {
+          "quant_ratio": 1.0,
+          "accuracy": 1.0001908540725708,
+          "jump_detected": false,
+          "max_error_gradient": 0.00019109249114990234,
+          "output_similarity": 1.0001908540725708
+        }
+      ]
+    },
+    {
+      "layer_idx": 7,
+      "layer_name": "model.layers.7",
+      "jump_threshold": null,
+      "sensitivity": "low",
+      "ratio_results": [
+        {
+          "quant_ratio": 0.2,
+          "accuracy": 1.0001953840255737,
+          "jump_detected": false,
+          "max_error_gradient": 0.00019562244415283203,
+          "output_similarity": 1.0001953840255737
+        },
+        {
+          "quant_ratio": 0.4,
+          "accuracy": 1.0001959800720215,
+          "jump_detected": false,
+          "max_error_gradient": 0.00019621849060058594,
+          "output_similarity": 1.0001959800720215
+        },
+        {
+          "quant_ratio": 0.6,
+          "accuracy": 1.0001991987228394,
+          "jump_detected": false,
+          "max_error_gradient": 0.00019949674606323242,
+          "output_similarity": 1.0001991987228394
+        },
+        {
+          "quant_ratio": 0.8,
+          "accuracy": 1.000194787979126,
+          "jump_detected": false,
+          "max_error_gradient": 0.00019502639770507812,
+          "output_similarity": 1.000194787979126
+        },
+        {
+          "quant_ratio": 1.0,
+          "accuracy": 1.0001890659332275,
+          "jump_detected": false,
+          "max_error_gradient": 0.00018930435180664062,
+          "output_similarity": 1.0001890659332275
+        }
+      ]
+    }
+  ]
+}

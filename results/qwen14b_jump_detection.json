@@ -1,0 +1,567 @@
+{
+  "10": {
+    "2bit": [
+      {
+        "similarity": 0.9999089241027832,
+        "euclidean_distance": 60.41367721557617,
+        "is_crashed": false,
+        "ratio": 0.1,
+        "bits": 2
+      },
+      {
+        "similarity": 0.9998173117637634,
+        "euclidean_distance": 86.91364288330078,
+        "is_crashed": false,
+        "ratio": 0.3,
+        "bits": 2
+      },
+      {
+        "similarity": 0.9995218515396118,
+        "euclidean_distance": 149.09713745117188,
+        "is_crashed": false,
+        "ratio": 0.5,
+        "bits": 2
+      },
+      {
+        "similarity": 0.9993485808372498,
+        "euclidean_distance": 174.62005615234375,
+        "is_crashed": false,
+        "ratio": 0.7,
+        "bits": 2
+      },
+      {
+        "similarity": 0.9992021322250366,
+        "euclidean_distance": 192.30618286132812,
+        "is_crashed": false,
+        "ratio": 1.0,
+        "bits": 2
+      }
+    ],
+    "3bit": [
+      {
+        "similarity": 0.9999633431434631,
+        "euclidean_distance": 38.156639099121094,
+        "is_crashed": false,
+        "ratio": 0.1,
+        "bits": 3
+      },
+      {
+        "similarity": 0.9999452829360962,
+        "euclidean_distance": 46.589332580566406,
+        "is_crashed": false,
+        "ratio": 0.3,
+        "bits": 3
+      },
+      {
+        "similarity": 0.9999174475669861,
+        "euclidean_distance": 58.06871032714844,
+        "is_crashed": false,
+        "ratio": 0.5,
+        "bits": 3
+      },
+      {
+        "similarity": 0.9998140335083008,
+        "euclidean_distance": 86.51549530029297,
+        "is_crashed": false,
+        "ratio": 0.7,
+        "bits": 3
+      },
+      {
+        "similarity": 0.9996616840362549,
+        "euclidean_distance": 115.82406616210938,
+        "is_crashed": false,
+        "ratio": 1.0,
+        "bits": 3
+      }
+    ],
+    "4bit": [
+      {
+        "similarity": 0.9999825358390808,
+        "euclidean_distance": 26.289493560791016,
+        "is_crashed": false,
+        "ratio": 0.1,
+        "bits": 4
+      },
+      {
+        "similarity": 0.9999868869781494,
+        "euclidean_distance": 22.668445587158203,
+        "is_crashed": false,
+        "ratio": 0.3,
+        "bits": 4
+      },
+      {
+        "similarity": 0.9999757409095764,
+        "euclidean_distance": 31.077007293701172,
+        "is_crashed": false,
+        "ratio": 0.5,
+        "bits": 4
+      },
+      {
+        "similarity": 0.9999721646308899,
+        "euclidean_distance": 33.23287582397461,
+        "is_crashed": false,
+        "ratio": 0.7,
+        "bits": 4
+      },
+      {
+        "similarity": 0.9999374151229858,
+        "euclidean_distance": 50.35662841796875,
+        "is_crashed": false,
+        "ratio": 1.0,
+        "bits": 4
+      }
+    ]
+  },
+  "15": {
+    "2bit": [
+      {
+        "similarity": 0.9997768402099609,
+        "euclidean_distance": 95.7763671875,
+        "is_crashed": false,
+        "ratio": 0.1,
+        "bits": 2
+      },
+      {
+        "similarity": 0.9995285272598267,
+        "euclidean_distance": 138.18374633789062,
+        "is_crashed": false,
+        "ratio": 0.3,
+        "bits": 2
+      },
+      {
+        "similarity": 0.9992820620536804,
+        "euclidean_distance": 170.5384063720703,
+        "is_crashed": false,
+        "ratio": 0.5,
+        "bits": 2
+      },
+      {
+        "similarity": 0.998519241809845,
+        "euclidean_distance": 243.8180694580078,
+        "is_crashed": false,
+        "ratio": 0.7,
+        "bits": 2
+      },
+      {
+        "similarity": 0.9985615611076355,
+        "euclidean_distance": 241.4430389404297,
+        "is_crashed": false,
+        "ratio": 1.0,
+        "bits": 2
+      }
+    ],
+    "3bit": [
+      {
+        "similarity": 0.9999843239784241,
+        "euclidean_distance": 25.527326583862305,
+        "is_crashed": false,
+        "ratio": 0.1,
+        "bits": 3
+      },
+      {
+        "similarity": 0.9999353885650635,
+        "euclidean_distance": 51.40245056152344,
+        "is_crashed": false,
+        "ratio": 0.3,
+        "bits": 3
+      },
+      {
+        "similarity": 0.999873161315918,
+        "euclidean_distance": 71.4098129272461,
+        "is_crashed": false,
+        "ratio": 0.5,
+        "bits": 3
+      },
+      {
+        "similarity": 0.9998093247413635,
+        "euclidean_distance": 87.64820861816406,
+        "is_crashed": false,
+        "ratio": 0.7,
+        "bits": 3
+      },
+      {
+        "similarity": 0.9996150135993958,
+        "euclidean_distance": 123.6211166381836,
+        "is_crashed": false,
+        "ratio": 1.0,
+        "bits": 3
+      }
+    ],
+    "4bit": [
+      {
+        "similarity": 0.9999953508377075,
+        "euclidean_distance": 13.508469581604004,
+        "is_crashed": false,
+        "ratio": 0.1,
+        "bits": 4
+      },
+      {
+        "similarity": 0.999992847442627,
+        "euclidean_distance": 17.197477340698242,
+        "is_crashed": false,
+        "ratio": 0.3,
+        "bits": 4
+      },
+      {
+        "similarity": 0.9999906420707703,
+        "euclidean_distance": 19.185401916503906,
+        "is_crashed": false,
+        "ratio": 0.5,
+        "bits": 4
+      },
+      {
+        "similarity": 0.999975860118866,
+        "euclidean_distance": 30.995586395263672,
+        "is_crashed": false,
+        "ratio": 0.7,
+        "bits": 4
+      },
+      {
+        "similarity": 0.9999550580978394,
+        "euclidean_distance": 42.406837463378906,
+        "is_crashed": false,
+        "ratio": 1.0,
+        "bits": 4
+      }
+    ]
+  },
+  "20": {
+    "2bit": [
+      {
+        "similarity": 0.9986414909362793,
+        "euclidean_distance": 234.1139678955078,
+        "is_crashed": false,
+        "ratio": 0.1,
+        "bits": 2
+      },
+      {
+        "similarity": 0.9991939663887024,
+        "euclidean_distance": 180.73928833007812,
+        "is_crashed": false,
+        "ratio": 0.3,
+        "bits": 2
+      },
+      {
+        "similarity": 0.9986777901649475,
+        "euclidean_distance": 229.60861206054688,
+        "is_crashed": false,
+        "ratio": 0.5,
+        "bits": 2
+      },
+      {
+        "similarity": 0.9987490177154541,
+        "euclidean_distance": 230.2360076904297,
+        "is_crashed": false,
+        "ratio": 0.7,
+        "bits": 2
+      },
+      {
+        "similarity": 0.9980098009109497,
+        "euclidean_distance": 299.5406188964844,
+        "is_crashed": false,
+        "ratio": 1.0,
+        "bits": 2
+      }
+    ],
+    "3bit": [
+      {
+        "similarity": 0.9999316334724426,
+        "euclidean_distance": 53.253929138183594,
+        "is_crashed": false,
+        "ratio": 0.1,
+        "bits": 3
+      },
+      {
+        "similarity": 0.9996581673622131,
+        "euclidean_distance": 116.44707489013672,
+        "is_crashed": false,
+        "ratio": 0.3,
+        "bits": 3
+      },
+      {
+        "similarity": 0.9995362162590027,
+        "euclidean_distance": 135.5544891357422,
+        "is_crashed": false,
+        "ratio": 0.5,
+        "bits": 3
+      },
+      {
+        "similarity": 0.9991446137428284,
+        "euclidean_distance": 184.2366180419922,
+        "is_crashed": false,
+        "ratio": 0.7,
+        "bits": 3
+      },
+      {
+        "similarity": 0.9991588592529297,
+        "euclidean_distance": 182.74269104003906,
+        "is_crashed": false,
+        "ratio": 1.0,
+        "bits": 3
+      }
+    ],
+    "4bit": [
+      {
+        "similarity": 0.9999713897705078,
+        "euclidean_distance": 33.800907135009766,
+        "is_crashed": false,
+        "ratio": 0.1,
+        "bits": 4
+      },
+      {
+        "similarity": 0.9998776912689209,
+        "euclidean_distance": 71.01995086669922,
+        "is_crashed": false,
+        "ratio": 0.3,
+        "bits": 4
+      },
+      {
+        "similarity": 0.9998555779457092,
+        "euclidean_distance": 80.55461883544922,
+        "is_crashed": false,
+        "ratio": 0.5,
+        "bits": 4
+      },
+      {
+        "similarity": 0.9996751546859741,
+        "euclidean_distance": 116.34008026123047,
+        "is_crashed": false,
+        "ratio": 0.7,
+        "bits": 4
+      },
+      {
+        "similarity": 0.999801516532898,
+        "euclidean_distance": 92.51835632324219,
+        "is_crashed": false,
+        "ratio": 1.0,
+        "bits": 4
+      }
+    ]
+  },
+  "25": {
+    "2bit": [
+      {
+        "similarity": 0.9996848702430725,
+        "euclidean_distance": 118.4342269897461,
+        "is_crashed": false,
+        "ratio": 0.1,
+        "bits": 2
+      },
+      {
+        "similarity": 0.9977687001228333,
+        "euclidean_distance": 303.58001708984375,
+        "is_crashed": false,
+        "ratio": 0.3,
+        "bits": 2
+      },
+      {
+        "similarity": 0.9972638487815857,
+        "euclidean_distance": 329.5860290527344,
+        "is_crashed": false,
+        "ratio": 0.5,
+        "bits": 2
+      },
+      {
+        "similarity": 0.997079610824585,
+        "euclidean_distance": 339.9830322265625,
+        "is_crashed": false,
+        "ratio": 0.7,
+        "bits": 2
+      },
+      {
+        "similarity": 0.9960463643074036,
+        "euclidean_distance": 397.39752197265625,
+        "is_crashed": false,
+        "ratio": 1.0,
+        "bits": 2
+      }
+    ],
+    "3bit": [
+      {
+        "similarity": 0.9999092221260071,
+        "euclidean_distance": 61.213287353515625,
+        "is_crashed": false,
+        "ratio": 0.1,
+        "bits": 3
+      },
+      {
+        "similarity": 0.9997900128364563,
+        "euclidean_distance": 91.56015014648438,
+        "is_crashed": false,
+        "ratio": 0.3,
+        "bits": 3
+      },
+      {
+        "similarity": 0.9996627569198608,
+        "euclidean_distance": 117.9099349975586,
+        "is_crashed": false,
+        "ratio": 0.5,
+        "bits": 3
+      },
+      {
+        "similarity": 0.9994820356369019,
+        "euclidean_distance": 148.0406494140625,
+        "is_crashed": false,
+        "ratio": 0.7,
+        "bits": 3
+      },
+      {
+        "similarity": 0.999133288860321,
+        "euclidean_distance": 189.69345092773438,
+        "is_crashed": false,
+        "ratio": 1.0,
+        "bits": 3
+      }
+    ],
+    "4bit": [
+      {
+        "similarity": 0.9999881982803345,
+        "euclidean_distance": 21.671236038208008,
+        "is_crashed": false,
+        "ratio": 0.1,
+        "bits": 4
+      },
+      {
+        "similarity": 0.9999246597290039,
+        "euclidean_distance": 54.82644271850586,
+        "is_crashed": false,
+        "ratio": 0.3,
+        "bits": 4
+      },
+      {
+        "similarity": 0.9999262094497681,
+        "euclidean_distance": 55.304290771484375,
+        "is_crashed": false,
+        "ratio": 0.5,
+        "bits": 4
+      },
+      {
+        "similarity": 0.9999064803123474,
+        "euclidean_distance": 62.9537467956543,
+        "is_crashed": false,
+        "ratio": 0.7,
+        "bits": 4
+      },
+      {
+        "similarity": 0.9998451471328735,
+        "euclidean_distance": 80.93704223632812,
+        "is_crashed": false,
+        "ratio": 1.0,
+        "bits": 4
+      }
+    ]
+  },
+  "30": {
+    "2bit": [
+      {
+        "similarity": 0.9997292160987854,
+        "euclidean_distance": 103.60975646972656,
+        "is_crashed": false,
+        "ratio": 0.1,
+        "bits": 2
+      },
+      {
+        "similarity": 0.9979785084724426,
+        "euclidean_distance": 286.279296875,
+        "is_crashed": false,
+        "ratio": 0.3,
+        "bits": 2
+      },
+      {
+        "similarity": 0.9977725744247437,
+        "euclidean_distance": 304.3367614746094,
+        "is_crashed": false,
+        "ratio": 0.5,
+        "bits": 2
+      },
+      {
+        "similarity": 0.9973138570785522,
+        "euclidean_distance": 343.9834899902344,
+        "is_crashed": false,
+        "ratio": 0.7,
+        "bits": 2
+      },
+      {
+        "similarity": 0.997134268283844,
+        "euclidean_distance": 347.3785400390625,
+        "is_crashed": false,
+        "ratio": 1.0,
+        "bits": 2
+      }
+    ],
+    "3bit": [
+      {
+        "similarity": 0.9999356865882874,
+        "euclidean_distance": 50.80326461791992,
+        "is_crashed": false,
+        "ratio": 0.1,
+        "bits": 3
+      },
+      {
+        "similarity": 0.9996311664581299,
+        "euclidean_distance": 122.17255401611328,
+        "is_crashed": false,
+        "ratio": 0.3,
+        "bits": 3
+      },
+      {
+        "similarity": 0.9993066787719727,
+        "euclidean_distance": 165.82882690429688,
+        "is_crashed": false,
+        "ratio": 0.5,
+        "bits": 3
+      },
+      {
+        "similarity": 0.9985332489013672,
+        "euclidean_distance": 241.79649353027344,
+        "is_crashed": false,
+        "ratio": 0.7,
+        "bits": 3
+      },
+      {
+        "similarity": 0.9973350763320923,
+        "euclidean_distance": 324.92352294921875,
+        "is_crashed": false,
+        "ratio": 1.0,
+        "bits": 3
+      }
+    ],
+    "4bit": [
+      {
+        "similarity": 0.9999892711639404,
+        "euclidean_distance": 21.81391716003418,
+        "is_crashed": false,
+        "ratio": 0.1,
+        "bits": 4
+      },
+      {
+        "similarity": 0.9998759031295776,
+        "euclidean_distance": 72.17689514160156,
+        "is_crashed": false,
+        "ratio": 0.3,
+        "bits": 4
+      },
+      {
+        "similarity": 0.9998350739479065,
+        "euclidean_distance": 83.77838897705078,
+        "is_crashed": false,
+        "ratio": 0.5,
+        "bits": 4
+      },
+      {
+        "similarity": 0.9998008608818054,
+        "euclidean_distance": 93.42768859863281,
+        "is_crashed": false,
+        "ratio": 0.7,
+        "bits": 4
+      },
+      {
+        "similarity": 0.9997164011001587,
+        "euclidean_distance": 107.74461364746094,
+        "is_crashed": false,
+        "ratio": 1.0,
+        "bits": 4
+      }
+    ]
+  }
+}

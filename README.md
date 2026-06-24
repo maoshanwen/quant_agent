@@ -1,22 +1,53 @@
-# 任务自适应量化 Agent
+# 链式追踪量化 Agent
 
-让量化后的端侧模型在特定任务上**越用越好用**。
+让量化后的端侧模型在特定任务上**越用越好用**——通过单样本全流程追踪 + 原子级量化操作。
 
-核心思路：不只是压缩模型，而是在压缩的同时针对目标任务持续学习——每一轮迭代，模型既学到新的任务知识（微调），又保持小体积（量化），由安全闸门确保只升不降。
+## 核心思想
 
-## 原理
+从 **"统计指标驱动"** 转向 **"链式追踪驱动"**：
 
 ```
-用户使用 → 任务数据积累 → QLoRA 微调（反向传播，模型变强）
-    ↑                          ↓
-    │                    敏感度分析 → 混合精度量化（模型变小）
-    │                          ↓
-    │                    评测 + 安全闸门（确认比上一版更好）
-    │                          ↓
-    └────────────── 部署新版本 ←┘
+单样本标记 → 全流程追踪 → 劣化定位 → 原子诊断 → 精准操作 → 增量部署
+    ↓           ↓           ↓           ↓           ↓           ↓
+ SampleId    Trace     Degradation  Atomic    QuantOps    DiffPatch
 ```
 
-单纯量化只能做到"丢精度最少"，天花板是 FP16 原始水平。加入微调后，模型在目标任务上的能力可以**超过 FP16 通用模型**，因为它学到了任务特定的知识。
+**关键转变：**
+
+| 维度 | 传统方法 | 链式追踪 |
+|------|---------|---------|
+| 分析粒度 | 层级统计 | 神经元/通道/Token级 |
+| 数据追踪 | 批量平均 | 单样本全流程 |
+| 量化操作 | 整体方法 (GPTQ/AWQ) | 原子操作组合 |
+| 部署方式 | 整体替换 | 差分增量 |
+| 评估方式 | 平均指标 | 分布+归因 |
+
+## 系统架构
+
+### 新增核心模块
+
+```
+quant_agent/
+├── tracer/              # 链式追踪系统
+│   ├── sample_id.py     # 样本唯一标识
+│   ├── trace_recorder.py # 记录各阶段变化
+│   └── trace_store.py   # 持久化存储
+│
+├── atomic/              # 原子级量化操作
+│   ├── quant_ops.py     # Token/Channel/Neuron 量化算子
+│   ├── policy_engine.py # 策略编排器
+│   └── outlier_handler.py # 异常值处理
+│
+├── profiler/            # 原子级诊断（增强）
+│   ├── neuron_sensitivity.py  # 神经元级 Fisher 信息
+│   ├── channel_snr.py         # 通道级 SNR 分析
+│   └── token_error.py         # Token 级错误分析
+│
+└── deployment/          # 增量部署系统
+    ├── diff_updater.py  # 差分更新
+    ├── ab_tester.py     # A/B 测试
+    └── rollback.py      # 版本快照与回滚
+```
 
 ## 快速开始
 
@@ -102,21 +133,19 @@ Agent 启动后自主运行，无需人工干预。每轮迭代的日志和产�
 Agent 由状态机驱动，每轮迭代经过以下阶段：
 
 ```
-IDLE → COLLECTING → FINETUNING → PLANNING → QUANTIZING → EVALUATING → BENCHMARKING → CANARY → STABLE
-                                                                ↓                        ↓
-                                                          ATTRIBUTING ← ─ ─ ─ ─    ROLLING_BACK
-                                                        (放宽重试≤3次)               (回退到上一版)
+IDLE → TRACING → ATOMIC_DIAG → QUANTIZING → EVALUATING → DEPLOYING → STABLE
+           ↓          ↓            ↓           ↓          ↓
+       链式追踪    原子诊断     精准操作     同样本测试   增量更新
 ```
 
 | 阶段 | 做什么 | 对应模块 |
 |------|--------|---------|
-| **Collecting** | 收集校准数据 | `executor/calib_curator.py` |
-| **Finetuning** | QLoRA / 蒸馏 / QAT 微调（反向传播，模型学习任务知识） | `executor/trainer.py` |
-| **Planning** | 分析每层敏感度 → 在内存预算内分配混合精度 | `profiler/` + `planner/deterministic.py` |
-| **Quantizing** | 调用 GPTQ/AWQ/GGUF 等执行量化 | `executor/quant_engine.py` |
-| **Evaluating** | PPL + MMLU + 任务专项评测（意图/设备/参数/安全） | `evaluator/` |
-| **BenchMarking** | 实测 prefill/decode 吞吐 + 峰值内存 | `evaluator/hardware_bench.py` |
-| **Canary/Stable** | 灰度发布 → 确认无问题 → 提升为 stable | `governor/safety.py` |
+| **Tracing** | 单样本全流程追踪，记录 embedding/activation 变化 | `tracer/trace_recorder.py` |
+| **Atomic Diag** | 神经元/通道/Token 级诊断，定位劣化点 | `profiler/neuron_sensitivity.py`, `channel_snr.py`, `token_error.py` |
+| **Quantizing** | 根据诊断组合原子操作，精准量化 | `atomic/quant_ops.py`, `policy_engine.py` |
+| **Evaluating** | 同样本 A/B 测试，确认不退化 | `deployment/ab_tester.py` |
+| **Deploying** | 差分更新，只变需要变的层 | `deployment/diff_updater.py` |
+| **Stable** | 标记为 stable，创建快照 | `deployment/rollback.py` |
 
 ### "越用越好用"的关键
 
@@ -133,6 +162,86 @@ IDLE → COLLECTING → FINETUNING → PLANNING → QUANTIZING → EVALUATING �
 | `qlora` (默认) | ~6GB (8B 模型) | 接近全参微调 | NF4 量化基座 + LoRA adapter，合并后再量化 |
 | `distillation` | ~30GB (需 teacher) | 最高 | FP16 teacher 指导量化 student |
 | `qat` | ~16GB | 好 | 训练中模拟量化，模型学会补偿量化误差 |
+
+## 可获取指标
+
+系统在每轮迭代中会自动收集以下指标，保存在 `registry_dir/cluster.json`：
+
+### 通用能力指标
+
+| 指标 | 说明 | 来源 |
+|------|------|------|
+| `ppl` | WikiText-2 困惑度 | EvalResult |
+| `ppl_delta` | PPL 变化率 vs baseline | EvalResult |
+| `mmlu_score` | MMLU 准确率 | EvalResult |
+| `mmlu_drop` | MMLU 下降 vs baseline | EvalResult |
+
+### 端侧任务指标 (`task_scores`)
+
+| 指标 | 说明 | 来源 |
+|------|------|------|
+| `simuhome` | 智能家居综合得分 | EvalResult |
+| `matplot` | 代码生成执行成功率 | EvalResult |
+| `chinatravel` | 旅行规划约束满足率 | EvalResult |
+
+### 性能指标
+
+| 指标 | 说明 | 来源 |
+|------|------|------|
+| `prefill_tok_per_s` | Prefill 吞吐 (tokens/s) | PerfEstimate / BenchResult |
+| `decode_tps` | Decode 吞吐 (tokens/s) | PerfEstimate / BenchResult |
+| `decode_tpot_ms` | 单 token 延迟 (ms) | PerfEstimate |
+| `decode_max_batch` | 最大批次大小 | PerfEstimate |
+| `prefill_speedup` | vs FP16 加速比 | 预测计算 |
+| `decode_tps_speedup` | vs FP16 加速比 | 预测计算 |
+
+### 内存指标
+
+| 指标 | 说明 | 来源 |
+|------|------|------|
+| `weight_gb` | 权重内存 | MemoryEstimate |
+| `kv_cache_gb` | KV Cache 内存 | MemoryEstimate |
+| `total_gb` | 总内存 | MemoryEstimate |
+| `peak_memory_gb` | 峰值内存 (实测) | BenchResult |
+| `model_size_gb` | 模型磁盘大小 | BenchResult |
+
+### 敏感度分析指标
+
+| 指标 | 说明 | 来源 |
+|------|------|------|
+| `sensitivity_score` | 综合敏感度评分 | SensitivityProfile |
+| `weight_magnitude` | 权重 L2 范数 | SensitivityProfile |
+| `outlier_ratio` | ±3σ 异常值比例 | SensitivityProfile |
+| `kv_head_variance` | KV head 离散度 | SensitivityProfile |
+
+完整指标参考见 [docs/METRICS_REFERENCE.md](docs/METRICS_REFERENCE.md)。
+
+代码示例见 [docs/metrics_example.py](docs/metrics_example.py)，包含：
+- 从注册表读取实验记录
+- 提取和可视化各类指标
+- 对比不同量化方法
+- 绘制 Pareto Frontier
+- 敏感度分析可视化
+
+### 导出指标
+
+实验结束后，可以用以下方式导出结果：
+
+```bash
+# 导出为 LaTeX 表格
+python scripts/export_latex.py --config configs/nvidia_a100.yaml --model-name "Qwen3-14B"
+# 输出: registry_dir/latex/cluster_history.tex
+
+# 或直接读取 JSON 注册表
+python -c "
+import json
+from pathlib import Path
+registry = Path('registry_dir/cluster.json')
+records = json.load(registry.read_text())
+for r in records:
+    print(f'v{r[\"version\"]}: PPL={r[\"eval_result\"][\"ppl\"]:.2f}, Task={r[\"eval_result\"][\"task_scores\"].get(\"simuhome\", 0):.3f}')
+"
+```
 
 ## 评测体系
 
@@ -273,6 +382,7 @@ quant_agent/
 │       ├── MatPlotAgent/             # 代码生成 + 执行
 │       └── ChinaTravel/              # 旅行规划 + 约束满足
 ├── docs/ARCHITECTURE.md              # 架构设计文档
+├── docs/ARCHITECTURE_REFACTOR.md     # 重构设计文档 (链式追踪)
 ├── quant_agent/
 │   ├── __main__.py                   # 入口: python -m quant_agent
 │   ├── config/                       # 配置系统
@@ -282,12 +392,67 @@ quant_agent/
 │   │   ├── types.py                  # 数据类型 (QuantPlan, ModifierConfig, QuantRecipe, ...)
 │   │   ├── fsm.py                    # 11 状态 FSM
 │   │   └── agent_loop.py             # 主循环
+│   ├── tracer/                       # 链式追踪系统 (NEW)
+│   │   ├── sample_id.py              # 样本唯一标识
+│   │   ├── trace_recorder.py         # 记录各阶段变化
+│   │   └── trace_store.py            # 持久化存储
+│   ├── atomic/                       # 原子级量化操作 (NEW)
+│   │   ├── quant_ops.py              # Token/Channel/Neuron 量化算子
+│   │   ├── policy_engine.py          # 策略编排器
+│   │   ├── outlier_handler.py        # 异常值处理
+│   │   └── channel_ops.py            # 通道级操作
 │   ├── world/                        # 世界模型
 │   │   ├── world_model.py            # 簇统计 + 漂移检测
 │   │   ├── trigger.py                # 迭代触发 (漂移/定时/新簇)
 │   │   └── task_router.py            # 请求路由
-│   ├── profiler/                     # 观测层
+│   ├── profiler/                     # 观测层（增强）
 │   │   ├── model_arch.py             # 架构解析 + FLOPs 分拆
+│   │   ├── memory_calc.py            # 内存计算 (权重/KV/activation)
+│   │   ├── perf_predict.py           # 性能预测 (prefill/decode)
+│   │   ├── sensitivity.py            # Observer 驱动的敏感度分析 (3 级深度)
+│   │   ├── observer_base.py          # Observer 基类 + 注册表
+│   │   ├── hessian.py                # Hessian 累积数学核心 (参考 llm-compressor GPTQ)
+│   │   ├── neuron_sensitivity.py     # 神经元级 Fisher 信息 (NEW)
+│   │   ├── channel_snr.py            # 通道级 SNR 分析 (NEW)
+│   │   ├── token_error.py            # Token 级错误分析 (NEW)
+│   │   └── atomic_diagnostics.py     # 综合诊断 (NEW)
+│   │   └── observers/                # Observer 实现
+│   │       ├── min_max_observer.py   # 激活 min/max/p999
+│   │       ├── magnitude_observer.py # 权重 L2/Linf 范数
+│   │       ├── outlier_observer.py   # ±3σ 异常值比例
+│   │       ├── kv_variance_observer.py # KV head 离散度
+│   │       └── hessian_observer.py   # Hessian trace (Fisher information)
+│   ├── planner/                      # 规划层
+│   │   ├── deterministic.py          # 贪心混合精度 Planner
+│   │   └── llm_advisor.py            # LLM 候选 (预留)
+│   ├── executor/                     # 执行层
+│   │   ├── quant_engine.py           # ModifierRegistry 调度器 + Recipe 执行
+│   │   ├── modifier_base.py          # QuantModifier 基类 (initialize/quantize/finalize)
+│   │   ├── modifier_registry.py      # 自动发现注册表 (pkgutil.walk_packages)
+│   │   ├── modifiers/                # Modifier 实现 (自动注册)
+│   │   │   ├── gptq_modifier.py      # GPTQ — Hessian 权重量化
+│   │   │   ├── awq_modifier.py       # AWQ — salient channel 保护
+│   │   │   ├── rtn_modifier.py       # RTN — Round-to-Nearest
+│   │   │   ├── smoothquant_modifier.py # SmoothQuant — 激活平滑 + W8A8
+│   │   │   ├── bnb_modifier.py       # BnB NF4 — NormalFloat4 + 双重量化
+│   │   │   └── gguf_modifier.py      # GGUF — llama.cpp 格式导出
+│   │   ├── pipeline.py               # ActivationCache + SequentialQuantPipeline
+│   │   ├── trainer.py                # QLoRA / 蒸馏 / QAT 微调
+│   │   └── calib_curator.py          # 校准数据管道 (DataLoader + Collator + Sampler)
+│   ├── evaluator/                    # 评估层
+│   │   ├── eval_runner.py            # PPL + MMLU
+│   │   ├── task_eval.py              # 任务专项 7 维度评测
+│   │   └── hardware_bench.py         # Mac/NVIDIA 实测
+│   ├── deployment/                   # 增量部署系统 (NEW)
+│   │   ├── diff_updater.py           # 差分更新
+│   │   ├── ab_tester.py              # A/B 测试
+│   │   └── rollback.py               # 版本快照与回滚
+│   ├── governor/                     # 安全治理
+│   │   ├── safety.py                 # 4 道闸门裁决
+│   │   └── registry.py               # JSON 版本管理
+│   └── online/                       # 在线运行时 (预留)
+└── registry/                         # 版本记录 (自动生成)
+```
 │   │   ├── memory_calc.py            # 内存计算 (权重/KV/activation)
 │   │   ├── perf_predict.py           # 性能预测 (prefill/decode)
 │   │   ├── sensitivity.py            # Observer 驱动的敏感度分析 (3 级深度)
@@ -354,6 +519,102 @@ governor:
 ## 单独使用模块
 
 各模块可独立调用，不需要启动完整 Agent：
+
+### 链式追踪 (Tracer)
+
+```python
+from quant_agent.tracer import SampleId, TraceRecorder, TraceStore
+
+# 创建记录器
+recorder = TraceRecorder()
+
+# 标记并追踪样本
+sid = SampleId.create("user_123", "打开空调到26度")
+recorder.record_stage(sid, "embedding", {"dim": 4096}, embedding=[...])
+recorder.record_stage(sid, "layer_0", {"output": [...]})
+
+# 查看劣化点
+trace = recorder.get_trace(sid)
+for deg in trace.degradations:
+    print(f"Degradation: {deg.stage_from} → {deg.stage_to}, delta={deg.delta}")
+
+# 持久化
+store = TraceStore("traces/")
+store.save_recorder(recorder)
+```
+
+### 原子级量化 (Atomic)
+
+```python
+from quant_agent.atomic import QuantOps, PolicyEngine, AtomicDiagnostics
+
+# 原子操作
+ops = QuantOps()
+result = ops.quantize_neurons(
+    weights,
+    neuron_importance=[0.8, 0.3, 0.9, ...],  # 神经元重要性
+    bits=4,
+    high_bits=8,
+)
+print(f"Compression: {result.get_compression_ratio():.2f}x")
+
+# 策略编排
+engine = PolicyEngine()
+diagnostics = AtomicDiagnostics(
+    neuron_importance=[[...], [...]],  # 每层的神经元重要性
+    layer_sensitivity=[0.8, 0.5, ...],
+)
+plan = engine.compose_plan(diagnostics, num_layers=32, hidden_size=4096)
+```
+
+### 原子级诊断 (Profiler)
+
+```python
+from quant_agent.profiler import (
+    NeuronSensitivity,
+    ChannelSNR,
+    TokenErrorAnalyzer,
+    AtomicDiagnosticsEngine,
+)
+
+# 神经元级敏感度
+neuron_analyzer = NeuronSensitivity()
+neuron_imp = neuron_analyzer.compute_fisher_per_layer(model, calib_dataloader)
+
+# 通道级 SNR
+channel_analyzer = ChannelSNR()
+channel_snr = channel_analyzer.compute_attention_head_snr(
+    model, calib_dataloader, num_heads=32, head_dim=128
+)
+
+# 综合诊断
+engine = AtomicDiagnosticsEngine()
+diagnostics = engine.analyze(model, tokenizer, calib_dataloader, arch_config)
+```
+
+### 增量部署 (Deployment)
+
+```python
+from quant_agent.deployment import DiffUpdater, ABTester, RollbackManager
+
+# 差分更新
+updater = DiffUpdater()
+patch = updater.compute_diff(old_model, new_model, num_layers=32)
+print(f"Only {len(patch.changed_layers)} layers changed")
+
+# A/B 测试
+tester = ABTester()
+result = tester.test_same_samples(model_a, model_b, samples, metric_fn)
+if not tester.verify_no_regression(result):
+    print("Regression detected!")
+
+# 版本快照与回滚
+rollback = RollbackManager()
+sid = rollback.snapshot(model_path, version="1.0.0", tags=["stable"])
+rollback.rollback(sid, target_path)
+```
+
+### 传统模块（保留兼容性）
 
 ```python
 # 内存估算

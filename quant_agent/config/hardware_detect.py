@@ -144,6 +144,89 @@ def _detect_peak_memory_gb() -> Optional[float]:
         return None
 
 
+def detect_nvlink_bandwidth() -> Optional[float]:
+    """检测 NVLink 带宽 (GB/s) - 需要多 GPU 环境.
+
+    返回值:
+        - A100 40GB: 600 GB/s (12 links × 50 GB/s)
+        - H100: 900-1800 GB/s (取决于配置)
+        - 无 NVLink: None
+    """
+    try:
+        import subprocess
+        output = subprocess.check_output(
+            ["nvidia-smi", "nvlink", "-q"],
+            text=True, timeout=5
+        )
+        # 检查 NVLink 是否启用
+        if "NVLink" not in output or "disabled" in output.lower():
+            return None
+
+        # 尝试解析带宽信息
+        for line in output.split('\n'):
+            if 'Bandwidth' in line and 'GB/s' in line:
+                try:
+                    bw_str = line.split(':')[-1].strip()
+                    bw_str = bw_str.replace('GB/s', '').strip()
+                    return float(bw_str)
+                except (ValueError, IndexError):
+                    continue
+
+        # 如果解析失败，根据 GPU 型号返回默认值
+        dev_name = _detect_device_name()
+        if dev_name:
+            dev_name_lower = dev_name.lower()
+            if 'h100' in dev_name_lower:
+                return 1800.0  # H100 NVLink 4.0
+            elif 'a100' in dev_name_lower and '80' in dev_name_lower:
+                return 2039.0  # A100 80GB NVLink
+            elif 'a100' in dev_name_lower:
+                return 600.0  # A100 40GB NVLink
+
+        return None
+    except Exception:
+        return None
+
+
+def detect_pcie_bandwidth() -> Optional[float]:
+    """检测 PCIe 带宽 (GB/s).
+
+    PCIe 代际带宽:
+        - PCIe 3.0 x16: 16 GB/s
+        - PCIe 4.0 x16: 32 GB/s
+        - PCIe 5.0 x16: 64 GB/s
+    """
+    try:
+        import subprocess
+        output = subprocess.check_output(
+            ["nvidia-smi", "-q"],
+            text=True, timeout=5
+        )
+        for line in output.split('\n'):
+            if 'PCIe' in line and 'Gen' in line:
+                # 解析 PCIe 代际
+                if 'Gen4' in line or 'Gen 4' in line:
+                    return 32.0
+                elif 'Gen3' in line or 'Gen 3' in line:
+                    return 16.0
+                elif 'Gen5' in line or 'Gen 5' in line:
+                    return 64.0
+        return None
+    except Exception:
+        return None
+
+
+def detect_num_gpus() -> int:
+    """检测可用 GPU 数量."""
+    try:
+        import torch
+        if torch.cuda.is_available():
+            return torch.cuda.device_count()
+    except Exception:
+        pass
+    return 0
+
+
 # ============================================================
 # 主入口
 # ============================================================
@@ -180,6 +263,22 @@ def autodetect(hardware: HardwareConfig) -> HardwareConfig:
         mem = _detect_peak_memory_gb()
         if mem:
             hardware.peak_memory_gb = round(mem, 1)
+
+    # 多 GPU 信息
+    if hardware.num_gpus is None:
+        hardware.num_gpus = detect_num_gpus()
+
+    # NVLink 带宽
+    if hardware.nvlink_bandwidth_gbs is None and (hardware.num_gpus or 0) > 1:
+        nvlink_bw = detect_nvlink_bandwidth()
+        if nvlink_bw:
+            hardware.nvlink_bandwidth_gbs = nvlink_bw
+
+    # PCIe 带宽
+    if hardware.pcie_bandwidth_gbs is None:
+        pcie_bw = detect_pcie_bandwidth()
+        if pcie_bw:
+            hardware.pcie_bandwidth_gbs = pcie_bw
 
     logger.info(
         f"Hardware autodetect: platform={hardware.target_platform} "

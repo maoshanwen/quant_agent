@@ -1,0 +1,1613 @@
+{
+  "layer": 10,
+  "proj": "q_proj",
+  "bits": 2,
+  "neurons_tested": 200,
+  "baseline": {
+    "logits_mean": -1.3011729717254639,
+    "logits_std": 3.213984489440918,
+    "logits_max": 32.8125
+  },
+  "scan": [
+    {
+      "neuron_idx": 0,
+      "quantized_count": 1,
+      "cosine_similarity": 0.9999977946281433,
+      "logits_error_mean": 0.005553826689720154,
+      "logits_error_max": 0.046875,
+      "logits_error_p999": 0.0263671875
+    },
+    {
+      "neuron_idx": 1,
+      "quantized_count": 2,
+      "cosine_similarity": 0.9999911189079285,
+      "logits_error_mean": 0.009223642759025097,
+      "logits_error_max": 0.1328125,
+      "logits_error_p999": 0.0771484375
+    },
+    {
+      "neuron_idx": 2,
+      "quantized_count": 3,
+      "cosine_similarity": 0.9999982714653015,
+      "logits_error_mean": 0.004688796121627092,
+      "logits_error_max": 0.046875,
+      "logits_error_p999": 0.02734375
+    },
+    {
+      "neuron_idx": 3,
+      "quantized_count": 4,
+      "cosine_similarity": 0.999998927116394,
+      "logits_error_mean": 0.003710235469043255,
+      "logits_error_max": 0.0390625,
+      "logits_error_p999": 0.01953125
+    },
+    {
+      "neuron_idx": 4,
+      "quantized_count": 5,
+      "cosine_similarity": 0.9999986886978149,
+      "logits_error_mean": 0.004134698770940304,
+      "logits_error_max": 0.048828125,
+      "logits_error_p999": 0.0234375
+    },
+    {
+      "neuron_idx": 5,
+      "quantized_count": 6,
+      "cosine_similarity": 0.9999985694885254,
+      "logits_error_mean": 0.004281244240701199,
+      "logits_error_max": 0.046875,
+      "logits_error_p999": 0.02734375
+    },
+    {
+      "neuron_idx": 6,
+      "quantized_count": 7,
+      "cosine_similarity": 0.9999987483024597,
+      "logits_error_mean": 0.004136066883802414,
+      "logits_error_max": 0.03515625,
+      "logits_error_p999": 0.021484375
+    },
+    {
+      "neuron_idx": 7,
+      "quantized_count": 8,
+      "cosine_similarity": 0.9999985694885254,
+      "logits_error_mean": 0.0044907392002642155,
+      "logits_error_max": 0.04296875,
+      "logits_error_p999": 0.0205078125
+    },
+    {
+      "neuron_idx": 8,
+      "quantized_count": 9,
+      "cosine_similarity": 0.9999979734420776,
+      "logits_error_mean": 0.005280153825879097,
+      "logits_error_max": 0.0546875,
+      "logits_error_p999": 0.03125
+    },
+    {
+      "neuron_idx": 9,
+      "quantized_count": 10,
+      "cosine_similarity": 0.9999986290931702,
+      "logits_error_mean": 0.004517389927059412,
+      "logits_error_max": 0.0322265625,
+      "logits_error_p999": 0.02001953125
+    },
+    {
+      "neuron_idx": 10,
+      "quantized_count": 11,
+      "cosine_similarity": 0.9999986290931702,
+      "logits_error_mean": 0.004316527396440506,
+      "logits_error_max": 0.0390625,
+      "logits_error_p999": 0.0234375
+    },
+    {
+      "neuron_idx": 11,
+      "quantized_count": 12,
+      "cosine_similarity": 0.9999974370002747,
+      "logits_error_mean": 0.0056260861456394196,
+      "logits_error_max": 0.056640625,
+      "logits_error_p999": 0.03515625
+    },
+    {
+      "neuron_idx": 12,
+      "quantized_count": 13,
+      "cosine_similarity": 0.9999988079071045,
+      "logits_error_mean": 0.004104292020201683,
+      "logits_error_max": 0.0390625,
+      "logits_error_p999": 0.0234375
+    },
+    {
+      "neuron_idx": 13,
+      "quantized_count": 14,
+      "cosine_similarity": 0.9999984502792358,
+      "logits_error_mean": 0.004663161933422089,
+      "logits_error_max": 0.03515625,
+      "logits_error_p999": 0.02197265625
+    },
+    {
+      "neuron_idx": 14,
+      "quantized_count": 15,
+      "cosine_similarity": 0.9999985098838806,
+      "logits_error_mean": 0.004401617683470249,
+      "logits_error_max": 0.03515625,
+      "logits_error_p999": 0.021484375
+    },
+    {
+      "neuron_idx": 15,
+      "quantized_count": 16,
+      "cosine_similarity": 0.9999977946281433,
+      "logits_error_mean": 0.006073113530874252,
+      "logits_error_max": 0.046875,
+      "logits_error_p999": 0.02734375
+    },
+    {
+      "neuron_idx": 16,
+      "quantized_count": 17,
+      "cosine_similarity": 0.9999967217445374,
+      "logits_error_mean": 0.006320557091385126,
+      "logits_error_max": 0.05859375,
+      "logits_error_p999": 0.0361328125
+    },
+    {
+      "neuron_idx": 17,
+      "quantized_count": 18,
+      "cosine_similarity": 0.9999986290931702,
+      "logits_error_mean": 0.004390718415379524,
+      "logits_error_max": 0.046875,
+      "logits_error_p999": 0.0234375
+    },
+    {
+      "neuron_idx": 18,
+      "quantized_count": 19,
+      "cosine_similarity": 0.9999983906745911,
+      "logits_error_mean": 0.00480136601254344,
+      "logits_error_max": 0.0625,
+      "logits_error_p999": 0.0234375
+    },
+    {
+      "neuron_idx": 19,
+      "quantized_count": 20,
+      "cosine_similarity": 0.9999986886978149,
+      "logits_error_mean": 0.0043831393122673035,
+      "logits_error_max": 0.0625,
+      "logits_error_p999": 0.0234375
+    },
+    {
+      "neuron_idx": 20,
+      "quantized_count": 21,
+      "cosine_similarity": 0.9999987483024597,
+      "logits_error_mean": 0.004191690590232611,
+      "logits_error_max": 0.0390625,
+      "logits_error_p999": 0.01953125
+    },
+    {
+      "neuron_idx": 21,
+      "quantized_count": 22,
+      "cosine_similarity": 0.9999986290931702,
+      "logits_error_mean": 0.004397738724946976,
+      "logits_error_max": 0.0625,
+      "logits_error_p999": 0.0234375
+    },
+    {
+      "neuron_idx": 22,
+      "quantized_count": 23,
+      "cosine_similarity": 0.9999989867210388,
+      "logits_error_mean": 0.003907372709363699,
+      "logits_error_max": 0.03515625,
+      "logits_error_p999": 0.021484375
+    },
+    {
+      "neuron_idx": 23,
+      "quantized_count": 24,
+      "cosine_similarity": 0.9999990463256836,
+      "logits_error_mean": 0.003821869380772114,
+      "logits_error_max": 0.03515625,
+      "logits_error_p999": 0.01953125
+    },
+    {
+      "neuron_idx": 24,
+      "quantized_count": 25,
+      "cosine_similarity": 0.9999980926513672,
+      "logits_error_mean": 0.004992554895579815,
+      "logits_error_max": 0.046875,
+      "logits_error_p999": 0.0234375
+    },
+    {
+      "neuron_idx": 25,
+      "quantized_count": 26,
+      "cosine_similarity": 0.9999984502792358,
+      "logits_error_mean": 0.004407249391078949,
+      "logits_error_max": 0.0478515625,
+      "logits_error_p999": 0.022705078125
+    },
+    {
+      "neuron_idx": 26,
+      "quantized_count": 27,
+      "cosine_similarity": 0.999998152256012,
+      "logits_error_mean": 0.004826302174478769,
+      "logits_error_max": 0.046875,
+      "logits_error_p999": 0.02734375
+    },
+    {
+      "neuron_idx": 27,
+      "quantized_count": 28,
+      "cosine_similarity": 0.9999985694885254,
+      "logits_error_mean": 0.004428082145750523,
+      "logits_error_max": 0.0546875,
+      "logits_error_p999": 0.0234375
+    },
+    {
+      "neuron_idx": 28,
+      "quantized_count": 29,
+      "cosine_similarity": 0.9999980330467224,
+      "logits_error_mean": 0.004991913679987192,
+      "logits_error_max": 0.0390625,
+      "logits_error_p999": 0.025390625
+    },
+    {
+      "neuron_idx": 29,
+      "quantized_count": 30,
+      "cosine_similarity": 0.9999978542327881,
+      "logits_error_mean": 0.00507344538345933,
+      "logits_error_max": 0.05859375,
+      "logits_error_p999": 0.033203125
+    },
+    {
+      "neuron_idx": 30,
+      "quantized_count": 31,
+      "cosine_similarity": 0.9999980926513672,
+      "logits_error_mean": 0.004901873879134655,
+      "logits_error_max": 0.04638671875,
+      "logits_error_p999": 0.0234375
+    },
+    {
+      "neuron_idx": 31,
+      "quantized_count": 32,
+      "cosine_similarity": 0.9999986290931702,
+      "logits_error_mean": 0.004272006452083588,
+      "logits_error_max": 0.0390625,
+      "logits_error_p999": 0.0205078125
+    },
+    {
+      "neuron_idx": 32,
+      "quantized_count": 33,
+      "cosine_similarity": 0.999998927116394,
+      "logits_error_mean": 0.0037779363337904215,
+      "logits_error_max": 0.03515625,
+      "logits_error_p999": 0.0205078125
+    },
+    {
+      "neuron_idx": 33,
+      "quantized_count": 34,
+      "cosine_similarity": 0.9999986886978149,
+      "logits_error_mean": 0.0043831816874444485,
+      "logits_error_max": 0.0390625,
+      "logits_error_p999": 0.0234375
+    },
+    {
+      "neuron_idx": 34,
+      "quantized_count": 35,
+      "cosine_similarity": 0.9999982714653015,
+      "logits_error_mean": 0.005018650088459253,
+      "logits_error_max": 0.0390625,
+      "logits_error_p999": 0.0234375
+    },
+    {
+      "neuron_idx": 35,
+      "quantized_count": 36,
+      "cosine_similarity": 0.999994158744812,
+      "logits_error_mean": 0.0077955108135938644,
+      "logits_error_max": 0.10986328125,
+      "logits_error_p999": 0.06396484375
+    },
+    {
+      "neuron_idx": 36,
+      "quantized_count": 37,
+      "cosine_similarity": 0.9999986290931702,
+      "logits_error_mean": 0.004254370462149382,
+      "logits_error_max": 0.0625,
+      "logits_error_p999": 0.021484375
+    },
+    {
+      "neuron_idx": 37,
+      "quantized_count": 38,
+      "cosine_similarity": 0.9999985694885254,
+      "logits_error_mean": 0.0044038742780685425,
+      "logits_error_max": 0.0390625,
+      "logits_error_p999": 0.0234375
+    },
+    {
+      "neuron_idx": 38,
+      "quantized_count": 39,
+      "cosine_similarity": 0.9999988079071045,
+      "logits_error_mean": 0.004052395932376385,
+      "logits_error_max": 0.0390625,
+      "logits_error_p999": 0.0234375
+    },
+    {
+      "neuron_idx": 39,
+      "quantized_count": 40,
+      "cosine_similarity": 0.9999986886978149,
+      "logits_error_mean": 0.004203499294817448,
+      "logits_error_max": 0.03125,
+      "logits_error_p999": 0.01953125
+    },
+    {
+      "neuron_idx": 40,
+      "quantized_count": 41,
+      "cosine_similarity": 0.9999926686286926,
+      "logits_error_mean": 0.008295723237097263,
+      "logits_error_max": 0.1376953125,
+      "logits_error_p999": 0.0810546875
+    },
+    {
+      "neuron_idx": 41,
+      "quantized_count": 42,
+      "cosine_similarity": 0.9999988079071045,
+      "logits_error_mean": 0.004015764221549034,
+      "logits_error_max": 0.0390625,
+      "logits_error_p999": 0.01953125
+    },
+    {
+      "neuron_idx": 42,
+      "quantized_count": 43,
+      "cosine_similarity": 0.9999980926513672,
+      "logits_error_mean": 0.004943251144140959,
+      "logits_error_max": 0.046875,
+      "logits_error_p999": 0.02734375
+    },
+    {
+      "neuron_idx": 43,
+      "quantized_count": 44,
+      "cosine_similarity": 0.9999982714653015,
+      "logits_error_mean": 0.004815047141164541,
+      "logits_error_max": 0.0546875,
+      "logits_error_p999": 0.02734375
+    },
+    {
+      "neuron_idx": 44,
+      "quantized_count": 45,
+      "cosine_similarity": 0.9999985694885254,
+      "logits_error_mean": 0.004504512529820204,
+      "logits_error_max": 0.0390625,
+      "logits_error_p999": 0.02197265625
+    },
+    {
+      "neuron_idx": 45,
+      "quantized_count": 46,
+      "cosine_similarity": 0.9999983906745911,
+      "logits_error_mean": 0.004813619423657656,
+      "logits_error_max": 0.0390625,
+      "logits_error_p999": 0.021484375
+    },
+    {
+      "neuron_idx": 46,
+      "quantized_count": 47,
+      "cosine_similarity": 0.9999987483024597,
+      "logits_error_mean": 0.004176689777523279,
+      "logits_error_max": 0.0390625,
+      "logits_error_p999": 0.01953125
+    },
+    {
+      "neuron_idx": 47,
+      "quantized_count": 48,
+      "cosine_similarity": 0.9999985694885254,
+      "logits_error_mean": 0.004439322743564844,
+      "logits_error_max": 0.0390625,
+      "logits_error_p999": 0.0205078125
+    },
+    {
+      "neuron_idx": 48,
+      "quantized_count": 49,
+      "cosine_similarity": 0.9999980330467224,
+      "logits_error_mean": 0.00527668884024024,
+      "logits_error_max": 0.0390625,
+      "logits_error_p999": 0.0234375
+    },
+    {
+      "neuron_idx": 49,
+      "quantized_count": 50,
+      "cosine_similarity": 0.9999988079071045,
+      "logits_error_mean": 0.004161435645073652,
+      "logits_error_max": 0.0390625,
+      "logits_error_p999": 0.01953125
+    },
+    {
+      "neuron_idx": 50,
+      "quantized_count": 51,
+      "cosine_similarity": 0.9999986290931702,
+      "logits_error_mean": 0.004310413263738155,
+      "logits_error_max": 0.04296875,
+      "logits_error_p999": 0.0234375
+    },
+    {
+      "neuron_idx": 51,
+      "quantized_count": 52,
+      "cosine_similarity": 0.9999983310699463,
+      "logits_error_mean": 0.005278995260596275,
+      "logits_error_max": 0.0625,
+      "logits_error_p999": 0.02734375
+    },
+    {
+      "neuron_idx": 52,
+      "quantized_count": 53,
+      "cosine_similarity": 0.9999983906745911,
+      "logits_error_mean": 0.004653014708310366,
+      "logits_error_max": 0.0625,
+      "logits_error_p999": 0.0234375
+    },
+    {
+      "neuron_idx": 53,
+      "quantized_count": 54,
+      "cosine_similarity": 0.9999976754188538,
+      "logits_error_mean": 0.005664125084877014,
+      "logits_error_max": 0.052734375,
+      "logits_error_p999": 0.0302734375
+    },
+    {
+      "neuron_idx": 54,
+      "quantized_count": 55,
+      "cosine_similarity": 0.9999968409538269,
+      "logits_error_mean": 0.006227379664778709,
+      "logits_error_max": 0.078125,
+      "logits_error_p999": 0.041748046875
+    },
+    {
+      "neuron_idx": 55,
+      "quantized_count": 56,
+      "cosine_similarity": 0.9999985694885254,
+      "logits_error_mean": 0.004278537351638079,
+      "logits_error_max": 0.046875,
+      "logits_error_p999": 0.0234375
+    },
+    {
+      "neuron_idx": 56,
+      "quantized_count": 57,
+      "cosine_similarity": 0.9999985694885254,
+      "logits_error_mean": 0.004281522240489721,
+      "logits_error_max": 0.0390625,
+      "logits_error_p999": 0.0234375
+    },
+    {
+      "neuron_idx": 57,
+      "quantized_count": 58,
+      "cosine_similarity": 0.999998927116394,
+      "logits_error_mean": 0.0039673433639109135,
+      "logits_error_max": 0.0390625,
+      "logits_error_p999": 0.01953125
+    },
+    {
+      "neuron_idx": 58,
+      "quantized_count": 59,
+      "cosine_similarity": 0.9999988079071045,
+      "logits_error_mean": 0.004068652633577585,
+      "logits_error_max": 0.0625,
+      "logits_error_p999": 0.0234375
+    },
+    {
+      "neuron_idx": 59,
+      "quantized_count": 60,
+      "cosine_similarity": 0.999998927116394,
+      "logits_error_mean": 0.003996721934527159,
+      "logits_error_max": 0.0390625,
+      "logits_error_p999": 0.021484375
+    },
+    {
+      "neuron_idx": 60,
+      "quantized_count": 61,
+      "cosine_similarity": 0.9999986290931702,
+      "logits_error_mean": 0.004515503067523241,
+      "logits_error_max": 0.046875,
+      "logits_error_p999": 0.0234375
+    },
+    {
+      "neuron_idx": 61,
+      "quantized_count": 62,
+      "cosine_similarity": 0.9999977946281433,
+      "logits_error_mean": 0.005230129696428776,
+      "logits_error_max": 0.048828125,
+      "logits_error_p999": 0.02734375
+    },
+    {
+      "neuron_idx": 62,
+      "quantized_count": 63,
+      "cosine_similarity": 0.9999980330467224,
+      "logits_error_mean": 0.005381572991609573,
+      "logits_error_max": 0.046875,
+      "logits_error_p999": 0.02685546875
+    },
+    {
+      "neuron_idx": 63,
+      "quantized_count": 64,
+      "cosine_similarity": 0.999997615814209,
+      "logits_error_mean": 0.0053633470088243484,
+      "logits_error_max": 0.0546875,
+      "logits_error_p999": 0.03125
+    },
+    {
+      "neuron_idx": 64,
+      "quantized_count": 65,
+      "cosine_similarity": 0.9999986290931702,
+      "logits_error_mean": 0.004246590193361044,
+      "logits_error_max": 0.0390625,
+      "logits_error_p999": 0.0234375
+    },
+    {
+      "neuron_idx": 65,
+      "quantized_count": 66,
+      "cosine_similarity": 0.9999985098838806,
+      "logits_error_mean": 0.004392601549625397,
+      "logits_error_max": 0.046875,
+      "logits_error_p999": 0.0234375
+    },
+    {
+      "neuron_idx": 66,
+      "quantized_count": 67,
+      "cosine_similarity": 0.9999986290931702,
+      "logits_error_mean": 0.004443571902811527,
+      "logits_error_max": 0.0390625,
+      "logits_error_p999": 0.0234375
+    },
+    {
+      "neuron_idx": 67,
+      "quantized_count": 68,
+      "cosine_similarity": 0.9999944567680359,
+      "logits_error_mean": 0.007614422589540482,
+      "logits_error_max": 0.0869140625,
+      "logits_error_p999": 0.0546875
+    },
+    {
+      "neuron_idx": 68,
+      "quantized_count": 69,
+      "cosine_similarity": 0.9999984502792358,
+      "logits_error_mean": 0.004518777132034302,
+      "logits_error_max": 0.03515625,
+      "logits_error_p999": 0.0234375
+    },
+    {
+      "neuron_idx": 69,
+      "quantized_count": 70,
+      "cosine_similarity": 0.9999986290931702,
+      "logits_error_mean": 0.004433829337358475,
+      "logits_error_max": 0.0390625,
+      "logits_error_p999": 0.01953125
+    },
+    {
+      "neuron_idx": 70,
+      "quantized_count": 71,
+      "cosine_similarity": 0.9999951720237732,
+      "logits_error_mean": 0.007261656224727631,
+      "logits_error_max": 0.08984375,
+      "logits_error_p999": 0.052734375
+    },
+    {
+      "neuron_idx": 71,
+      "quantized_count": 72,
+      "cosine_similarity": 0.9999984502792358,
+      "logits_error_mean": 0.0046949503012001514,
+      "logits_error_max": 0.046875,
+      "logits_error_p999": 0.0234375
+    },
+    {
+      "neuron_idx": 72,
+      "quantized_count": 73,
+      "cosine_similarity": 0.9999984502792358,
+      "logits_error_mean": 0.004559321794658899,
+      "logits_error_max": 0.04345703125,
+      "logits_error_p999": 0.0234375
+    },
+    {
+      "neuron_idx": 73,
+      "quantized_count": 74,
+      "cosine_similarity": 0.9999963641166687,
+      "logits_error_mean": 0.006523008458316326,
+      "logits_error_max": 0.078125,
+      "logits_error_p999": 0.0439453125
+    },
+    {
+      "neuron_idx": 74,
+      "quantized_count": 75,
+      "cosine_similarity": 0.9999987483024597,
+      "logits_error_mean": 0.003972264472395182,
+      "logits_error_max": 0.03515625,
+      "logits_error_p999": 0.01953125
+    },
+    {
+      "neuron_idx": 75,
+      "quantized_count": 76,
+      "cosine_similarity": 0.999998927116394,
+      "logits_error_mean": 0.0037899797316640615,
+      "logits_error_max": 0.03955078125,
+      "logits_error_p999": 0.01953125
+    },
+    {
+      "neuron_idx": 76,
+      "quantized_count": 77,
+      "cosine_similarity": 0.9999980330467224,
+      "logits_error_mean": 0.005099944770336151,
+      "logits_error_max": 0.046875,
+      "logits_error_p999": 0.029052734375
+    },
+    {
+      "neuron_idx": 77,
+      "quantized_count": 78,
+      "cosine_similarity": 0.9999971389770508,
+      "logits_error_mean": 0.005981048569083214,
+      "logits_error_max": 0.078125,
+      "logits_error_p999": 0.0419921875
+    },
+    {
+      "neuron_idx": 78,
+      "quantized_count": 79,
+      "cosine_similarity": 0.9999986886978149,
+      "logits_error_mean": 0.004292520694434643,
+      "logits_error_max": 0.0390625,
+      "logits_error_p999": 0.01953125
+    },
+    {
+      "neuron_idx": 79,
+      "quantized_count": 80,
+      "cosine_similarity": 0.9999987483024597,
+      "logits_error_mean": 0.004410729743540287,
+      "logits_error_max": 0.0380859375,
+      "logits_error_p999": 0.01953125
+    },
+    {
+      "neuron_idx": 80,
+      "quantized_count": 81,
+      "cosine_similarity": 0.9999980926513672,
+      "logits_error_mean": 0.005376404616981745,
+      "logits_error_max": 0.0390625,
+      "logits_error_p999": 0.0234375
+    },
+    {
+      "neuron_idx": 81,
+      "quantized_count": 82,
+      "cosine_similarity": 0.9999963641166687,
+      "logits_error_mean": 0.006822359282523394,
+      "logits_error_max": 0.0703125,
+      "logits_error_p999": 0.0390625
+    },
+    {
+      "neuron_idx": 82,
+      "quantized_count": 83,
+      "cosine_similarity": 0.9999983906745911,
+      "logits_error_mean": 0.004599238745868206,
+      "logits_error_max": 0.03515625,
+      "logits_error_p999": 0.0224609375
+    },
+    {
+      "neuron_idx": 83,
+      "quantized_count": 84,
+      "cosine_similarity": 0.9999985098838806,
+      "logits_error_mean": 0.004444689955562353,
+      "logits_error_max": 0.0625,
+      "logits_error_p999": 0.0234375
+    },
+    {
+      "neuron_idx": 84,
+      "quantized_count": 85,
+      "cosine_similarity": 0.9999987483024597,
+      "logits_error_mean": 0.004259835463017225,
+      "logits_error_max": 0.0390625,
+      "logits_error_p999": 0.0234375
+    },
+    {
+      "neuron_idx": 85,
+      "quantized_count": 86,
+      "cosine_similarity": 0.9999982714653015,
+      "logits_error_mean": 0.005133803002536297,
+      "logits_error_max": 0.0390625,
+      "logits_error_p999": 0.02294921875
+    },
+    {
+      "neuron_idx": 86,
+      "quantized_count": 87,
+      "cosine_similarity": 0.9999988079071045,
+      "logits_error_mean": 0.004024852998554707,
+      "logits_error_max": 0.0625,
+      "logits_error_p999": 0.01953125
+    },
+    {
+      "neuron_idx": 87,
+      "quantized_count": 88,
+      "cosine_similarity": 0.9999989867210388,
+      "logits_error_mean": 0.003935358952730894,
+      "logits_error_max": 0.0390625,
+      "logits_error_p999": 0.01953125
+    },
+    {
+      "neuron_idx": 88,
+      "quantized_count": 89,
+      "cosine_similarity": 0.9999982714653015,
+      "logits_error_mean": 0.005010445136576891,
+      "logits_error_max": 0.056640625,
+      "logits_error_p999": 0.0283203125
+    },
+    {
+      "neuron_idx": 89,
+      "quantized_count": 90,
+      "cosine_similarity": 0.9999980330467224,
+      "logits_error_mean": 0.00515605928376317,
+      "logits_error_max": 0.04833984375,
+      "logits_error_p999": 0.02734375
+    },
+    {
+      "neuron_idx": 90,
+      "quantized_count": 91,
+      "cosine_similarity": 0.9999980330467224,
+      "logits_error_mean": 0.005077972076833248,
+      "logits_error_max": 0.046875,
+      "logits_error_p999": 0.02734375
+    },
+    {
+      "neuron_idx": 91,
+      "quantized_count": 92,
+      "cosine_similarity": 0.9999988079071045,
+      "logits_error_mean": 0.003968250937759876,
+      "logits_error_max": 0.046875,
+      "logits_error_p999": 0.0234375
+    },
+    {
+      "neuron_idx": 92,
+      "quantized_count": 93,
+      "cosine_similarity": 0.9999988079071045,
+      "logits_error_mean": 0.0042659081518650055,
+      "logits_error_max": 0.046875,
+      "logits_error_p999": 0.01953125
+    },
+    {
+      "neuron_idx": 93,
+      "quantized_count": 94,
+      "cosine_similarity": 0.9999990463256836,
+      "logits_error_mean": 0.0034176656045019627,
+      "logits_error_max": 0.03125,
+      "logits_error_p999": 0.017578125
+    },
+    {
+      "neuron_idx": 94,
+      "quantized_count": 95,
+      "cosine_similarity": 0.9999984502792358,
+      "logits_error_mean": 0.00453987717628479,
+      "logits_error_max": 0.04296875,
+      "logits_error_p999": 0.0234375
+    },
+    {
+      "neuron_idx": 95,
+      "quantized_count": 96,
+      "cosine_similarity": 0.9999985694885254,
+      "logits_error_mean": 0.004404078703373671,
+      "logits_error_max": 0.0390625,
+      "logits_error_p999": 0.021484375
+    },
+    {
+      "neuron_idx": 96,
+      "quantized_count": 97,
+      "cosine_similarity": 0.9999988079071045,
+      "logits_error_mean": 0.004058213904500008,
+      "logits_error_max": 0.03515625,
+      "logits_error_p999": 0.01953125
+    },
+    {
+      "neuron_idx": 97,
+      "quantized_count": 98,
+      "cosine_similarity": 0.9999980926513672,
+      "logits_error_mean": 0.004872211255133152,
+      "logits_error_max": 0.0390625,
+      "logits_error_p999": 0.0234375
+    },
+    {
+      "neuron_idx": 98,
+      "quantized_count": 99,
+      "cosine_similarity": 0.9999974370002747,
+      "logits_error_mean": 0.0053261457942426205,
+      "logits_error_max": 0.0703125,
+      "logits_error_p999": 0.0408935546875
+    },
+    {
+      "neuron_idx": 99,
+      "quantized_count": 100,
+      "cosine_similarity": 0.999998927116394,
+      "logits_error_mean": 0.0038985107094049454,
+      "logits_error_max": 0.037109375,
+      "logits_error_p999": 0.01953125
+    },
+    {
+      "neuron_idx": 100,
+      "quantized_count": 101,
+      "cosine_similarity": 0.999998927116394,
+      "logits_error_mean": 0.003936936147511005,
+      "logits_error_max": 0.04052734375,
+      "logits_error_p999": 0.01953125
+    },
+    {
+      "neuron_idx": 101,
+      "quantized_count": 102,
+      "cosine_similarity": 0.9999974370002747,
+      "logits_error_mean": 0.005527351517230272,
+      "logits_error_max": 0.051025390625,
+      "logits_error_p999": 0.033447265625
+    },
+    {
+      "neuron_idx": 102,
+      "quantized_count": 103,
+      "cosine_similarity": 0.999998927116394,
+      "logits_error_mean": 0.0037859210278838873,
+      "logits_error_max": 0.033203125,
+      "logits_error_p999": 0.01953125
+    },
+    {
+      "neuron_idx": 103,
+      "quantized_count": 104,
+      "cosine_similarity": 0.9999976754188538,
+      "logits_error_mean": 0.005519508849829435,
+      "logits_error_max": 0.0546875,
+      "logits_error_p999": 0.029296875
+    },
+    {
+      "neuron_idx": 104,
+      "quantized_count": 105,
+      "cosine_similarity": 0.9999989867210388,
+      "logits_error_mean": 0.0037153561133891344,
+      "logits_error_max": 0.0390625,
+      "logits_error_p999": 0.01953125
+    },
+    {
+      "neuron_idx": 105,
+      "quantized_count": 106,
+      "cosine_similarity": 0.9999987483024597,
+      "logits_error_mean": 0.004253552760928869,
+      "logits_error_max": 0.0390625,
+      "logits_error_p999": 0.0234375
+    },
+    {
+      "neuron_idx": 106,
+      "quantized_count": 107,
+      "cosine_similarity": 0.9999985694885254,
+      "logits_error_mean": 0.004343618638813496,
+      "logits_error_max": 0.0390625,
+      "logits_error_p999": 0.0234375
+    },
+    {
+      "neuron_idx": 107,
+      "quantized_count": 108,
+      "cosine_similarity": 0.999998152256012,
+      "logits_error_mean": 0.005114216357469559,
+      "logits_error_max": 0.046875,
+      "logits_error_p999": 0.03125
+    },
+    {
+      "neuron_idx": 108,
+      "quantized_count": 109,
+      "cosine_similarity": 0.9999986886978149,
+      "logits_error_mean": 0.004173802211880684,
+      "logits_error_max": 0.0390625,
+      "logits_error_p999": 0.0234375
+    },
+    {
+      "neuron_idx": 109,
+      "quantized_count": 110,
+      "cosine_similarity": 0.9999974370002747,
+      "logits_error_mean": 0.0056534758768975735,
+      "logits_error_max": 0.0546875,
+      "logits_error_p999": 0.033203125
+    },
+    {
+      "neuron_idx": 110,
+      "quantized_count": 111,
+      "cosine_similarity": 0.9999989867210388,
+      "logits_error_mean": 0.0037628610152751207,
+      "logits_error_max": 0.03515625,
+      "logits_error_p999": 0.01953125
+    },
+    {
+      "neuron_idx": 111,
+      "quantized_count": 112,
+      "cosine_similarity": 0.9999980330467224,
+      "logits_error_mean": 0.005117286927998066,
+      "logits_error_max": 0.046875,
+      "logits_error_p999": 0.02734375
+    },
+    {
+      "neuron_idx": 112,
+      "quantized_count": 113,
+      "cosine_similarity": 0.9999987483024597,
+      "logits_error_mean": 0.004160025622695684,
+      "logits_error_max": 0.0625,
+      "logits_error_p999": 0.0234375
+    },
+    {
+      "neuron_idx": 113,
+      "quantized_count": 114,
+      "cosine_similarity": 0.9999977946281433,
+      "logits_error_mean": 0.0055715409107506275,
+      "logits_error_max": 0.046875,
+      "logits_error_p999": 0.02490234375
+    },
+    {
+      "neuron_idx": 114,
+      "quantized_count": 115,
+      "cosine_similarity": 0.9999988079071045,
+      "logits_error_mean": 0.00405093701556325,
+      "logits_error_max": 0.0341796875,
+      "logits_error_p999": 0.01953125
+    },
+    {
+      "neuron_idx": 115,
+      "quantized_count": 116,
+      "cosine_similarity": 0.9999987483024597,
+      "logits_error_mean": 0.004091987386345863,
+      "logits_error_max": 0.0390625,
+      "logits_error_p999": 0.0234375
+    },
+    {
+      "neuron_idx": 116,
+      "quantized_count": 117,
+      "cosine_similarity": 0.9999987483024597,
+      "logits_error_mean": 0.004120290279388428,
+      "logits_error_max": 0.046875,
+      "logits_error_p999": 0.0205078125
+    },
+    {
+      "neuron_idx": 117,
+      "quantized_count": 118,
+      "cosine_similarity": 0.9999987483024597,
+      "logits_error_mean": 0.0040862769819796085,
+      "logits_error_max": 0.044921875,
+      "logits_error_p999": 0.01953125
+    },
+    {
+      "neuron_idx": 118,
+      "quantized_count": 119,
+      "cosine_similarity": 0.9999987483024597,
+      "logits_error_mean": 0.004196567460894585,
+      "logits_error_max": 0.03125,
+      "logits_error_p999": 0.01953125
+    },
+    {
+      "neuron_idx": 119,
+      "quantized_count": 120,
+      "cosine_similarity": 0.999998152256012,
+      "logits_error_mean": 0.004822273273020983,
+      "logits_error_max": 0.046875,
+      "logits_error_p999": 0.025390625
+    },
+    {
+      "neuron_idx": 120,
+      "quantized_count": 121,
+      "cosine_similarity": 0.9999982714653015,
+      "logits_error_mean": 0.005032422952353954,
+      "logits_error_max": 0.0625,
+      "logits_error_p999": 0.0234375
+    },
+    {
+      "neuron_idx": 121,
+      "quantized_count": 122,
+      "cosine_similarity": 0.9999979734420776,
+      "logits_error_mean": 0.004992299247533083,
+      "logits_error_max": 0.0625,
+      "logits_error_p999": 0.02734375
+    },
+    {
+      "neuron_idx": 122,
+      "quantized_count": 123,
+      "cosine_similarity": 0.9999986290931702,
+      "logits_error_mean": 0.004181551747024059,
+      "logits_error_max": 0.041015625,
+      "logits_error_p999": 0.0234375
+    },
+    {
+      "neuron_idx": 123,
+      "quantized_count": 124,
+      "cosine_similarity": 0.9999980926513672,
+      "logits_error_mean": 0.005135142244398594,
+      "logits_error_max": 0.060546875,
+      "logits_error_p999": 0.029296875
+    },
+    {
+      "neuron_idx": 124,
+      "quantized_count": 125,
+      "cosine_similarity": 0.9999800324440002,
+      "logits_error_mean": 0.014424009248614311,
+      "logits_error_max": 0.21875,
+      "logits_error_p999": 0.119140625
+    },
+    {
+      "neuron_idx": 125,
+      "quantized_count": 126,
+      "cosine_similarity": 0.999997079372406,
+      "logits_error_mean": 0.005862821359187365,
+      "logits_error_max": 0.06640625,
+      "logits_error_p999": 0.041015625
+    },
+    {
+      "neuron_idx": 126,
+      "quantized_count": 127,
+      "cosine_similarity": 0.9999988079071045,
+      "logits_error_mean": 0.003847707761451602,
+      "logits_error_max": 0.03185272216796875,
+      "logits_error_p999": 0.01953125
+    },
+    {
+      "neuron_idx": 127,
+      "quantized_count": 128,
+      "cosine_similarity": 0.9999988079071045,
+      "logits_error_mean": 0.0040630861185491085,
+      "logits_error_max": 0.03515625,
+      "logits_error_p999": 0.01953125
+    },
+    {
+      "neuron_idx": 128,
+      "quantized_count": 129,
+      "cosine_similarity": 0.9999990463256836,
+      "logits_error_mean": 0.0037653634790331125,
+      "logits_error_max": 0.0390625,
+      "logits_error_p999": 0.01953125
+    },
+    {
+      "neuron_idx": 129,
+      "quantized_count": 130,
+      "cosine_similarity": 0.9999989867210388,
+      "logits_error_mean": 0.00406007282435894,
+      "logits_error_max": 0.0390625,
+      "logits_error_p999": 0.01953125
+    },
+    {
+      "neuron_idx": 130,
+      "quantized_count": 131,
+      "cosine_similarity": 0.9999987483024597,
+      "logits_error_mean": 0.004165599588304758,
+      "logits_error_max": 0.0390625,
+      "logits_error_p999": 0.01953125
+    },
+    {
+      "neuron_idx": 131,
+      "quantized_count": 132,
+      "cosine_similarity": 0.9999989867210388,
+      "logits_error_mean": 0.0037021783646196127,
+      "logits_error_max": 0.03125,
+      "logits_error_p999": 0.01953125
+    },
+    {
+      "neuron_idx": 132,
+      "quantized_count": 133,
+      "cosine_similarity": 0.999998927116394,
+      "logits_error_mean": 0.003840568009763956,
+      "logits_error_max": 0.0390625,
+      "logits_error_p999": 0.021484375
+    },
+    {
+      "neuron_idx": 133,
+      "quantized_count": 134,
+      "cosine_similarity": 0.9999988079071045,
+      "logits_error_mean": 0.004121431615203619,
+      "logits_error_max": 0.03564453125,
+      "logits_error_p999": 0.02001953125
+    },
+    {
+      "neuron_idx": 134,
+      "quantized_count": 135,
+      "cosine_similarity": 0.9999986886978149,
+      "logits_error_mean": 0.004308708477765322,
+      "logits_error_max": 0.0625,
+      "logits_error_p999": 0.0234375
+    },
+    {
+      "neuron_idx": 135,
+      "quantized_count": 136,
+      "cosine_similarity": 0.9999983906745911,
+      "logits_error_mean": 0.004760187119245529,
+      "logits_error_max": 0.0390625,
+      "logits_error_p999": 0.0234375
+    },
+    {
+      "neuron_idx": 136,
+      "quantized_count": 137,
+      "cosine_similarity": 0.9999986290931702,
+      "logits_error_mean": 0.004272093065083027,
+      "logits_error_max": 0.0390625,
+      "logits_error_p999": 0.0234375
+    },
+    {
+      "neuron_idx": 137,
+      "quantized_count": 138,
+      "cosine_similarity": 0.999998927116394,
+      "logits_error_mean": 0.004110186360776424,
+      "logits_error_max": 0.0390625,
+      "logits_error_p999": 0.01953125
+    },
+    {
+      "neuron_idx": 138,
+      "quantized_count": 139,
+      "cosine_similarity": 0.9999983906745911,
+      "logits_error_mean": 0.00475431839004159,
+      "logits_error_max": 0.04296875,
+      "logits_error_p999": 0.0234375
+    },
+    {
+      "neuron_idx": 139,
+      "quantized_count": 140,
+      "cosine_similarity": 0.9999983310699463,
+      "logits_error_mean": 0.004785728175193071,
+      "logits_error_max": 0.046875,
+      "logits_error_p999": 0.0234375
+    },
+    {
+      "neuron_idx": 140,
+      "quantized_count": 141,
+      "cosine_similarity": 0.999998927116394,
+      "logits_error_mean": 0.003791778115555644,
+      "logits_error_max": 0.0390625,
+      "logits_error_p999": 0.01953125
+    },
+    {
+      "neuron_idx": 141,
+      "quantized_count": 142,
+      "cosine_similarity": 0.9999987483024597,
+      "logits_error_mean": 0.00400485098361969,
+      "logits_error_max": 0.05078125,
+      "logits_error_p999": 0.02392578125
+    },
+    {
+      "neuron_idx": 142,
+      "quantized_count": 143,
+      "cosine_similarity": 0.9999974966049194,
+      "logits_error_mean": 0.006117314100265503,
+      "logits_error_max": 0.046875,
+      "logits_error_p999": 0.0263671875
+    },
+    {
+      "neuron_idx": 143,
+      "quantized_count": 144,
+      "cosine_similarity": 0.9999988079071045,
+      "logits_error_mean": 0.00405731750652194,
+      "logits_error_max": 0.037109375,
+      "logits_error_p999": 0.01953125
+    },
+    {
+      "neuron_idx": 144,
+      "quantized_count": 145,
+      "cosine_similarity": 0.9999991059303284,
+      "logits_error_mean": 0.003479469334706664,
+      "logits_error_max": 0.03125,
+      "logits_error_p999": 0.017578125
+    },
+    {
+      "neuron_idx": 145,
+      "quantized_count": 146,
+      "cosine_similarity": 0.9999980330467224,
+      "logits_error_mean": 0.0048789167776703835,
+      "logits_error_max": 0.046875,
+      "logits_error_p999": 0.02734375
+    },
+    {
+      "neuron_idx": 146,
+      "quantized_count": 147,
+      "cosine_similarity": 0.9999986886978149,
+      "logits_error_mean": 0.004236920271068811,
+      "logits_error_max": 0.03955078125,
+      "logits_error_p999": 0.01953125
+    },
+    {
+      "neuron_idx": 147,
+      "quantized_count": 148,
+      "cosine_similarity": 0.9999978542327881,
+      "logits_error_mean": 0.005336113274097443,
+      "logits_error_max": 0.046875,
+      "logits_error_p999": 0.02734375
+    },
+    {
+      "neuron_idx": 148,
+      "quantized_count": 149,
+      "cosine_similarity": 0.999998152256012,
+      "logits_error_mean": 0.005103714764118195,
+      "logits_error_max": 0.0390625,
+      "logits_error_p999": 0.0234375
+    },
+    {
+      "neuron_idx": 149,
+      "quantized_count": 150,
+      "cosine_similarity": 0.9999985694885254,
+      "logits_error_mean": 0.0043967654928565025,
+      "logits_error_max": 0.046875,
+      "logits_error_p999": 0.0234375
+    },
+    {
+      "neuron_idx": 150,
+      "quantized_count": 151,
+      "cosine_similarity": 0.9999988079071045,
+      "logits_error_mean": 0.004101129714399576,
+      "logits_error_max": 0.03515625,
+      "logits_error_p999": 0.01953125
+    },
+    {
+      "neuron_idx": 151,
+      "quantized_count": 152,
+      "cosine_similarity": 0.9999992251396179,
+      "logits_error_mean": 0.003499057376757264,
+      "logits_error_max": 0.0390625,
+      "logits_error_p999": 0.017578125
+    },
+    {
+      "neuron_idx": 152,
+      "quantized_count": 153,
+      "cosine_similarity": 0.9999985694885254,
+      "logits_error_mean": 0.0043008532375097275,
+      "logits_error_max": 0.046875,
+      "logits_error_p999": 0.025390625
+    },
+    {
+      "neuron_idx": 153,
+      "quantized_count": 154,
+      "cosine_similarity": 0.9999986290931702,
+      "logits_error_mean": 0.004354828502982855,
+      "logits_error_max": 0.0390625,
+      "logits_error_p999": 0.02130126953125
+    },
+    {
+      "neuron_idx": 154,
+      "quantized_count": 155,
+      "cosine_similarity": 0.999998927116394,
+      "logits_error_mean": 0.0038656031247228384,
+      "logits_error_max": 0.03125,
+      "logits_error_p999": 0.01953125
+    },
+    {
+      "neuron_idx": 155,
+      "quantized_count": 156,
+      "cosine_similarity": 0.999998927116394,
+      "logits_error_mean": 0.003802329069003463,
+      "logits_error_max": 0.044921875,
+      "logits_error_p999": 0.01953125
+    },
+    {
+      "neuron_idx": 156,
+      "quantized_count": 157,
+      "cosine_similarity": 0.9999984502792358,
+      "logits_error_mean": 0.004654102027416229,
+      "logits_error_max": 0.04150390625,
+      "logits_error_p999": 0.01953125
+    },
+    {
+      "neuron_idx": 157,
+      "quantized_count": 158,
+      "cosine_similarity": 0.9999986290931702,
+      "logits_error_mean": 0.004198185168206692,
+      "logits_error_max": 0.0625,
+      "logits_error_p999": 0.0234375
+    },
+    {
+      "neuron_idx": 158,
+      "quantized_count": 159,
+      "cosine_similarity": 0.9999983906745911,
+      "logits_error_mean": 0.004698185715824366,
+      "logits_error_max": 0.046875,
+      "logits_error_p999": 0.0234375
+    },
+    {
+      "neuron_idx": 159,
+      "quantized_count": 160,
+      "cosine_similarity": 0.9999988079071045,
+      "logits_error_mean": 0.004205789417028427,
+      "logits_error_max": 0.0390625,
+      "logits_error_p999": 0.0234375
+    },
+    {
+      "neuron_idx": 160,
+      "quantized_count": 161,
+      "cosine_similarity": 0.9999988079071045,
+      "logits_error_mean": 0.004063156899064779,
+      "logits_error_max": 0.0390625,
+      "logits_error_p999": 0.01953125
+    },
+    {
+      "neuron_idx": 161,
+      "quantized_count": 162,
+      "cosine_similarity": 0.9999987483024597,
+      "logits_error_mean": 0.004146035294979811,
+      "logits_error_max": 0.0390625,
+      "logits_error_p999": 0.0223388671875
+    },
+    {
+      "neuron_idx": 162,
+      "quantized_count": 163,
+      "cosine_similarity": 0.9999984502792358,
+      "logits_error_mean": 0.004440746270120144,
+      "logits_error_max": 0.0390625,
+      "logits_error_p999": 0.0234375
+    },
+    {
+      "neuron_idx": 163,
+      "quantized_count": 164,
+      "cosine_similarity": 0.9999985098838806,
+      "logits_error_mean": 0.004481784999370575,
+      "logits_error_max": 0.04296875,
+      "logits_error_p999": 0.0234375
+    },
+    {
+      "neuron_idx": 164,
+      "quantized_count": 165,
+      "cosine_similarity": 0.9999987483024597,
+      "logits_error_mean": 0.004123080521821976,
+      "logits_error_max": 0.0390625,
+      "logits_error_p999": 0.02001953125
+    },
+    {
+      "neuron_idx": 165,
+      "quantized_count": 166,
+      "cosine_similarity": 0.9999988079071045,
+      "logits_error_mean": 0.004016764461994171,
+      "logits_error_max": 0.0390625,
+      "logits_error_p999": 0.0234375
+    },
+    {
+      "neuron_idx": 166,
+      "quantized_count": 167,
+      "cosine_similarity": 0.9999991059303284,
+      "logits_error_mean": 0.0033630002290010452,
+      "logits_error_max": 0.0625,
+      "logits_error_p999": 0.017578125
+    },
+    {
+      "neuron_idx": 167,
+      "quantized_count": 168,
+      "cosine_similarity": 0.9999984502792358,
+      "logits_error_mean": 0.004586652386933565,
+      "logits_error_max": 0.046875,
+      "logits_error_p999": 0.0234375
+    },
+    {
+      "neuron_idx": 168,
+      "quantized_count": 169,
+      "cosine_similarity": 0.9999984502792358,
+      "logits_error_mean": 0.004475506953895092,
+      "logits_error_max": 0.0361328125,
+      "logits_error_p999": 0.0234375
+    },
+    {
+      "neuron_idx": 169,
+      "quantized_count": 170,
+      "cosine_similarity": 0.9999983906745911,
+      "logits_error_mean": 0.004606419242918491,
+      "logits_error_max": 0.0390625,
+      "logits_error_p999": 0.0234375
+    },
+    {
+      "neuron_idx": 170,
+      "quantized_count": 171,
+      "cosine_similarity": 0.999998927116394,
+      "logits_error_mean": 0.0036182121839374304,
+      "logits_error_max": 0.046875,
+      "logits_error_p999": 0.01953125
+    },
+    {
+      "neuron_idx": 171,
+      "quantized_count": 172,
+      "cosine_similarity": 0.9999983906745911,
+      "logits_error_mean": 0.004579407162964344,
+      "logits_error_max": 0.046875,
+      "logits_error_p999": 0.02734375
+    },
+    {
+      "neuron_idx": 172,
+      "quantized_count": 173,
+      "cosine_similarity": 0.9999986290931702,
+      "logits_error_mean": 0.004276347812265158,
+      "logits_error_max": 0.0625,
+      "logits_error_p999": 0.0234375
+    },
+    {
+      "neuron_idx": 173,
+      "quantized_count": 174,
+      "cosine_similarity": 0.9999986886978149,
+      "logits_error_mean": 0.004312970209866762,
+      "logits_error_max": 0.0390625,
+      "logits_error_p999": 0.0234375
+    },
+    {
+      "neuron_idx": 174,
+      "quantized_count": 175,
+      "cosine_similarity": 0.9999990463256836,
+      "logits_error_mean": 0.004000668413937092,
+      "logits_error_max": 0.0380859375,
+      "logits_error_p999": 0.01953125
+    },
+    {
+      "neuron_idx": 175,
+      "quantized_count": 176,
+      "cosine_similarity": 0.9999987483024597,
+      "logits_error_mean": 0.004263584036380053,
+      "logits_error_max": 0.03125,
+      "logits_error_p999": 0.0205078125
+    },
+    {
+      "neuron_idx": 176,
+      "quantized_count": 177,
+      "cosine_similarity": 0.999998927116394,
+      "logits_error_mean": 0.004140818491578102,
+      "logits_error_max": 0.0390625,
+      "logits_error_p999": 0.0234375
+    },
+    {
+      "neuron_idx": 177,
+      "quantized_count": 178,
+      "cosine_similarity": 0.9999984502792358,
+      "logits_error_mean": 0.004806011449545622,
+      "logits_error_max": 0.0390625,
+      "logits_error_p999": 0.0234375
+    },
+    {
+      "neuron_idx": 178,
+      "quantized_count": 179,
+      "cosine_similarity": 0.9999986886978149,
+      "logits_error_mean": 0.004483130760490894,
+      "logits_error_max": 0.03125,
+      "logits_error_p999": 0.01953125
+    },
+    {
+      "neuron_idx": 179,
+      "quantized_count": 180,
+      "cosine_similarity": 0.9999988079071045,
+      "logits_error_mean": 0.004066208843141794,
+      "logits_error_max": 0.046875,
+      "logits_error_p999": 0.01953125
+    },
+    {
+      "neuron_idx": 180,
+      "quantized_count": 181,
+      "cosine_similarity": 0.9999989867210388,
+      "logits_error_mean": 0.0037100191693753004,
+      "logits_error_max": 0.033203125,
+      "logits_error_p999": 0.01953125
+    },
+    {
+      "neuron_idx": 181,
+      "quantized_count": 182,
+      "cosine_similarity": 0.999998927116394,
+      "logits_error_mean": 0.0038439095951616764,
+      "logits_error_max": 0.033203125,
+      "logits_error_p999": 0.01953125
+    },
+    {
+      "neuron_idx": 182,
+      "quantized_count": 183,
+      "cosine_similarity": 0.9999991059303284,
+      "logits_error_mean": 0.003490098752081394,
+      "logits_error_max": 0.0390625,
+      "logits_error_p999": 0.01953125
+    },
+    {
+      "neuron_idx": 183,
+      "quantized_count": 184,
+      "cosine_similarity": 0.9999985694885254,
+      "logits_error_mean": 0.004565432667732239,
+      "logits_error_max": 0.046875,
+      "logits_error_p999": 0.01953125
+    },
+    {
+      "neuron_idx": 184,
+      "quantized_count": 185,
+      "cosine_similarity": 0.9999983310699463,
+      "logits_error_mean": 0.004706768784672022,
+      "logits_error_max": 0.0390625,
+      "logits_error_p999": 0.0234375
+    },
+    {
+      "neuron_idx": 185,
+      "quantized_count": 186,
+      "cosine_similarity": 0.9999980926513672,
+      "logits_error_mean": 0.00504012405872345,
+      "logits_error_max": 0.0390625,
+      "logits_error_p999": 0.0244140625
+    },
+    {
+      "neuron_idx": 186,
+      "quantized_count": 187,
+      "cosine_similarity": 0.9999985694885254,
+      "logits_error_mean": 0.004264123272150755,
+      "logits_error_max": 0.0390625,
+      "logits_error_p999": 0.0234375
+    },
+    {
+      "neuron_idx": 187,
+      "quantized_count": 188,
+      "cosine_similarity": 0.9999986886978149,
+      "logits_error_mean": 0.004430751781910658,
+      "logits_error_max": 0.046875,
+      "logits_error_p999": 0.01953125
+    },
+    {
+      "neuron_idx": 188,
+      "quantized_count": 189,
+      "cosine_similarity": 0.9999987483024597,
+      "logits_error_mean": 0.004056417383253574,
+      "logits_error_max": 0.0390625,
+      "logits_error_p999": 0.01953125
+    },
+    {
+      "neuron_idx": 189,
+      "quantized_count": 190,
+      "cosine_similarity": 0.9999987483024597,
+      "logits_error_mean": 0.004176310263574123,
+      "logits_error_max": 0.0390625,
+      "logits_error_p999": 0.0234375
+    },
+    {
+      "neuron_idx": 190,
+      "quantized_count": 191,
+      "cosine_similarity": 0.9999989867210388,
+      "logits_error_mean": 0.0038183534052222967,
+      "logits_error_max": 0.0390625,
+      "logits_error_p999": 0.01904296875
+    },
+    {
+      "neuron_idx": 191,
+      "quantized_count": 192,
+      "cosine_similarity": 0.9999987483024597,
+      "logits_error_mean": 0.004342638421803713,
+      "logits_error_max": 0.046875,
+      "logits_error_p999": 0.0234375
+    },
+    {
+      "neuron_idx": 192,
+      "quantized_count": 193,
+      "cosine_similarity": 0.9999984502792358,
+      "logits_error_mean": 0.004558611195534468,
+      "logits_error_max": 0.046875,
+      "logits_error_p999": 0.0234375
+    },
+    {
+      "neuron_idx": 193,
+      "quantized_count": 194,
+      "cosine_similarity": 0.9999992251396179,
+      "logits_error_mean": 0.0033538932912051678,
+      "logits_error_max": 0.0390625,
+      "logits_error_p999": 0.017578125
+    },
+    {
+      "neuron_idx": 194,
+      "quantized_count": 195,
+      "cosine_similarity": 0.9999986290931702,
+      "logits_error_mean": 0.0043714907951653,
+      "logits_error_max": 0.0400390625,
+      "logits_error_p999": 0.021484375
+    },
+    {
+      "neuron_idx": 195,
+      "quantized_count": 196,
+      "cosine_similarity": 0.9999985694885254,
+      "logits_error_mean": 0.004426651168614626,
+      "logits_error_max": 0.0390625,
+      "logits_error_p999": 0.021484375
+    },
+    {
+      "neuron_idx": 196,
+      "quantized_count": 197,
+      "cosine_similarity": 0.9999987483024597,
+      "logits_error_mean": 0.004114104434847832,
+      "logits_error_max": 0.0625,
+      "logits_error_p999": 0.0234375
+    },
+    {
+      "neuron_idx": 197,
+      "quantized_count": 198,
+      "cosine_similarity": 0.9999985694885254,
+      "logits_error_mean": 0.004443594720214605,
+      "logits_error_max": 0.0340576171875,
+      "logits_error_p999": 0.0205078125
+    },
+    {
+      "neuron_idx": 198,
+      "quantized_count": 199,
+      "cosine_similarity": 0.9999987483024597,
+      "logits_error_mean": 0.0042872922495007515,
+      "logits_error_max": 0.0625,
+      "logits_error_p999": 0.0234375
+    },
+    {
+      "neuron_idx": 199,
+      "quantized_count": 200,
+      "cosine_similarity": 0.9999986290931702,
+      "logits_error_mean": 0.00422267708927393,
+      "logits_error_max": 0.0625,
+      "logits_error_p999": 0.0234375
+    }
+  ]
+}

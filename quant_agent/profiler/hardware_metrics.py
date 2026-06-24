@@ -139,6 +139,14 @@ class MetricsReporter:
         self._kv("compute_flops_tflops", _fmt(hw.compute_flops_tflops, ".1f"))
         self._kv("memory_bandwidth_gbs", _fmt(hw.memory_bandwidth_gbs, ".1f"))
 
+        # 多 GPU / 互联信息
+        if hw.num_gpus and hw.num_gpus > 1:
+            self._kv("num_gpus", hw.num_gpus)
+            self._kv("nvlink_bandwidth_gbs", _fmt(hw.nvlink_bandwidth_gbs, ".1f"))
+            self._kv("pcie_bandwidth_gbs", _fmt(hw.pcie_bandwidth_gbs, ".1f"))
+        else:
+            self._kv("num_gpus", "1 (single GPU)")
+
         ai = arithmetic_intensity_crossover(hw)
         self._kv("AI crossover (ops/byte)", _fmt(ai, ".1f"))
         self._kv("max_batch_size",   hw.max_batch_size)

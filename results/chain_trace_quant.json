@@ -1,0 +1,586 @@
+{
+  "10": {
+    "q_proj_2bit": {
+      "max_diff": 705.5236206054688,
+      "mean_diff": 12.842207908630371,
+      "max_diff_ratio": 13909.958984375,
+      "outlier_count": 57,
+      "activation_max": 11032.0,
+      "activation_p999": 14.828338623046875
+    },
+    "q_proj_3bit": {
+      "max_diff": 457.7481689453125,
+      "mean_diff": 8.575995445251465,
+      "max_diff_ratio": 7733.453125,
+      "outlier_count": 57,
+      "activation_max": 11032.0,
+      "activation_p999": 14.828338623046875
+    },
+    "q_proj_4bit": {
+      "max_diff": 222.806884765625,
+      "mean_diff": 3.8653695583343506,
+      "max_diff_ratio": 4786.7353515625,
+      "outlier_count": 57,
+      "activation_max": 11032.0,
+      "activation_p999": 14.828338623046875
+    },
+    "k_proj_2bit": {
+      "max_diff": 1007.8803100585938,
+      "mean_diff": 12.098223686218262,
+      "max_diff_ratio": 5441.26123046875,
+      "outlier_count": 57,
+      "activation_max": 11032.0,
+      "activation_p999": 14.828338623046875
+    },
+    "k_proj_3bit": {
+      "max_diff": 767.4140625,
+      "mean_diff": 8.373556137084961,
+      "max_diff_ratio": 3698.640869140625,
+      "outlier_count": 57,
+      "activation_max": 11032.0,
+      "activation_p999": 14.828338623046875
+    },
+    "k_proj_4bit": {
+      "max_diff": 428.64697265625,
+      "mean_diff": 4.054366588592529,
+      "max_diff_ratio": 1424.6575927734375,
+      "outlier_count": 57,
+      "activation_max": 11032.0,
+      "activation_p999": 14.828338623046875
+    },
+    "v_proj_2bit": {
+      "max_diff": 228.87783813476562,
+      "mean_diff": 4.954967498779297,
+      "max_diff_ratio": 3040.123291015625,
+      "outlier_count": 57,
+      "activation_max": 11032.0,
+      "activation_p999": 14.828338623046875
+    },
+    "v_proj_3bit": {
+      "max_diff": 223.91506958007812,
+      "mean_diff": 4.233067512512207,
+      "max_diff_ratio": 1291.4498291015625,
+      "outlier_count": 57,
+      "activation_max": 11032.0,
+      "activation_p999": 14.828338623046875
+    },
+    "v_proj_4bit": {
+      "max_diff": 100.62277221679688,
+      "mean_diff": 3.5543859004974365,
+      "max_diff_ratio": 1025.2200927734375,
+      "outlier_count": 57,
+      "activation_max": 11032.0,
+      "activation_p999": 14.828338623046875
+    },
+    "o_proj_2bit": {
+      "max_diff": 790.9675903320312,
+      "mean_diff": 20.27875328063965,
+      "max_diff_ratio": 5213.31982421875,
+      "outlier_count": 57,
+      "activation_max": 11032.0,
+      "activation_p999": 14.828338623046875
+    },
+    "o_proj_3bit": {
+      "max_diff": 511.96429443359375,
+      "mean_diff": 9.246935844421387,
+      "max_diff_ratio": 4183.1953125,
+      "outlier_count": 57,
+      "activation_max": 11032.0,
+      "activation_p999": 14.828338623046875
+    },
+    "o_proj_4bit": {
+      "max_diff": 344.5549621582031,
+      "mean_diff": 3.9618420600891113,
+      "max_diff_ratio": 2467.728759765625,
+      "outlier_count": 57,
+      "activation_max": 11032.0,
+      "activation_p999": 14.828338623046875
+    },
+    "gate_proj_2bit": {
+      "max_diff": 652.07763671875,
+      "mean_diff": 11.128643035888672,
+      "max_diff_ratio": 28109.701171875,
+      "outlier_count": 57,
+      "activation_max": 11032.0,
+      "activation_p999": 14.828338623046875
+    },
+    "gate_proj_3bit": {
+      "max_diff": 344.834716796875,
+      "mean_diff": 8.255300521850586,
+      "max_diff_ratio": 12404.2060546875,
+      "outlier_count": 57,
+      "activation_max": 11032.0,
+      "activation_p999": 14.828338623046875
+    },
+    "gate_proj_4bit": {
+      "max_diff": 341.35345458984375,
+      "mean_diff": 3.9868645668029785,
+      "max_diff_ratio": 10192.38671875,
+      "outlier_count": 57,
+      "activation_max": 11032.0,
+      "activation_p999": 14.828338623046875
+    },
+    "up_proj_2bit": {
+      "max_diff": 506.77813720703125,
+      "mean_diff": 9.376923561096191,
+      "max_diff_ratio": 298068.40625,
+      "outlier_count": 57,
+      "activation_max": 11032.0,
+      "activation_p999": 14.828338623046875
+    },
+    "up_proj_3bit": {
+      "max_diff": 401.95855712890625,
+      "mean_diff": 7.7117156982421875,
+      "max_diff_ratio": 65897.078125,
+      "outlier_count": 57,
+      "activation_max": 11032.0,
+      "activation_p999": 14.828338623046875
+    },
+    "up_proj_4bit": {
+      "max_diff": 336.8009033203125,
+      "mean_diff": 3.8089711666107178,
+      "max_diff_ratio": 34500.07421875,
+      "outlier_count": 57,
+      "activation_max": 11032.0,
+      "activation_p999": 14.828338623046875
+    }
+  },
+  "20": {
+    "q_proj_2bit": {
+      "max_diff": 1414.62841796875,
+      "mean_diff": 12.450069427490234,
+      "max_diff_ratio": 11577.6865234375,
+      "outlier_count": 57,
+      "activation_max": 12432.0,
+      "activation_p999": 17.7308349609375
+    },
+    "q_proj_3bit": {
+      "max_diff": 552.899169921875,
+      "mean_diff": 7.747573375701904,
+      "max_diff_ratio": 4111.68505859375,
+      "outlier_count": 57,
+      "activation_max": 12432.0,
+      "activation_p999": 17.7308349609375
+    },
+    "q_proj_4bit": {
+      "max_diff": 266.090576171875,
+      "mean_diff": 4.184714317321777,
+      "max_diff_ratio": 3589.19677734375,
+      "outlier_count": 57,
+      "activation_max": 12432.0,
+      "activation_p999": 17.7308349609375
+    },
+    "k_proj_2bit": {
+      "max_diff": 1178.467041015625,
+      "mean_diff": 12.3167142868042,
+      "max_diff_ratio": 12785.970703125,
+      "outlier_count": 57,
+      "activation_max": 12432.0,
+      "activation_p999": 17.7308349609375
+    },
+    "k_proj_3bit": {
+      "max_diff": 504.0562744140625,
+      "mean_diff": 7.129212856292725,
+      "max_diff_ratio": 5730.04345703125,
+      "outlier_count": 57,
+      "activation_max": 12432.0,
+      "activation_p999": 17.7308349609375
+    },
+    "k_proj_4bit": {
+      "max_diff": 263.8974609375,
+      "mean_diff": 3.9256911277770996,
+      "max_diff_ratio": 1638.2547607421875,
+      "outlier_count": 57,
+      "activation_max": 12432.0,
+      "activation_p999": 17.7308349609375
+    },
+    "v_proj_2bit": {
+      "max_diff": 570.7207641601562,
+      "mean_diff": 4.763525009155273,
+      "max_diff_ratio": 6828.453125,
+      "outlier_count": 57,
+      "activation_max": 12432.0,
+      "activation_p999": 17.7308349609375
+    },
+    "v_proj_3bit": {
+      "max_diff": 252.4360809326172,
+      "mean_diff": 3.2116780281066895,
+      "max_diff_ratio": 4945.73974609375,
+      "outlier_count": 57,
+      "activation_max": 12432.0,
+      "activation_p999": 17.7308349609375
+    },
+    "v_proj_4bit": {
+      "max_diff": 195.9705047607422,
+      "mean_diff": 2.2378406524658203,
+      "max_diff_ratio": 3914.654296875,
+      "outlier_count": 57,
+      "activation_max": 12432.0,
+      "activation_p999": 17.7308349609375
+    },
+    "o_proj_2bit": {
+      "max_diff": 1029.4315185546875,
+      "mean_diff": 21.829730987548828,
+      "max_diff_ratio": 19944.38671875,
+      "outlier_count": 57,
+      "activation_max": 12432.0,
+      "activation_p999": 17.7308349609375
+    },
+    "o_proj_3bit": {
+      "max_diff": 678.2352294921875,
+      "mean_diff": 11.744635581970215,
+      "max_diff_ratio": 109306.2578125,
+      "outlier_count": 57,
+      "activation_max": 12432.0,
+      "activation_p999": 17.7308349609375
+    },
+    "o_proj_4bit": {
+      "max_diff": 427.4613342285156,
+      "mean_diff": 5.155941963195801,
+      "max_diff_ratio": 5141.5498046875,
+      "outlier_count": 57,
+      "activation_max": 12432.0,
+      "activation_p999": 17.7308349609375
+    },
+    "gate_proj_2bit": {
+      "max_diff": 404.2800598144531,
+      "mean_diff": 8.891586303710938,
+      "max_diff_ratio": 26260.6796875,
+      "outlier_count": 57,
+      "activation_max": 12432.0,
+      "activation_p999": 17.7308349609375
+    },
+    "gate_proj_3bit": {
+      "max_diff": 350.31402587890625,
+      "mean_diff": 6.711399078369141,
+      "max_diff_ratio": 34249.625,
+      "outlier_count": 57,
+      "activation_max": 12432.0,
+      "activation_p999": 17.7308349609375
+    },
+    "gate_proj_4bit": {
+      "max_diff": 271.56402587890625,
+      "mean_diff": 4.342733383178711,
+      "max_diff_ratio": 9910.5732421875,
+      "outlier_count": 57,
+      "activation_max": 12432.0,
+      "activation_p999": 17.7308349609375
+    },
+    "up_proj_2bit": {
+      "max_diff": 345.54754638671875,
+      "mean_diff": 7.17240047454834,
+      "max_diff_ratio": 99148.65625,
+      "outlier_count": 57,
+      "activation_max": 12432.0,
+      "activation_p999": 17.7308349609375
+    },
+    "up_proj_3bit": {
+      "max_diff": 282.6396484375,
+      "mean_diff": 5.750602722167969,
+      "max_diff_ratio": 18699.296875,
+      "outlier_count": 57,
+      "activation_max": 12432.0,
+      "activation_p999": 17.7308349609375
+    },
+    "up_proj_4bit": {
+      "max_diff": 232.38845825195312,
+      "mean_diff": 4.232862949371338,
+      "max_diff_ratio": 64235.0859375,
+      "outlier_count": 57,
+      "activation_max": 12432.0,
+      "activation_p999": 17.7308349609375
+    }
+  },
+  "25": {
+    "q_proj_2bit": {
+      "max_diff": 1261.5028076171875,
+      "mean_diff": 12.378990173339844,
+      "max_diff_ratio": 99140.9609375,
+      "outlier_count": 57,
+      "activation_max": 12496.0,
+      "activation_p999": 22.3338623046875
+    },
+    "q_proj_3bit": {
+      "max_diff": 539.4393310546875,
+      "mean_diff": 7.945596218109131,
+      "max_diff_ratio": 76564.75,
+      "outlier_count": 57,
+      "activation_max": 12496.0,
+      "activation_p999": 22.3338623046875
+    },
+    "q_proj_4bit": {
+      "max_diff": 262.62005615234375,
+      "mean_diff": 4.485430717468262,
+      "max_diff_ratio": 38856.1484375,
+      "outlier_count": 57,
+      "activation_max": 12496.0,
+      "activation_p999": 22.3338623046875
+    },
+    "k_proj_2bit": {
+      "max_diff": 1140.2091064453125,
+      "mean_diff": 14.542829513549805,
+      "max_diff_ratio": 907.5140380859375,
+      "outlier_count": 57,
+      "activation_max": 12496.0,
+      "activation_p999": 22.3338623046875
+    },
+    "k_proj_3bit": {
+      "max_diff": 416.527099609375,
+      "mean_diff": 7.475640296936035,
+      "max_diff_ratio": 1018.884033203125,
+      "outlier_count": 57,
+      "activation_max": 12496.0,
+      "activation_p999": 22.3338623046875
+    },
+    "k_proj_4bit": {
+      "max_diff": 219.51300048828125,
+      "mean_diff": 4.341710090637207,
+      "max_diff_ratio": 1041.318115234375,
+      "outlier_count": 57,
+      "activation_max": 12496.0,
+      "activation_p999": 22.3338623046875
+    },
+    "v_proj_2bit": {
+      "max_diff": 847.0418701171875,
+      "mean_diff": 5.049642562866211,
+      "max_diff_ratio": 6551.46826171875,
+      "outlier_count": 57,
+      "activation_max": 12496.0,
+      "activation_p999": 22.3338623046875
+    },
+    "v_proj_3bit": {
+      "max_diff": 258.9320068359375,
+      "mean_diff": 3.268465757369995,
+      "max_diff_ratio": 3297.60107421875,
+      "outlier_count": 57,
+      "activation_max": 12496.0,
+      "activation_p999": 22.3338623046875
+    },
+    "v_proj_4bit": {
+      "max_diff": 117.12060546875,
+      "mean_diff": 2.398418426513672,
+      "max_diff_ratio": 1687.5150146484375,
+      "outlier_count": 57,
+      "activation_max": 12496.0,
+      "activation_p999": 22.3338623046875
+    },
+    "o_proj_2bit": {
+      "max_diff": 1219.3392333984375,
+      "mean_diff": 21.30207633972168,
+      "max_diff_ratio": 27361.908203125,
+      "outlier_count": 57,
+      "activation_max": 12496.0,
+      "activation_p999": 22.3338623046875
+    },
+    "o_proj_3bit": {
+      "max_diff": 1198.0537109375,
+      "mean_diff": 11.589193344116211,
+      "max_diff_ratio": 33123.9140625,
+      "outlier_count": 57,
+      "activation_max": 12496.0,
+      "activation_p999": 22.3338623046875
+    },
+    "o_proj_4bit": {
+      "max_diff": 291.0908203125,
+      "mean_diff": 5.046437740325928,
+      "max_diff_ratio": 39468.1875,
+      "outlier_count": 57,
+      "activation_max": 12496.0,
+      "activation_p999": 22.3338623046875
+    },
+    "gate_proj_2bit": {
+      "max_diff": 391.86907958984375,
+      "mean_diff": 9.547720909118652,
+      "max_diff_ratio": 35533.19140625,
+      "outlier_count": 57,
+      "activation_max": 12496.0,
+      "activation_p999": 22.3338623046875
+    },
+    "gate_proj_3bit": {
+      "max_diff": 283.12530517578125,
+      "mean_diff": 6.664259910583496,
+      "max_diff_ratio": 30159.5390625,
+      "outlier_count": 57,
+      "activation_max": 12496.0,
+      "activation_p999": 22.3338623046875
+    },
+    "gate_proj_4bit": {
+      "max_diff": 229.86875915527344,
+      "mean_diff": 4.545187950134277,
+      "max_diff_ratio": 6664.177734375,
+      "outlier_count": 57,
+      "activation_max": 12496.0,
+      "activation_p999": 22.3338623046875
+    },
+    "up_proj_2bit": {
+      "max_diff": 312.6278991699219,
+      "mean_diff": 7.727673530578613,
+      "max_diff_ratio": 291242.5,
+      "outlier_count": 57,
+      "activation_max": 12496.0,
+      "activation_p999": 22.3338623046875
+    },
+    "up_proj_3bit": {
+      "max_diff": 241.02642822265625,
+      "mean_diff": 5.8025221824646,
+      "max_diff_ratio": 125199.015625,
+      "outlier_count": 57,
+      "activation_max": 12496.0,
+      "activation_p999": 22.3338623046875
+    },
+    "up_proj_4bit": {
+      "max_diff": 185.18406677246094,
+      "mean_diff": 4.302432060241699,
+      "max_diff_ratio": 52453.421875,
+      "outlier_count": 57,
+      "activation_max": 12496.0,
+      "activation_p999": 22.3338623046875
+    }
+  },
+  "30": {
+    "q_proj_2bit": {
+      "max_diff": 1924.097412109375,
+      "mean_diff": 14.031265258789062,
+      "max_diff_ratio": 16764.51171875,
+      "outlier_count": 57,
+      "activation_max": 12504.0,
+      "activation_p999": 34.5787353515625
+    },
+    "q_proj_3bit": {
+      "max_diff": 546.8654174804688,
+      "mean_diff": 8.432304382324219,
+      "max_diff_ratio": 11076.4814453125,
+      "outlier_count": 57,
+      "activation_max": 12504.0,
+      "activation_p999": 34.5787353515625
+    },
+    "q_proj_4bit": {
+      "max_diff": 215.64889526367188,
+      "mean_diff": 4.9296464920043945,
+      "max_diff_ratio": 3473.766845703125,
+      "outlier_count": 57,
+      "activation_max": 12504.0,
+      "activation_p999": 34.5787353515625
+    },
+    "k_proj_2bit": {
+      "max_diff": 2088.763916015625,
+      "mean_diff": 16.661361694335938,
+      "max_diff_ratio": 1871.2850341796875,
+      "outlier_count": 57,
+      "activation_max": 12504.0,
+      "activation_p999": 34.5787353515625
+    },
+    "k_proj_3bit": {
+      "max_diff": 708.13916015625,
+      "mean_diff": 8.384269714355469,
+      "max_diff_ratio": 1231.8768310546875,
+      "outlier_count": 57,
+      "activation_max": 12504.0,
+      "activation_p999": 34.5787353515625
+    },
+    "k_proj_4bit": {
+      "max_diff": 287.4833984375,
+      "mean_diff": 4.625486850738525,
+      "max_diff_ratio": 510.4112243652344,
+      "outlier_count": 57,
+      "activation_max": 12504.0,
+      "activation_p999": 34.5787353515625
+    },
+    "v_proj_2bit": {
+      "max_diff": 438.7607421875,
+      "mean_diff": 7.215379238128662,
+      "max_diff_ratio": 5406.97802734375,
+      "outlier_count": 57,
+      "activation_max": 12504.0,
+      "activation_p999": 34.5787353515625
+    },
+    "v_proj_3bit": {
+      "max_diff": 135.16607666015625,
+      "mean_diff": 3.9567809104919434,
+      "max_diff_ratio": 2684.5546875,
+      "outlier_count": 57,
+      "activation_max": 12504.0,
+      "activation_p999": 34.5787353515625
+    },
+    "v_proj_4bit": {
+      "max_diff": 144.20956420898438,
+      "mean_diff": 2.3748269081115723,
+      "max_diff_ratio": 1084.980224609375,
+      "outlier_count": 57,
+      "activation_max": 12504.0,
+      "activation_p999": 34.5787353515625
+    },
+    "o_proj_2bit": {
+      "max_diff": 1663.010498046875,
+      "mean_diff": 26.985858917236328,
+      "max_diff_ratio": 50366.671875,
+      "outlier_count": 57,
+      "activation_max": 12504.0,
+      "activation_p999": 34.5787353515625
+    },
+    "o_proj_3bit": {
+      "max_diff": 649.54345703125,
+      "mean_diff": 13.173748016357422,
+      "max_diff_ratio": 45928.40234375,
+      "outlier_count": 57,
+      "activation_max": 12504.0,
+      "activation_p999": 34.5787353515625
+    },
+    "o_proj_4bit": {
+      "max_diff": 435.4736328125,
+      "mean_diff": 5.776847839355469,
+      "max_diff_ratio": 37428.68359375,
+      "outlier_count": 57,
+      "activation_max": 12504.0,
+      "activation_p999": 34.5787353515625
+    },
+    "gate_proj_2bit": {
+      "max_diff": 353.56341552734375,
+      "mean_diff": 13.077356338500977,
+      "max_diff_ratio": 26022.87109375,
+      "outlier_count": 57,
+      "activation_max": 12504.0,
+      "activation_p999": 34.5787353515625
+    },
+    "gate_proj_3bit": {
+      "max_diff": 239.83152770996094,
+      "mean_diff": 7.6944732666015625,
+      "max_diff_ratio": 20986.43359375,
+      "outlier_count": 57,
+      "activation_max": 12504.0,
+      "activation_p999": 34.5787353515625
+    },
+    "gate_proj_4bit": {
+      "max_diff": 173.07424926757812,
+      "mean_diff": 5.130374908447266,
+      "max_diff_ratio": 23577.021484375,
+      "outlier_count": 57,
+      "activation_max": 12504.0,
+      "activation_p999": 34.5787353515625
+    },
+    "up_proj_2bit": {
+      "max_diff": 302.94561767578125,
+      "mean_diff": 10.998218536376953,
+      "max_diff_ratio": 64543.6015625,
+      "outlier_count": 57,
+      "activation_max": 12504.0,
+      "activation_p999": 34.5787353515625
+    },
+    "up_proj_3bit": {
+      "max_diff": 225.76406860351562,
+      "mean_diff": 6.910970211029053,
+      "max_diff_ratio": 267945.375,
+      "outlier_count": 57,
+      "activation_max": 12504.0,
+      "activation_p999": 34.5787353515625
+    },
+    "up_proj_4bit": {
+      "max_diff": 151.37095642089844,
+      "mean_diff": 4.823358058929443,
+      "max_diff_ratio": 22425.017578125,
+      "outlier_count": 57,
+      "activation_max": 12504.0,
+      "activation_p999": 34.5787353515625
+    }
+  }
+}

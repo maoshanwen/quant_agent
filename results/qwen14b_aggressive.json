@@ -1,0 +1,242 @@
+{
+  "15": {
+    "2bit": [
+      {
+        "ratio": 0.3,
+        "similarity": NaN,
+        "euclidean_distance": 138.125,
+        "error": NaN
+      },
+      {
+        "ratio": 0.5,
+        "similarity": NaN,
+        "euclidean_distance": 170.5,
+        "error": NaN
+      },
+      {
+        "ratio": 0.7,
+        "similarity": NaN,
+        "euclidean_distance": 243.875,
+        "error": NaN
+      },
+      {
+        "ratio": 1.0,
+        "similarity": NaN,
+        "euclidean_distance": 241.5,
+        "error": NaN
+      }
+    ],
+    "3bit": [
+      {
+        "ratio": 0.3,
+        "similarity": NaN,
+        "euclidean_distance": 51.40625,
+        "error": NaN
+      },
+      {
+        "ratio": 0.5,
+        "similarity": NaN,
+        "euclidean_distance": 71.4375,
+        "error": NaN
+      },
+      {
+        "ratio": 0.7,
+        "similarity": NaN,
+        "euclidean_distance": 87.625,
+        "error": NaN
+      },
+      {
+        "ratio": 1.0,
+        "similarity": NaN,
+        "euclidean_distance": 123.625,
+        "error": NaN
+      }
+    ],
+    "4bit": [
+      {
+        "ratio": 0.3,
+        "similarity": NaN,
+        "euclidean_distance": 17.203125,
+        "error": NaN
+      },
+      {
+        "ratio": 0.5,
+        "similarity": NaN,
+        "euclidean_distance": 19.1875,
+        "error": NaN
+      },
+      {
+        "ratio": 0.7,
+        "similarity": NaN,
+        "euclidean_distance": 31.0,
+        "error": NaN
+      },
+      {
+        "ratio": 1.0,
+        "similarity": NaN,
+        "euclidean_distance": 42.40625,
+        "error": NaN
+      }
+    ]
+  },
+  "25": {
+    "2bit": [
+      {
+        "ratio": 0.3,
+        "similarity": NaN,
+        "euclidean_distance": 303.5,
+        "error": NaN
+      },
+      {
+        "ratio": 0.5,
+        "similarity": NaN,
+        "euclidean_distance": 329.5,
+        "error": NaN
+      },
+      {
+        "ratio": 0.7,
+        "similarity": NaN,
+        "euclidean_distance": 340.0,
+        "error": NaN
+      },
+      {
+        "ratio": 1.0,
+        "similarity": NaN,
+        "euclidean_distance": 397.5,
+        "error": NaN
+      }
+    ],
+    "3bit": [
+      {
+        "ratio": 0.3,
+        "similarity": NaN,
+        "euclidean_distance": 91.5625,
+        "error": NaN
+      },
+      {
+        "ratio": 0.5,
+        "similarity": NaN,
+        "euclidean_distance": 117.9375,
+        "error": NaN
+      },
+      {
+        "ratio": 0.7,
+        "similarity": NaN,
+        "euclidean_distance": 148.0,
+        "error": NaN
+      },
+      {
+        "ratio": 1.0,
+        "similarity": NaN,
+        "euclidean_distance": 189.75,
+        "error": NaN
+      }
+    ],
+    "4bit": [
+      {
+        "ratio": 0.3,
+        "similarity": NaN,
+        "euclidean_distance": 54.8125,
+        "error": NaN
+      },
+      {
+        "ratio": 0.5,
+        "similarity": NaN,
+        "euclidean_distance": 55.3125,
+        "error": NaN
+      },
+      {
+        "ratio": 0.7,
+        "similarity": NaN,
+        "euclidean_distance": 62.96875,
+        "error": NaN
+      },
+      {
+        "ratio": 1.0,
+        "similarity": NaN,
+        "euclidean_distance": 80.9375,
+        "error": NaN
+      }
+    ]
+  },
+  "35": {
+    "2bit": [
+      {
+        "ratio": 0.3,
+        "similarity": NaN,
+        "euclidean_distance": 427.75,
+        "error": NaN
+      },
+      {
+        "ratio": 0.5,
+        "similarity": NaN,
+        "euclidean_distance": 440.75,
+        "error": NaN
+      },
+      {
+        "ratio": 0.7,
+        "similarity": NaN,
+        "euclidean_distance": 397.25,
+        "error": NaN
+      },
+      {
+        "ratio": 1.0,
+        "similarity": NaN,
+        "euclidean_distance": 635.5,
+        "error": NaN
+      }
+    ],
+    "3bit": [
+      {
+        "ratio": 0.3,
+        "similarity": NaN,
+        "euclidean_distance": 54.15625,
+        "error": NaN
+      },
+      {
+        "ratio": 0.5,
+        "similarity": NaN,
+        "euclidean_distance": 77.875,
+        "error": NaN
+      },
+      {
+        "ratio": 0.7,
+        "similarity": NaN,
+        "euclidean_distance": 105.1875,
+        "error": NaN
+      },
+      {
+        "ratio": 1.0,
+        "similarity": NaN,
+        "euclidean_distance": 137.0,
+        "error": NaN
+      }
+    ],
+    "4bit": [
+      {
+        "ratio": 0.3,
+        "similarity": NaN,
+        "euclidean_distance": 33.0,
+        "error": NaN
+      },
+      {
+        "ratio": 0.5,
+        "similarity": NaN,
+        "euclidean_distance": 39.96875,
+        "error": NaN
+      },
+      {
+        "ratio": 0.7,
+        "similarity": NaN,
+        "euclidean_distance": 51.28125,
+        "error": NaN
+      },
+      {
+        "ratio": 1.0,
+        "similarity": NaN,
+        "euclidean_distance": 65.625,
+        "error": NaN
+      }
+    ]
+  }
+}

@@ -1,0 +1,105 @@
+# ==============================================================
+# Quant Agent Conda 环境配置
+#
+# 创建环境:
+#   conda env create -f environment.yml
+# 激活环境:
+#   conda activate quant_agent
+#
+# 包含所有量化方法:
+#   - GPTQ: auto-gptq
+#   - AWQ: autoawq
+#   - BnB NF4: bitsandbytes
+#   - RTN: transformers native
+#   - SmoothQuant: custom implementation
+#
+# 训练支持:
+#   - QLoRA: peft, bitsandbytes, trl
+#   - Knowledge Distillation
+#   - QAT
+# ==============================================================
+
+name: quant_agent
+
+channels:
+  - conda-forge
+  - pytorch
+  - nvidia
+  - defaults
+
+dependencies:
+  # ==============================================================
+  # Python & 基础
+  # ==============================================================
+  - python=3.10
+  - pip>=23.0
+
+  # ==============================================================
+  # PyTorch (CUDA 12.x / A100 兼容)
+  # ==============================================================
+  - pytorch>=2.1.0
+  - pytorch-cuda>=12.1
+  - torchvision
+  - torchaudio
+
+  # ==============================================================
+  # 核心依赖
+  # ==============================================================
+  - numpy
+  - scipy
+  - scikit-learn
+  - pandas
+  - pyyaml
+  - tqdm
+  - matplotlib
+  - seaborn
+  - tensorboard
+
+  # ==============================================================
+  # 数据集 & 评估
+  # ==============================================================
+  - datasets
+  - jsonschema
+  - fastapi
+  - uvicorn
+
+  # ==============================================================
+  # Pip 安装的包 (量化相关)
+  # ==============================================================
+  - pip:
+    # Transformers 核心
+    - transformers>=4.35.0
+    - accelerate>=0.24.0
+    - sentencepiece
+
+    # GPTQ 量化
+    - auto-gptq>=0.7.0
+
+    # AWQ 量化
+    - autoawq>=0.1.8
+
+    # BnB NF4 (QLoRA 必需)
+    - bitsandbytes>=0.41.0
+
+    # LoRA / PEFT (QLoRA 必需)
+    - peft>=0.7.0
+    - trl>=0.7.0
+
+    # Flash Attention (可选，需单独编译)
+    # 安装: pip install flash-attn --no-build-isolation
+    # 需要 CUDA toolkit 和 PyTorch 已安装
+
+    # Optimum (量化后端)
+    - optimum>=1.14.0
+
+    # OpenAI 兼容客户端 (LLM governor)
+    - openai>=1.0.0
+
+    # 其他工具
+    - json-repair
+    - geopy
+    - tabulate
+
+    # GGUF (可选，边缘设备部署)
+    - gguf>=0.4.0
+    - llama-cpp-python>=0.2.0

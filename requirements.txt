@@ -1,0 +1,60 @@
+# ==============================================================
+# Quant Agent - Pip 依赖备份
+# ==============================================================
+# 如果不想用 conda，可以用 pip 安装:
+#   pip install -r requirements.txt
+#
+# 注意: 需要先安装 CUDA 版本的 PyTorch
+# ==============================================================
+
+# === PyTorch 核心需手动安装 ===
+# pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu121
+
+# === Transformers 核心 ===
+transformers>=4.35.0
+accelerate>=0.24.0
+sentencepiece
+tokenizers>=0.14.0
+
+# === 量化方法 ===
+# GPTQ
+auto-gptq>=0.7.0
+# AWQ
+autoawq>=0.1.8
+# BnB NF4
+bitsandbytes>=0.41.0
+# Optimum 量化后端
+optimum>=1.14.0
+
+# === LoRA / PEFT (QLoRA 必需) ===
+peft>=0.7.0
+trl>=0.7.0
+
+# === Flash Attention (可选，需单独编译) ===
+# 安装方法: pip install flash-attn --no-build-isolation
+# 注意: 需要 CUDA toolkit 和合适版本的 PyTorch
+
+# === 数据 & 工具 ===
+datasets
+numpy
+scipy
+scikit-learn
+pandas
+pyyaml
+tqdm
+matplotlib
+seaborn
+tensorboard
+
+# === 评估相关 ===
+jsonschema
+fastapi
+uvicorn
+geopy
+json-repair
+openai>=1.0.0
+tabulate
+
+# === GGUF (可选) ===
+gguf>=0.4.0
+llama-cpp-python>=0.2.0
