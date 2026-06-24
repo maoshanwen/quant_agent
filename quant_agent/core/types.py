@@ -225,3 +225,91 @@ class QuantRecipe:
     recipe_id: str = ""
     steps: list[RecipeStep] = field(default_factory=list)
     created_at: str = field(default_factory=lambda: datetime.now().isoformat())
+
+
+# ============================================================
+# Atomic quantization + diagnostic types
+# ============================================================
+
+@dataclass
+class AtomicLayerPlan:
+    """单层原子量化策略 — 神经元级精度控制.
+
+    top-down 探索: 从高 bits 出发逐步压缩, base_bits 代表当前探索到的精度。
+    high_bits 用于 outlier/重要神经元的补偿 (通常 = 上一轮的 base_bits)。
+    """
+
+    layer_idx: int
+    base_bits: int = 16         # 当前探索精度 (从高往低压)
+    high_bits: int = 16         # 补偿精度 (outlier/重要神经元)
+    protect_mask: Optional[list[int]] = None
+    smooth_mask: Optional[list[int]] = None
+    method: str = "uniform"     # uniform | neuron_mixed | outlier_split
+    kv_bits: int = 16
+    kv_granularity: str = "per_head"
+
+
+@dataclass
+class AtomicQuantPlan:
+    """原子量化方案 — 全模型神经元级精度分配."""
+
+    plan_id: str = ""
+    cluster_id: str = "default"
+    model_name: str = ""
+    layers: list[AtomicLayerPlan] = field(default_factory=list)
+    predicted_memory_gb: float = 0.0
+    created_at: str = field(default_factory=lambda: datetime.now().isoformat())
+    source: str = "atomic_policy"
+
+
+@dataclass
+class NeuronDiagnostic:
+    """单个神经元的诊断结果."""
+
+    neuron_idx: int
+    importance: float = 0.0
+    outlier_severity: float = 0.0
+    quant_error_contribution: float = 0.0
+    weight_mse: float = 0.0
+    activation_mse: float = 0.0
+    is_jump: bool = False
+
+
+@dataclass
+class LayerDiagnostic:
+    """单层诊断结果 — 量化后误差 + 跳变检测."""
+
+    layer_idx: int
+    activation_mse: float = 0.0
+    activation_cosine: float = 1.0
+    kv_key_mse: float = 0.0
+    kv_value_mse: float = 0.0
+    param_perturbation: float = 0.0
+    error_gradient: float = 0.0
+    is_jump: bool = False
+    jump_severity: float = 0.0
+    top_error_neurons: list[NeuronDiagnostic] = field(default_factory=list)
+    recommended_action: str = "ok"
+
+
+@dataclass
+class RemediationAction:
+    """单层补救动作."""
+
+    layer_idx: int
+    action: str = "ok"  # compress | bump_bits | bump_kv | switch_method | add_smooth | skip_layer
+    details: dict = field(default_factory=dict)
+
+
+@dataclass
+class DiagnosticReport:
+    """量化诊断报告 — 生命追踪 + 跳变检测汇总."""
+
+    layer_diagnostics: list[LayerDiagnostic] = field(default_factory=list)
+    jump_layers: list[int] = field(default_factory=list)
+    high_error_layers: list[int] = field(default_factory=list)
+    compressible_layers: list[int] = field(default_factory=list)  # 误差极低, 可以继续压缩
+    overall_activation_error: float = 0.0
+    overall_kv_drift: float = 0.0
+    overall_param_perturbation: float = 0.0
+    remediation_actions: list[RemediationAction] = field(default_factory=list)

@@ -203,6 +203,34 @@ class TriggerConfig:
 
 
 @dataclass
+class AtomicQuantConfig:
+    """原子量化配置 — 渐进压缩 + 神经元级精度控制 + 跳变检测.
+
+    核心理念: top-down 探索。从 initial_bits 出发逐步往下压,
+    用生命追踪验证每一步, 发现每层/每神经元的真实容忍极限。
+    不预设最终精度 — 由闭环探索自动发现。
+    """
+
+    enabled: bool = True
+    # ---- 渐进压缩 ----
+    initial_bits: int = 8             # 探索起点 (首次量化的 bits)
+    target_bits: int = 4              # 压缩目标 (尝试达到的最低 bits)
+    min_bits: int = 2                 # 绝对下限
+    max_compress_iterations: int = 5  # 最大渐进压缩轮数
+    # ---- 神经元级保护 ----
+    protect_ratio: float = 0.05
+    outlier_threshold_sigma: float = 3.0
+    smooth_alpha: float = 0.5
+    # ---- 跳变检测 ----
+    jump_detection_method: str = "iqr"  # 3sigma | iqr | mad
+    trace_sample_count: int = 1
+    # ---- KV cache 渐进压缩 ----
+    kv_initial_bits: int = 8
+    kv_target_bits: int = 4
+    kv_default_granularity: str = "per_head"
+
+
+@dataclass
 class AgentConfig:
     """顶层 Agent 配置."""
 
@@ -213,6 +241,7 @@ class AgentConfig:
     eval: EvalConfig = field(default_factory=EvalConfig)
     governor: GovernorThresholds = field(default_factory=GovernorThresholds)
     trigger: TriggerConfig = field(default_factory=TriggerConfig)
+    atomic: AtomicQuantConfig = field(default_factory=AtomicQuantConfig)
     # 路径
     registry_dir: str = "./registry"
     log_dir: str = "./logs"
