@@ -3,8 +3,14 @@
 核心流程:
 Idle → Collecting → Finetuning → Planning → Quantizing → Evaluating
 → BenchMarking → Canary → Stable → Idle
-                → Attributing → Planning (retry)
-          Canary → RollingBack → Idle
+
+渐进压缩 (top-down 探索):
+  Evaluating ──floor_pass_compress──→ Diagnosing ──compress──→ Planning
+  (eval 通过但还能继续压低 bits → 诊断哪些层可压 → 生成压缩 plan → 重新量化)
+
+失败修复 (bottom-up 补救):
+  Evaluating ──floor_fail──→ Diagnosing ──diagnosed──→ Attributing ──relax_retry──→ Planning
+  (eval 失败 → 跳变检测 → 定向补救 → 重新量化)
 
 Finetuning 是"越用越好用"的关键:
   积累的任务数据 → QLoRA/蒸馏/QAT → 模型在目标任务上提升
@@ -27,6 +33,7 @@ class State(Enum):
     QUANTIZING = "quantizing"
     EVALUATING = "evaluating"
     BENCHMARKING = "benchmarking"
+    DIAGNOSING = "diagnosing"
     ATTRIBUTING = "attributing"
     CANARY = "canary"
     ROLLING_BACK = "rolling_back"
@@ -52,11 +59,16 @@ TRANSITIONS: dict[State, dict[str, State]] = {
     },
     State.EVALUATING: {
         "floor_pass": State.BENCHMARKING,
-        "floor_fail": State.ATTRIBUTING,
+        "floor_pass_compress": State.DIAGNOSING,  # eval 通过但还能继续压缩
+        "floor_fail": State.DIAGNOSING,
     },
     State.BENCHMARKING: {
         "gain_ok": State.CANARY,
-        "gain_fail": State.ATTRIBUTING,
+        "gain_fail": State.DIAGNOSING,
+    },
+    State.DIAGNOSING: {
+        "diagnosed": State.ATTRIBUTING,   # 失败修复路径
+        "compress": State.PLANNING,       # 渐进压缩路径 (不经过 Attributing, 不增加 retry)
     },
     State.ATTRIBUTING: {
         "relax_retry": State.PLANNING,
