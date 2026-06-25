@@ -24,6 +24,15 @@ from .policy import (
     create_conservative_atomic_config,
 )
 from .quantizer import AtomicQuantizer
+from .packed_linear import (
+    PackedLinearAdapter,
+    PackedWeightChunk,
+    save_packed_adapters,
+    load_packed_adapters,
+    is_packed_atomic_dir,
+    read_packed_manifest,
+)
+from .kv_cache import KVLayerRuntimeConfig, QuantizedKVCache, attach_quantized_kv_cache
 
 __all__ = [
     # Ops
@@ -40,4 +49,13 @@ __all__ = [
     "create_conservative_atomic_config",
     # Quantizer
     "AtomicQuantizer",
+    "PackedLinearAdapter",
+    "PackedWeightChunk",
+    "save_packed_adapters",
+    "load_packed_adapters",
+    "is_packed_atomic_dir",
+    "read_packed_manifest",
+    "KVLayerRuntimeConfig",
+    "QuantizedKVCache",
+    "attach_quantized_kv_cache",
 ]

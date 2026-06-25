@@ -107,6 +107,10 @@ class LifecycleTracer:
         if errors:
             self._injected_weight_errors[layer_idx] = errors
 
+    def clear_injected_weight_errors(self) -> None:
+        """清理量化阶段注入的 per-neuron 误差缓存."""
+        self._injected_weight_errors.clear()
+
     def trace_fp(
         self,
         model,
@@ -317,7 +321,7 @@ class LifecycleTracer:
         for fp_snap in (fp_snapshots or []):
             fp_snap.clear_raw_tensors()
 
-        self._injected_weight_errors.clear()
+        self.clear_injected_weight_errors()
 
         logger.info(
             f"Quant trace: {len(snapshots)} layers, "

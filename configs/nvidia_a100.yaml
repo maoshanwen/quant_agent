@@ -66,7 +66,7 @@ training:
   max_train_samples: 10000
   validation_ratio: 0.1
   merge_lora_before_quant: true
-  reuse_finetuned: false
+  reuse_finetuned: true
 
 eval:
   # ---- 通用能力 ----
@@ -123,6 +123,12 @@ atomic:
   smooth_alpha: 0.5
   jump_detection_method: iqr
   trace_sample_count: 1
+  oom_safe_mode: true
+  fp_trace_enabled: false
+  fp_trace_max_length: 256
+  cpu_fallback_on_oom: true
+  linear_row_chunk_size: 128
+  weight_runtime_mode: packed_fake_kernel
   kv_initial_bits: 8
   kv_target_bits: 4
   kv_default_granularity: per_head

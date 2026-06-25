@@ -23,6 +23,11 @@ def is_bnb_quantized(model_path: str) -> bool:
     return bool(qc.get("load_in_4bit") or qc.get("load_in_8bit"))
 
 
+def is_atomic_packed(model_path: str) -> bool:
+    from ..atomic.packed_linear import is_packed_atomic_dir
+    return is_packed_atomic_dir(model_path)
+
+
 def load_causal_lm_for_inference(model_path: str, device: str = "auto"):
     """加载 CausalLM 用于评测/推理.
 
@@ -30,19 +35,31 @@ def load_causal_lm_for_inference(model_path: str, device: str = "auto"):
     """
     import torch
     from transformers import AutoModelForCausalLM
+    from ..atomic.kv_cache import KVLayerRuntimeConfig, attach_quantized_kv_cache
+    from ..atomic.packed_linear import load_packed_adapters, read_packed_manifest
 
     if torch.cuda.is_available():
         torch.cuda.empty_cache()
 
     kwargs: dict = {"trust_remote_code": True}
 
-    if is_bnb_quantized(model_path):
+    load_path = model_path
+    if is_atomic_packed(model_path):
+        manifest = read_packed_manifest(model_path)
+        load_path = manifest["base_model_path"]
+        logger.info("Loading atomic packed base model from %s", load_path)
+
+    packed_mode = is_atomic_packed(model_path)
+
+    if is_bnb_quantized(load_path):
         if not torch.cuda.is_available():
             raise RuntimeError(
-                f"BnB quantized model requires CUDA: {model_path}"
+                f"BnB quantized model requires CUDA: {load_path}"
             )
         kwargs["device_map"] = {"": 0}
         logger.info("Loading BnB quantized model on cuda:0 (no CPU offload)")
+    elif packed_mode:
+        kwargs["torch_dtype"] = torch.float16
     elif device == "auto":
         if torch.cuda.is_available():
             kwargs["torch_dtype"] = torch.float16
@@ -55,4 +72,24 @@ def load_causal_lm_for_inference(model_path: str, device: str = "auto"):
         kwargs["torch_dtype"] = torch.float16
         kwargs["device_map"] = device
 
-    return AutoModelForCausalLM.from_pretrained(model_path, **kwargs)
+    model = AutoModelForCausalLM.from_pretrained(load_path, **kwargs)
+    if packed_mode:
+        model = load_packed_adapters(model, model_path)
+        kv_runtime = manifest.get("kv_runtime") or {}
+        if kv_runtime:
+            layer_configs = {
+                int(layer_idx): KVLayerRuntimeConfig(
+                    kv_bits=cfg.get("kv_bits", 16),
+                    kv_granularity=cfg.get("kv_granularity", "per_head"),
+                )
+                for layer_idx, cfg in kv_runtime.items()
+            }
+            model = attach_quantized_kv_cache(model, layer_configs)
+        target_device = "cpu"
+        if device == "auto" and torch.cuda.is_available():
+            target_device = "cuda"
+        elif device not in ("auto", "cpu") and torch.cuda.is_available():
+            target_device = device
+        if target_device != "cpu":
+            model = model.to(target_device)
+    return model

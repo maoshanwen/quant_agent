@@ -161,7 +161,13 @@ class AtomicOps:
 
             indices = row_mask.nonzero(as_tuple=True)[0]
             for i, idx in enumerate(indices):
-                result_rows.append((idx.item(), sub_q.data[i], sub_q.scales[i] if sub_q.scales.dim() > 1 else sub_q.scales))
+                if sub_q.group_size == -1:
+                    scale_row = sub_q.scales[i].reshape(1)
+                elif sub_q.scales.dim() > 1:
+                    scale_row = sub_q.scales[i]
+                else:
+                    scale_row = sub_q.scales.reshape(1)
+                result_rows.append((idx.item(), sub_q.data[i], scale_row))
 
         result_rows.sort(key=lambda x: x[0])
         data = torch.stack([r[1] for r in result_rows])
@@ -255,7 +261,10 @@ class AtomicOps:
                 row_data = qweight.data[gi].float()
                 row_scale = qweight.scales[gi].float()
 
-                if row_scale.dim() == 0:
+                if qweight.group_size == -1 or row_scale.numel() == 1:
+                    scale_value = row_scale.reshape(-1)[0]
+                    result[gi, :] = row_data[:in_features] * scale_value
+                elif row_scale.dim() == 0:
                     result[gi, :] = row_data[:in_features] * row_scale
                 else:
                     gs = qweight.group_size

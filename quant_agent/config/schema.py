@@ -228,6 +228,13 @@ class AtomicQuantConfig:
     kv_initial_bits: int = 8
     kv_target_bits: int = 4
     kv_default_granularity: str = "per_head"
+    # ---- OOM-safe 执行 ----
+    oom_safe_mode: bool = True
+    fp_trace_enabled: bool = True
+    fp_trace_max_length: int = 512
+    cpu_fallback_on_oom: bool = True
+    linear_row_chunk_size: int = 128
+    weight_runtime_mode: str = "packed_fake_kernel"
 
 
 @dataclass

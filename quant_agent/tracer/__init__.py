@@ -30,8 +30,8 @@
     >>> print(trace.degradations)  # 劣化点列表
 """
 
-from .sample_id import SampleId, SampleTrace, TracePoint, DegradationPoint
-from .trace_recorder import TraceRecorder, _cosine_sim
+from .sample_id import SampleId, TracePoint, DegradationPoint
+from .trace_recorder import SampleTrace, TraceRecorder, _cosine_sim
 from .trace_store import TraceStore
 from .model_hooks import TracingHooks, AtomicQuantizationHooks, create_tracing_context
 
