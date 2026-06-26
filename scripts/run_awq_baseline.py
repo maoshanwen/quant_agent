@@ -100,7 +100,7 @@ def eval_ppl(model, tokenizer, device, wikitext_text: str, stride: int = 512) ->
     return ppl
 
 
-def run_awq_quantize(model_path: str, bits: int, group_size: int) -> str:
+def run_awq_quantize(model_path: str, bits: int, group_size: int, calib_text: str = "") -> str:
     """用 AutoAWQ 做标准量化."""
     from awq import AutoAWQForCausalLM
     from transformers import AutoTokenizer
@@ -120,9 +120,15 @@ def run_awq_quantize(model_path: str, bits: int, group_size: int) -> str:
         "version": "GEMM",
     }
 
+    calib_data = None
+    if calib_text:
+        paragraphs = [p.strip() for p in calib_text.split("\n\n") if len(p.strip()) > 100]
+        calib_data = paragraphs[:128]
+        logger.info(f"Using local calibration data: {len(calib_data)} samples")
+
     logger.info(f"Quantizing with config: {quant_config}")
     start_time = time.time()
-    model.quantize(tokenizer, quant_config=quant_config)
+    model.quantize(tokenizer, quant_config=quant_config, calib_data=calib_data)
     elapsed = time.time() - start_time
     logger.info(f"Quantization done in {elapsed:.1f}s")
 
@@ -209,7 +215,7 @@ def main():
             sys.exit(1)
     else:
         start = time.time()
-        awq_dir = run_awq_quantize(args.model, args.bits, args.group_size)
+        awq_dir = run_awq_quantize(args.model, args.bits, args.group_size, calib_text=wikitext_text)
         results["quant_elapsed"] = time.time() - start
 
     results["awq_dir"] = awq_dir
