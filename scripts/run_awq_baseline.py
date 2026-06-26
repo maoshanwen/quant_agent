@@ -122,9 +122,9 @@ def run_awq_quantize(model_path: str, bits: int, group_size: int, calib_text: st
 
     calib_data = None
     if calib_text:
-        paragraphs = [p.strip() for p in calib_text.split("\n\n") if len(p.strip()) > 100]
-        calib_data = paragraphs[:128]
-        logger.info(f"Using local calibration data: {len(calib_data)} samples")
+        lines = [l.strip() for l in calib_text.split("\n") if len(l.strip()) > 100]
+        calib_data = lines[:128]
+        logger.info(f"Using local calibration data: {len(calib_data)} samples, avg len={sum(len(s) for s in calib_data)//max(len(calib_data),1)} chars")
 
     logger.info(f"Quantizing with config: {quant_config}")
     start_time = time.time()
