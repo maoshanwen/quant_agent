@@ -1,0 +1,172 @@
+#!/usr/bin/env python
+"""单独评测 PPL — 支持 FP16 / AWQ / Atomic packed 模型.
+
+用完整 WikiText-2 (无 max_samples 限制) 做公平对比。
+
+Usage:
+    # 评测 FP16
+    python scripts/eval_ppl_only.py --model /path/to/fp16_model
+
+    # 评测 Atomic packed 模型
+    python scripts/eval_ppl_only.py --model /path/to/atomic_model
+
+    # 同时评测多个模型
+    python scripts/eval_ppl_only.py \
+        --model /path/to/fp16 /path/to/atomic /path/to/awq
+"""
+
+from __future__ import annotations
+
+import argparse
+import gc
+import json
+import math
+import logging
+import os
+import sys
+import time
+from pathlib import Path
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s [%(name)s] %(levelname)s: %(message)s",
+    datefmt="%Y-%m-%d %H:%M:%S",
+)
+logger = logging.getLogger("eval_ppl")
+
+
+def parse_args():
+    parser = argparse.ArgumentParser(description="PPL-only evaluation")
+    parser.add_argument("--model", type=str, nargs="+", required=True, help="模型路径 (可多个)")
+    parser.add_argument("--ppl-data", type=str, default="eval/general/wikitext2/raw/test.txt")
+    parser.add_argument("--output", type=str, default="./results/ppl_comparison.json")
+    return parser.parse_args()
+
+
+def load_wikitext(path: str) -> str:
+    if os.path.exists(path):
+        with open(path, "r", encoding="utf-8") as f:
+            return f.read()
+    from datasets import load_dataset
+    ds = load_dataset("wikitext", "wikitext-2-raw-v1", split="test")
+    return "\n\n".join(ds["text"])
+
+
+def eval_ppl(model, tokenizer, device, text: str, stride: int = 512) -> float:
+    import torch
+
+    input_ids = tokenizer(text, return_tensors="pt")["input_ids"]
+    model_max = getattr(model.config, "max_position_embeddings", 2048)
+    window_size = min(2048, model_max)
+    seq_len = input_ids.size(1)
+
+    logger.info(f"PPL eval: {seq_len} tokens, window={window_size}, stride={stride}")
+
+    nlls = []
+    count = 0
+    for begin in range(0, seq_len - 1, stride):
+        end = min(begin + window_size, seq_len)
+        target_len = end - begin - 1
+        if target_len <= 0:
+            break
+
+        ids = input_ids[:, begin:end].to(device)
+        targets = ids.clone()
+        if begin > 0:
+            targets[:, :-target_len] = -100
+
+        with torch.no_grad():
+            outputs = model(ids, labels=targets)
+            nll = outputs.loss.item() * target_len
+
+        nlls.append(nll)
+        count += target_len
+
+    ppl = math.exp(sum(nlls) / count) if count > 0 else float("inf")
+    return ppl
+
+
+def load_and_eval(model_path: str, wikitext_text: str) -> dict:
+    import torch
+
+    model_path = model_path.rstrip("/")
+    name = Path(model_path).name
+    logger.info(f"=== Evaluating: {name} ===")
+
+    is_atomic = (Path(model_path) / "packed_adapters.json").exists()
+    is_awq = (Path(model_path) / "quant_config.json").exists()
+
+    start = time.time()
+
+    if is_awq:
+        from awq import AutoAWQForCausalLM
+        from transformers import AutoTokenizer
+        logger.info("Detected AWQ model")
+        model = AutoAWQForCausalLM.from_quantized(model_path, fuse_layers=False, trust_remote_code=True)
+        tokenizer = AutoTokenizer.from_pretrained(model_path, trust_remote_code=True)
+        device = next(model.parameters()).device
+        model.eval()
+        ppl = eval_ppl(model.model, tokenizer, device, wikitext_text)
+    elif is_atomic:
+        from quant_agent.evaluator.model_loader import load_causal_lm_for_inference
+        from transformers import AutoTokenizer
+        logger.info("Detected Atomic packed model")
+        model = load_causal_lm_for_inference(model_path)
+        tokenizer = AutoTokenizer.from_pretrained(model_path, trust_remote_code=True)
+        device = next(model.parameters()).device
+        model.eval()
+        ppl = eval_ppl(model, tokenizer, device, wikitext_text)
+    else:
+        from transformers import AutoModelForCausalLM, AutoTokenizer
+        logger.info("Loading as FP16 model")
+        tokenizer = AutoTokenizer.from_pretrained(model_path, trust_remote_code=True)
+        model = AutoModelForCausalLM.from_pretrained(
+            model_path, torch_dtype=torch.float16, device_map="auto", trust_remote_code=True,
+        )
+        device = next(model.parameters()).device
+        model.eval()
+        ppl = eval_ppl(model, tokenizer, device, wikitext_text)
+
+    elapsed = time.time() - start
+    logger.info(f"  {name}: PPL={ppl:.4f} ({elapsed:.0f}s)")
+
+    del model
+    gc.collect()
+    if torch.cuda.is_available():
+        torch.cuda.empty_cache()
+
+    return {"name": name, "path": model_path, "ppl": ppl, "elapsed": elapsed,
+            "type": "awq" if is_awq else ("atomic" if is_atomic else "fp16")}
+
+
+def main():
+    args = parse_args()
+    wikitext_text = load_wikitext(args.ppl_data)
+    logger.info(f"WikiText-2: {len(wikitext_text)} chars")
+
+    results = []
+    for mp in args.model:
+        results.append(load_and_eval(mp, wikitext_text))
+
+    print("\n" + "=" * 65)
+    print("PPL Comparison (WikiText-2, full, window=2048, stride=512)")
+    print("=" * 65)
+    fp16_ppl = next((r["ppl"] for r in results if r["type"] == "fp16"), 0)
+    for r in results:
+        delta = ""
+        if fp16_ppl > 0 and r["type"] != "fp16":
+            delta = f"+{(r['ppl'] - fp16_ppl) / fp16_ppl * 100:.2f}%"
+        print(f"  {r['name']:<45} PPL={r['ppl']:<10.4f} {delta}")
+    print("=" * 65)
+
+    output_path = Path(args.output)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    with open(output_path, "w") as f:
+        json.dump(results, f, indent=2, ensure_ascii=False, default=str)
+    logger.info(f"Saved to: {output_path}")
+
+
+if __name__ == "__main__":
+    main()
