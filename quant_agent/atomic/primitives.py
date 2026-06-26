@@ -42,21 +42,22 @@ class AtomicPrimitives:
         weight: torch.Tensor,
         threshold_sigma: float = 3.0,
     ) -> OutlierMap:
-        """Per-neuron 异常值检测.
+        """Per-neuron 异常值检测 — 跨行比较.
 
-        对每个输出神经元 (weight 的每一行), 检查该行权重值
-        是否存在超过 mean ± threshold_sigma * std 的元素。
-        severity = 该行最大偏离 / (sigma * std), 越大越难量化。
+        用每行的 L2 范数做跨行比较：某行的 L2 显著高于所有行的
+        均值 + threshold_sigma * 标准差，则标记为 outlier。
+        这避免了行内极值统计在高维度下几乎全部触发的问题。
         """
         import torch
 
         w = weight.detach().float()
-        row_mean = w.mean(dim=1)
-        row_std = w.std(dim=1)
-        row_std = torch.clamp(row_std, min=1e-8)
+        row_l2 = w.norm(dim=1)
 
-        row_absmax = w.abs().max(dim=1).values
-        deviation = (row_absmax - row_mean.abs()) / row_std
+        global_mean = row_l2.mean()
+        global_std = row_l2.std()
+        global_std = torch.clamp(global_std, min=1e-8)
+
+        deviation = (row_l2 - global_mean) / global_std
 
         mask = deviation > threshold_sigma
         severity = torch.clamp(deviation - threshold_sigma, min=0.0)

@@ -288,6 +288,15 @@ class AtomicQuantizer:
                         for idx in layer_plan.protect_mask:
                             if row_start <= idx < row_end:
                                 outlier_map.mask[idx - row_start] = True
+                    if row_start == 0:
+                        logger.info(
+                            "outlier_split: layer=%s module=%s outlier_ratio=%.2f%% "
+                            "(%d/%d rows at %dbit, rest at %dbit)",
+                            layer_idx, name,
+                            outlier_map.outlier_ratio * 100,
+                            outlier_map.outlier_count, w.shape[0],
+                            layer_plan.high_bits, layer_plan.base_bits,
+                        )
                     qw = AtomicOps.quantize_with_outlier_split(
                         w, outlier_map.mask,
                         base_bits=layer_plan.base_bits,
@@ -353,7 +362,7 @@ class AtomicQuantizer:
             module_key = name.split(".")[-1] if "." in name else name
             per_neuron_errors[module_key] = module_neuron_mse
             logger.info(
-                "Phase 2 module done: layer=%s module=%s elapsed=%.2fs chunks=%s mean_mse=%.6f",
+                "Phase 2 module done: layer=%s module=%s elapsed=%.2fs chunks=%s mean_mse=%.2e",
                 layer_idx if layer_idx is not None else "?",
                 name,
                 time.perf_counter() - module_start,
