@@ -95,7 +95,7 @@ def load_and_eval(model_path: str, wikitext_text: str) -> dict:
     name = Path(model_path).name
     logger.info(f"=== Evaluating: {name} ===")
 
-    is_atomic = (Path(model_path) / "packed_adapters.json").exists()
+    is_atomic = (Path(model_path) / "atomic_packed_manifest.json").exists()
     is_awq = (Path(model_path) / "quant_config.json").exists()
 
     start = time.time()
