@@ -261,25 +261,20 @@ class AtomicOps:
             row_mask = bits_map == bits_val
             indices = row_mask.nonzero(as_tuple=True)[0]
 
-            qmax = (1 << (bits_val - 1)) - 1 if qweight.metadata.get("symmetric", True) else (1 << bits_val) - 1
+            sub_data = qweight.data[indices].float()
+            sub_scales = qweight.scales[indices].float()
 
-            for local_i, global_i in enumerate(indices):
-                gi = global_i.item()
-                row_data = qweight.data[gi].float()
-                row_scale = qweight.scales[gi].float()
-
-                if qweight.group_size == -1 or row_scale.numel() == 1:
-                    scale_value = row_scale.reshape(-1)[0]
-                    result[gi, :] = row_data[:in_features] * scale_value
-                elif row_scale.dim() == 0:
-                    result[gi, :] = row_data[:in_features] * row_scale
+            if qweight.group_size == -1 or (sub_scales.dim() > 1 and sub_scales.shape[1] == 1) or sub_scales.dim() == 1:
+                if sub_scales.dim() == 1:
+                    result[indices] = sub_data[:, :in_features] * sub_scales.unsqueeze(1)
                 else:
-                    gs = qweight.group_size
-                    n_groups = row_scale.shape[0]
-                    row_grouped = row_data[:n_groups * gs].reshape(n_groups, gs)
-                    deq = row_grouped * row_scale.unsqueeze(1)
-                    deq_flat = deq.reshape(-1)[:in_features]
-                    result[gi, :] = deq_flat
+                    result[indices] = sub_data[:, :in_features] * sub_scales
+            else:
+                gs = qweight.group_size
+                n_groups = sub_scales.shape[1] if sub_scales.dim() > 1 else 1
+                sub_grouped = sub_data[:, :n_groups * gs].reshape(len(indices), n_groups, gs)
+                deq = sub_grouped * sub_scales.unsqueeze(2)
+                result[indices] = deq.reshape(len(indices), -1)[:, :in_features]
 
         awq_scale = qweight.metadata.get('awq_scale')
         if awq_scale is not None:
