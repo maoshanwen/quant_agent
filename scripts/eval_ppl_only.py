@@ -97,6 +97,12 @@ def load_and_eval(model_path: str, wikitext_text: str) -> dict:
 
     is_atomic = (Path(model_path) / "atomic_packed_manifest.json").exists()
     is_awq = (Path(model_path) / "quant_config.json").exists()
+    if not is_awq:
+        config_path = Path(model_path) / "config.json"
+        if config_path.exists():
+            with open(config_path) as f:
+                cfg = json.load(f)
+            is_awq = cfg.get("quantization_config", {}).get("quant_method") == "awq"
 
     start = time.time()
 
