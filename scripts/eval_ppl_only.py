@@ -110,12 +110,41 @@ def load_and_eval(model_path: str, wikitext_text: str) -> dict:
         model.eval()
         ppl = eval_ppl(model.model, tokenizer, device, wikitext_text)
     elif is_atomic:
+        import torch.nn as nn
         from quant_agent.evaluator.model_loader import load_causal_lm_for_inference
+        from quant_agent.atomic.packed_linear import PackedLinearAdapter
+        from quant_agent.atomic.ops import AtomicOps
         from transformers import AutoTokenizer
-        logger.info("Detected Atomic packed model")
-        model = load_causal_lm_for_inference(model_path)
+        logger.info("Detected Atomic packed model — dequantizing to FP16 for fast eval")
+        model = load_causal_lm_for_inference(model_path, device="cpu")
         tokenizer = AutoTokenizer.from_pretrained(model_path, trust_remote_code=True)
-        device = next(model.parameters()).device
+        replaced = 0
+        for name_m, module in list(model.named_modules()):
+            if isinstance(module, PackedLinearAdapter):
+                rows = []
+                biases = []
+                for chunk in module.chunks:
+                    qw = chunk.to_quantized_weight()
+                    rows.append(AtomicOps.dequantize(qw).float())
+                    if chunk.bias.numel():
+                        biases.append(chunk.bias.float())
+                weight = torch.cat(rows, dim=0).half()
+                linear = nn.Linear(module.in_features, module.out_features, bias=len(biases) > 0)
+                linear.weight.data = weight
+                if biases:
+                    linear.bias.data = torch.cat(biases, dim=0).half()
+                parent = model
+                parts = name_m.split(".")
+                for p in parts[:-1]:
+                    parent = getattr(parent, p)
+                setattr(parent, parts[-1], linear)
+                replaced += 1
+        logger.info(f"Dequantized {replaced} PackedLinearAdapter → nn.Linear")
+        if torch.cuda.is_available():
+            model = model.to("cuda")
+            device = torch.device("cuda")
+        else:
+            device = torch.device("cpu")
         model.eval()
         ppl = eval_ppl(model, tokenizer, device, wikitext_text)
     else:
