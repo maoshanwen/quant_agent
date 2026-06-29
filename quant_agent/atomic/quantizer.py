@@ -142,7 +142,7 @@ class AtomicQuantizer:
                     layer_idx=layer_idx,
                 )
 
-            if do_fp_trace and layer_errors:
+            if layer_errors:
                 self.tracer.inject_neuron_weight_errors(layer_idx, layer_errors)
             layer_param_perturb[layer_idx] = layer_perturb
             layer.to("cpu")
@@ -180,6 +180,14 @@ class AtomicQuantizer:
                 if device == "cuda":
                     torch.cuda.empty_cache()
         else:
+            from ..profiler.lifecycle_tracer import LayerSnapshot
+            for layer_idx in range(num_layers):
+                snap = LayerSnapshot(layer_idx=layer_idx)
+                injected = self.tracer._injected_weight_errors.get(layer_idx)
+                if injected:
+                    snap.per_neuron_weight_mse = injected
+                snap.param_perturbation = layer_param_perturb[layer_idx]
+                trace.snapshots.append(snap)
             self.tracer.clear_injected_weight_errors()
 
         # ---- Phase 4: 参数扰动 (逐层统计, OOM-safe) ----

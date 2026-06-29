@@ -48,6 +48,34 @@ logging.basicConfig(
 logger = logging.getLogger("e2e_ppl")
 
 
+def _prepare_calib_data(ppl_data_dir: str) -> str:
+    """从 WikiText-2 创建校准数据 JSONL，供 AtomicQuantizer 的 FP trace 使用."""
+    import tempfile
+
+    wikitext_path = os.path.join(ppl_data_dir, "raw", "test.txt")
+    if not os.path.exists(wikitext_path):
+        wikitext_path = os.path.join(ppl_data_dir, "test.txt")
+
+    if not os.path.exists(wikitext_path):
+        logger.warning(f"WikiText-2 not found at {ppl_data_dir}, FP trace may be skipped")
+        return ""
+
+    with open(wikitext_path, "r", encoding="utf-8") as f:
+        text = f.read()
+
+    lines = [l.strip() for l in text.split("\n") if len(l.strip()) > 200]
+    if not lines:
+        return ""
+
+    calib_dir = tempfile.mkdtemp(prefix="calib_")
+    calib_path = os.path.join(calib_dir, "calib.jsonl")
+    with open(calib_path, "w", encoding="utf-8") as f:
+        f.write(json.dumps({"text": lines[0]}) + "\n")
+
+    logger.info(f"Created calib data: {calib_path} ({len(lines[0])} chars)")
+    return calib_dir
+
+
 def parse_args():
     parser = argparse.ArgumentParser(description="端到端量化 + PPL 评测")
     parser.add_argument(
@@ -62,6 +90,7 @@ def parse_args():
     parser.add_argument("--compress-rounds", type=int, default=1, help="渐进压缩轮数 (0=只做初始量化)")
     parser.add_argument("--output", type=str, default="./results/e2e_ppl_results.json", help="结果输出路径")
     parser.add_argument("--ppl-max-samples", type=int, default=0, help="PPL 最大样本数 (0=使用 config 值)")
+    parser.add_argument("--jump-aware", action="store_true", help="启用 jump detection + neuron protection (自动开 FP trace)")
     return parser.parse_args()
 
 
@@ -75,10 +104,16 @@ def load_and_override_config(args):
     config.eval.task_eval_enabled = False
     config.eval.general_bench_enabled = False
 
-    if args.enable_fp_trace:
+    if args.enable_fp_trace or args.jump_aware:
         config.atomic.fp_trace_enabled = True
     else:
         config.atomic.fp_trace_enabled = False
+
+    if args.jump_aware:
+        config.atomic.fp_trace_max_length = 256
+        if not config.calib_data_dir:
+            calib_dir = _prepare_calib_data(config.eval.ppl_data_dir)
+            config.calib_data_dir = calib_dir
 
     if args.ppl_max_samples > 0:
         config.eval.ppl_max_samples = args.ppl_max_samples
@@ -222,6 +257,15 @@ def run_compress_round(config, prev_plan, prev_trace, jump_detector, round_num):
 
     if jumps:
         logger.info(f"Detected {len(jumps)} jump layers: {sorted(jump_layers)}")
+        for j in jumps[:5]:
+            n_neurons = len(j.neuron_jumps) if j.neuron_jumps else 0
+            logger.info(
+                f"  Layer {j.layer_idx}: severity={j.severity:.2f}x, "
+                f"type={j.jump_type.value}, source={j.signal_source}, "
+                f"neurons={n_neurons}"
+            )
+        total_protected = sum(len(v) for v in neuron_jumps.values())
+        logger.info(f"Total protected neurons: {total_protected} across {len(neuron_jumps)} layers")
     else:
         logger.info("No jumps detected")
 
@@ -297,6 +341,8 @@ def main():
     logger.info(f"Config loaded: model={config.model.model_name_or_path}")
     logger.info(f"  atomic: initial={config.atomic.initial_bits}bit → target={config.atomic.target_bits}bit")
     logger.info(f"  fp_trace: {config.atomic.fp_trace_enabled}")
+    logger.info(f"  jump_aware: {args.jump_aware}")
+    logger.info(f"  calib_data_dir: {config.calib_data_dir}")
     logger.info(f"  ppl_max_samples: {config.eval.ppl_max_samples}")
 
     if args.dry_run:
@@ -357,7 +403,8 @@ def main():
             for layer in new_plan.layers:
                 bits_dist[layer.base_bits] = bits_dist.get(layer.base_bits, 0) + 1
             dominant_bits = max(bits_dist, key=bits_dist.get)
-            label = f"Atomic {dominant_bits}bit (R{round_num})"
+            suffix = "+jump" if args.jump_aware else ""
+            label = f"Atomic {dominant_bits}bit{suffix} (R{round_num})"
 
             results["quantized"].append({
                 "label": label,
