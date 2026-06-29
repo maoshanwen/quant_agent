@@ -244,7 +244,7 @@ class AtomicLayerPlan:
     high_bits: int = 16         # 补偿精度 (outlier/重要神经元)
     protect_mask: Optional[list[int]] = None
     smooth_mask: Optional[list[int]] = None
-    method: str = "uniform"     # uniform | neuron_mixed | outlier_split
+    method: str = "uniform"     # uniform | neuron_mixed | outlier_split | hadamard
     kv_bits: int = 16
     kv_granularity: str = "per_head"
 

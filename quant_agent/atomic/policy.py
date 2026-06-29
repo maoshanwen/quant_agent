@@ -88,14 +88,11 @@ class AtomicPolicyEngine:
     ) -> AtomicQuantPlan:
         """渐进压缩 — eval 通过后继续降低 bits.
 
-        跳变层也能压: 跳变的是个别神经元, 不是整层。
-        - 没跳变的层 → 直接压 (halving)
-        - 有跳变神经元的层 → 也压, 但跳变神经元加 protect_mask 用 high_bits 保护
-        - 新 high_bits = 当前 base_bits (上一轮精度作为 outlier 补偿)
-        - 有 protect_mask 时自动切 outlier_split
+        所有层统一压到 target_bits (纯 4-bit, 无 8-bit 豁免):
+        - 非跳变层 → uniform (AWQ scaling 在 quantizer 中自动应用)
+        - 跳变层 → hadamard (Hadamard 旋转消除列离群值)
         """
         tried = tried_fixes or set()
-        neuron_map = neuron_jumps_by_layer or {}
 
         new_layers = []
         compressed_count = 0
@@ -112,22 +109,12 @@ class AtomicPolicyEngine:
             )
 
             if can_compress:
-                prev_bits = layer_plan.base_bits
-                # 跳变层: 收集跳变神经元作为 protect_mask, 整层照压
-                risky_neurons = neuron_map.get(idx)
-                protect_mask = (
-                    risky_neurons if risky_neurons
-                    else layer_plan.protect_mask
-                )
-                method = layer_plan.method
-                if new_bits <= 4 or protect_mask:
-                    method = "outlier_split"
+                method = "hadamard" if idx in jump_layers else "uniform"
 
                 new_layers.append(AtomicLayerPlan(
                     layer_idx=idx,
                     base_bits=new_bits,
-                    high_bits=prev_bits,
-                    protect_mask=protect_mask,
+                    high_bits=new_bits,
                     smooth_mask=layer_plan.smooth_mask,
                     method=method,
                     kv_bits=self._compress_kv_bits(layer_plan.kv_bits, idx, jump_layers),
@@ -147,9 +134,10 @@ class AtomicPolicyEngine:
         bits_dist = {}
         for l in new_layers:
             bits_dist[l.base_bits] = bits_dist.get(l.base_bits, 0) + 1
+        hadamard_count = sum(1 for l in new_layers if l.method == "hadamard")
         logger.info(
             f"Compress plan {plan.plan_id}: {compressed_count}/{len(new_layers)} layers compressed "
-            f"({len(jump_layers)} layers held due to jumps), "
+            f"({hadamard_count} jump layers with hadamard rotation), "
             f"bits distribution={bits_dist}"
         )
 
@@ -189,34 +177,13 @@ class AtomicPolicyEngine:
             )
 
         layers = []
-        sorted_by_sensitivity = sorted(
-            sensitivity, key=lambda s: s.sensitivity_score, reverse=True,
-        )
-        n = len(sensitivity)
-        top_10_cutoff = max(n // 10, 1)
-        top_25_cutoff = max(n // 4, 2)
 
         for s in sensitivity:
-            rank = next(
-                i for i, ss in enumerate(sorted_by_sensitivity)
-                if ss.layer_idx == s.layer_idx
-            )
-
-            if rank < top_10_cutoff:
-                base_bits = 16
-                method = "uniform"
-            elif rank < top_25_cutoff:
-                base_bits = min(initial * 2, 16)
-                method = "uniform"
-            else:
-                base_bits = initial
-                method = "uniform"
-
             layers.append(AtomicLayerPlan(
                 layer_idx=s.layer_idx,
-                base_bits=base_bits,
-                high_bits=base_bits,
-                method=method,
+                base_bits=initial,
+                high_bits=initial,
+                method="uniform",
                 kv_bits=self.config.kv_initial_bits,
                 kv_granularity=self.config.kv_default_granularity,
             ))

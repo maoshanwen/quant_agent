@@ -244,6 +244,14 @@ class AtomicOps:
             if not isinstance(awq_scale, torch.Tensor):
                 awq_scale = torch.tensor(awq_scale)
             result = result / awq_scale.to(result.device).unsqueeze(0)
+
+        hadamard_seed = qweight.metadata.get('hadamard_seed')
+        if hadamard_seed is not None:
+            from .hadamard import random_hadamard_matrix
+            dim = qweight.metadata['hadamard_dim']
+            H = random_hadamard_matrix(dim, seed=hadamard_seed)
+            result = result @ H.to(result.device)
+
         return result
 
     @staticmethod
@@ -281,6 +289,14 @@ class AtomicOps:
             if not isinstance(awq_scale, torch.Tensor):
                 awq_scale = torch.tensor(awq_scale)
             result = result / awq_scale.to(result.device).unsqueeze(0)
+
+        hadamard_seed = qweight.metadata.get('hadamard_seed')
+        if hadamard_seed is not None:
+            from .hadamard import random_hadamard_matrix
+            dim = qweight.metadata['hadamard_dim']
+            H = random_hadamard_matrix(dim, seed=hadamard_seed)
+            result = result @ H.to(result.device)
+
         return result
 
     @staticmethod

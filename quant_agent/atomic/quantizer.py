@@ -255,7 +255,7 @@ class AtomicQuantizer:
             if isinstance(module, nn.Linear) and any(k in name for k in _LINEAR_KEYS)
         ]
 
-        for name, module in linear_modules:
+        for module_seq, (name, module) in enumerate(linear_modules):
             module_start = time.perf_counter()
 
             out_features = module.weight.data.shape[0]
@@ -266,7 +266,7 @@ class AtomicQuantizer:
             module_key = name.split(".")[-1] if "." in name else name
 
             act_s = self.tracer.get_act_scales(layer_idx, module_key) if layer_idx is not None else None
-            use_awq = act_s is not None and layer_plan.base_bits <= 4
+            use_awq = act_s is not None and layer_plan.base_bits <= 4 and layer_plan.method != "hadamard"
 
             logger.info(
                 "Phase 2 module start: layer=%s module=%s rows=%s cols=%s chunk=%s total_chunks=%s device=%s method=%s bits=%s awq=%s",
@@ -283,17 +283,23 @@ class AtomicQuantizer:
             )
 
             awq_scale = None
+            hadamard_H = None
+            h_seed = 0
             if use_awq:
                 w_full = module.weight.data.to(device).float()
                 awq_scale = self._find_optimal_awq_scale(
                     w_full, act_s, layer_plan.base_bits,
                 )
                 del w_full
+            elif layer_plan.method == "hadamard":
+                from .hadamard import random_hadamard_matrix
+                h_seed = (layer_idx or 0) * 1000 + module_seq
+                hadamard_H = random_hadamard_matrix(module.weight.shape[1], seed=h_seed).to(device)
 
             for row_start in range(0, out_features, effective_chunk):
                 row_end = min(row_start + effective_chunk, out_features)
                 w = module.weight.data[row_start:row_end].to(device).float()
-                w_orig = w.clone() if awq_scale is not None else w
+                w_orig = w.clone() if (awq_scale is not None or hadamard_H is not None) else w
 
                 if layer_plan.smooth_mask is not None:
                     w = self._apply_selective_smooth(w, layer_plan)
@@ -301,7 +307,14 @@ class AtomicQuantizer:
                 if awq_scale is not None:
                     w = w * awq_scale.to(device).unsqueeze(0)
 
-                if layer_plan.method == "uniform":
+                if layer_plan.method == "hadamard":
+                    w = w @ hadamard_H.t()
+                    qw = AtomicOps.quantize_uniform(
+                        w, bits=layer_plan.base_bits, group_size=128,
+                    )
+                    qw.metadata['hadamard_seed'] = h_seed
+                    qw.metadata['hadamard_dim'] = module.weight.shape[1]
+                elif layer_plan.method == "uniform":
                     qw = AtomicOps.quantize_uniform(
                         w, bits=layer_plan.base_bits, group_size=128,
                     )
@@ -361,7 +374,7 @@ class AtomicQuantizer:
                     w_deq = w_deq / awq_scale.to(device).unsqueeze(0)
                     qw.metadata['awq_scale'] = awq_scale.cpu()
 
-                w_for_mse = w_orig if awq_scale is not None else w
+                w_for_mse = w_orig if (awq_scale is not None or layer_plan.method == "hadamard") else w
                 mse_tensor = ((w_for_mse - w_deq) ** 2).mean(dim=1)
                 neuron_mse = mse_tensor.tolist()
                 module_neuron_mse.extend(neuron_mse)
@@ -388,6 +401,7 @@ class AtomicQuantizer:
                 if device == "cuda":
                     torch.cuda.empty_cache()
 
+            del hadamard_H
             per_neuron_errors[module_key] = module_neuron_mse
             logger.info(
                 "Phase 2 module done: layer=%s module=%s elapsed=%.2fs chunks=%s mean_mse=%.2e",
