@@ -483,13 +483,22 @@ class AtomicQuantizer:
         n_grid: int = 20,
     ) -> "torch.Tensor":
         """Grid search 最优 AWQ alpha，返回 per-column scale tensor."""
+        import torch
+
         act_s = act_scales.to(w.device).float().clamp(min=1e-8)
-        best_mse = float('inf')
-        best_scale = None
-        for i in range(n_grid + 1):
+        w_s = w.abs().amax(dim=0).clamp(min=1e-8)
+
+        base_qw = AtomicOps.quantize_uniform(w, bits, group_size)
+        base_mse = ((w - AtomicOps.dequantize(base_qw).to(w.device).float()) ** 2).mean().item()
+        del base_qw
+
+        best_mse = base_mse
+        best_scale = torch.ones(w.shape[1], device=w.device)
+        best_alpha = 0.0
+
+        for i in range(1, n_grid + 1):
             alpha = i / n_grid
-            s = act_s.pow(alpha).clamp(min=1e-5)
-            s = s / s.mean()
+            s = (act_s.pow(alpha) / w_s.pow(1 - alpha)).clamp(min=1e-4)
             w_scaled = w * s.unsqueeze(0)
             qw = AtomicOps.quantize_uniform(w_scaled, bits, group_size)
             w_deq = AtomicOps.dequantize(qw).to(w.device).float() / s.unsqueeze(0)
@@ -499,12 +508,11 @@ class AtomicQuantizer:
                 best_scale = s.clone()
                 best_alpha = alpha
             del qw, w_deq, w_scaled
+
+        reduction = (1 - best_mse / max(base_mse, 1e-12)) * 100
         logger.info(
             "AWQ scale search: best_alpha=%.2f, mse_reduction=%.1f%%",
-            best_alpha,
-            (1 - best_mse / max(((w - AtomicOps.dequantize(
-                AtomicOps.quantize_uniform(w, bits, group_size)
-            ).to(w.device).float()) ** 2).mean().item(), 1e-12)) * 100,
+            best_alpha, reduction,
         )
         return best_scale.cpu()
 
