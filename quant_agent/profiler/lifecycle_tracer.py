@@ -82,6 +82,7 @@ class LifecycleTracer:
 
     def __init__(self, interval: int = 1) -> None:
         self._injected_weight_errors: dict[int, dict[str, list[float]]] = {}
+        self._captured_act_scales: dict[int, dict[str, "torch.Tensor"]] = {}
         self._hooks: list = []
         self._interval = interval
 
@@ -110,6 +111,14 @@ class LifecycleTracer:
     def clear_injected_weight_errors(self) -> None:
         """清理量化阶段注入的 per-neuron 误差缓存."""
         self._injected_weight_errors.clear()
+
+    def get_act_scales(
+        self,
+        layer_idx: int,
+        module_key: str,
+    ) -> Optional["torch.Tensor"]:
+        """获取 FP trace 中捕获的 per-channel 激活统计."""
+        return self._captured_act_scales.get(layer_idx, {}).get(module_key)
 
     def trace_fp(
         self,
@@ -143,6 +152,14 @@ class LifecycleTracer:
                     snapshots[layer_idx]._fp_value_state = out.detach().cpu().clone()
             return hook_fn
 
+        def _make_act_scale_hook(layer_idx: int, module_key: str):
+            captured = self._captured_act_scales
+            def hook_fn(module, input, output):
+                inp = input[0] if isinstance(input, tuple) else input
+                act_s = inp.detach().abs().amax(dim=tuple(range(inp.dim() - 1)))
+                captured.setdefault(layer_idx, {})[module_key] = act_s.cpu()
+            return hook_fn
+
         decoder_layers = self._get_decoder_layers(model)
         for idx, layer in enumerate(decoder_layers):
             hooks.append(layer.register_forward_hook(_make_layer_hook(idx)))
@@ -156,6 +173,11 @@ class LifecycleTracer:
                         hooks.append(module.register_forward_hook(
                             _make_kv_hook(idx, is_key=False)
                         ))
+                    module_key = name.split(".")[-1] if "." in name else name
+                    if any(k in name for k in _LINEAR_KEYS):
+                        hooks.append(module.register_forward_hook(
+                            _make_act_scale_hook(idx, module_key)
+                        ))
 
         model.eval()
         with torch.no_grad():
@@ -166,8 +188,9 @@ class LifecycleTracer:
         for h in hooks:
             h.remove()
 
+        n_act = sum(len(v) for v in self._captured_act_scales.values())
         result = [snapshots[i] for i in sorted(snapshots.keys())]
-        logger.info(f"FP trace: {len(result)} layers captured")
+        logger.info(f"FP trace: {len(result)} layers captured, {n_act} act_scales captured")
         return result
 
     def trace_quant(

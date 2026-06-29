@@ -218,25 +218,32 @@ class AtomicOps:
 
         if qweight.group_size == -1:
             if symmetric:
-                return data * scales.unsqueeze(1)
+                result = data * scales.unsqueeze(1)
             else:
                 zeros = qweight.zeros.float()
-                return (data - zeros.unsqueeze(1)) * scales.unsqueeze(1)
-
-        out_features = qweight.original_shape[0]
-        in_features = qweight.original_shape[1]
-        gs = qweight.group_size
-        n_groups = scales.shape[1] if scales.dim() > 1 else 1
-
-        data_grouped = data[:, :n_groups * gs].reshape(out_features, n_groups, gs)
-
-        if symmetric:
-            result = data_grouped * scales.unsqueeze(2)
+                result = (data - zeros.unsqueeze(1)) * scales.unsqueeze(1)
         else:
-            zeros = qweight.zeros.float()
-            result = (data_grouped - zeros.unsqueeze(2)) * scales.unsqueeze(2)
+            out_features = qweight.original_shape[0]
+            in_features = qweight.original_shape[1]
+            gs = qweight.group_size
+            n_groups = scales.shape[1] if scales.dim() > 1 else 1
 
-        result = result.reshape(out_features, -1)[:, :in_features]
+            data_grouped = data[:, :n_groups * gs].reshape(out_features, n_groups, gs)
+
+            if symmetric:
+                result = data_grouped * scales.unsqueeze(2)
+            else:
+                zeros = qweight.zeros.float()
+                result = (data_grouped - zeros.unsqueeze(2)) * scales.unsqueeze(2)
+
+            result = result.reshape(out_features, -1)[:, :in_features]
+
+        awq_scale = qweight.metadata.get('awq_scale')
+        if awq_scale is not None:
+            import torch
+            if not isinstance(awq_scale, torch.Tensor):
+                awq_scale = torch.tensor(awq_scale)
+            result = result / awq_scale.to(result.device).unsqueeze(0)
         return result
 
     @staticmethod
@@ -274,6 +281,11 @@ class AtomicOps:
                     deq_flat = deq.reshape(-1)[:in_features]
                     result[gi, :] = deq_flat
 
+        awq_scale = qweight.metadata.get('awq_scale')
+        if awq_scale is not None:
+            if not isinstance(awq_scale, torch.Tensor):
+                awq_scale = torch.tensor(awq_scale)
+            result = result / awq_scale.to(result.device).unsqueeze(0)
         return result
 
     @staticmethod

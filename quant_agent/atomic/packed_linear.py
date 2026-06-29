@@ -38,6 +38,11 @@ class PackedWeightChunk(nn.Module):
         bits_map = qweight.bits_map.detach().cpu() if qweight.bits_map is not None else torch.empty(0, dtype=torch.long)
         self.register_buffer("zeros", zeros)
         self.register_buffer("bits_map", bits_map)
+        awq_s = qweight.metadata.get('awq_scale')
+        if awq_s is not None and isinstance(awq_s, torch.Tensor):
+            self.register_buffer("awq_scale", awq_s.detach().cpu())
+        else:
+            self.register_buffer("awq_scale", torch.empty(0))
         if bias is None:
             self.register_buffer("bias", torch.empty(0))
         else:
@@ -46,6 +51,9 @@ class PackedWeightChunk(nn.Module):
     def to_quantized_weight(self) -> QuantizedWeight:
         zeros = self.zeros if self.zeros.numel() else None
         bits_map = self.bits_map if self.bits_map.numel() else None
+        meta = dict(self.metadata)
+        if self.awq_scale.numel():
+            meta['awq_scale'] = self.awq_scale
         return QuantizedWeight(
             data=self.data,
             scales=self.scales,
@@ -53,7 +61,7 @@ class PackedWeightChunk(nn.Module):
             bits_map=bits_map,
             group_size=self.group_size,
             original_shape=self.original_shape,
-            metadata=self.metadata,
+            metadata=meta,
         )
 
     def export_state(self) -> dict:
@@ -67,11 +75,16 @@ class PackedWeightChunk(nn.Module):
             "scales": self.scales.detach().cpu(),
             "zeros": self.zeros.detach().cpu(),
             "bits_map": self.bits_map.detach().cpu(),
+            "awq_scale": self.awq_scale.detach().cpu(),
             "bias": self.bias.detach().cpu(),
         }
 
     @classmethod
     def from_state(cls, state: dict) -> "PackedWeightChunk":
+        meta = dict(state["metadata"])
+        awq_s = state.get("awq_scale")
+        if awq_s is not None and isinstance(awq_s, torch.Tensor) and awq_s.numel():
+            meta['awq_scale'] = awq_s
         qweight = QuantizedWeight(
             data=state["data"],
             scales=state["scales"],
@@ -79,7 +92,7 @@ class PackedWeightChunk(nn.Module):
             bits_map=state["bits_map"] if state["bits_map"].numel() else None,
             group_size=state["group_size"],
             original_shape=tuple(state["original_shape"]),
-            metadata=dict(state["metadata"]),
+            metadata=meta,
         )
         bias = state["bias"] if state["bias"].numel() else None
         return cls(

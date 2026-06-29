@@ -263,9 +263,13 @@ class AtomicQuantizer:
             effective_chunk = row_chunk_size if row_chunk_size and row_chunk_size > 0 else out_features
             packed_chunks: list[PackedWeightChunk] = []
             total_chunks = (out_features + effective_chunk - 1) // effective_chunk
+            module_key = name.split(".")[-1] if "." in name else name
+
+            act_s = self.tracer.get_act_scales(layer_idx, module_key) if layer_idx is not None else None
+            use_awq = act_s is not None and layer_plan.base_bits <= 4
 
             logger.info(
-                "Phase 2 module start: layer=%s module=%s rows=%s cols=%s chunk=%s total_chunks=%s device=%s method=%s bits=%s",
+                "Phase 2 module start: layer=%s module=%s rows=%s cols=%s chunk=%s total_chunks=%s device=%s method=%s bits=%s awq=%s",
                 layer_idx if layer_idx is not None else "?",
                 name,
                 out_features,
@@ -275,14 +279,27 @@ class AtomicQuantizer:
                 device,
                 layer_plan.method,
                 layer_plan.base_bits,
+                use_awq,
             )
+
+            awq_scale = None
+            if use_awq:
+                w_full = module.weight.data.to(device).float()
+                awq_scale = self._find_optimal_awq_scale(
+                    w_full, act_s, layer_plan.base_bits,
+                )
+                del w_full
 
             for row_start in range(0, out_features, effective_chunk):
                 row_end = min(row_start + effective_chunk, out_features)
                 w = module.weight.data[row_start:row_end].to(device).float()
+                w_orig = w.clone() if awq_scale is not None else w
 
                 if layer_plan.smooth_mask is not None:
                     w = self._apply_selective_smooth(w, layer_plan)
+
+                if awq_scale is not None:
+                    w = w * awq_scale.to(device).unsqueeze(0)
 
                 if layer_plan.method == "uniform":
                     qw = AtomicOps.quantize_uniform(
@@ -340,8 +357,12 @@ class AtomicQuantizer:
 
                 w_deq = AtomicOps.dequantize(qw).to(device).float()
 
-                # per-neuron 权重误差: 每个输出神经元的 MSE
-                mse_tensor = ((w - w_deq) ** 2).mean(dim=1)
+                if awq_scale is not None:
+                    w_deq = w_deq / awq_scale.to(device).unsqueeze(0)
+                    qw.metadata['awq_scale'] = awq_scale.cpu()
+
+                w_for_mse = w_orig if awq_scale is not None else w
+                mse_tensor = ((w_for_mse - w_deq) ** 2).mean(dim=1)
                 neuron_mse = mse_tensor.tolist()
                 module_neuron_mse.extend(neuron_mse)
                 layer_mse_sum += float(mse_tensor.mean().item())
@@ -367,7 +388,6 @@ class AtomicQuantizer:
                 if device == "cuda":
                     torch.cuda.empty_cache()
 
-            module_key = name.split(".")[-1] if "." in name else name
             per_neuron_errors[module_key] = module_neuron_mse
             logger.info(
                 "Phase 2 module done: layer=%s module=%s elapsed=%.2fs chunks=%s mean_mse=%.2e",
@@ -453,6 +473,40 @@ class AtomicQuantizer:
         if hasattr(model, "transformer") and hasattr(model.transformer, "h"):
             return list(model.transformer.h)
         raise ValueError("Cannot find decoder layers in model architecture")
+
+    def _find_optimal_awq_scale(
+        self,
+        w: "torch.Tensor",
+        act_scales: "torch.Tensor",
+        bits: int,
+        group_size: int = 128,
+        n_grid: int = 20,
+    ) -> "torch.Tensor":
+        """Grid search 最优 AWQ alpha，返回 per-column scale tensor."""
+        act_s = act_scales.to(w.device).float().clamp(min=1e-8)
+        best_mse = float('inf')
+        best_scale = None
+        for i in range(n_grid + 1):
+            alpha = i / n_grid
+            s = act_s.pow(alpha).clamp(min=1e-5)
+            s = s / s.mean()
+            w_scaled = w * s.unsqueeze(0)
+            qw = AtomicOps.quantize_uniform(w_scaled, bits, group_size)
+            w_deq = AtomicOps.dequantize(qw).to(w.device).float() / s.unsqueeze(0)
+            mse = ((w - w_deq) ** 2).mean().item()
+            if mse < best_mse:
+                best_mse = mse
+                best_scale = s.clone()
+                best_alpha = alpha
+            del qw, w_deq, w_scaled
+        logger.info(
+            "AWQ scale search: best_alpha=%.2f, mse_reduction=%.1f%%",
+            best_alpha,
+            (1 - best_mse / max(((w - AtomicOps.dequantize(
+                AtomicOps.quantize_uniform(w, bits, group_size)
+            ).to(w.device).float()) ** 2).mean().item(), 1e-12)) * 100,
+        )
+        return best_scale.cpu()
 
     @staticmethod
     def _save_trace_metadata(
