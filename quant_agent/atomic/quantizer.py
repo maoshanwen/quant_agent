@@ -482,15 +482,22 @@ class AtomicQuantizer:
         group_size: int = 128,
         n_grid: int = 20,
     ) -> "torch.Tensor":
-        """Grid search 最优 AWQ alpha，返回 per-column scale tensor."""
+        """Grid search 最优 AWQ alpha，返回 per-column scale tensor.
+
+        Uses activation-weighted MSE (approximating output error) as the
+        loss, matching AWQ's insight that channel importance depends on
+        activation magnitude, not just weight magnitude.
+        """
         import torch
 
         act_s = act_scales.to(w.device).float().clamp(min=1e-8)
         w_s = w.abs().amax(dim=0).clamp(min=1e-8)
+        act_weight = act_s.pow(2).unsqueeze(0)
 
         base_qw = AtomicOps.quantize_uniform(w, bits, group_size)
-        base_mse = ((w - AtomicOps.dequantize(base_qw).to(w.device).float()) ** 2).mean().item()
-        del base_qw
+        base_err = (w - AtomicOps.dequantize(base_qw).to(w.device).float())
+        base_mse = (base_err ** 2 * act_weight).mean().item()
+        del base_qw, base_err
 
         best_mse = base_mse
         best_scale = torch.ones(w.shape[1], device=w.device)
@@ -499,10 +506,11 @@ class AtomicQuantizer:
         for i in range(1, n_grid + 1):
             alpha = i / n_grid
             s = (act_s.pow(alpha) / w_s.pow(1 - alpha)).clamp(min=1e-4)
+            s = s / (s.max() * s.min()).sqrt()
             w_scaled = w * s.unsqueeze(0)
             qw = AtomicOps.quantize_uniform(w_scaled, bits, group_size)
             w_deq = AtomicOps.dequantize(qw).to(w.device).float() / s.unsqueeze(0)
-            mse = ((w - w_deq) ** 2).mean().item()
+            mse = ((w - w_deq) ** 2 * act_weight).mean().item()
             if mse < best_mse:
                 best_mse = mse
                 best_scale = s.clone()
