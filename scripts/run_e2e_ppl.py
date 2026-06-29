@@ -335,6 +335,8 @@ def print_summary(results):
 
 
 def main():
+    import torch
+
     args = parse_args()
     config = load_and_override_config(args)
 
@@ -374,6 +376,10 @@ def main():
 
     # Step 5: Eval quantized PPL
     quant_ppl = eval_quantized_ppl(config, output_dir)
+    gc.collect()
+    import torch
+    if torch.cuda.is_available():
+        torch.cuda.empty_cache()
     initial_label = f"Atomic {config.atomic.initial_bits}bit"
     results["quantized"].append({
         "label": initial_label,
@@ -399,6 +405,9 @@ def main():
                 break
 
             compress_ppl = eval_quantized_ppl(config, compress_dir)
+            gc.collect()
+            if torch.cuda.is_available():
+                torch.cuda.empty_cache()
             bits_dist = {}
             for layer in new_plan.layers:
                 bits_dist[layer.base_bits] = bits_dist.get(layer.base_bits, 0) + 1
