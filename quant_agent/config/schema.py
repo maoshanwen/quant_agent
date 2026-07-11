@@ -140,6 +140,11 @@ class TrainingConfig:
     merge_lora_before_quant: bool = True  # True: 合并后再量化 (推荐)
     # 断点续跑: 若已存在同版本微调产物则复用, 跳过重复微调
     reuse_finetuned: bool = True
+    # QAT (strategy=qat) 专用
+    qat_use_lora: bool = True         # LoRA-QAT (冻结基座 + 只训 LoRA), False = 全参 QAT
+    qat_target_bits: Optional[int] = None  # 无 quant_plan 时的兜底目标 bits (2/3/4)
+    qat_export_mode: str = "adapter"  # adapter | merge_requant
+    general_data_path: Optional[str] = None  # data_source=general 时的通用语料目录
 
 
 @dataclass

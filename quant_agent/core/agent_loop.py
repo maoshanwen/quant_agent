@@ -186,6 +186,7 @@ class AgentLoop:
             base_model_path=self.config.model.model_name_or_path,
             train_data_path=train_data_dir,
             output_dir=output_dir,
+            quant_plan=self._current_atomic_plan,
         )
         logger.info(f"Finetuning done → {self._finetuned_model_path}")
         return "finetune_done"

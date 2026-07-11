@@ -247,32 +247,45 @@ class Trainer:
     # ============================================================
 
     def _train_qat(self, base_model_path, train_data_path, output_dir, quant_plan) -> str:
-        """量化感知训练: forward 时模拟量化, backward 用 STE.
+        """LoRA-QAT: 冻结基座 + WSQ fake-quant(STE) + 只训 LoRA adapter.
 
-        训练过程中每个 Linear 层插入 fake_quantize:
-        forward:  x → quantize → dequantize → linear  (引入量化误差)
-        backward: 梯度直接穿过 quantize (Straight-Through Estimator)
+        每个目标 Linear 换成 WSQFakeQuantLinear:
+          forward:  x → WSQ(quantize→dequantize) 基座 + LoRA  (引入真实 WSQ 量化误差)
+          backward: STE 直通, 只有 LoRA 有梯度, 学习补偿量化误差
 
-        模型学会在量化约束下最大化任务性能。
+        训练时的量化格点 == 部署格点 (都走 AtomicOps.quantize_wsq)。
         """
         import torch
-        from transformers import AutoModelForCausalLM, AutoTokenizer, TrainingArguments, Trainer as HFTrainer
+        from transformers import (
+            AutoModelForCausalLM, AutoTokenizer,
+            TrainingArguments, Trainer as HFTrainer,
+        )
+        from .qat_linear import (
+            replace_linears_with_qat, freeze_base_train_lora, merge_and_restore_linears,
+        )
+
+        os.makedirs(output_dir, exist_ok=True)
 
         tokenizer = AutoTokenizer.from_pretrained(base_model_path, trust_remote_code=True)
         if tokenizer.pad_token is None:
             tokenizer.pad_token = tokenizer.eos_token
 
         model = AutoModelForCausalLM.from_pretrained(
-            base_model_path, torch_dtype=torch.float32,
+            base_model_path, torch_dtype=torch.bfloat16,
             device_map="auto", trust_remote_code=True,
         )
+        model.config.use_cache = False
 
-        # 插入 fake quantize
-        bits = 4
-        if quant_plan and quant_plan.layers:
-            bits = quant_plan.layers[0].weight_bits
-
-        self._insert_fake_quantize(model, bits)
+        n_replaced = replace_linears_with_qat(model, quant_plan, self.config)
+        if n_replaced == 0:
+            logger.warning(
+                "QAT: no Linear replaced — plan kept everything FP16? "
+                "Check quant_plan.base_bits / cfg.qat_target_bits."
+            )
+        freeze_base_train_lora(model)
+        # 冻结基座 + 梯度检查点时, 必须让 embedding 输出 requires_grad, 否则无梯度回传
+        if hasattr(model, "enable_input_require_grads"):
+            model.enable_input_require_grads()
 
         dataset = self._load_dataset(train_data_path, tokenizer)
 
@@ -284,65 +297,34 @@ class Trainer:
             learning_rate=self.config.learning_rate * 0.1,  # QAT 用更小学习率
             warmup_ratio=self.config.warmup_ratio,
             logging_steps=10,
-            save_strategy="epoch",
+            save_strategy="no",
+            bf16=True,
+            fp16=False,
+            optim="paged_adamw_8bit",
+            max_grad_norm=0.3,
+            gradient_checkpointing=True,
+            gradient_checkpointing_kwargs={"use_reentrant": False},
+            label_names=["labels"],
         )
 
         trainer = HFTrainer(
             model=model,
             args=training_args,
             train_dataset=dataset,
-            tokenizer=tokenizer,
         )
         trainer.train()
 
-        # 移除 fake quantize, 做真实量化
-        self._remove_fake_quantize(model)
+        # 导出: 自定义 WSQFakeQuantLinear 无法经 from_pretrained 还原, 因此合并 LoRA 到
+        # 基座并还原为标准 nn.Linear 后保存 (FP)。
+        #   - merge_requant: 下游用 AtomicQuantizer 按目标 bits 做真实 WSQ 打包部署。
+        #   - adapter (默认): 忠实的低比特数值由 run_wsq_qat.py 在内存中(WSQFakeQuantLinear
+        #     原样)直接评测, 此处保存的合并模型仅作记录/上界参考。
+        export_mode = getattr(self.config, "qat_export_mode", "adapter")
+        merge_and_restore_linears(model)
         model.save_pretrained(output_dir)
         tokenizer.save_pretrained(output_dir)
-        logger.info(f"QAT done → {output_dir}")
+        logger.info(f"QAT done (export_mode={export_mode}) → {output_dir}")
         return output_dir
-
-    def _insert_fake_quantize(self, model, bits: int):
-        """为每个 Linear 层插入 fake quantize hook."""
-        import torch
-
-        qmin = -(2 ** (bits - 1))
-        qmax = 2 ** (bits - 1) - 1
-
-        def fake_quant_forward_hook(module, input, output):
-            w = module.weight.data
-            scale = w.abs().max() / qmax if qmax > 0 else 1.0
-            if scale > 0:
-                module.weight.data = (torch.round(w / scale).clamp(qmin, qmax)) * scale
-            return output
-
-        for name, module in model.named_modules():
-            if isinstance(module, torch.nn.Linear) and any(
-                k in name for k in ["q_proj", "k_proj", "v_proj", "o_proj",
-                                     "gate_proj", "up_proj", "down_proj"]
-            ):
-                module._fq_hook = module.register_forward_pre_hook(
-                    lambda m, i: None  # pre-hook 里做 weight fake quant
-                )
-                # 直接在 weight 上做 fake quant (STE: backward 时梯度直通)
-                module.weight.data = self._fake_quantize_tensor(module.weight.data, bits)
-
-    @staticmethod
-    def _fake_quantize_tensor(tensor, bits):
-        import torch
-        qmin = -(2 ** (bits - 1))
-        qmax = 2 ** (bits - 1) - 1
-        scale = tensor.abs().max() / qmax if qmax > 0 else 1.0
-        if scale == 0:
-            return tensor
-        return (torch.round(tensor / scale).clamp(qmin, qmax)) * scale
-
-    @staticmethod
-    def _remove_fake_quantize(model):
-        for name, module in model.named_modules():
-            if hasattr(module, "_fq_hook"):
-                module._fq_hook.remove()
-                delattr(module, "_fq_hook")
 
     # ============================================================
     # 数据加载
@@ -380,6 +362,9 @@ class Trainer:
         if self.config.data_source == "quant_task":
             from ..data.quant_task_train import load_quant_task_texts
             texts = load_quant_task_texts(self.config, tokenizer=tokenizer)
+        elif self.config.data_source == "general":
+            from ..data.quant_task_train import load_general_texts
+            texts = load_general_texts(self.config, tokenizer=tokenizer)
         else:
             texts = []
             data_path = Path(data_path)

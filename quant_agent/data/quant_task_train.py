@@ -175,3 +175,55 @@ def count_quant_task_samples(training_config, min_needed: int) -> int:
     """统计可用训练样本数（需加载全集，不能用 min_needed 作为 limit）。"""
     del min_needed
     return len(load_quant_task_texts(training_config, limit=None))
+
+
+def load_general_texts(training_config, tokenizer=None) -> list[str]:
+    """加载通用语料 (WikiText-2 raw) 作为 QAT 训练文本.
+
+    按空行切分段落, 过滤太短段落与 wikitext 标题行 ('= Title =').
+    优先读 train 分片; general_data_path 可指向目录或单个文件。
+    """
+    path = getattr(training_config, "general_data_path", None) or str(
+        _project_root() / "eval" / "general" / "wikitext2" / "raw"
+    )
+    max_samples = training_config.max_train_samples
+
+    p = Path(path)
+    files: list[Path] = []
+    if p.is_dir():
+        for pat in ("*train*.txt", "*train*.raw", "*train*", "*.txt", "*.raw"):
+            files = sorted(p.glob(pat))
+            if files:
+                break
+    elif p.is_file():
+        files = [p]
+
+    texts: list[str] = []
+    buf: list[str] = []
+
+    def _flush() -> None:
+        if not buf:
+            return
+        para = " ".join(buf).strip()
+        # 过滤 wikitext 标题行与过短段落
+        if len(para) > 200 and not para.startswith("="):
+            texts.append(para)
+
+    for fp in files:
+        with open(fp, "r", encoding="utf-8") as f:
+            for line in f:
+                s = line.strip()
+                if not s:
+                    _flush()
+                    buf.clear()
+                    if len(texts) >= max_samples:
+                        break
+                    continue
+                buf.append(s)
+        if len(texts) >= max_samples:
+            break
+    if len(texts) < max_samples:
+        _flush()
+
+    logger.info(f"Loaded {len(texts)} general-corpus training samples from {path}")
+    return texts[:max_samples]
