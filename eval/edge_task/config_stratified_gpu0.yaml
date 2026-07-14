@@ -1,0 +1,36 @@
+# Parallel edge config for GPU0 (isolated output_dir + matplot workspace) so it can
+# run concurrently with the GPU1 run_omni_edge.sh without clobbering results.
+# Identical eval settings to config_stratified.yaml.
+llm:
+  backend: "local"
+  model_path: "/home/admin/workspace/aop_lab/app_data/Qwen3-8B"
+  temperature: 0
+  max_tokens: 4096
+  device: "auto"
+
+tasks:
+  matplot:
+    enabled: true
+    data_path: "eval/edge_task/eval_stratified/matplot"
+    difficulty: "all"
+    num_samples: 60
+    workspace: "eval/edge_task/results_gpu0/matplot_workspace"
+
+  chinatravel:
+    enabled: true
+    data_path: "eval/edge_task/eval_stratified/chinatravel"
+    difficulty: "all"
+    num_samples: 60
+    lang: "zh"
+
+  simuhome:
+    enabled: true
+    data_path: "eval/edge_task/eval_stratified/simuhome"
+    difficulty: "all"
+    num_samples: 80
+    cases: ["feasible", "infeasible"]
+    simulator_port: 8080
+    strategy: "react"
+    max_steps: 20
+
+output_dir: "eval/edge_task/results_gpu0"
