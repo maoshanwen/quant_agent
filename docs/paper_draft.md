@@ -247,9 +247,9 @@ $$ 0.0796, 0.1609, 0.2461, 0.3379, 0.4407, 0.5626, 0.7230, 1.0\}$$
 | **OmniQuant @4** | 0.45 | 0.55 | 0.25 | 0.55 |
 | **OmniQuant @3** | 0.217 | 0.40 | 0.00 | 0.25 |
 | **OmniQuant @2** | 0.083 | 0.10 | 0.10 | 0.05 |
-| QuIP# edge | TODO | TODO | TODO | TODO |
+| **QuIP# (padded)** | 0.483 | 0.60 | 0.25 | 0.60 |
 
-> 补充指标 **plot_completeness**（结构化：有数据+标题+xy 轴标签的均值，捕捉"跑通≠画对"）：FP16 待补；AWQ L1/L2/L3 = 0.49/0.14/0.48（overall 0.37）；PARO = 0.46/0.24/0.38（overall 0.36）；**OmniQuant @4 = 0.325/0.15/0.3875（overall 0.2875）；OmniQuant @3 = 0.25/0.0/0.2（overall 0.15）；OmniQuant @2 = 0/0/0（overall 0，全崩）**。
+> 补充指标 **plot_completeness**（结构化：有数据+标题+xy 轴标签的均值，捕捉"跑通≠画对"）：FP16 待补；AWQ L1/L2/L3 = 0.49/0.14/0.48（overall 0.37）；PARO = 0.46/0.24/0.38（overall 0.36）；**OmniQuant @4 = 0.325/0.15/0.3875（overall 0.2875）；OmniQuant @3 = 0.25/0.0/0.2（overall 0.15）；OmniQuant @2 = 0/0/0（overall 0，全崩）；QuIP#(padded) = 0.35/0.2125/0.4125（overall 0.325）**。
 
 ⚠️ MatPlot L2(0.25) < L3(0.75)，非单调——L2「data-driven」子集本身偏难（需读外部数据文件），难度标注与实际不完全一致，不能简单当作 L1<L2<L3。
 
@@ -272,7 +272,8 @@ $$ 0.0796, 0.1609, 0.2461, 0.3379, 0.4407, 0.5626, 0.7230, 1.0\}$$
 | | L1 1.0 / L2 1.0 / L3 1.0 | L1 1.0 / L2 .66 / L3 .89 | L1 1.0 / L2 .78 / L3 .86 | ~0 全层 |
 | **OmniQuant @2** | ~0 collapse | ~0 | ~0 | ~0 |
 | | parseable=0 全 60 题（不可解析 JSON） | | | |
-| QuIP# edge | TODO | TODO | TODO | TODO |
+| **QuIP# (padded)** | 1.00 | 0.941 | 0.942 | ~0 |
+| | L1 1.0 / L2 1.0 / L3 1.0 | L1 1.0 / L2 .87 / L3 .95 | L1 1.0 / L2 .90 / L3 .925 | ~0 全层 |
 
 ⚠️ ChinaTravel 的**常识约束项全模型近 0**（FP16 commonsense_score 仅 1.9%，all_pass=0）。**根因（已查明）**：commonsense 检查器 (`Is_attractions_correct` 等) 要求计划里的 POI（景点/酒店/餐厅名、价格、车次、地理坐标）与 WorldEnv 真实数据库**精确匹配**——这是为**能查询 WorldEnv API 的 agent** 设计的。我们当前是**离线单轮生成**（模型凭参数记忆写计划），无法命中真实 POI，故连 FP16 也≈0。**结论**：commonsense 在离线 weight-only 量化对比里无区分度；**用 schema_full_pass / days_correct / cities_correct**（格式与结构正确性，有难度梯度）。若要救活 commonsense，需改成 agent 模式（模型调 WorldEnv 工具）。
 > 注：难度分层已核实正确——分层 loader 按 `L1_easy/L2_medium/L3_hard.jsonl` 三个文件各 20 题打 `_difficulty` 标签；此前 comprehensive 脚本里 `splits="easy"` 是另一条 eval_mini 路径的无效参数，不影响分层结果。
@@ -286,7 +287,9 @@ $$ 0.0796, 0.1609, 0.2461, 0.3379, 0.4407, 0.5626, 0.7230, 1.0\}$$
 | **WSQ @4** | 0.41 | 0.75 | 0.80 | 0.10 | 0.00 |
 | **WSQ @3** | 0.21 | 0.45 | 0.30 | 0.10 | 0.00 |
 | **WSQ @2** | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
-| QuIP# edge | TODO | TODO | TODO | TODO | TODO |
+| **QuIP# (padded)** | 0.263 | 0.80 | 0.15 | 0.10 | 0.00 |
+| QuIP# (action_match) | 0.400 | 0.85 | 0.15 | 0.10 | 0.50 |
+| QuIP# (goal_coverage) | 0.317 | 0.90 | 0.15 | 0.217 | 0.00 |
 | **OmniQuant @4** | 0.350 | 0.85 | 0.40 | 0.15 | 0.00 |
 | **OmniQuant @3** | 0.288 | 0.70 | 0.40 | 0.05 | 0.00 |
 | **OmniQuant @2** | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
@@ -301,7 +304,8 @@ $$ 0.0796, 0.1609, 0.2461, 0.3379, 0.4407, 0.5626, 0.7230, 1.0\}$$
 - **对比策略**: 量化模型用同一 pipeline 跑，主看 (a) SimuHome 各层 score、(b) MatPlot exec_success、(c) ChinaTravel schema_full_pass + days/cities_correct。跳过全 0 的 commonsense。
 - **AWQ / PAROQUANT 分层边缘已回填** (✅ 2026-07-06, `results/edge_awq/`、`results/edge_paro/`)：整体量化劣化随难度放大的趋势在两基线均成立；SimuHome/ChinaTravel 高难度层 PARO 略优，MatPlot L3 反而 AWQ 更高（互有胜负）。
 - **OmniQuant 4/3/2bit 分层边缘已回填** (✅ 2026-07-13, `results/edge_omni{4,3,2}/`，串行单作业避 OOM)：4bit 近 FP16（MatPlot 0.45 / SimuHome 0.35 / ChinaTravel schema 0.97）；3bit 中度劣化（MatPlot 0.217 / SimuHome 0.288 / ChinaTravel schema 仍 1.0 但 days 0.815）；2bit 全面崩塌（MatPlot 0.083 / SimuHome 0.00 / ChinaTravel parseable=0）——验证边缘 Agent 任务对低比特量化的区分度远高于 PPL。
-- [ ] TODO: QuIP# / WSQ 跑同一分层评测，回填三张表剩余行
+- **QuIP#(padded) 分层边缘已回填** (✅ `results/edge_quip/`)：MatPlot 0.483 / SimuHome 0.263 / ChinaTravel schema 1.0 days 0.941——通用 PPL 8.24 近 FP16，边缘中高难层(L2/L3)仍明显下降。
+- [ ] TODO: WSQ 跑同一分层评测，回填三张表剩余行
 - [ ] Figure 3 — SimuHome 各方法 L1→L4 score 折线（难度放大效应主图）
 - **对应 Figure**:
   - [ ] Figure 3 — 各方法在 L1/L2/L3 上相对 FP16 的能力保持率（折线，展示难度放大效应）
