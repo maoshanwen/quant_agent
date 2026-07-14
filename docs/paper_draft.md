@@ -205,13 +205,16 @@ $$ 0.0796, 0.1609, 0.2461, 0.3379, 0.4407, 0.5626, 0.7230, 1.0\}$$
 | OmniQuant | 3 | 10.2895 | 0.7198 | 0.8088 | 0.8377 | 0.6850 | 0.333 / 0.524 |
 | QuIP# | 3¹ | 8.330 | 0.7761 | 0.8338 | 0.9072 | 0.7302 | 0.350 / 0.544 |
 | **WSQ (ours)** | 3 | 22.51 | 0.6707 | 0.7398 | 0.6307 | 0.6342 | 0.349 / 0.522 |
+| **WSQ+QAT (ours)** | 3² | **8.338** | **0.6978** | 0.6980 | **0.7147** | **0.6525** | 0.335 / 0.522 |
 | *— 2-bit —* | | | | | | | |
 | OmniQuant | 2 | 59.31 | 0.3566 | 0.3511 | 0.5064 | 0.4350 | 0.284 / 0.497 |
 | QuIP# | 2¹ | 9.219 | 0.7035 | 0.8430 | 0.7662 | 0.6907 | 0.302 / 0.504 |
 | **WSQ (ours)** | 2 | 676159 ⚠ | 0.2285 | 0.3463 | 0.4940 | 0.4237 | 0.230 / 0.477 |
+| **WSQ+QAT (ours)** | 2² | 452.3 | 0.2289 | 0.3463 | 0.4940 | 0.4237 | 0.255 / 0.508 |
 
 > **¹ QuIP# 需对 Qwen3-14B 做 padding**：QuIP# 的随机 Hadamard 变换(RHT)要求每层维度可分解为 `2^a × K`(K 为已知 Hadamard 阶)。Qwen3-14B 的 MLP 中间维 **17408 = 2^10 × 17** 不满足(17 无 Hadamard 矩阵),gate/up/down 层无法直接 RHT。我们零填充到 **20480**(=2^10×20)使其可跑,零填充不改变模型输出但使 QuIP# 在 MLP 上的 **bits/param 虚高 ~18%**。这是 QuIP# 方法对非 2^a×K 维度模型的**固有局限**,而 WSQ/AWQ 无此约束。QuIP# 3/2-bit(E8P12RVQ3B/E8P12)同法可跑,尚未完成。
 > **回填数据**:WSQ 4/3/2-bit(`results/wsq{4,3,2}_full_eval.json`)、QuIP# 4-bit(`results/quip_full_eval.json`,padded,PPL 8.244)。WSQ 呈现清晰的比特-坍塌:4-bit 可用 → 3-bit 明显劣化(PPL 22.5)→ 2-bit 崩溃(PPL 676K,MMLU≈随机),支撑"纯 WSQ 定位 4-bit、极低比特需旋转/码本/outlier"的论点。
+> **² WSQ+QAT(LoRA 量化感知微调)**:冻结 WSQ 量化基座、仅训 LoRA 适配器(STE fake-quant,general+task 两阶段),部署时按 `quant(W + LoRA_delta)` 重量化为 packed WSQ Nbit 再评测(`results/wsq{2,3}_qat_packed_full_eval.json`,effective_bits 3.125/2.125)——这是**真实部署口径**(非未量化 merged FP16)。**3-bit 收益显著**:PPL 22.51→**8.338**(逼近 FP16 8.128)、MMLU 0.6707→0.6978、QNLI 0.6307→0.7147、adv_glue 0.6342→0.6525(MNLI/TQA mc1 略降);忠实 post-QAT PPL(量化基座+fp16 LoRA)= **8.231**。**2-bit 仅 PPL 恢复**:676159→452.3(忠实 436.70),但 MMLU/MNLI/QNLI 仍随机水平——印证 **2-bit 下游崩溃非 LoRA 可救,须叠加旋转/码本**,3-bit 则 LoRA-QAT 已足以拉回近 FP16。
 
 - **FP16 基线 — 全量评测 (✅ 完成, `results/fp16_full_eval.json`, 2026-07-02, A100, 总耗时 ~1.5h):**
   - PPL = **8.1279** (309K tokens, 1.23M eval, window=2048, stride=512)
