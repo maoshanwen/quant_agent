@@ -220,13 +220,15 @@ $$\hat W = T^{-1}\big(Q_\Lambda(T(W))\big),\qquad T = T_{\text{幅值}}(\text{CD
 | **WSQ (ours)** | 2 | 676159 ⚠ | 0.2285 | 0.3463 | 0.4940 | 0.4237 | 0.230 / 0.477 |
 | **WSQ+QAT (ours)** | 2² | 452.3 | 0.2289 | 0.3463 | 0.4940 | 0.4237 | 0.255 / 0.508 |
 | **WSQ+Rot (ours)** | 2³ | 39049 | 0.2449 | 0.3318 | 0.4816 | 0.4322 | 0.214 / 0.480 |
-| **WSQ+Rot+VQ (ours)** | 2⁴ | **52.16** | **0.3404** | 0.3346 | **0.5066** | 0.4421 | 0.288 / 0.490 |
+| **WSQ+Rot+VQ (ours)** | 2⁴ | 52.16 | 0.3404 | 0.3346 | 0.5066 | 0.4421 | 0.288 / 0.490 |
+| **WSQ+Rot+VQ+QAT (ours)** | 2⁵ | **9.630** | **0.5647** | **0.5821** | **0.5244** | **0.5438** | **0.359 / 0.537** |
 
 > **¹ QuIP# 需对 Qwen3-14B 做 padding**：QuIP# 的随机 Hadamard 变换(RHT)要求每层维度可分解为 `2^a × K`(K 为已知 Hadamard 阶)。Qwen3-14B 的 MLP 中间维 **17408 = 2^10 × 17** 不满足(17 无 Hadamard 矩阵),gate/up/down 层无法直接 RHT。我们零填充到 **20480**(=2^10×20)使其可跑,零填充不改变模型输出但使 QuIP# 在 MLP 上的 **bits/param 虚高 ~18%**。这是 QuIP# 方法对非 2^a×K 维度模型的**固有局限**,而 WSQ/AWQ 无此约束。QuIP# 3/2-bit(E8P12RVQ3B/E8P12)同法可跑,尚未完成。
 > **回填数据**:WSQ 4/3/2-bit(`results/wsq{4,3,2}_full_eval.json`)、QuIP# 4-bit(`results/quip_full_eval.json`,padded,PPL 8.244)。WSQ 呈现清晰的比特-坍塌:4-bit 可用 → 3-bit 明显劣化(PPL 22.5)→ 2-bit 崩溃(PPL 676K,MMLU≈随机),支撑"纯 WSQ 定位 4-bit、极低比特需旋转/码本/outlier"的论点。
 > **² WSQ+QAT(LoRA 量化感知微调)**:冻结 WSQ 量化基座、仅训 LoRA 适配器(STE fake-quant,general+task 两阶段),部署时按 `quant(W + LoRA_delta)` 重量化为 packed WSQ Nbit 再评测(`results/wsq{2,3}_qat_packed_full_eval.json`,effective_bits 3.125/2.125)——这是**真实部署口径**(非未量化 merged FP16)。**3-bit 收益显著**:PPL 22.51→**8.338**(逼近 FP16 8.128)、MMLU 0.6707→0.6978、QNLI 0.6307→0.7147、adv_glue 0.6342→0.6525(MNLI/TQA mc1 略降);忠实 post-QAT PPL(量化基座+fp16 LoRA)= **8.231**。**2-bit 仅 PPL 恢复**:676159→452.3(忠实 436.70),但 MMLU/MNLI/QNLI 仍随机水平——印证 **2-bit 下游崩溃非 LoRA 可救,须叠加旋转/码本**,3-bit 则 LoRA-QAT 已足以拉回近 FP16。
 > **³ WSQ+Rot(Hadamard 旋转)**:量化前对每个 Linear 做块对角 Hadamard 旋转 `W@Hᵀ→WSQ2→deq@H`(H 正交,部署只存 seed;本表为 fake-quant 存 FP16 评测,与 OmniQuant/QuIP# 反量化口径一致,`results/wsq2_rot_full_eval.json`)。**旋转把 PPL 从 676159 降到 39049(~17×)但仍远未可用**,下游 MMLU 0.2449/MNLI 0.3318/QNLI 0.4816 依旧随机。逐层验证(`scripts/verify_rotation_wsq2.py`,前 4 层)显示旋转把重尾 MLP 的 excess kurtosis 4.33→1.94、局部 PPL 损伤削 94%,但 40 层累积下标量 4 级仍过粗。**结论**:旋转在 2-bit 是必要但不充分条件;与 QuIP#2(PPL 9.22/MMLU 0.70)的差距主要来自 **E8 格点矢量码本(VQ)**——即 QuIP# 的 2-bit 成功可分解为「旋转 + 码本」,码本是 2-bit 的决定性组件。
 > **⁴ WSQ+Rot+VQ(旋转 + 矢量码本)**:在 ³ 的旋转基础上,将归一化空间的标量 4 级换成 **d=4 维矢量码本**(k-means 学习格点,K=2^(bits·d)=256,索引 log₂K/d=2 bits/param,与标量 WSQ **同比特预算**;码本 K·d·16bit 全矩阵共享,摊薄≈0;H 只存 seed——故相对 ³ **零额外可部署参数**,`scripts/make_wsq_rot_vq_fakequant.py`,`results/wsq2_rotvq4_full_eval.json`)。**决定性跃迁**:PPL 39049→**52.16**(再降 ~750×,已进可用降级区)、MMLU 0.2449→**0.3404**(首次显著离开随机 0.25)、QNLI 0.4816→0.5066。逐层验证(`scripts/verify_rotation_vq_wsq2.py`,前 4 层)显示同预算下矢量码本把 MSE 降到标量-rot 的 **34.2%**,局部 PPL 8.54→8.28(逼近 FP16 8.13)。**结论证实统一理论**:2-bit 三级阶梯 PPL 676159→39049→52.16、MMLU 0.2285→0.2449→0.3404 表明**旋转(几何 warp)必要但不充分,矢量码本(高维格点)才是把 2-bit 从崩溃拉进可用的决定性组件**——即 §3.4 扭曲空间框架 $\hat W=T^{-1}(Q_\Lambda(T(W)))$ 中几何 warp 与高维格点 $\Lambda$ 的协同;与 QuIP#2(PPL 9.22/MMLU 0.70)的剩余差距来自 E8 固定最优格点 vs 本文可学习 4 维格点的格点效率,及 QuIP# 的 padding 额外比特(见 ¹)。完整消融阶梯与配置见**附录 A**。
+> **⁵ WSQ+Rot+VQ+QAT(全栈:旋转 + 矢量码本 + LoRA-QAT)**:在 ⁴ 的 rot+VQ 2-bit 基座上叠加 LoRA 量化感知微调。因基座冻结,rot+VQ 反量化权重为常量,**预计算一次**并冻结作为前向基座(`RotVQFakeQuantLinear`,避免每步旋转矩阵乘),只训 rank-16 LoRA(可训参数 0.43%);部署时 merge(原始基座 + LoRA delta)后用 rot+VQ **重量化**(`scripts/run_wsq_rotvq_qat.sh`,general 阶段 2000 样本/1 epoch,`results/wsq2_rotvq4_qat_full_eval.json`)——delta 被重量化吸收,**部署仍为真 2-bit、零额外参数**。**决定性恢复**:PPL 52.16→**9.630**(忠实 base_fq+fp16 LoRA 口径 9.07,逼近 FP16 8.13)、MMLU 0.3404→**0.5647**、MNLI 0.3346→**0.5821**、adv_glue 0.4421→**0.5438**、TQA mc1 0.288→0.359(追平 FP16 0.362)。**意义**:全栈把真 2-bit 从"不可用"(纯 WSQ MMLU≈随机)递进到"可用"(MMLU 0.56、PPL<10),与 QuIP#2(PPL 9.22/MMLU 0.70,但需 MLP padding +18% 虚高比特)已同量级;区别于 QuIP# 的固定 E8 格点,本法用可学习矢量码本 + 轻量 QAT 在**真 2-bit(无 padding)**下达到可用区。四级消融(WSQ→+旋转→+VQ→+QAT)见附录 A。
 
 - **FP16 基线 — 全量评测 (✅ 完成, `results/fp16_full_eval.json`, 2026-07-02, A100, 总耗时 ~1.5h):**
   - PPL = **8.1279** (309K tokens, 1.23M eval, window=2048, stride=512)
@@ -490,9 +492,10 @@ $$\hat W = T^{-1}\big(Q_\Lambda(T(W))\big),\qquad T = T_{\text{幅值}}(\text{CD
 |------|:---:|------|-------|-------|-------|-----------|-------------|
 | 纯 WSQ2(标量,无旋转) | 0 | 676159 | 0.2285 | 0.3463 | 0.4940 | 0.4237 | 0.230 / 0.477 |
 | + 旋转(标量 4 级) | ≈0(seed) | 39049 | 0.2449 | 0.3318 | 0.4816 | 0.4322 | 0.214 / 0.480 |
-| + 旋转 + VQ(d=4,K=256) | ≈0(共享码本) | **52.16** | **0.3404** | 0.3346 | **0.5066** | 0.4421 | 0.288 / 0.490 |
+| + 旋转 + VQ(d=4,K=256) | ≈0(共享码本) | 52.16 | 0.3404 | 0.3346 | 0.5066 | 0.4421 | 0.288 / 0.490 |
+| + 旋转 + VQ + QAT(LoRA r16) | ≈0(merge重量化) | **9.630** | **0.5647** | **0.5821** | **0.5244** | **0.5438** | **0.359 / 0.537** |
 
-**逐层机制验证(前 4 层)**:旋转把重尾 MLP 的 excess kurtosis 4.33→1.94、局部 PPL 15.39→8.54(削 94%);同 2-bit 预算下 d=4 矢量码本把逐层 MSE 降到标量-rot 的 **34.2%**、局部 PPL 8.54→8.28(FP16=8.13)。**参数账**:旋转 $H$ 由 seed 确定性生成、零存储;VQ 索引 log₂(256)/4=2 bits/param 即比特预算本身(非额外)、码本全矩阵共享摊薄≈0——故三行部署比特预算相同,唯一真加参数的是 QuIP# 式 padding(MLP +18%,本文未采用)。**结论**:旋转(几何 warp)必要但不充分,矢量码本(高维格点)是把 2-bit 从崩溃(MMLU≈随机)拉进可用降级(MMLU 0.34)的决定性组件,实证 §3.4 扭曲空间统一框架。
+**逐层机制验证(前 4 层)**:旋转把重尾 MLP 的 excess kurtosis 4.33→1.94、局部 PPL 15.39→8.54(削 94%);同 2-bit 预算下 d=4 矢量码本把逐层 MSE 降到标量-rot 的 **34.2%**、局部 PPL 8.54→8.28(FP16=8.13)。**参数账**:旋转 $H$ 由 seed 确定性生成、零存储;VQ 索引 log₂(256)/4=2 bits/param 即比特预算本身(非额外)、码本全矩阵共享摊薄≈0;QAT 的 LoRA 在部署时 merge 回原始基座再 rot+VQ 重量化吸收,部署仍零额外参数——四行部署比特预算相同,唯一真加参数的是 QuIP# 式 padding(MLP +18%,本文未采用)。**结论**:旋转(几何 warp)必要但不充分;矢量码本(高维格点)把 2-bit 从崩溃(MMLU≈随机)拉进可用降级(MMLU 0.34);在此基座上轻量 LoRA-QAT 再把真 2-bit 推入可用区(PPL 9.63、MMLU 0.56、MNLI 0.58),与 QuIP#2 同量级但无 padding。四者实证 §3.4 扭曲空间统一框架:几何 warp + 高维格点 + 误差补偿逐级逼近 FP16。
 
 ### Appendix B: Element-Level Compensation Strategies（探索性/负结果，从正文移入）
 
