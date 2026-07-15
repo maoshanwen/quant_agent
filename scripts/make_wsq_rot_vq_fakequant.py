@@ -46,14 +46,19 @@ def _pad_group(w, gs):
     return w, o, i
 
 
-def _assign(x, C, chunk=1 << 20):
+def _assign(x, C, chunk=0):
+    K = C.shape[0]
+    if chunk <= 0:
+        chunk = max(2048, (1 << 28) // max(K, 1))  # ~1GB cdist regardless of K (d=8 safe)
     a = torch.empty(x.shape[0], dtype=torch.long, device=x.device)
     for s in range(0, x.shape[0], chunk):
         a[s:s + chunk] = torch.cdist(x[s:s + chunk], C).argmin(1)
     return a
 
 
-def _kmeans_fit(x, K, iters=12, seed=0, max_fit=200000):
+def _kmeans_fit(x, K, iters=12, seed=0, max_fit=0):
+    if max_fit <= 0:
+        max_fit = max(200000, K * 16)  # >=16 points/centroid, avoid degenerate large K
     N, d = x.shape
     g = torch.Generator(device=x.device); g.manual_seed(seed)
     xf = x[torch.randperm(N, generator=g, device=x.device)[:max_fit]] if N > max_fit else x

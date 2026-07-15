@@ -100,8 +100,15 @@ def _hadamard(dim: int, seed: int, device, dtype):
     return H
 
 
-def _vq_assign(x: torch.Tensor, C: torch.Tensor, chunk: int = 1 << 20) -> torch.Tensor:
-    """Nearest-centroid index, chunked to save memory. x:[N,d] C:[K,d] -> [N]."""
+def _vq_assign(x: torch.Tensor, C: torch.Tensor, chunk: int = 0) -> torch.Tensor:
+    """Nearest-centroid index, chunked to save memory. x:[N,d] C:[K,d] -> [N].
+
+    Chunk auto-scales with K so the cdist matrix stays ~1GB regardless of codebook
+    size (critical for large d: K=2^(bits*d) can reach 65536 at d=8).
+    """
+    K = C.shape[0]
+    if chunk <= 0:
+        chunk = max(2048, (1 << 28) // max(K, 1))
     a = torch.empty(x.shape[0], dtype=torch.long, device=x.device)
     for s in range(0, x.shape[0], chunk):
         a[s:s + chunk] = torch.cdist(x[s:s + chunk], C).argmin(1)
@@ -109,8 +116,14 @@ def _vq_assign(x: torch.Tensor, C: torch.Tensor, chunk: int = 1 << 20) -> torch.
 
 
 def _kmeans_fit(x: torch.Tensor, K: int, iters: int = 12, seed: int = 0,
-                max_fit: int = 200000) -> torch.Tensor:
-    """Fit K centroids on a subsample. x:[N,d] -> C:[K,d]."""
+                max_fit: int = 0) -> torch.Tensor:
+    """Fit K centroids on a subsample. x:[N,d] -> C:[K,d].
+
+    ``max_fit`` auto-scales with K (>= 16 points/centroid) so large codebooks are
+    not degenerate; falls back to >=200000 for small K.
+    """
+    if max_fit <= 0:
+        max_fit = max(200000, K * 16)
     N = x.shape[0]
     g = torch.Generator(device=x.device); g.manual_seed(seed)
     xf = x[torch.randperm(N, generator=g, device=x.device)[:max_fit]] if N > max_fit else x
