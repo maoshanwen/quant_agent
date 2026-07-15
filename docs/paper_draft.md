@@ -142,7 +142,7 @@
 
 ### §3.4 Warped-Space Quantization Theory（核心理论贡献）
 
-- [ ] TODO
+- [x] 已起草（幅值 warp §3.4.2–5 / 几何旋转 §3.4.6 / 高维格点 §3.4.7 / 统一视角 §3.4.8）；旋转与码本的消融数据见**附录 A**
 
 **§3.4.1 问题定义**: 均匀量化把 $[-\text{amax},\text{amax}]$ 均匀分 $2^b$ 区间；权重近似 $\mathcal{N}(0,1)$；级别与密度不匹配 → 高密度精度不足、低密度码字浪费
 
@@ -158,6 +158,14 @@ $$ 0.0796, 0.1609, 0.2461, 0.3379, 0.4407, 0.5626, 0.7230, 1.0\}$$
 量化: $w_{norm}=w/\text{amax}$, $\text{idx}=\text{searchsorted}(\text{bounds}, w_{norm})$；反量化: $\hat{w}=\text{WSQ\_LEVELS}[\text{idx}]\times\text{amax}$；零额外存储
 
 **§3.4.5 分位数 ≠ 质心（关键区分）**: 分位数是等概率区间**边界**，Lloyd-Max 是区间**条件均值（质心）**；两者数值接近但 PPL 差 47 倍（§5 D2 验证）
+
+**§3.4.6 几何扭曲：正交旋转（Incoherence Pre-Warp）**: §3.4.2–4 的标量 companding 只对**边缘分布**最优，隐含各坐标近似 i.i.d.、无跨坐标离群集中；实际权重列存在离群集中，破坏可分离性与高斯假设。引入正交变换 $H$（块对角 Hadamard + 随机符号，$HH^\top=I$）作为**几何 warp**：$\tilde W = W H^\top$。由测度集中，旋转后每组趋近 $\mathcal{N}(0,\sigma^2)$，使 §3.4.4 的高斯-CDF companding 恰好最优。正交性保证可折叠回权重/激活：$Wx=(WH^\top)(Hx)$，部署只存 seed（$H$ 由 seed 确定性生成），**零额外存储**。实证：旋转把重尾 MLP 的 excess kurtosis $4.33\to1.94$（附录 A）
+
+**§3.4.7 高维扭曲：最优格点 / 矢量量化**: 标量 WSQ 是 warp 空间中的 **1D 格点**（等距级别）。Zador (1966)：$d$ 维源的最优量化点密度 $\lambda^*(x)\propto p(x)^{d/(d+2)}$，由**匹配 warp 空间的最优格点**实现，$d\to\infty$ 逼近率失真界。故把 1D 格点替换为 $d$ 维最优格点（如 $E_8$, $d{=}8$）是同一 companding 原理的**高维推广**而非外挂：在 warp 后空间做最近邻格点量化 $Q_\Lambda(\tilde w)$。参数账：固定格点（$E_8$）码表为数学常数、全模型共享 $\approx0$；每参数成本 $=\log_2|\Lambda|/d$，即比特预算本身，非额外存储
+
+**§3.4.8 统一视角（核心）**: 三个分量是同一算子的取值——
+$$\hat W = T^{-1}\big(Q_\Lambda(T(W))\big),\qquad T = T_{\text{幅值}}(\text{CDF companding}) \circ T_{\text{几何}}(\text{旋转 } H)$$
+标量 WSQ = $\big(T_{\text{几何}}{=}I,\ \Lambda{=}\text{1D},\ T_{\text{幅值}}{=}\text{高斯 CDF}\big)$ 的特例；旋转取 $T_{\text{几何}}{=}H$，码本取 $\Lambda{=}E_8$——皆为「变换 → 均匀格点 → 反变换」定理的不同取值，全程自洽于扭曲空间理论。与 QuIP# 的关系：其 RHT+E8 是本框架的一个实例，我们额外赋予其信息几何/companding 的理论归属，并保留 WSQ 的**解析 CDF**（无需存学习式码本）
 
 ---
 
