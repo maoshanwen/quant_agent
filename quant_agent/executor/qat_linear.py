@@ -22,6 +22,7 @@ import torch.nn as nn
 import torch.nn.functional as F
 
 from ..atomic.ops import AtomicOps
+from ..atomic.hadamard import random_hadamard_matrix
 from ..atomic.packed_linear import replace_module
 from ..core.types import AtomicQuantPlan
 
@@ -84,6 +85,144 @@ class WSQFakeQuantLinear(nn.Module):
         """base_weight + LoRA delta, in the base dtype (for merge_requant export)."""
         delta = (self.lora_B @ self.lora_A) * self.lora_scaling
         return self.weight + delta.to(self.weight.dtype)
+
+
+# ── Rotation + VQ fake-quant for QAT (§3.4 unified: geometric warp + dD lattice) ──
+_H_CACHE: dict = {}
+
+
+def _hadamard(dim: int, seed: int, device, dtype):
+    key = (dim, seed, device.type)
+    H = _H_CACHE.get(key)
+    if H is None:
+        H = random_hadamard_matrix(dim, seed=seed).to(device, dtype)
+        _H_CACHE[key] = H
+    return H
+
+
+def _vq_assign(x: torch.Tensor, C: torch.Tensor, chunk: int = 1 << 20) -> torch.Tensor:
+    """Nearest-centroid index, chunked to save memory. x:[N,d] C:[K,d] -> [N]."""
+    a = torch.empty(x.shape[0], dtype=torch.long, device=x.device)
+    for s in range(0, x.shape[0], chunk):
+        a[s:s + chunk] = torch.cdist(x[s:s + chunk], C).argmin(1)
+    return a
+
+
+def _kmeans_fit(x: torch.Tensor, K: int, iters: int = 12, seed: int = 0,
+                max_fit: int = 200000) -> torch.Tensor:
+    """Fit K centroids on a subsample. x:[N,d] -> C:[K,d]."""
+    N = x.shape[0]
+    g = torch.Generator(device=x.device); g.manual_seed(seed)
+    xf = x[torch.randperm(N, generator=g, device=x.device)[:max_fit]] if N > max_fit else x
+    C = xf[torch.randperm(xf.shape[0], generator=g, device=x.device)[:K]].clone()
+    for _ in range(iters):
+        a = _vq_assign(xf, C)
+        C_new = torch.zeros_like(C)
+        cnt = torch.zeros(K, device=x.device, dtype=C.dtype)
+        C_new.index_add_(0, a, xf)
+        cnt.index_add_(0, a, torch.ones(xf.shape[0], device=x.device, dtype=C.dtype))
+        mask = cnt > 0
+        C_new[mask] = C_new[mask] / cnt[mask].unsqueeze(1)
+        C_new[~mask] = C[~mask]
+        C = C_new
+    return C
+
+
+@torch.no_grad()
+def rot_vq_dequantize(weight: torch.Tensor, bits: int, vq_dim: int,
+                      group_size: int = 128, seed: int = 0,
+                      iters: int = 12) -> torch.Tensor:
+    """Rotation + dD VQ codebook fake-quant, returning the dequantized weight in the
+    original (un-rotated) space. W@H^T -> per-group amax norm -> k-means codebook
+    (K=2^(bits*vq_dim)) -> deq @ H. Matches scripts/make_wsq_rot_vq_fakequant.py.
+    """
+    w = weight.detach().float()
+    o0, i0 = w.shape
+    H = _hadamard(i0, seed, w.device, w.dtype)
+    w = w @ H.t()
+    n_groups = (i0 + group_size - 1) // group_size
+    padded = i0 if i0 % group_size == 0 else n_groups * group_size
+    if padded > i0:
+        w = torch.nn.functional.pad(w, (0, padded - i0))
+    wg = w.reshape(o0, -1, group_size)
+    amax = wg.abs().amax(dim=2, keepdim=True).clamp(min=1e-8)
+    wn = wg / amax
+    flat = wn.reshape(-1)
+    npad = (vq_dim - flat.numel() % vq_dim) % vq_dim
+    if npad:
+        flat = torch.nn.functional.pad(flat, (0, npad))
+    vecs = flat.reshape(-1, vq_dim)
+    K = 1 << (bits * vq_dim)
+    C = _kmeans_fit(vecs, K, iters=iters, seed=seed)
+    a = _vq_assign(vecs, C)
+    q = C[a].reshape(-1)
+    if npad:
+        q = q[:-npad]
+    wn_q = q.reshape(o0, -1, group_size)
+    return ((wn_q * amax).reshape(o0, -1)[:, :i0] @ H).to(weight.dtype)
+
+
+class RotVQFakeQuantLinear(WSQFakeQuantLinear):
+    """rot+VQ fake-quant base (precomputed & frozen) + LoRA.
+
+    Because the base is frozen, the rot+VQ dequantized weight is constant; we
+    precompute it once (avoiding a per-step rotation matmul) and store it as the
+    frozen ``weight``. The original FP base is kept on CPU only for merge_requant
+    export (``merged_weight`` = original + LoRA delta, re-quantized downstream).
+    """
+
+    def __init__(
+        self,
+        base: nn.Linear,
+        bits: int,
+        vq_dim: int = 4,
+        group_size: int = 128,
+        seed: int = 0,
+        lora_rank: int = 16,
+        lora_alpha: int = 32,
+        lora_dropout: float = 0.05,
+    ) -> None:
+        nn.Module.__init__(self)
+        self.in_features = base.in_features
+        self.out_features = base.out_features
+        self.bits = int(bits)
+        self.group_size = int(group_size)
+        self.vq_dim = int(vq_dim)
+        self.seed = int(seed)
+
+        # Precompute rot+VQ dequantized base (frozen) -> the forward weight.
+        w_fq = rot_vq_dequantize(base.weight.data, bits, vq_dim, group_size, seed)
+        self.weight = nn.Parameter(w_fq.to(base.weight.dtype), requires_grad=False)
+        # Keep the original FP base on CPU only for merge_requant export.
+        self.register_buffer(
+            "_orig_weight", base.weight.data.detach().to("cpu").clone(), persistent=False
+        )
+        if base.bias is not None:
+            self.bias = nn.Parameter(base.bias.data.clone(), requires_grad=False)
+        else:
+            self.register_parameter("bias", None)
+
+        self.lora_rank = int(lora_rank)
+        self.lora_scaling = lora_alpha / max(lora_rank, 1)
+        self.lora_dropout = nn.Dropout(lora_dropout) if lora_dropout > 0 else nn.Identity()
+        self.lora_A = nn.Parameter(torch.empty(self.lora_rank, self.in_features, dtype=torch.float32))
+        self.lora_B = nn.Parameter(torch.zeros(self.out_features, self.lora_rank, dtype=torch.float32))
+        nn.init.kaiming_uniform_(self.lora_A, a=math.sqrt(5))
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        # weight is already the frozen rot+VQ dequantized base (no per-step recompute).
+        bias = self.bias.to(x.dtype) if self.bias is not None else None
+        out = F.linear(x, self.weight.to(x.dtype), bias)
+        lora = self.lora_dropout(x)
+        lora = F.linear(lora, self.lora_A.to(x.dtype))
+        lora = F.linear(lora, self.lora_B.to(x.dtype))
+        return out + lora * self.lora_scaling
+
+    @torch.no_grad()
+    def merged_weight(self) -> torch.Tensor:
+        """original FP base + LoRA delta (re-quantized by make_wsq_rot_vq downstream)."""
+        delta = (self.lora_B @ self.lora_A) * self.lora_scaling
+        return self._orig_weight.to(delta.device) + delta.to(self._orig_weight.dtype)
 
 
 def _get_decoder_layers(model) -> list:
@@ -152,6 +291,62 @@ def replace_linears_with_qat(
         "replace_linears_with_qat: replaced %d Linear modules "
         "(default_bits=%d, plan_layers=%d)",
         n_replaced, default_bits, len(plan_by_layer),
+    )
+    return n_replaced
+
+
+def replace_linears_with_rotvq_qat(
+    model,
+    bits: int,
+    vq_dim: int,
+    cfg,
+    group_size: int = 128,
+    seed: int = 0,
+) -> int:
+    """Replace all target Linear modules with :class:`RotVQFakeQuantLinear`.
+
+    All 40 layers x 7 Linear get a rot+VQ fake-quant base at ``bits`` (no plan);
+    the frozen base is precomputed once. Returns number of modules replaced.
+    Keeps ``_orig_weight`` on CPU and only moves the trainable/forward tensors
+    to the module device (avoids paying 28GB twice on GPU).
+    """
+    decoder_layers = _get_decoder_layers(model)
+    n_replaced = 0
+    for layer_idx, layer in enumerate(decoder_layers):
+        targets = [
+            name
+            for name, module in layer.named_modules()
+            if isinstance(module, nn.Linear) and any(k in name for k in _LINEAR_KEYS)
+        ]
+        for name in targets:
+            module = layer.get_submodule(name)
+            dev = module.weight.device
+            new_module = RotVQFakeQuantLinear(
+                module,
+                bits=bits,
+                vq_dim=vq_dim,
+                group_size=group_size,
+                seed=seed,
+                lora_rank=cfg.lora_rank,
+                lora_alpha=cfg.lora_alpha,
+                lora_dropout=cfg.lora_dropout,
+            )
+            # Move only forward/trainable tensors to device; keep _orig_weight on CPU.
+            new_module.weight.data = new_module.weight.data.to(dev)
+            new_module.lora_A.data = new_module.lora_A.data.to(dev)
+            new_module.lora_B.data = new_module.lora_B.data.to(dev)
+            if new_module.bias is not None:
+                new_module.bias.data = new_module.bias.data.to(dev)
+            replace_module(layer, name, new_module)
+            n_replaced += 1
+        if (layer_idx + 1) % 8 == 0 or layer_idx == len(decoder_layers) - 1:
+            logger.info(
+                "replace_linears_with_rotvq_qat: layer %d/%d (%d modules)",
+                layer_idx + 1, len(decoder_layers), n_replaced,
+            )
+    logger.info(
+        "replace_linears_with_rotvq_qat: replaced %d Linear modules (bits=%d, vq_dim=%d, seed=%d)",
+        n_replaced, bits, vq_dim, seed,
     )
     return n_replaced
 

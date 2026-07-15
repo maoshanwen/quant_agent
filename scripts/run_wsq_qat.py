@@ -39,6 +39,10 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--model", required=True, help="FP16 base model path")
     p.add_argument("--bits", type=int, default=2, help="target WSQ bits (2/3/4)")
     p.add_argument("--group-size", type=int, default=128)
+    p.add_argument("--rot-vq", action="store_true",
+                   help="use rotation+VQ base (RotVQFakeQuantLinear) instead of scalar WSQ")
+    p.add_argument("--vq-dim", type=int, default=4, help="VQ codebook vector dim (rot-vq)")
+    p.add_argument("--seed", type=int, default=0, help="Hadamard rotation / k-means seed")
     p.add_argument("--stages", type=str, default="general",
                    help="comma separated: general,task")
     p.add_argument("--general-data", type=str,
@@ -124,7 +128,8 @@ def main() -> None:
     )
     from quant_agent.config.schema import TrainingConfig
     from quant_agent.executor.qat_linear import (
-        replace_linears_with_qat, freeze_base_train_lora, merge_and_restore_linears,
+        replace_linears_with_qat, replace_linears_with_rotvq_qat,
+        freeze_base_train_lora, merge_and_restore_linears,
     )
     from quant_agent.data.quant_task_train import load_general_texts, load_simuhome_texts
 
@@ -135,8 +140,10 @@ def main() -> None:
     stages = [s.strip() for s in args.stages.split(",") if s.strip()]
 
     result = {
-        "model": args.model, "method": "wsq_qat", "bits": args.bits,
+        "model": args.model, "method": "wsq_rotvq_qat" if args.rot_vq else "wsq_qat",
+        "bits": args.bits,
         "group_size": args.group_size, "stages": stages,
+        "rot_vq": args.rot_vq, "vq_dim": args.vq_dim if args.rot_vq else None,
         "lora_rank": args.lora_rank, "lora_alpha": args.lora_alpha,
         "max_seq_len": args.max_seq_len,
     }
@@ -157,8 +164,15 @@ def main() -> None:
         lora_rank=args.lora_rank, lora_alpha=args.lora_alpha,
         max_seq_len=args.max_seq_len,
     )
-    n = replace_linears_with_qat(model, None, cfg)  # plan=None -> 全层 target-bits WSQ
-    logger.info(f"Replaced {n} Linear -> WSQFakeQuantLinear @ {args.bits}bit")
+    if args.rot_vq:
+        n = replace_linears_with_rotvq_qat(
+            model, args.bits, args.vq_dim, cfg,
+            group_size=args.group_size, seed=args.seed,
+        )
+        logger.info(f"Replaced {n} Linear -> RotVQFakeQuantLinear @ {args.bits}bit d={args.vq_dim}")
+    else:
+        n = replace_linears_with_qat(model, None, cfg)  # plan=None -> 全层 target-bits WSQ
+        logger.info(f"Replaced {n} Linear -> WSQFakeQuantLinear @ {args.bits}bit")
     result["n_replaced"] = n
 
     wikitext_test = None
