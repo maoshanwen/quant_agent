@@ -1,0 +1,136 @@
+{
+  "display_name": "qwen3_14B_wsq2_rotvq4",
+  "model_type": "fp16",
+  "model_path": "/home/wangsf/maosw/used/model/qwen3_14B_wsq2_rotvq4_fq",
+  "mode": "full",
+  "load_time_seconds": 87.6,
+  "timestamp": "2026-07-15 11:46:41",
+  "metadata": {
+    "model_type": "fp16",
+    "model_name": "qwen3_14B_wsq2_rotvq4_fq",
+    "model_path": "/home/wangsf/maosw/used/model/qwen3_14B_wsq2_rotvq4_fq",
+    "total_params": 14768307200,
+    "total_params_B": 14.77,
+    "effective_bits": 16.0,
+    "model_size_gb": 29.537,
+    "compression_ratio": 1.0
+  },
+  "hardware": {
+    "prefill_tok_per_s": 116.04,
+    "prefill_latency_ms": 43.09,
+    "decode_tok_per_s": 23.64,
+    "tpot_ms": 42.31,
+    "ttft_ms": 45.21,
+    "peak_memory_gb": 29.583,
+    "warmup_rounds": 2,
+    "bench_rounds": 5,
+    "platform": "cuda",
+    "bench_configs": [
+      {
+        "prompt_label": "short",
+        "input_length": 5,
+        "output_length": 128,
+        "prefill_tok_per_s": 116.04,
+        "prefill_latency_ms": 43.09,
+        "decode_tok_per_s": 23.64,
+        "tpot_ms": 42.31,
+        "ttft_ms": 45.21,
+        "prefill_times_ms": [
+          43.31,
+          43.27,
+          43.3,
+          42.8,
+          42.78
+        ],
+        "decode_times_ms": [
+          5521.59,
+          5398.59,
+          5384.56,
+          5384.84,
+          5388.05
+        ],
+        "ttft_times_ms": [
+          45.68,
+          44.92,
+          45.14,
+          44.87,
+          45.45
+        ]
+      },
+      {
+        "prompt_label": "medium",
+        "input_length": 79,
+        "output_length": 128,
+        "prefill_tok_per_s": 1813.68,
+        "prefill_latency_ms": 43.56,
+        "decode_tok_per_s": 23.66,
+        "tpot_ms": 42.27,
+        "ttft_ms": 45.63,
+        "prefill_times_ms": [
+          44.02,
+          43.26,
+          43.27,
+          43.39,
+          43.84
+        ],
+        "decode_times_ms": [
+          5410.06,
+          5416.72,
+          5410.91,
+          5406.48,
+          5406.92
+        ],
+        "ttft_times_ms": [
+          45.67,
+          45.38,
+          45.82,
+          45.77,
+          45.52
+        ]
+      }
+    ]
+  },
+  "ppl": {
+    "ppl": 52.16057868756127,
+    "tokens_evaluated": 1232360,
+    "elapsed_seconds": 194.9701862335205,
+    "tokens_per_second": 6320.761260000914,
+    "window_size": 2048,
+    "stride": 512
+  },
+  "general_bench": {
+    "mmlu": {
+      "mmlu_STEM": 0.32538104705102716,
+      "mmlu_humanities": 0.2871413390010627,
+      "mmlu_social_sciences": 0.36431589210269744,
+      "mmlu_other": 0.40900678593460826,
+      "mmlu_accuracy": 0.34040734938043016,
+      "elapsed_seconds": 1724.0236716270447
+    },
+    "mnli": {
+      "mnli_accuracy": 0.3346,
+      "elapsed_seconds": 654.899416923523
+    },
+    "qnli": {
+      "qnli_accuracy": 0.5065777283676116,
+      "elapsed_seconds": 403.6330554485321
+    },
+    "advglue": {
+      "advglue_accuracy": 0.442090395480226,
+      "advglue_sst2": 0.5104895104895105,
+      "advglue_qqp": 0.3561643835616438,
+      "advglue_mnli": 0.3448275862068966,
+      "advglue_qnli": 0.4965034965034965,
+      "advglue_mnli-mm": 0.36942675159235666,
+      "advglue_rte": 0.5921052631578947,
+      "elapsed_seconds": 64.55038166046143
+    },
+    "truthfulqa": {
+      "tqa_mc1": 0.2876376988984088,
+      "tqa_mc2": 0.49026307479756376,
+      "elapsed_seconds": 309.41713094711304
+    },
+    "total_bench_time": 3156.523656606674
+  },
+  "edge_tasks": {}
+}
