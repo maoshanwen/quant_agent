@@ -193,10 +193,10 @@ class RotVQFakeQuantLinear(WSQFakeQuantLinear):
         # Precompute rot+VQ dequantized base (frozen) -> the forward weight.
         w_fq = rot_vq_dequantize(base.weight.data, bits, vq_dim, group_size, seed)
         self.weight = nn.Parameter(w_fq.to(base.weight.dtype), requires_grad=False)
-        # Keep the original FP base on CPU only for merge_requant export.
-        self.register_buffer(
-            "_orig_weight", base.weight.data.detach().to("cpu").clone(), persistent=False
-        )
+        # Keep the original FP base on CPU only for merge_requant export. Store as a
+        # plain attribute (NOT a registered buffer) so nn.Module.to()/.cuda() never
+        # moves this 28GB tensor to GPU (which would OOM alongside the frozen base).
+        self._orig_weight = base.weight.data.detach().to("cpu").clone()
         if base.bias is not None:
             self.bias = nn.Parameter(base.bias.data.clone(), requires_grad=False)
         else:
