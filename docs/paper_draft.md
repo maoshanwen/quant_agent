@@ -342,9 +342,9 @@ $$\hat W = T^{-1}\big(Q_\Lambda(T(W))\big),\qquad T = T_{\text{幅值}}(\text{CD
   - **3-bit d=5**：MatPlot 0.433 / SimuHome 0.300 / ChinaTravel schema 0.967 days 0.914——vs 纯 WSQ @3（MatPlot 0.10 / SimuHome 0.21 / days 0.647）全面大幅提升，验证 Rot+VQ+QAT 叠加增益。
   - **2-bit d=8**：MatPlot 0.033 / SimuHome 0.150 / ChinaTravel schema 0.80 days 0.735——vs 纯 WSQ @2（全 0 崩塌）和 OmniQuant @2（MatPlot 0.083 / SimuHome 0.00 / parseable=0），全栈 2-bit 仍有部分 Agent 能力残留（SimuHome L1=0.55, ChinaTravel L1 schema=1.0），是唯一在 2-bit 下维持可解析输出的方案。
 - [x] WSQ+Rot+VQ+QAT 边缘评测已完成（3-bit d=5 + 2-bit d=8）
-- [ ] Figure 3 — SimuHome 各方法 L1→L4 score 折线（难度放大效应主图）
-- **对应 Figure**:
-  - [ ] Figure 3 — 各方法在 L1/L2/L3 上相对 FP16 的能力保持率（折线，展示难度放大效应）
+- [x] Figure 3 — SimuHome 各方法 L1→L4 score 折线（难度放大效应主图）✅ `results/fig3_simuhome_difficulty.png`（`scripts/plot_simuhome_difficulty.py`）
+  - 单面板：11 种方法 × 4 难度层绝对 score 折线；collapse zone 灰底标注；Ours@3/@2 红色星标粗线突出。
+  - 关键洞察：L1→L2 量化方法下降速率远超 FP16（FP16 0.75→0.70 vs QuIP#@4 0.80→0.15）；2-bit 仅 Ours@2(d=8) 维持 L1=0.55，纯 WSQ@2/OmniQuant@2 全层 0。
 
 ### §4.4 Efficiency
 
