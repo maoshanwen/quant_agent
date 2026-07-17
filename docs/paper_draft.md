@@ -266,12 +266,13 @@ $$\hat W = T^{-1}\big(Q_\Lambda(T(W))\big),\qquad T = T_{\text{幅值}}(\text{CD
 | **WSQ @3** | 0.10 | 0.10 | 0.10 | 0.10 |
 | **WSQ @2** | 0.00 | 0.00 | 0.00 | 0.00 |
 | **WSQ+Rot+VQ+QAT @3 (d=5, ours)** | 0.433 | 0.60 | 0.05 | 0.65 |
+| **WSQ+Rot+VQ+QAT @2 (d=8, ours)** | 0.033 | 0.10 | 0.00 | 0.00 |
 | **OmniQuant @4** | 0.45 | 0.55 | 0.25 | 0.55 |
 | **OmniQuant @3** | 0.217 | 0.40 | 0.00 | 0.25 |
 | **OmniQuant @2** | 0.083 | 0.10 | 0.10 | 0.05 |
 | **QuIP# (padded)** | 0.483 | 0.60 | 0.25 | 0.60 |
 
-> 补充指标 **plot_completeness**（结构化：有数据+标题+xy 轴标签的均值，捕捉"跑通≠画对"）：FP16 待补；AWQ L1/L2/L3 = 0.49/0.14/0.48（overall 0.37）；PARO = 0.46/0.24/0.38（overall 0.36）；**OmniQuant @4 = 0.325/0.15/0.3875（overall 0.2875）；OmniQuant @3 = 0.25/0.0/0.2（overall 0.15）；OmniQuant @2 = 0/0/0（overall 0，全崩）；QuIP#(padded) = 0.35/0.2125/0.4125（overall 0.325）**。**WSQ+Rot+VQ+QAT @3 (d=5) = 0.40/0.05/0.41（overall 0.2875）**。
+> 补充指标 **plot_completeness**（结构化：有数据+标题+xy 轴标签的均值，捕捉"跑通≠画对"）：FP16 待补；AWQ L1/L2/L3 = 0.49/0.14/0.48（overall 0.37）；PARO = 0.46/0.24/0.38（overall 0.36）；**OmniQuant @4 = 0.325/0.15/0.3875（overall 0.2875）；OmniQuant @3 = 0.25/0.0/0.2（overall 0.15）；OmniQuant @2 = 0/0/0（overall 0，全崩）；QuIP#(padded) = 0.35/0.2125/0.4125（overall 0.325）**。**WSQ+Rot+VQ+QAT @3 (d=5) = 0.40/0.05/0.41（overall 0.2875）；WSQ+Rot+VQ+QAT @2 (d=8) = 0.10/0.00/0.00（overall 0.033）**。
 
 ⚠️ MatPlot L2(0.25) < L3(0.75)，非单调——L2「data-driven」子集本身偏难（需读外部数据文件），难度标注与实际不完全一致，不能简单当作 L1<L2<L3。
 
@@ -290,6 +291,8 @@ $$\hat W = T^{-1}\big(Q_\Lambda(T(W))\big),\qquad T = T_{\text{幅值}}(\text{CD
 | **WSQ @2** | ~0 collapse | ~0 | ~0 | ~0 |
 | **WSQ+Rot+VQ+QAT @3 (d=5, ours)** | 0.967 | 0.914 | 0.925 | ~0 |
 | | L1 1.0 / L2 1.0 / L3 .90 | L1 1.0 / L2 .89 / L3 .86 | L1 .98 / L2 .95 / L3 .85 | ~0 全层 |
+| **WSQ+Rot+VQ+QAT @2 (d=8, ours)** | 0.80 | 0.735 | 0.75 | ~0 |
+| | L1 1.0 / L2 .80 / L3 .60 | L1 1.0 / L2 .63 / L3 .57 | L1 1.0 / L2 .70 / L3 .55 | ~0 全层 |
 | **OmniQuant @4** | 0.967 | 0.932 | 0.867 | 0.016 |
 | | L1 .95 / L2 1.0 / L3 .95 | L1 1.0 / L2 .83 / L3 .97 | L1 1.0 / L2 .78 / L3 .83 | ~0 全层 |
 | **OmniQuant @3** | 1.00 | 0.815 | 0.857 | ~0 |
@@ -314,6 +317,9 @@ $$\hat W = T^{-1}\big(Q_\Lambda(T(W))\big),\qquad T = T_{\text{幅值}}(\text{CD
 | **WSQ+Rot+VQ+QAT @3 (d=5, ours)** | 0.300 | 0.85 | 0.35 | 0.00 | 0.00 |
 | WSQ+Rot+VQ+QAT @3 (action_match) | 0.419 | 0.88 | 0.35 | 0.00 | 0.45 |
 | WSQ+Rot+VQ+QAT @3 (goal_coverage) | 0.321 | 0.90 | 0.35 | 0.03 | 0.00 |
+| **WSQ+Rot+VQ+QAT @2 (d=8, ours)** | 0.150 | 0.55 | 0.05 | 0.00 | 0.00 |
+| WSQ+Rot+VQ+QAT @2 (action_match) | 0.281 | 0.62 | 0.05 | 0.00 | 0.45 |
+| WSQ+Rot+VQ+QAT @2 (goal_coverage) | 0.238 | 0.85 | 0.05 | 0.05 | 0.00 |
 | **QuIP# (padded)** | 0.263 | 0.80 | 0.15 | 0.10 | 0.00 |
 | QuIP# (action_match) | 0.400 | 0.85 | 0.15 | 0.10 | 0.50 |
 | QuIP# (goal_coverage) | 0.317 | 0.90 | 0.15 | 0.217 | 0.00 |
@@ -332,8 +338,10 @@ $$\hat W = T^{-1}\big(Q_\Lambda(T(W))\big),\qquad T = T_{\text{幅值}}(\text{CD
 - **AWQ / PAROQUANT 分层边缘已回填** (✅ 2026-07-06, `results/edge_awq/`、`results/edge_paro/`)：整体量化劣化随难度放大的趋势在两基线均成立；SimuHome/ChinaTravel 高难度层 PARO 略优，MatPlot L3 反而 AWQ 更高（互有胜负）。
 - **OmniQuant 4/3/2bit 分层边缘已回填** (✅ 2026-07-13, `results/edge_omni{4,3,2}/`，串行单作业避 OOM)：4bit 近 FP16（MatPlot 0.45 / SimuHome 0.35 / ChinaTravel schema 0.97）；3bit 中度劣化（MatPlot 0.217 / SimuHome 0.288 / ChinaTravel schema 仍 1.0 但 days 0.815）；2bit 全面崩塌（MatPlot 0.083 / SimuHome 0.00 / ChinaTravel parseable=0）——验证边缘 Agent 任务对低比特量化的区分度远高于 PPL。
 - **QuIP#(padded) 分层边缘已回填** (✅ `results/edge_quip/`)：MatPlot 0.483 / SimuHome 0.263 / ChinaTravel schema 1.0 days 0.941——通用 PPL 8.24 近 FP16，边缘中高难层(L2/L3)仍明显下降。
-- **WSQ+Rot+VQ+QAT 全栈边缘已回填 3-bit d=5** (✅ `results/edge_wsq3_rotvq5_qat/`)：MatPlot 0.433 / SimuHome 0.300 / ChinaTravel schema 0.967 days 0.914——3-bit 全栈 vs 纯 WSQ @3（MatPlot 0.10 / SimuHome 0.21 / days 0.647）全面大幅提升，验证 Rot+VQ+QAT 在边缘 Agent 任务上的叠加增益。2-bit d=8 边缘评测进行中。
-- [ ] TODO: WSQ+Rot+VQ+QAT @2 (d=8) 边缘评测完成后回填三张表
+- **WSQ+Rot+VQ+QAT 全栈边缘已回填 3-bit d=5 + 2-bit d=8** (✅ `results/edge_wsq3_rotvq5_qat/`、`results/edge_wsq2_rotvq8_qat/`，双机并行)：
+  - **3-bit d=5**：MatPlot 0.433 / SimuHome 0.300 / ChinaTravel schema 0.967 days 0.914——vs 纯 WSQ @3（MatPlot 0.10 / SimuHome 0.21 / days 0.647）全面大幅提升，验证 Rot+VQ+QAT 叠加增益。
+  - **2-bit d=8**：MatPlot 0.033 / SimuHome 0.150 / ChinaTravel schema 0.80 days 0.735——vs 纯 WSQ @2（全 0 崩塌）和 OmniQuant @2（MatPlot 0.083 / SimuHome 0.00 / parseable=0），全栈 2-bit 仍有部分 Agent 能力残留（SimuHome L1=0.55, ChinaTravel L1 schema=1.0），是唯一在 2-bit 下维持可解析输出的方案。
+- [x] WSQ+Rot+VQ+QAT 边缘评测已完成（3-bit d=5 + 2-bit d=8）
 - [ ] Figure 3 — SimuHome 各方法 L1→L4 score 折线（难度放大效应主图）
 - **对应 Figure**:
   - [ ] Figure 3 — 各方法在 L1/L2/L3 上相对 FP16 的能力保持率（折线，展示难度放大效应）
