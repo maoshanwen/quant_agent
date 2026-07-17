@@ -206,6 +206,9 @@ def main():
                         help="Only load data and build prompts, don't call LLM")
     parser.add_argument("--model-path", type=str, default=None,
                         help="Override model path (forces backend=local)")
+    parser.add_argument("--output-dir", type=str, default=None,
+                        help="Override output_dir (also isolates matplot workspace); "
+                             "use per-host distinct dirs for multi-machine parallel runs")
     args = parser.parse_args()
 
     config = load_config(args.config)
@@ -232,7 +235,11 @@ def main():
             max_tokens=llm_cfg.get("max_tokens", 4096),
         )
 
-    output_dir = resolve_path(config.get("output_dir", "eval/edge_task/results"))
+    output_dir = resolve_path(args.output_dir) if args.output_dir else resolve_path(config.get("output_dir", "eval/edge_task/results"))
+    if args.output_dir:
+        _mp = config.get("tasks", {}).get("matplot")
+        if isinstance(_mp, dict):
+            _mp["workspace"] = os.path.join(output_dir, "matplot_workspace")
     all_results: dict[str, list[EvalResult]] = {}
 
     tasks_config = config.get("tasks", {})
