@@ -1,0 +1,9 @@
+{
+  "model": "/tmp/gemma2_9B",
+  "method": "AWQ",
+  "bits": 4,
+  "group_size": 128,
+  "quant_elapsed": 840.8071789741516,
+  "awq_dir": "/tmp/gemma2_9B_awq_w4g128",
+  "awq_ppl": 20.33157584049312
+}

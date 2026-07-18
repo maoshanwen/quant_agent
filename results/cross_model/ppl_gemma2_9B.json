@@ -1,0 +1,21 @@
+{
+  "model": "gemma2_9B",
+  "model_path": "/home/wangsf/maosw/used/model/gemma2_9B",
+  "results": {
+    "fp16": {
+      "ppl": 19.91234918274584
+    },
+    "wsq_4bit": {
+      "ppl": 21.888933757978336
+    },
+    "rtn_4bit": {
+      "ppl": 21.25291834215299
+    },
+    "wsq_2bit": {
+      "ppl": 23457757.722135384
+    },
+    "rtn_2bit": {
+      "ppl": 1977141.886070849
+    }
+  }
+}
