@@ -1,0 +1,1301 @@
+[
+  {
+    "task_name": "matplot",
+    "task_id": "1",
+    "scores": {
+      "exec_success": 0.0,
+      "plot_generated": 0.0,
+      "has_data": 0.0,
+      "has_title": 0.0,
+      "has_xlabel": 0.0,
+      "has_ylabel": 0.0,
+      "has_legend": 0.0,
+      "plot_completeness": 0.0
+    },
+    "metadata": {
+      "code_length": 645,
+      "stderr": "Traceback (most recent call last):\n  File \"/tmp/tmpwc9_igzd/plot_script.py\", line 20, in <module>\n    for i, (title, style, flier, whisker) in enumerate(subplots):\nValueError: not enough values to unpack (expected 4, got 2)\n",
+      "error_type": "ValueError",
+      "fig_meta": {},
+      "difficulty": "L1"
+    }
+  },
+  {
+    "task_name": "matplot",
+    "task_id": "2",
+    "scores": {
+      "exec_success": 0.0,
+      "plot_generated": 0.0,
+      "has_data": 0.0,
+      "has_title": 0.0,
+      "has_xlabel": 0.0,
+      "has_ylabel": 0.0,
+      "has_legend": 0.0,
+      "plot_completeness": 0.0
+    },
+    "metadata": {
+      "code_length": 1636,
+      "stderr": "Traceback (most recent call last):\n  File \"/tmp/tmpexkwdmtz/plot_script.py\", line 53, in <module>\n    ax.set_xticks([])\nAttributeError: 'numpy.ndarray' object has no attribute 'set_xticks'\n",
+      "error_type": "AttributeError",
+      "fig_meta": {},
+      "difficulty": "L1"
+    }
+  },
+  {
+    "task_name": "matplot",
+    "task_id": "3",
+    "scores": {
+      "exec_success": 0.0,
+      "plot_generated": 0.0,
+      "has_data": 0.0,
+      "has_title": 0.0,
+      "has_xlabel": 0.0,
+      "has_ylabel": 0.0,
+      "has_legend": 0.0,
+      "plot_completeness": 0.0
+    },
+    "metadata": {
+      "code_length": 21827,
+      "stderr": "  File \"/tmp/tmpd0q4kock/plot_script.py\", line 1\n    ```python\n    ^\nSyntaxError: invalid syntax\n",
+      "error_type": "SyntaxError",
+      "fig_meta": {},
+      "difficulty": "L1"
+    }
+  },
+  {
+    "task_name": "matplot",
+    "task_id": "4",
+    "scores": {
+      "exec_success": 0.0,
+      "plot_generated": 0.0,
+      "has_data": 0.0,
+      "has_title": 0.0,
+      "has_xlabel": 0.0,
+      "has_ylabel": 0.0,
+      "has_legend": 0.0,
+      "plot_completeness": 0.0
+    },
+    "metadata": {
+      "code_length": 1207,
+      "stderr": "Traceback (most recent call last):\n  File \"/tmp/tmpkvyr6igc/plot_script.py\", line 15, in <module>\n    ellipse1 = confidence_ellipse(data, 1)\nTypeError: confidence_ellipse() missing 1 required positional argument: 'std_dev'\n",
+      "error_type": "TypeError",
+      "fig_meta": {},
+      "difficulty": "L1"
+    }
+  },
+  {
+    "task_name": "matplot",
+    "task_id": "5",
+    "scores": {
+      "exec_success": 0.0,
+      "plot_generated": 0.0,
+      "has_data": 0.0,
+      "has_title": 0.0,
+      "has_xlabel": 0.0,
+      "has_ylabel": 0.0,
+      "has_legend": 0.0,
+      "plot_completeness": 0.0
+    },
+    "metadata": {
+      "code_length": 1497,
+      "stderr": "  File \"/tmp/tmp29cie4vp/plot_script.py\", line 17\n    fig = plt.figure(figsize=(10, 8)\n                             ^^^^^^^\nSyntaxError: invalid syntax. Perhaps you forgot a comma?\n",
+      "error_type": "SyntaxError",
+      "fig_meta": {},
+      "difficulty": "L1"
+    }
+  },
+  {
+    "task_name": "matplot",
+    "task_id": "9",
+    "scores": {
+      "exec_success": 0.0,
+      "plot_generated": 0.0,
+      "has_data": 0.0,
+      "has_title": 0.0,
+      "has_xlabel": 0.0,
+      "has_ylabel": 0.0,
+      "has_legend": 0.0,
+      "plot_completeness": 0.0
+    },
+    "metadata": {
+      "code_length": 1418,
+      "stderr": "  File \"/tmp/tmpb7zdocmc/plot_script.py\", line 20\n    ax.annotate('Midpoint', xy=(5, y[np.where(x == 5)[0]), xytext=(5.5, 0.5), arrowprops={'arrowhead_width': 0.3, 'color': 'red'})\n                                                        ^\nSyntaxError: closing parenthesis ')' does not match opening parenthesis '['\n",
+      "error_type": "SyntaxError",
+      "fig_meta": {},
+      "difficulty": "L1"
+    }
+  },
+  {
+    "task_name": "matplot",
+    "task_id": "10",
+    "scores": {
+      "exec_success": 1.0,
+      "plot_generated": 1.0,
+      "has_data": 1.0,
+      "has_title": 1.0,
+      "has_xlabel": 1.0,
+      "has_ylabel": 1.0,
+      "has_legend": 1.0,
+      "plot_completeness": 1.0
+    },
+    "metadata": {
+      "code_length": 975,
+      "stderr": "",
+      "error_type": "",
+      "fig_meta": {
+        "num_figures": 1,
+        "num_axes": 1,
+        "num_lines": 4,
+        "num_patches": 0,
+        "num_collections": 0,
+        "num_images": 0,
+        "num_data_points": 465,
+        "has_title": true,
+        "has_xlabel": true,
+        "has_ylabel": true,
+        "has_legend": true,
+        "has_ticks": true
+      },
+      "difficulty": "L1"
+    }
+  },
+  {
+    "task_name": "matplot",
+    "task_id": "11",
+    "scores": {
+      "exec_success": 0.0,
+      "plot_generated": 0.0,
+      "has_data": 0.0,
+      "has_title": 0.0,
+      "has_xlabel": 0.0,
+      "has_ylabel": 0.0,
+      "has_legend": 0.0,
+      "plot_completeness": 0.0
+    },
+    "metadata": {
+      "code_length": 1200,
+      "stderr": "Traceback (most recent call last):\n  File \"/tmp/tmpkl9q2wej/plot_script.py\", line 31, in <module>\n    ax.annotate('Intersection', xy=(0.5, 0.5), xytext=(-1.5, 0.8), arrowprops={'arrowhead_width': 0.3, 'arrowhead_length': 0.3})\n  File \"/home/wangsf/.conda/envs/bl_quip/lib/python3.10/site-packages/matplotlib/axes/_axes.py\", line 754, in annotate\n    a = mtext.Annotation(text, xy, xytext=xytext, xycoords=xycoords,\n  File \"/home/wangsf/.conda/envs/bl_quip/lib/python3.10/site-packages/matplotlib/text",
+      "error_type": "AttributeError",
+      "fig_meta": {},
+      "difficulty": "L1"
+    }
+  },
+  {
+    "task_name": "matplot",
+    "task_id": "12",
+    "scores": {
+      "exec_success": 0.0,
+      "plot_generated": 0.0,
+      "has_data": 0.0,
+      "has_title": 0.0,
+      "has_xlabel": 0.0,
+      "has_ylabel": 0.0,
+      "has_legend": 0.0,
+      "plot_completeness": 0.0
+    },
+    "metadata": {
+      "code_length": 693,
+      "stderr": "  File \"/tmp/tmpt8j1rtr4/plot_script.py\", line 20\n    ax2.bar(x_values[i], y_values[i], color='blue', alpha=face_alpha, edgecolor='orange', alpha=edge_alpha)\n                                                                                          ^^^^^^^^^^^^^^^^\nSyntaxError: keyword argument repeated: alpha\n",
+      "error_type": "SyntaxError",
+      "fig_meta": {},
+      "difficulty": "L1"
+    }
+  },
+  {
+    "task_name": "matplot",
+    "task_id": "14",
+    "scores": {
+      "exec_success": 1.0,
+      "plot_generated": 1.0,
+      "has_data": 1.0,
+      "has_title": 1.0,
+      "has_xlabel": 1.0,
+      "has_ylabel": 1.0,
+      "has_legend": 0.0,
+      "plot_completeness": 1.0
+    },
+    "metadata": {
+      "code_length": 839,
+      "stderr": "",
+      "error_type": "",
+      "fig_meta": {
+        "num_figures": 1,
+        "num_axes": 4,
+        "num_lines": 0,
+        "num_patches": 200,
+        "num_collections": 0,
+        "num_images": 0,
+        "num_data_points": 0,
+        "has_title": true,
+        "has_xlabel": true,
+        "has_ylabel": true,
+        "has_legend": false,
+        "has_ticks": true
+      },
+      "difficulty": "L1"
+    }
+  },
+  {
+    "task_name": "matplot",
+    "task_id": "15",
+    "scores": {
+      "exec_success": 0.0,
+      "plot_generated": 0.0,
+      "has_data": 0.0,
+      "has_title": 0.0,
+      "has_xlabel": 0.0,
+      "has_ylabel": 0.0,
+      "has_legend": 0.0,
+      "plot_completeness": 0.0
+    },
+    "metadata": {
+      "code_length": 844,
+      "stderr": "Traceback (most recent call last):\n  File \"/tmp/tmpt_h6098r/plot_script.py\", line 1, in <module>\n    python\nNameError: name 'python' is not defined\n",
+      "error_type": "NameError",
+      "fig_meta": {},
+      "difficulty": "L1"
+    }
+  },
+  {
+    "task_name": "matplot",
+    "task_id": "16",
+    "scores": {
+      "exec_success": 0.0,
+      "plot_generated": 0.0,
+      "has_data": 0.0,
+      "has_title": 0.0,
+      "has_xlabel": 0.0,
+      "has_ylabel": 0.0,
+      "has_legend": 0.0,
+      "plot_completeness": 0.0
+    },
+    "metadata": {
+      "code_length": 11200,
+      "stderr": "  File \"/tmp/tmp_y8w_qhu/plot_script.py\", line 1\n    ```python\n    ^\nSyntaxError: invalid syntax\n",
+      "error_type": "SyntaxError",
+      "fig_meta": {},
+      "difficulty": "L1"
+    }
+  },
+  {
+    "task_name": "matplot",
+    "task_id": "17",
+    "scores": {
+      "exec_success": 0.0,
+      "plot_generated": 0.0,
+      "has_data": 0.0,
+      "has_title": 0.0,
+      "has_xlabel": 0.0,
+      "has_ylabel": 0.0,
+      "has_legend": 0.0,
+      "plot_completeness": 0.0
+    },
+    "metadata": {
+      "code_length": 853,
+      "stderr": "  File \"/tmp/tmpzysowocz/plot_script.py\", line 12\n    fig = plt.figure(figsize=(10, 8)\n                    ^\nSyntaxError: '(' was never closed\n",
+      "error_type": "SyntaxError",
+      "fig_meta": {},
+      "difficulty": "L1"
+    }
+  },
+  {
+    "task_name": "matplot",
+    "task_id": "18",
+    "scores": {
+      "exec_success": 0.0,
+      "plot_generated": 0.0,
+      "has_data": 0.0,
+      "has_title": 0.0,
+      "has_xlabel": 0.0,
+      "has_ylabel": 0.0,
+      "has_legend": 0.0,
+      "plot_completeness": 0.0
+    },
+    "metadata": {
+      "code_length": 8144,
+      "stderr": "  File \"/tmp/tmpacw60h56/plot_script.py\", line 78\n    ax.set_yticks([-60, -30, 0, 30, 60)\n                                      ^\nSyntaxError: closing parenthesis ')' does not match opening parenthesis '['\n",
+      "error_type": "SyntaxError",
+      "fig_meta": {},
+      "difficulty": "L1"
+    }
+  },
+  {
+    "task_name": "matplot",
+    "task_id": "19",
+    "scores": {
+      "exec_success": 0.0,
+      "plot_generated": 0.0,
+      "has_data": 0.0,
+      "has_title": 0.0,
+      "has_xlabel": 0.0,
+      "has_ylabel": 0.0,
+      "has_legend": 0.0,
+      "plot_completeness": 0.0
+    },
+    "metadata": {
+      "code_length": 11407,
+      "stderr": "  File \"/tmp/tmpjqmbf9dc/plot_script.py\", line 1\n    ```python\n    ^\nSyntaxError: invalid syntax\n",
+      "error_type": "SyntaxError",
+      "fig_meta": {},
+      "difficulty": "L1"
+    }
+  },
+  {
+    "task_name": "matplot",
+    "task_id": "34",
+    "scores": {
+      "exec_success": 0.0,
+      "plot_generated": 0.0,
+      "has_data": 0.0,
+      "has_title": 0.0,
+      "has_xlabel": 0.0,
+      "has_ylabel": 0.0,
+      "has_legend": 0.0,
+      "plot_completeness": 0.0
+    },
+    "metadata": {
+      "code_length": 1516,
+      "stderr": "  File \"/tmp/tmp01uem1n8/plot_script.py\", line 34\n    return np.log(np.tan(np.deg2rad(latitude))\n                 ^\nSyntaxError: '(' was never closed\n",
+      "error_type": "SyntaxError",
+      "fig_meta": {},
+      "difficulty": "L1"
+    }
+  },
+  {
+    "task_name": "matplot",
+    "task_id": "35",
+    "scores": {
+      "exec_success": 0.0,
+      "plot_generated": 0.0,
+      "has_data": 0.0,
+      "has_title": 0.0,
+      "has_xlabel": 0.0,
+      "has_ylabel": 0.0,
+      "has_legend": 0.0,
+      "plot_completeness": 0.0
+    },
+    "metadata": {
+      "code_length": 1311,
+      "stderr": "  File \"/tmp/tmpbhbu4e5p/plot_script.py\", line 25\n    fig = plt.figure(figsize=(10, 8)\n                    ^\nSyntaxError: '(' was never closed\n",
+      "error_type": "SyntaxError",
+      "fig_meta": {},
+      "difficulty": "L1"
+    }
+  },
+  {
+    "task_name": "matplot",
+    "task_id": "36",
+    "scores": {
+      "exec_success": 0.0,
+      "plot_generated": 0.0,
+      "has_data": 0.0,
+      "has_title": 0.0,
+      "has_xlabel": 0.0,
+      "has_ylabel": 0.0,
+      "has_legend": 0.0,
+      "plot_completeness": 0.0
+    },
+    "metadata": {
+      "code_length": 1683,
+      "stderr": "  File \"/tmp/tmp6a_vkbw4/plot_script.py\", line 43\n    for i in range(2):\n                     ^\nSyntaxError: invalid syntax\n",
+      "error_type": "SyntaxError",
+      "fig_meta": {},
+      "difficulty": "L1"
+    }
+  },
+  {
+    "task_name": "matplot",
+    "task_id": "37",
+    "scores": {
+      "exec_success": 0.0,
+      "plot_generated": 0.0,
+      "has_data": 0.0,
+      "has_title": 0.0,
+      "has_xlabel": 0.0,
+      "has_ylabel": 0.0,
+      "has_legend": 0.0,
+      "plot_completeness": 0.0
+    },
+    "metadata": {
+      "code_length": 716,
+      "stderr": "Traceback (most recent call last):\n  File \"/tmp/tmpnjdprogu/plot_script.py\", line 1, in <module>\n    python\nNameError: name 'python' is not defined\n",
+      "error_type": "NameError",
+      "fig_meta": {},
+      "difficulty": "L1"
+    }
+  },
+  {
+    "task_name": "matplot",
+    "task_id": "38",
+    "scores": {
+      "exec_success": 0.0,
+      "plot_generated": 0.0,
+      "has_data": 0.0,
+      "has_title": 0.0,
+      "has_xlabel": 0.0,
+      "has_ylabel": 0.0,
+      "has_legend": 0.0,
+      "plot_completeness": 0.0
+    },
+    "metadata": {
+      "code_length": 9250,
+      "stderr": "  File \"/tmp/tmp_zj62bf_/plot_script.py\", line 1\n    ```python\n    ^\nSyntaxError: invalid syntax\n",
+      "error_type": "SyntaxError",
+      "fig_meta": {},
+      "difficulty": "L1"
+    }
+  },
+  {
+    "task_name": "matplot",
+    "task_id": "76",
+    "scores": {
+      "exec_success": 0.0,
+      "plot_generated": 0.0,
+      "has_data": 0.0,
+      "has_title": 0.0,
+      "has_xlabel": 0.0,
+      "has_ylabel": 0.0,
+      "has_legend": 0.0,
+      "plot_completeness": 0.0
+    },
+    "metadata": {
+      "code_length": 15181,
+      "stderr": "  File \"/tmp/tmpi4ys9kxy/plot_script.py\", line 12\n    data = df['Women's millions of dollars']\n                                          ^\nSyntaxError: unterminated string literal (detected at line 12)\n",
+      "error_type": "SyntaxError",
+      "fig_meta": {},
+      "difficulty": "L2"
+    }
+  },
+  {
+    "task_name": "matplot",
+    "task_id": "77",
+    "scores": {
+      "exec_success": 0.0,
+      "plot_generated": 0.0,
+      "has_data": 0.0,
+      "has_title": 0.0,
+      "has_xlabel": 0.0,
+      "has_ylabel": 0.0,
+      "has_legend": 0.0,
+      "plot_completeness": 0.0
+    },
+    "metadata": {
+      "code_length": 1524,
+      "stderr": "  File \"/tmp/tmp_81n92lm/plot_script.py\", line 27\n    scatter = ax.scatter(data[\"Red Meat\", data[\"White Meat\", c=labels, alpha=0.5)\n                                                                                ^\nSyntaxError: closing parenthesis ')' does not match opening parenthesis '['\n",
+      "error_type": "SyntaxError",
+      "fig_meta": {},
+      "difficulty": "L2"
+    }
+  },
+  {
+    "task_name": "matplot",
+    "task_id": "78",
+    "scores": {
+      "exec_success": 0.0,
+      "plot_generated": 0.0,
+      "has_data": 0.0,
+      "has_title": 0.0,
+      "has_xlabel": 0.0,
+      "has_ylabel": 0.0,
+      "has_legend": 0.0,
+      "plot_completeness": 0.0
+    },
+    "metadata": {
+      "code_length": 21830,
+      "stderr": "  File \"/tmp/tmpp72vc6hj/plot_script.py\", line 1\n    ```python\n    ^\nSyntaxError: invalid syntax\n",
+      "error_type": "SyntaxError",
+      "fig_meta": {},
+      "difficulty": "L2"
+    }
+  },
+  {
+    "task_name": "matplot",
+    "task_id": "79",
+    "scores": {
+      "exec_success": 0.0,
+      "plot_generated": 0.0,
+      "has_data": 0.0,
+      "has_title": 0.0,
+      "has_xlabel": 0.0,
+      "has_ylabel": 0.0,
+      "has_legend": 0.0,
+      "plot_completeness": 0.0
+    },
+    "metadata": {
+      "code_length": 1567,
+      "stderr": "  File \"/tmp/tmpzit4tni4/plot_script.py\", line 50\n    ax.set_ylabel('Petal Width(cm)\n                  ^\nSyntaxError: unterminated string literal (detected at line 50)\n",
+      "error_type": "SyntaxError",
+      "fig_meta": {},
+      "difficulty": "L2"
+    }
+  },
+  {
+    "task_name": "matplot",
+    "task_id": "80",
+    "scores": {
+      "exec_success": 0.0,
+      "plot_generated": 0.0,
+      "has_data": 0.0,
+      "has_title": 0.0,
+      "has_xlabel": 0.0,
+      "has_ylabel": 0.0,
+      "has_legend": 0.0,
+      "plot_completeness": 0.0
+    },
+    "metadata": {
+      "code_length": 21832,
+      "stderr": "  File \"/tmp/tmpd2mnvuzg/plot_script.py\", line 1\n    ```python\n    ^\nSyntaxError: invalid syntax\n",
+      "error_type": "SyntaxError",
+      "fig_meta": {},
+      "difficulty": "L2"
+    }
+  },
+  {
+    "task_name": "matplot",
+    "task_id": "81",
+    "scores": {
+      "exec_success": 0.0,
+      "plot_generated": 0.0,
+      "has_data": 0.0,
+      "has_title": 0.0,
+      "has_xlabel": 0.0,
+      "has_ylabel": 0.0,
+      "has_legend": 0.0,
+      "plot_completeness": 0.0
+    },
+    "metadata": {
+      "code_length": 21828,
+      "stderr": "  File \"/tmp/tmplfr56ngv/plot_script.py\", line 1\n    ```python\n    ^\nSyntaxError: invalid syntax\n",
+      "error_type": "SyntaxError",
+      "fig_meta": {},
+      "difficulty": "L2"
+    }
+  },
+  {
+    "task_name": "matplot",
+    "task_id": "82",
+    "scores": {
+      "exec_success": 0.0,
+      "plot_generated": 0.0,
+      "has_data": 0.0,
+      "has_title": 0.0,
+      "has_xlabel": 0.0,
+      "has_ylabel": 0.0,
+      "has_legend": 0.0,
+      "plot_completeness": 0.0
+    },
+    "metadata": {
+      "code_length": 21077,
+      "stderr": "  File \"/tmp/tmpz82xvx8t/plot_script.py\", line 1\n    ```python\n    ^\nSyntaxError: invalid syntax\n",
+      "error_type": "SyntaxError",
+      "fig_meta": {},
+      "difficulty": "L2"
+    }
+  },
+  {
+    "task_name": "matplot",
+    "task_id": "83",
+    "scores": {
+      "exec_success": 0.0,
+      "plot_generated": 0.0,
+      "has_data": 0.0,
+      "has_title": 0.0,
+      "has_xlabel": 0.0,
+      "has_ylabel": 0.0,
+      "has_legend": 0.0,
+      "plot_completeness": 0.0
+    },
+    "metadata": {
+      "code_length": 988,
+      "stderr": "  File \"/tmp/tmpdfow77iq/plot_script.py\", line 22\n    plt.fill_between(df['date'], df['Dow Jones Industrial Average'], df['1 year moving average', color='gray', alpha=0.5)\n                                                                                                                        ^\nSyntaxError: closing parenthesis ')' does not match opening parenthesis '['\n",
+      "error_type": "SyntaxError",
+      "fig_meta": {},
+      "difficulty": "L2"
+    }
+  },
+  {
+    "task_name": "matplot",
+    "task_id": "84",
+    "scores": {
+      "exec_success": 0.0,
+      "plot_generated": 0.0,
+      "has_data": 0.0,
+      "has_title": 0.0,
+      "has_xlabel": 0.0,
+      "has_ylabel": 0.0,
+      "has_legend": 0.0,
+      "plot_completeness": 0.0
+    },
+    "metadata": {
+      "code_length": 17084,
+      "stderr": "  File \"/tmp/tmp80q1g1hf/plot_script.py\", line 66\n    ax.set_ylabel('Pressure (Pa)\n                  ^\nSyntaxError: unterminated string literal (detected at line 66)\n",
+      "error_type": "SyntaxError",
+      "fig_meta": {},
+      "difficulty": "L2"
+    }
+  },
+  {
+    "task_name": "matplot",
+    "task_id": "85",
+    "scores": {
+      "exec_success": 0.0,
+      "plot_generated": 0.0,
+      "has_data": 0.0,
+      "has_title": 0.0,
+      "has_xlabel": 0.0,
+      "has_ylabel": 0.0,
+      "has_legend": 0.0,
+      "plot_completeness": 0.0
+    },
+    "metadata": {
+      "code_length": 21240,
+      "stderr": "  File \"/tmp/tmpy_v7d3x3/plot_script.py\", line 1\n    ```python\n    ^\nSyntaxError: invalid syntax\n",
+      "error_type": "SyntaxError",
+      "fig_meta": {},
+      "difficulty": "L2"
+    }
+  },
+  {
+    "task_name": "matplot",
+    "task_id": "86",
+    "scores": {
+      "exec_success": 0.0,
+      "plot_generated": 0.0,
+      "has_data": 0.0,
+      "has_title": 0.0,
+      "has_xlabel": 0.0,
+      "has_ylabel": 0.0,
+      "has_legend": 0.0,
+      "plot_completeness": 0.0
+    },
+    "metadata": {
+      "code_length": 15869,
+      "stderr": "  File \"/tmp/tmpdlwbvqj5/plot_script.py\", line 49\n    )\n    ^\nSyntaxError: closing parenthesis ')' does not match opening parenthesis '[' on line 47\n",
+      "error_type": "SyntaxError",
+      "fig_meta": {},
+      "difficulty": "L2"
+    }
+  },
+  {
+    "task_name": "matplot",
+    "task_id": "87",
+    "scores": {
+      "exec_success": 0.0,
+      "plot_generated": 0.0,
+      "has_data": 0.0,
+      "has_title": 0.0,
+      "has_xlabel": 0.0,
+      "has_ylabel": 0.0,
+      "has_legend": 0.0,
+      "plot_completeness": 0.0
+    },
+    "metadata": {
+      "code_length": 1537,
+      "stderr": "  File \"/tmp/tmpfxnodywk/plot_script.py\", line 29\n    ax.add_patch(\n                ^\nSyntaxError: '(' was never closed\n",
+      "error_type": "SyntaxError",
+      "fig_meta": {},
+      "difficulty": "L2"
+    }
+  },
+  {
+    "task_name": "matplot",
+    "task_id": "88",
+    "scores": {
+      "exec_success": 0.0,
+      "plot_generated": 0.0,
+      "has_data": 0.0,
+      "has_title": 0.0,
+      "has_xlabel": 0.0,
+      "has_ylabel": 0.0,
+      "has_legend": 0.0,
+      "plot_completeness": 0.0
+    },
+    "metadata": {
+      "code_length": 21825,
+      "stderr": "  File \"/tmp/tmpqm5ghqet/plot_script.py\", line 1\n    ```python\n    ^\nSyntaxError: invalid syntax\n",
+      "error_type": "SyntaxError",
+      "fig_meta": {},
+      "difficulty": "L2"
+    }
+  },
+  {
+    "task_name": "matplot",
+    "task_id": "89",
+    "scores": {
+      "exec_success": 0.0,
+      "plot_generated": 0.0,
+      "has_data": 0.0,
+      "has_title": 0.0,
+      "has_xlabel": 0.0,
+      "has_ylabel": 0.0,
+      "has_legend": 0.0,
+      "plot_completeness": 0.0
+    },
+    "metadata": {
+      "code_length": 1094,
+      "stderr": "Traceback (most recent call last):\n  File \"/tmp/tmpnu4mvvy9/plot_script.py\", line 1, in <module>\n    python\nNameError: name 'python' is not defined\n",
+      "error_type": "NameError",
+      "fig_meta": {},
+      "difficulty": "L2"
+    }
+  },
+  {
+    "task_name": "matplot",
+    "task_id": "90",
+    "scores": {
+      "exec_success": 0.0,
+      "plot_generated": 0.0,
+      "has_data": 0.0,
+      "has_title": 0.0,
+      "has_xlabel": 0.0,
+      "has_ylabel": 0.0,
+      "has_legend": 0.0,
+      "plot_completeness": 0.0
+    },
+    "metadata": {
+      "code_length": 16110,
+      "stderr": "  File \"/tmp/tmppfanty7n/plot_script.py\", line 1\n    ```python\n    ^\nSyntaxError: invalid syntax\n",
+      "error_type": "SyntaxError",
+      "fig_meta": {},
+      "difficulty": "L2"
+    }
+  },
+  {
+    "task_name": "matplot",
+    "task_id": "91",
+    "scores": {
+      "exec_success": 0.0,
+      "plot_generated": 0.0,
+      "has_data": 0.0,
+      "has_title": 0.0,
+      "has_xlabel": 0.0,
+      "has_ylabel": 0.0,
+      "has_legend": 0.0,
+      "plot_completeness": 0.0
+    },
+    "metadata": {
+      "code_length": 1257,
+      "stderr": "  File \"/tmp/tmpov9e_ys5/plot_script.py\", line 41\n    for i in range(data.shape[1):\n                               ^\nSyntaxError: closing parenthesis ')' does not match opening parenthesis '['\n",
+      "error_type": "SyntaxError",
+      "fig_meta": {},
+      "difficulty": "L2"
+    }
+  },
+  {
+    "task_name": "matplot",
+    "task_id": "92",
+    "scores": {
+      "exec_success": 0.0,
+      "plot_generated": 0.0,
+      "has_data": 0.0,
+      "has_title": 0.0,
+      "has_xlabel": 0.0,
+      "has_ylabel": 0.0,
+      "has_legend": 0.0,
+      "plot_completeness": 0.0
+    },
+    "metadata": {
+      "code_length": 16129,
+      "stderr": "  File \"/tmp/tmplad073d4/plot_script.py\", line 1\n    ```python\n    ^\nSyntaxError: invalid syntax\n",
+      "error_type": "SyntaxError",
+      "fig_meta": {},
+      "difficulty": "L2"
+    }
+  },
+  {
+    "task_name": "matplot",
+    "task_id": "93",
+    "scores": {
+      "exec_success": 0.0,
+      "plot_generated": 0.0,
+      "has_data": 0.0,
+      "has_title": 0.0,
+      "has_xlabel": 0.0,
+      "has_ylabel": 0.0,
+      "has_legend": 0.0,
+      "plot_completeness": 0.0
+    },
+    "metadata": {
+      "code_length": 21662,
+      "stderr": "  File \"/tmp/tmp8s_iodzw/plot_script.py\", line 1\n    ```python\n    ^\nSyntaxError: invalid syntax\n",
+      "error_type": "SyntaxError",
+      "fig_meta": {},
+      "difficulty": "L2"
+    }
+  },
+  {
+    "task_name": "matplot",
+    "task_id": "95",
+    "scores": {
+      "exec_success": 0.0,
+      "plot_generated": 0.0,
+      "has_data": 0.0,
+      "has_title": 0.0,
+      "has_xlabel": 0.0,
+      "has_ylabel": 0.0,
+      "has_legend": 0.0,
+      "plot_completeness": 0.0
+    },
+    "metadata": {
+      "code_length": 1391,
+      "stderr": "  File \"/tmp/tmpjx5hl1gu/plot_script.py\", line 16\n    month_abbr = pd.DataFrame({'Month': pd.Series(df['Date']).dt.month, 'Abbreviation': pd.Series(df['Date']).dt.month.map(lambda x: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][x-1])\n                                                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nSy",
+      "error_type": "SyntaxError",
+      "fig_meta": {},
+      "difficulty": "L2"
+    }
+  },
+  {
+    "task_name": "matplot",
+    "task_id": "96",
+    "scores": {
+      "exec_success": 0.0,
+      "plot_generated": 0.0,
+      "has_data": 0.0,
+      "has_title": 0.0,
+      "has_xlabel": 0.0,
+      "has_ylabel": 0.0,
+      "has_legend": 0.0,
+      "plot_completeness": 0.0
+    },
+    "metadata": {
+      "code_length": 12562,
+      "stderr": "  File \"/tmp/tmp9lwl62gp/plot_script.py\", line 1\n    ```python\n    ^\nSyntaxError: invalid syntax\n",
+      "error_type": "SyntaxError",
+      "fig_meta": {},
+      "difficulty": "L2"
+    }
+  },
+  {
+    "task_name": "matplot",
+    "task_id": "6",
+    "scores": {
+      "exec_success": 0.0,
+      "plot_generated": 0.0,
+      "has_data": 0.0,
+      "has_title": 0.0,
+      "has_xlabel": 0.0,
+      "has_ylabel": 0.0,
+      "has_legend": 0.0,
+      "plot_completeness": 0.0
+    },
+    "metadata": {
+      "code_length": 889,
+      "stderr": "  File \"/tmp/tmp3jb5rf5k/plot_script.py\", line 5\n    data = [[80., 20.], [50., 50.], [40., 60.]\n                                    ^^^^^^^^^^\nSyntaxError: invalid syntax. Perhaps you forgot a comma?\n",
+      "error_type": "SyntaxError",
+      "fig_meta": {},
+      "difficulty": "L3"
+    }
+  },
+  {
+    "task_name": "matplot",
+    "task_id": "7",
+    "scores": {
+      "exec_success": 0.0,
+      "plot_generated": 0.0,
+      "has_data": 0.0,
+      "has_title": 0.0,
+      "has_xlabel": 0.0,
+      "has_ylabel": 0.0,
+      "has_legend": 0.0,
+      "plot_completeness": 0.0
+    },
+    "metadata": {
+      "code_length": 706,
+      "stderr": "Traceback (most recent call last):\n  File \"/tmp/tmp_f9zymh2/plot_script.py\", line 24, in <module>\n    ax.bar(\n  File \"/home/wangsf/.conda/envs/bl_quip/lib/python3.10/site-packages/matplotlib/__init__.py\", line 1476, in inner\n    return func(\nTypeError: Axes.bar() missing 1 required positional argument: 'height'\n",
+      "error_type": "TypeError",
+      "fig_meta": {},
+      "difficulty": "L3"
+    }
+  },
+  {
+    "task_name": "matplot",
+    "task_id": "8",
+    "scores": {
+      "exec_success": 1.0,
+      "plot_generated": 1.0,
+      "has_data": 1.0,
+      "has_title": 0.0,
+      "has_xlabel": 0.0,
+      "has_ylabel": 0.0,
+      "has_legend": 0.0,
+      "plot_completeness": 0.25
+    },
+    "metadata": {
+      "code_length": 395,
+      "stderr": "",
+      "error_type": "",
+      "fig_meta": {
+        "num_figures": 1,
+        "num_axes": 1,
+        "num_lines": 0,
+        "num_patches": 0,
+        "num_collections": 1,
+        "num_images": 0,
+        "num_data_points": 0,
+        "has_title": false,
+        "has_xlabel": false,
+        "has_ylabel": false,
+        "has_legend": false,
+        "has_ticks": true
+      },
+      "difficulty": "L3"
+    }
+  },
+  {
+    "task_name": "matplot",
+    "task_id": "13",
+    "scores": {
+      "exec_success": 0.0,
+      "plot_generated": 0.0,
+      "has_data": 0.0,
+      "has_title": 0.0,
+      "has_xlabel": 0.0,
+      "has_ylabel": 0.0,
+      "has_legend": 0.0,
+      "plot_completeness": 0.0
+    },
+    "metadata": {
+      "code_length": 1495,
+      "stderr": "  File \"/tmp/tmpp0mtbeb2/plot_script.py\", line 14\n    ax2 = fig.add_subplot(gs[0, 1)\n                                 ^\nSyntaxError: closing parenthesis ')' does not match opening parenthesis '['\n",
+      "error_type": "SyntaxError",
+      "fig_meta": {},
+      "difficulty": "L3"
+    }
+  },
+  {
+    "task_name": "matplot",
+    "task_id": "20",
+    "scores": {
+      "exec_success": 0.0,
+      "plot_generated": 0.0,
+      "has_data": 0.0,
+      "has_title": 0.0,
+      "has_xlabel": 0.0,
+      "has_ylabel": 0.0,
+      "has_legend": 0.0,
+      "plot_completeness": 0.0
+    },
+    "metadata": {
+      "code_length": 738,
+      "stderr": "  File \"/tmp/tmp9s99dkw3/plot_script.py\", line 26\n    ax.set_yticks([y_layer[0], y_layer[3], y_layer[6])\n                                                     ^\nSyntaxError: closing parenthesis ')' does not match opening parenthesis '['\n",
+      "error_type": "SyntaxError",
+      "fig_meta": {},
+      "difficulty": "L3"
+    }
+  },
+  {
+    "task_name": "matplot",
+    "task_id": "21",
+    "scores": {
+      "exec_success": 0.0,
+      "plot_generated": 0.0,
+      "has_data": 0.0,
+      "has_title": 0.0,
+      "has_xlabel": 0.0,
+      "has_ylabel": 0.0,
+      "has_legend": 0.0,
+      "plot_completeness": 0.0
+    },
+    "metadata": {
+      "code_length": 818,
+      "stderr": "Traceback (most recent call last):\n  File \"/tmp/tmphidp5luy/plot_script.py\", line 17, in <module>\n    condition1 = np.array(array.index % 20 == 0)\nAttributeError: 'numpy.ndarray' object has no attribute 'index'\n",
+      "error_type": "AttributeError",
+      "fig_meta": {},
+      "difficulty": "L3"
+    }
+  },
+  {
+    "task_name": "matplot",
+    "task_id": "22",
+    "scores": {
+      "exec_success": 0.0,
+      "plot_generated": 0.0,
+      "has_data": 0.0,
+      "has_title": 0.0,
+      "has_xlabel": 0.0,
+      "has_ylabel": 0.0,
+      "has_legend": 0.0,
+      "plot_completeness": 0.0
+    },
+    "metadata": {
+      "code_length": 812,
+      "stderr": "Traceback (most recent call last):\n  File \"/tmp/tmpe4wey__3/plot_script.py\", line 13, in <module>\n    histogram = np.histogram2d(values1, values2, bins=10, range=[-5, 5])\n  File \"/home/wangsf/.conda/envs/bl_quip/lib/python3.10/site-packages/numpy/lib/twodim_base.py\", line 808, in histogram2d\n    hist, edges = histogramdd([x, y], bins, range, density, weights)\n  File \"/home/wangsf/.conda/envs/bl_quip/lib/python3.10/site-packages/numpy/lib/histograms.py\", line 1003, in histogramdd\n    smin, smax =",
+      "error_type": "TypeError",
+      "fig_meta": {},
+      "difficulty": "L3"
+    }
+  },
+  {
+    "task_name": "matplot",
+    "task_id": "23",
+    "scores": {
+      "exec_success": 0.0,
+      "plot_generated": 0.0,
+      "has_data": 0.0,
+      "has_title": 0.0,
+      "has_xlabel": 0.0,
+      "has_ylabel": 0.0,
+      "has_legend": 0.0,
+      "plot_completeness": 0.0
+    },
+    "metadata": {
+      "code_length": 567,
+      "stderr": "  File \"/tmp/tmpkb3ajfg5/plot_script.py\", line 4\n    from mpl_toolkits import mpl_toolkits.mplot3d\n                                         ^\nSyntaxError: invalid syntax\n",
+      "error_type": "SyntaxError",
+      "fig_meta": {},
+      "difficulty": "L3"
+    }
+  },
+  {
+    "task_name": "matplot",
+    "task_id": "24",
+    "scores": {
+      "exec_success": 0.0,
+      "plot_generated": 0.0,
+      "has_data": 0.0,
+      "has_title": 0.0,
+      "has_xlabel": 0.0,
+      "has_ylabel": 0.0,
+      "has_legend": 0.0,
+      "plot_completeness": 0.0
+    },
+    "metadata": {
+      "code_length": 1179,
+      "stderr": "  File \"/tmp/tmp7xg955q1/plot_script.py\", line 4\n    from mpl_toolkits import mpl_toolkits.mplot3d\n                                         ^\nSyntaxError: invalid syntax\n",
+      "error_type": "SyntaxError",
+      "fig_meta": {},
+      "difficulty": "L3"
+    }
+  },
+  {
+    "task_name": "matplot",
+    "task_id": "25",
+    "scores": {
+      "exec_success": 0.0,
+      "plot_generated": 0.0,
+      "has_data": 0.0,
+      "has_title": 0.0,
+      "has_xlabel": 0.0,
+      "has_ylabel": 0.0,
+      "has_legend": 0.0,
+      "plot_completeness": 0.0
+    },
+    "metadata": {
+      "code_length": 1037,
+      "stderr": "Traceback (most recent call last):\n  File \"/tmp/tmpmqi67hm9/plot_script.py\", line 1, in <module>\n    python\nNameError: name 'python' is not defined\n",
+      "error_type": "NameError",
+      "fig_meta": {},
+      "difficulty": "L3"
+    }
+  },
+  {
+    "task_name": "matplot",
+    "task_id": "26",
+    "scores": {
+      "exec_success": 0.0,
+      "plot_generated": 0.0,
+      "has_data": 0.0,
+      "has_title": 0.0,
+      "has_xlabel": 0.0,
+      "has_ylabel": 0.0,
+      "has_legend": 0.0,
+      "plot_completeness": 0.0
+    },
+    "metadata": {
+      "code_length": 10533,
+      "stderr": "  File \"/tmp/tmpu_865ru0/plot_script.py\", line 245\n    _meta[\"num_data_points\"] += int(len(_ln.get_xdata()))\n                                                     ^\nSyntaxError: too many nested parentheses\n",
+      "error_type": "SyntaxError",
+      "fig_meta": {},
+      "difficulty": "L3"
+    }
+  },
+  {
+    "task_name": "matplot",
+    "task_id": "27",
+    "scores": {
+      "exec_success": 0.0,
+      "plot_generated": 0.0,
+      "has_data": 0.0,
+      "has_title": 0.0,
+      "has_xlabel": 0.0,
+      "has_ylabel": 0.0,
+      "has_legend": 0.0,
+      "plot_completeness": 0.0
+    },
+    "metadata": {
+      "code_length": 664,
+      "stderr": "Traceback (most recent call last):\n  File \"/tmp/tmpqdhl74id/plot_script.py\", line 17, in <module>\n    ax.stem(x, y1, y2, linecolor='blue', linewidth=2, marker='.', markersize=10)\n  File \"/home/wangsf/.conda/envs/bl_quip/lib/python3.10/site-packages/matplotlib/__init__.py\", line 1476, in inner\n    return func(\nTypeError: Axes3D.stem() got an unexpected keyword argument 'linecolor'\n",
+      "error_type": "TypeError",
+      "fig_meta": {},
+      "difficulty": "L3"
+    }
+  },
+  {
+    "task_name": "matplot",
+    "task_id": "28",
+    "scores": {
+      "exec_success": 0.0,
+      "plot_generated": 0.0,
+      "has_data": 0.0,
+      "has_title": 0.0,
+      "has_xlabel": 0.0,
+      "has_ylabel": 0.0,
+      "has_legend": 0.0,
+      "plot_completeness": 0.0
+    },
+    "metadata": {
+      "code_length": 797,
+      "stderr": "  File \"/tmp/tmpehsaxn2y/plot_script.py\", line 25\n    ax.zaxis.set_ticklabels([f\"{i:.2f}\" for i in np.linspace(-1.01, 1.01, 10)]\n                           ^\nSyntaxError: '(' was never closed\n",
+      "error_type": "SyntaxError",
+      "fig_meta": {},
+      "difficulty": "L3"
+    }
+  },
+  {
+    "task_name": "matplot",
+    "task_id": "29",
+    "scores": {
+      "exec_success": 0.0,
+      "plot_generated": 0.0,
+      "has_data": 0.0,
+      "has_title": 0.0,
+      "has_xlabel": 0.0,
+      "has_ylabel": 0.0,
+      "has_legend": 0.0,
+      "plot_completeness": 0.0
+    },
+    "metadata": {
+      "code_length": 19995,
+      "stderr": "  File \"/tmp/tmpjwur81a8/plot_script.py\", line 1\n    ```python\n    ^\nSyntaxError: invalid syntax\n",
+      "error_type": "SyntaxError",
+      "fig_meta": {},
+      "difficulty": "L3"
+    }
+  },
+  {
+    "task_name": "matplot",
+    "task_id": "30",
+    "scores": {
+      "exec_success": 0.0,
+      "plot_generated": 0.0,
+      "has_data": 0.0,
+      "has_title": 0.0,
+      "has_xlabel": 0.0,
+      "has_ylabel": 0.0,
+      "has_legend": 0.0,
+      "plot_completeness": 0.0
+    },
+    "metadata": {
+      "code_length": 21827,
+      "stderr": "  File \"/tmp/tmpjxgzwmwy/plot_script.py\", line 1\n    ```python\n    ^\nSyntaxError: invalid syntax\n",
+      "error_type": "SyntaxError",
+      "fig_meta": {},
+      "difficulty": "L3"
+    }
+  },
+  {
+    "task_name": "matplot",
+    "task_id": "31",
+    "scores": {
+      "exec_success": 0.0,
+      "plot_generated": 0.0,
+      "has_data": 0.0,
+      "has_title": 0.0,
+      "has_xlabel": 0.0,
+      "has_ylabel": 0.0,
+      "has_legend": 0.0,
+      "plot_completeness": 0.0
+    },
+    "metadata": {
+      "code_length": 7292,
+      "stderr": "  File \"/tmp/tmp1xk4_owy/plot_script.py\", line 211\n    cuboid1 = np.ones((3, 3, 3)\n                      ^\nSyntaxError: too many nested parentheses\n",
+      "error_type": "SyntaxError",
+      "fig_meta": {},
+      "difficulty": "L3"
+    }
+  },
+  {
+    "task_name": "matplot",
+    "task_id": "32",
+    "scores": {
+      "exec_success": 0.0,
+      "plot_generated": 0.0,
+      "has_data": 0.0,
+      "has_title": 0.0,
+      "has_xlabel": 0.0,
+      "has_ylabel": 0.0,
+      "has_legend": 0.0,
+      "plot_completeness": 0.0
+    },
+    "metadata": {
+      "code_length": 1576,
+      "stderr": "  File \"/tmp/tmpojzoew2s/plot_script.py\", line 14\n    for z in range(size):\n    ^\nIndentationError: expected an indented block after 'for' statement on line 13\n",
+      "error_type": "IndentationError",
+      "fig_meta": {},
+      "difficulty": "L3"
+    }
+  },
+  {
+    "task_name": "matplot",
+    "task_id": "33",
+    "scores": {
+      "exec_success": 0.0,
+      "plot_generated": 0.0,
+      "has_data": 0.0,
+      "has_title": 0.0,
+      "has_xlabel": 0.0,
+      "has_ylabel": 0.0,
+      "has_legend": 0.0,
+      "plot_completeness": 0.0
+    },
+    "metadata": {
+      "code_length": 21840,
+      "stderr": "  File \"/tmp/tmp0s57p9he/plot_script.py\", line 1\n    ```python\n    ^\nSyntaxError: invalid syntax\n",
+      "error_type": "SyntaxError",
+      "fig_meta": {},
+      "difficulty": "L3"
+    }
+  },
+  {
+    "task_name": "matplot",
+    "task_id": "39",
+    "scores": {
+      "exec_success": 0.0,
+      "plot_generated": 0.0,
+      "has_data": 0.0,
+      "has_title": 0.0,
+      "has_xlabel": 0.0,
+      "has_ylabel": 0.0,
+      "has_legend": 0.0,
+      "plot_completeness": 0.0
+    },
+    "metadata": {
+      "code_length": 13507,
+      "stderr": "  File \"/tmp/tmp9kvgbigs/plot_script.py\", line 1\n    ```python\n    ^\nSyntaxError: invalid syntax\n",
+      "error_type": "SyntaxError",
+      "fig_meta": {},
+      "difficulty": "L3"
+    }
+  },
+  {
+    "task_name": "matplot",
+    "task_id": "43",
+    "scores": {
+      "exec_success": 0.0,
+      "plot_generated": 0.0,
+      "has_data": 0.0,
+      "has_title": 0.0,
+      "has_xlabel": 0.0,
+      "has_ylabel": 0.0,
+      "has_legend": 0.0,
+      "plot_completeness": 0.0
+    },
+    "metadata": {
+      "code_length": 1308,
+      "stderr": "  File \"/tmp/tmpm5is0e_4/plot_script.py\", line 42\n    ax3.spines['right'].set_visible(False\n                                    ^^^^^\nSyntaxError: invalid syntax. Perhaps you forgot a comma?\n",
+      "error_type": "SyntaxError",
+      "fig_meta": {},
+      "difficulty": "L3"
+    }
+  }
+]
