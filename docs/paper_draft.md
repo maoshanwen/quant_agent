@@ -558,26 +558,30 @@ $$\hat W = T^{-1}\big(Q_\Lambda(T(W))\big),\qquad T = T_{\text{幅值}}(\text{CD
 
 | 模型 | 方法 | Bits | PPL↓ |
 |------|------|------|------|
-| **Qwen3-14B** | FP16 | 16 | 7.853 |
+| **Qwen3-14B** | FP16 | 16 | 8.128 |
 | | AWQ | 4 | 8.063 |
 | | OmniQuant | 4 | 8.542 |
-| | QuIP# (padded) | 4 | 8.240 |
-| | WSQ (ours) | 4 | 8.672 |
-| | **WSQ+Rot+VQ+QAT (ours)** | **4 (d=5)** | **8.055** |
-| | OmniQuant | 2 | 3853.49 |
-| | QuIP# (padded) | 2 | 72.34 |
+| | QuIP# (padded) | 4 | 8.244 |
+| | WSQ (ours) | 4 | 8.291 |
+| | OmniQuant | 3 | 10.290 |
+| | QuIP# (padded) | 3 | 8.330 |
+| | WSQ (ours) | 3 | 22.51 |
+| | **WSQ+Rot+VQ+QAT (ours)** | **3 (d=5)** | **7.230** |
+| | OmniQuant | 2 | 59.31 |
+| | QuIP# (padded) | 2 | 9.219 |
 | | WSQ (ours) | 2 | 676159 |
 | | **WSQ+Rot+VQ+QAT (ours)** | **2 (d=8)** | **8.970** |
 | **Gemma 2 9B** | FP16 | 16 | 19.912 |
 | | AWQ | 4 | 20.332 |
 | | RTN (Uniform) | 4 | 21.253 |
 | | WSQ (ours) | 4 | 21.889 |
-| | **WSQ+Rot+VQ+QAT (ours)** | **4 (d=5)** | **待补** |
 | | RTN (Uniform) | 2 | 1977142 |
 | | WSQ (ours) | 2 | 23457758 |
+| | **WSQ+Rot+VQ+QAT (ours)** | **3 (d=5)** | **待补** |
 | | **WSQ+Rot+VQ+QAT (ours)** | **2 (d=8)** | **待补** |
 
 > 注：OmniQuant 和 QuIP# 不支持 Gemma 2 架构（需模型专属适配），故跨模型附录中仅对比可通用的方法。RTN 为均匀量化基线。
+> 4-bit d=5 的 K=2^20 过大（k-means 不可行），故全栈仅测 3-bit d=5 (K=32768) 和 2-bit d=8 (K=65536)，与主表配置一致。
 > 脚本：`scripts/eval_cross_model_ppl.py`（FP16/WSQ/RTN）、`scripts/run_awq_baseline.py`（AWQ）、`scripts/run_wsq_qat.py --rot-vq`（全栈）。
 
 ---
