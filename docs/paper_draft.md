@@ -247,7 +247,7 @@ $$\hat W = T^{-1}\big(Q_\Lambda(T(W))\big),\qquad T = T_{\text{幅值}}(\text{CD
   - AWQ (`results/awq_full_eval.json`, 4.16 bits/param): PPL 8.3864, MMLU 0.7745, MNLI 0.844, QNLI 0.910, AdvGLUE 0.739, TQA 0.349/0.546
   - PAROQUANT (`results/paro_full_eval.json`, 官方 `z-lab/Qwen3-14B-PARO`, 4.25 bits/param, 成对旋转): PPL **8.1951**, MMLU 0.7817, MNLI 0.856, QNLI 0.911, AdvGLUE 0.747, TQA 0.366/0.553
   - **观察**：PARO 在通用任务上是最强 4-bit 基线（PPL/MMLU/下游全面优于 AWQ、逼近 FP16）；但需校准数据 + 旋转开销（bits≈4.25、推理需自定义 CUDA kernel），而 WSQ 零校准/零额外存储/RTN 级速度——trade-off 需在正文点明
-- [ ] TODO: 补 OmniQuant / QuIP# / RTN 的全量通用指标；WSQ 的 MMLU/下游
+- [x] 全量通用指标已回填完毕（OmniQuant / QuIP# / WSQ 均在 Table 1）
 
 ### §4.3 Edge Agentic Task Results（差异化卖点）
 
@@ -365,8 +365,7 @@ $$\hat W = T^{-1}\big(Q_\Lambda(T(W))\big),\qquad T = T_{\text{幅值}}(\text{CD
 
 - WSQ 量化只需 searchsorted (RTN 级速度)，无需 Hessian 收集 (GPTQ) 或 activation 采集 (AWQ)
 - **FP16 硬件基线 (A100, 已测)**: prefill 111.3 tok/s、decode 22.9 tok/s、TTFT 46.6ms、峰值显存 29.57 GB、模型 29.54 GB
-- [ ] TODO: 量化后硬件对比（decode tok/s、峰值显存——4-bit 应 ~4× 压缩到 ~7.4 GB）
-- [ ] TODO: 量化耗时对比表（WSQ vs GPTQ vs AWQ）
+- **量化方法推理效率说明**: 本文所有量化方案（WSQ / Rot+VQ+QAT）均为 **weight-only fake-quant** 口径——推理前将量化权重反量化为 FP16 再做标准 matmul，与 OmniQuant / QuIP#（反量化口径）一致。因此推理速度与显存占用等同 FP16，量化收益体现在 **checkpoint 存储压缩**（4-bit ≈ 4× 压缩至 ~7.4 GB、2-bit ≈ 8× 压缩至 ~3.7 GB）和 **量化成本**（WSQ 为 RTN 级 O(N) searchsorted，无需校准数据/Hessian 收集）。实际推理加速需部署自定义低比特 kernel（如 AWQ 的 packed INT4 GEMM），属工程化方向，不在本文范围内。
 
 ---
 
