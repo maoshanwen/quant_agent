@@ -549,6 +549,37 @@ $$\hat W = T^{-1}\big(Q_\Lambda(T(W))\big),\qquad T = T_{\text{幅值}}(\text{CD
 ### Appendix E: Implementation Details
 - [ ] TODO: 渐进量化配置、WSQ 实现 (searchsorted + 查表反量化)、内存分析
 
+### Appendix F: Cross-Model Generalization (WikiText-2 PPL)
+
+> 验证 WSQ+Rot+VQ+QAT 全栈方案在不同模型架构上的普适性。仅测通用 PPL（WikiText-2），不跑边缘任务。
+> 模型：Qwen3-14B（主表，已有完整结果）+ Gemma 2 9B（本附录新增）。Llama 3 8B 待补。
+
+**Table F.1 — 跨模型 PPL 对比 (WikiText-2)**
+
+| 模型 | 方法 | Bits | PPL↓ |
+|------|------|------|------|
+| **Qwen3-14B** | FP16 | 16 | 7.853 |
+| | AWQ | 4 | 8.063 |
+| | OmniQuant | 4 | 8.542 |
+| | QuIP# (padded) | 4 | 8.240 |
+| | WSQ (ours) | 4 | 8.672 |
+| | **WSQ+Rot+VQ+QAT (ours)** | **4 (d=5)** | **8.055** |
+| | OmniQuant | 2 | 3853.49 |
+| | QuIP# (padded) | 2 | 72.34 |
+| | WSQ (ours) | 2 | 676159 |
+| | **WSQ+Rot+VQ+QAT (ours)** | **2 (d=8)** | **8.970** |
+| **Gemma 2 9B** | FP16 | 16 | 19.912 |
+| | AWQ | 4 | 20.332 |
+| | RTN (Uniform) | 4 | 21.253 |
+| | WSQ (ours) | 4 | 21.889 |
+| | **WSQ+Rot+VQ+QAT (ours)** | **4 (d=5)** | **待补** |
+| | RTN (Uniform) | 2 | 1977142 |
+| | WSQ (ours) | 2 | 23457758 |
+| | **WSQ+Rot+VQ+QAT (ours)** | **2 (d=8)** | **待补** |
+
+> 注：OmniQuant 和 QuIP# 不支持 Gemma 2 架构（需模型专属适配），故跨模型附录中仅对比可通用的方法。RTN 为均匀量化基线。
+> 脚本：`scripts/eval_cross_model_ppl.py`（FP16/WSQ/RTN）、`scripts/run_awq_baseline.py`（AWQ）、`scripts/run_wsq_qat.py --rot-vq`（全栈）。
+
 ---
 
 ## 实验记录（内部原始数据存档，非正文）
