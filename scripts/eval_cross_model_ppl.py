@@ -41,9 +41,12 @@ def load_wikitext(path):
 
 
 def wsq_quant_deq(w, bits, gs=128):
-    """WSQ Nbit quantize→dequantize (与 AtomicOps.quantize_wsq 同口径)."""
+    """WSQ Nbit quantize→dequantize (与 AtomicOps.quantize_wsq 同口径).
+    Computed on CPU to avoid GPU OOM from float32 intermediates."""
     import torch
-    w = w.float()
+    orig_dtype = w.dtype
+    orig_device = w.device
+    w = w.cpu().float()
     o, i = w.shape
     n_groups = (i + gs - 1) // gs
     padded = i if i % gs == 0 else n_groups * gs
@@ -52,18 +55,20 @@ def wsq_quant_deq(w, bits, gs=128):
     wg = w.reshape(o, -1, gs)
     amax = wg.abs().amax(dim=2, keepdim=True).clamp(min=1e-8)
     wn = wg / amax
-    levels = get_wsq_levels(bits).to(w.device)
+    levels = get_wsq_levels(bits)
     bounds = ((levels[:-1] + levels[1:]) / 2).contiguous()
     idx = torch.searchsorted(bounds, wn.contiguous())
     idx = idx.clamp(0, len(levels) - 1)
     wq = levels[idx] * amax
-    return wq.reshape(o, -1)[:, :i].to(w.dtype)
+    return wq.reshape(o, -1)[:, :i].to(orig_dtype).to(orig_device)
 
 
 def rtn_quant_deq(w, bits, gs=128):
-    """RTN (Uniform) quantize→dequantize."""
+    """RTN (Uniform) quantize→dequantize. Computed on CPU."""
     import torch
-    w = w.float()
+    orig_dtype = w.dtype
+    orig_device = w.device
+    w = w.cpu().float()
     o, i = w.shape
     n_groups = (i + gs - 1) // gs
     padded = i if i % gs == 0 else n_groups * gs
@@ -74,7 +79,7 @@ def rtn_quant_deq(w, bits, gs=128):
     n = 2 ** bits - 1
     scale = amax / (n / 2)
     wq = torch.round(wg / scale) * scale
-    return wq.reshape(o, -1)[:, :i].to(w.dtype)
+    return wq.reshape(o, -1)[:, :i].to(orig_dtype).to(orig_device)
 
 
 def apply_fake_quant(model, quant_fn, bits, gs=128):
