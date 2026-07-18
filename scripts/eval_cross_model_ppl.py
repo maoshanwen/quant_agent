@@ -83,20 +83,23 @@ def rtn_quant_deq(w, bits, gs=128):
 
 
 def apply_fake_quant(model, quant_fn, bits, gs=128):
-    """In-place fake-quant all nn.Linear weights, return backup dict."""
+    """In-place fake-quant all nn.Linear weights, return backup dict.
+    Backups stored on CPU to avoid doubling GPU memory."""
     import torch.nn as nn
     backup = {}
     for name, module in model.named_modules():
         if isinstance(module, nn.Linear) and module.weight is not None:
-            backup[name] = module.weight.data.clone()
+            backup[name] = module.weight.data.cpu().clone()
             module.weight.data = quant_fn(module.weight.data, bits, gs)
     return backup
 
 
 def restore_weights(model, backup):
+    import torch
     for name, module in model.named_modules():
         if name in backup:
-            module.weight.data = backup[name]
+            module.weight.data = backup[name].to(module.weight.device)
+    torch.cuda.empty_cache()
 
 
 def eval_ppl(model, tokenizer, device, text, stride=512):
