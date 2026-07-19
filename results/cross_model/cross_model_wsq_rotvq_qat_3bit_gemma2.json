@@ -1,0 +1,20 @@
+{
+  "model": "/home/wangsf/maosw/used/model/gemma2_9B",
+  "method": "wsq_rotvq_qat",
+  "bits": 3,
+  "group_size": 128,
+  "stages": [
+    "general"
+  ],
+  "rot_vq": true,
+  "vq_dim": 5,
+  "lora_rank": 16,
+  "lora_alpha": 32,
+  "max_seq_len": 1024,
+  "n_replaced": 294,
+  "ppl_pre_qat": 22.424217502271386,
+  "stage_times": {
+    "general": 1437.5
+  },
+  "ppl_post_qat": 9.35753201393214
+}

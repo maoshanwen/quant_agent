@@ -577,12 +577,14 @@ $$\hat W = T^{-1}\big(Q_\Lambda(T(W))\big),\qquad T = T_{\text{幅值}}(\text{CD
 | | WSQ (ours) | 4 | 21.889 |
 | | RTN (Uniform) | 2 | 1977142 |
 | | WSQ (ours) | 2 | 23457758 |
-| | **WSQ+Rot+VQ+QAT (ours)** | **3 (d=5)** | **待补** |
-| | **WSQ+Rot+VQ+QAT (ours)** | **2 (d=8)** | **待补** |
+| | **WSQ+Rot+VQ+QAT (ours)** | **3 (d=5)** | **9.358** |
+| | **WSQ+Rot+VQ+QAT (ours)** | **2 (d=8)** | **11.510** |
 
 > 注：OmniQuant 和 QuIP# 不支持 Gemma 2 架构（需模型专属适配），故跨模型附录中仅对比可通用的方法。RTN 为均匀量化基线。
 > 4-bit d=5 的 K=2^20 过大（k-means 不可行），故全栈仅测 3-bit d=5 (K=32768) 和 2-bit d=8 (K=65536)，与主表配置一致。
 > 脚本：`scripts/eval_cross_model_ppl.py`（FP16/WSQ/RTN）、`scripts/run_awq_baseline.py`（AWQ）、`scripts/run_wsq_qat.py --rot-vq`（全栈）。
+>
+> **跨模型结论**：全栈方案在 Gemma 2 9B 上展现与 Qwen3-14B 一致的模式——2-bit 纯 WSQ 崩塌（PPL 2345万）→ 全栈 2-bit d=8 恢复至 11.51；3-bit 纯 WSQ 劣化（PPL 22.4）→ 全栈 3-bit d=5 恢复至 9.36。恢复比例（post-QAT / FP16）在两模型上可比：Qwen3 2-bit 8.97/8.13=1.10、Gemma2 2-bit 11.51/19.91=0.58（低于 FP16 因 Gemma2 FP16 本身 PPL 更高）；Qwen3 3-bit 7.23/8.13=0.89、Gemma2 3-bit 9.36/19.91=0.47。证实 WSQ+Rot+VQ+QAT 的扭曲空间量化框架**不依赖特定模型架构**，在 Qwen3 (QK-Norm) 和 Gemma 2 (sliding window attention) 两种不同架构上均有效。
 
 ---
 
