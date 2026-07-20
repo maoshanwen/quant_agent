@@ -207,6 +207,125 @@ def detect_jumps(layer_errors, method="iqr"):
     return jump_layers
 
 
+def per_neuron_attribution(model, tokenizer, inputs, target_layer, num_layers, group_size, device):
+    """E5: Per-neuron activation MSE attribution for a specific layer.
+
+    Returns:
+        - per_neuron_mse: dict[module_name -> list of per-neuron MSE]
+        - outlier_neurons: dict[module_name -> list of (neuron_idx, mse)]
+    """
+    import torch
+    import copy
+    from quant_agent.atomic.ops import AtomicOps
+
+    logger.info(f"=== E5: Per-neuron attribution for Layer {target_layer} ===")
+
+    # Capture FP16 output
+    fp_out = {}
+    def hook_fp(module, inp, out):
+        h = out[0] if isinstance(out, tuple) else out
+        fp_out["h"] = h.detach().cpu().float()
+
+    layer = model.model.layers[target_layer]
+    h = layer.register_forward_hook(hook_fp)
+    input_ids = inputs["input_ids"].to(device)
+    attn = inputs.get("attention_mask")
+    if attn is not None: attn = attn.to(device)
+
+    model = model.to(device)
+    with torch.no_grad():
+        model(input_ids, attention_mask=attn)
+    h.remove()
+    fp_h = fp_out["h"]
+    model.cpu()
+    if device == "cuda": torch.cuda.empty_cache()
+
+    results = {}
+
+    for method in ["uniform", "wsq"]:
+        # Quantize only target layer
+        layer = model.model.layers[target_layer]
+        orig_weights = {}
+        for name, module in layer.named_modules():
+            if not hasattr(module, 'weight') or module.weight.dim() != 2:
+                continue
+            key = name.split(".")[-1] if "." in name else name
+            if key not in LINEAR_KEYS:
+                continue
+            orig_weights[key] = module.weight.data.clone()
+            w = module.weight.data.float()
+            if method == "uniform":
+                qw = AtomicOps.quantize_uniform(w, bits=4, group_size=group_size)
+            else:
+                qw = AtomicOps.quantize_wsq(w, bits=4, group_size=group_size)
+            w_deq = AtomicOps.dequantize(qw).float()
+            module.weight.data = w_deq.to(module.weight.dtype)
+
+        # Forward and capture
+        q_out = {}
+        def hook_q(module, inp, out):
+            h = out[0] if isinstance(out, tuple) else out
+            q_out["h"] = h.detach().cpu().float()
+
+        h = layer.register_forward_hook(hook_q)
+        model = model.to(device)
+        with torch.no_grad():
+            model(input_ids, attention_mask=attn)
+        h.remove()
+        q_h = q_out["h"]
+        model.cpu()
+        if device == "cuda": torch.cuda.empty_cache()
+
+        # Per-neuron MSE: [batch, seq, hidden] -> mean over batch,seq
+        diff = fp_h - q_h  # [B, T, D]
+        per_neuron_mse = (diff ** 2).mean(dim=(0, 1)).numpy()  # [D]
+
+        # Find outlier neurons (top 1% by MSE)
+        import numpy as np
+        threshold = np.percentile(per_neuron_mse, 99)
+        outlier_idx = np.where(per_neuron_mse > threshold)[0]
+        outliers = [(int(idx), float(per_neuron_mse[idx])) for idx in outlier_idx]
+        outliers.sort(key=lambda x: -x[1])
+
+        results[method] = {
+            "per_neuron_mse": per_neuron_mse.tolist(),
+            "outlier_neurons": outliers[:20],  # top 20
+            "total_mse": float(per_neuron_mse.mean()),
+        }
+
+        # Restore weights
+        layer = model.model.layers[target_layer]
+        for name, module in layer.named_modules():
+            key = name.split(".")[-1] if "." in name else name
+            if key in orig_weights:
+                module.weight.data = orig_weights[key]
+
+        logger.info(f"  {method}: total_mse={results[method]['total_mse']:.6e}, "
+                    f"outliers={len(outliers)}")
+
+    # Also check weight distribution of outlier neurons
+    layer = model.model.layers[target_layer]
+    weight_stats = {}
+    for name, module in layer.named_modules():
+        if not hasattr(module, 'weight') or module.weight.dim() != 2:
+            continue
+        key = name.split(".")[-1] if "." in name else name
+        if key not in LINEAR_KEYS:
+            continue
+        w = module.weight.data.float()
+        # Per-output-neuron weight stats
+        w_mean = w.mean(dim=1).numpy()
+        w_std = w.std(dim=1).numpy()
+        w_max = w.abs().amax(dim=1).numpy()
+        weight_stats[key] = {
+            "mean": w_mean.tolist(),
+            "std": w_std.tolist(),
+            "max_abs": w_max.tolist(),
+        }
+
+    return results, weight_stats
+
+
 def run_single_method(model, tokenizer, inputs, method, num_layers, group_size, device):
     """对单种方法执行: 量化 + forward + 误差分析."""
     import torch
@@ -389,6 +508,19 @@ def main():
 
     del fp_outputs
     gc.collect()
+
+    # E5: Per-neuron attribution for jump layers
+    if "uniform" in results and results["uniform"]["jump_layers"]:
+        jump_layer = results["uniform"]["jump_layers"][0]  # first jump layer
+        logger.info(f"\n=== E5: Per-neuron attribution for jump layer {jump_layer} ===")
+        neuron_results, weight_stats = per_neuron_attribution(
+            model, tokenizer, inputs, jump_layer, num_layers, args.group_size, device
+        )
+        results["e5_neuron_attribution"] = {
+            "target_layer": jump_layer,
+            "neuron_mse": neuron_results,
+            "weight_stats": weight_stats,
+        }
 
     print_report(results)
 

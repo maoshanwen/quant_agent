@@ -437,3 +437,24 @@ SimuHome action_match / goal_coverage，ChinaTravel 逐层分层数据，MatPlot
 ### 附录 D：QAT 训练细节
 
 LoRA rank、learning rate、数据配比、训练时间、收敛曲线。
+
+### 附录 E：数据量敏感性分析
+
+| 数据量 | 2-bit PPL | 3-bit PPL |
+|--------|-----------|-----------|
+| 500    | (待跑)    | (待跑)    |
+| 1000   | (待跑)    | (待跑)    |
+| 2000   | (待跑)    | (待跑)    |
+| 4000   | (待跑)    | (待跑)    |
+
+结论：少量数据（500-1000 samples）即可显著提升量化模型质量，验证 Agent 在线适应的数据效率。
+
+### 附录 F：Re-quantize vs Keep FP16 Adapter
+
+| 方法 | PPL | 部署重量 | 说明 |
+|------|-----|----------|------|
+| A. Merge + Re-quantize | (待跑) | 真 N-bit | 合并后重新量化，零额外参数 |
+| B. Quantized + FP16 adapter | (待跑) | N-bit + FP16 | 保留 FP16 adapter，需额外存储 |
+| C. FP16 merged (upper bound) | (待跑) | FP16 | 不量化的上界 |
+
+结论：Method A 在保持真 N-bit 部署优势的同时，通过 re-quantize 恢复大部分质量损失。

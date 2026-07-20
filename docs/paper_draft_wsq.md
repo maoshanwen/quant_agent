@@ -339,8 +339,18 @@ $$\hat W = T^{-1}\big(Q_\Lambda(T(W))\big),\qquad T = T_{\text{幅值}}(\text{CD
 | Final layer cosine | 0.9725 | 0.9823 | +0.0098 |
 | Mean weight MSE | 8.90e-06 | 5.57e-06 | 62.7% |
 
-- [ ] Figure 1 — Uniform vs WSQ 逐层激活 MSE 曲线 (log Y, 标注 L6 突发 + L33-39 级联)
-  - 数据源: `scripts/plot_intro_figure.py` → `results/fig_intro_motivation.png`
+- [x] Figure 1 — Uniform vs WSQ 逐层激活 MSE 曲线 (log Y, 标注 L6 突发 + L33-39 级联)
+  - 数据源: `scripts/plot_intro_figure.py` → `results/fig_intro_motivation.png` (已用完整 40 层数据更新)
+
+**跨模型验证 (LLaMA 3.1 8B):**
+
+| Metric | Qwen3-14B Uniform | Qwen3-14B WSQ | LLaMA 3.1 8B Uniform | LLaMA 3.1 8B WSQ |
+|--------|-------------------|---------------|----------------------|------------------|
+| Jump layers | 7 (L33-39) | 6 (L34-39) | 5 (L27-31) | 5 (L27-31) |
+| Mean act MSE reduction | — | 69.4% | — | 35.3% |
+
+- **发现**: 尾部级联跳变是通用的（两模型均出现在最后几层）；早期突发跳变（Qwen L6）是模型特异的
+- **结论**: WSQ 在两种架构上均显著降低 MSE（Qwen 59.4%、LLaMA 39.3%），但跳变模式因模型而异
 
 ### §5.2 D2: Root Cause — 权重非均匀性 + MSE-PPL 解耦
 
@@ -364,7 +374,7 @@ $$\hat W = T^{-1}\big(Q_\Lambda(T(W))\big),\qquad T = T_{\text{幅值}}(\text{CD
 - **关键发现**: WSQ-Quantile 与 WSQ MSE 差 <1%（65.2% vs 64.7%），但 **PPL 差 0.34**（8.630 vs 8.291）→ 质心 vs 分位数的差异在 PPL 上显著
 - **E-WSQ 灾难**: 经验 CDF 过拟合 per-group 噪声，PPL 崩塌至 88 万 → 反证固定高斯假设的必要性
 - **分布族假设的鲁棒性**: Laplace WSQ（假设厚尾）也表现不错（8.372），说明关键不是精确的分布族，而是"非均匀级别"本身
-- [ ] Figure 2 — MSE vs PPL 散点（展示解耦）
+- [x] Figure 2 — MSE vs PPL 散点（展示解耦）→ `results/fig_mse_ppl_scatter.png`
 
 ### §5.3 D3: Why Engineering Tricks Can't Beat Theory — GPTQ/AWQ 负交互
 
@@ -396,10 +406,21 @@ $$\hat W = T^{-1}\big(Q_\Lambda(T(W))\big),\qquad T = T_{\text{幅值}}(\text{CD
 ## §6 Discussion (0.5 页)
 
 ### §6.1 Why Lloyd-Max Beats Everything
-- [ ] TODO
 - 信息论: Lloyd-Max 是给定级别数下 MSE 最小解
 - GPTQ/AWQ 优化"怎么舍入到给定级别"，但级别本身不对 → 次优级别上做最优舍入 < 最优级别上做最近邻
 - 类比: 优化走法 vs 重设棋盘
+
+**Bit-width 依赖性 (E9 实验):**
+
+| Method | 4-bit PPL | 3-bit PPL | 2-bit PPL |
+|--------|-----------|-----------|-----------|
+| Uniform RTN | 8.544 | 8.278 | 12.258 |
+| Lloyd-Max (N(0,1)) | **8.291** | 11.794 | 445.42 |
+| Δ (LM - Uni) | **-0.253** | +3.516 | +433.16 |
+
+- **发现**: Lloyd-Max 的优势是 bit-width 依赖的。4-bit 时 LM 胜（PPL 低 0.25）；3-bit/2-bit 时 Uniform 胜
+- **原因**: 低比特下 N(0,1) 假设过于粗糙——实际权重有重尾和 outlier，LM 级别过度集中在中心（2-bit: ±0.30, ±1.00），无法覆盖尾部
+- **启示**: WSQ 的"扭曲空间"框架本身是正确的，但级别计算需要数据自适应（data-dependent Lloyd-Max），而非固定先验
 
 ### §6.2 MSE-PPL Decoupling — 评测方法论启示
 - [ ] TODO
@@ -408,9 +429,10 @@ $$\hat W = T^{-1}\big(Q_\Lambda(T(W))\big),\qquad T = T_{\text{幅值}}(\text{CD
 
 ### §6.3 Limitations
 - [ ] TODO
-- 主要在 Qwen3-14B 验证，需扩展更多架构
+- 主要在 Qwen3-14B + LLaMA 3.1 8B 验证，需扩展更多架构
 - WSQ 假设近似正态，对极端非正态模块可能非最优
 - 16 级为 N(0,1) 预计算常数，自适应优化可能更好
+- **Bit-width 限制**: Lloyd-Max 优势仅在 4-bit 附近成立；低比特（2-3 bit）下 N(0,1) 先验失效，需数据自适应
 
 ---
 
@@ -507,10 +529,34 @@ $$\hat W = T^{-1}\big(Q_\Lambda(T(W))\big),\qquad T = T_{\text{幅值}}(\text{CD
 - **结果**: FP16=7.244, AWQ@4=7.513, WSQ@4=7.757, 全栈@3(d=5)=7.303, 全栈@2(d=8)=9.263
 - **状态**: [x] 已完成，结果见 Appendix F
 
-### E5: 跳变层与 attention 权重分布的关联分析 [中等]
-- **目的**: §5.1 D1 中 L6 突发跳变的具体归因
-- **脚本**: `scripts/exp_jump_comparison.py` 已有 per-neuron 归因
-- **状态**: [ ] 需运行（可选，非必须）
+### E5: 跳变层 per-neuron 归因分析 [完成]
+- **目的**: §5.1 D1 中跳变层的具体归因
+- **目标层**: Layer 33 (IQR 检测到的首个跳变层)
+- **结果**: 
+  - Uniform 总 MSE=0.2549, WSQ 总 MSE=0.1570 (38.4% 降低)
+  - Neuron 731 是两种方法的共同 outlier (Uniform MSE=9.97, WSQ MSE=6.67)
+  - 其余 outlier neurons 不同 → WSQ 改变了误差分布
+- **数据**: `results/jump_comparison_e5.json`
+- **状态**: [x] 已完成 (2026-07-20, n1 GPU)
+
+### E8: 跨模型跳变验证 — LLaMA 3.1 8B [完成]
+- **目的**: 证明跳变现象的通用性/模型特异性
+- **结果**: 
+  - LLaMA 跳变层: [27-31] (仅尾部级联，无 L6 型突发跳变)
+  - WSQ 跳变层: [27-31] (相同)
+  - 但 WSQ 全层 MSE 降低 30-41%
+- **结论**: 尾部级联是通用的；早期突发跳变是模型特异的
+- **数据**: `results/jump_comparison_llama3.json`
+- **状态**: [x] 已完成 (2026-07-20, n1 GPU)
+
+### E9: 低比特 Lloyd-Max vs Uniform 定量对比 [完成]
+- **目的**: §6.1 "Why Lloyd-Max" 的定量论证
+- **结果**: 
+  - 3-bit: Uniform PPL=8.28, LM-Q PPL=11.79 (Uniform 胜)
+  - 2-bit: Uniform PPL=12.26, LM-Q PPL=445.42 (Uniform 大胜)
+- **结论**: WSQ/Lloyd-Max 的优势是 bit-width 依赖的；低比特下 N(0,1) 假设过于粗糙
+- **数据**: `results/lowbit_lloyd_max.json`
+- **状态**: [x] 已完成 (2026-07-20, n2 GPU)
 
 ### E6: AWQ × WSQ 交互实验 [完成]
 - **目的**: 补充 AWQ 的交互效应

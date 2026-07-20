@@ -12,7 +12,6 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyArrowPatch
-from scipy.interpolate import PchipInterpolator
 
 # ============================================================
 # 颜色与全局样式
@@ -92,21 +91,16 @@ def plot_distribution_panel(ax):
 # 面板 2: 逐层激活 MSE
 # ============================================================
 def plot_layer_mse_panel(ax):
-    """画逐层激活 MSE 曲线, 标注跳变点."""
-    # 稀疏实验数据点 (paper_draft.md §5.1)
-    sparse_layers = np.array([0, 5, 6, 18, 32, 33, 39])
-    sparse_uniform = np.array([2.04e-04, 5.20e-03, 6.09e-02, 1.46e-01, 2.94e+00, 3.90e+00, 3.56e+01])
-    sparse_wsq     = np.array([1.39e-04, 3.07e-03, 5.66e-02, 1.07e-01, 2.17e+00, 2.85e+00, 2.12e+01])
+    """画逐层激活 MSE 曲线, 标注跳变点. 使用完整 40 层实验数据."""
+    import json, os
+    # 加载完整实验数据
+    json_path = os.path.join(os.path.dirname(__file__), "..", "results", "jump_comparison_full.json")
+    with open(json_path) as f:
+        data = json.load(f)
 
-    # PCHIP 插值到全部 40 层
     all_layers = np.arange(40)
-    interp_u = PchipInterpolator(sparse_layers, np.log10(sparse_uniform))
-    interp_w = PchipInterpolator(sparse_layers, np.log10(sparse_wsq))
-
-    log_uniform = interp_u(all_layers)
-    log_wsq     = interp_w(all_layers)
-    uniform_mse = 10 ** log_uniform
-    wsq_mse     = 10 ** log_wsq
+    uniform_mse = np.array([data["uniform"]["layer_errors"][i]["activation_mse"] for i in range(40)])
+    wsq_mse     = np.array([data["wsq"]["layer_errors"][i]["activation_mse"] for i in range(40)])
 
     ax.semilogy(all_layers, uniform_mse, color=C_UNIFORM, linewidth=2.0, marker="o",
                 markersize=3, label="Uniform (RTN 4-bit)", zorder=5)
@@ -126,12 +120,6 @@ def plot_layer_mse_panel(ax):
                 arrowprops=dict(arrowstyle="->", color=C_RED, lw=1.5),
                 ha="center")
 
-    # IQR 阈值线 (示意)
-    gradients_u = np.diff(log_uniform)
-    q1, q3 = np.percentile(gradients_u, 25), np.percentile(gradients_u, 75)
-    iqr_threshold = q3 + 1.5 * (q3 - q1)
-    # 不画具体阈值线，因为 log scale 下不好表示
-
     # WSQ 优势区域标注
     ax.fill_between(all_layers, wsq_mse, uniform_mse, alpha=0.06, color=C_WSQ, zorder=0)
     ax.annotate("WSQ reduces\nfinal MSE by 40.6%",
@@ -149,12 +137,6 @@ def plot_layer_mse_panel(ax):
     ax.set_ylim(1e-5, 1e2)
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
-
-    # 原始数据点用大 marker 标出
-    ax.scatter(sparse_layers, sparse_uniform, color=C_UNIFORM, s=40, zorder=7,
-               edgecolors="white", linewidths=0.8)
-    ax.scatter(sparse_layers, sparse_wsq, color=C_WSQ, s=40, zorder=7,
-               edgecolors="white", linewidths=0.8)
 
 
 # ============================================================
