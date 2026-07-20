@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>QuantAgent 系统架构</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700&family=Source+Code+Pro:wght@400;500&display=swap');
+
+  :root {
+    --serif: 'Noto Serif SC', 'Songti SC', SimSun, serif;
+    --sans: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    --mono: 'Source Code Pro', 'Courier New', monospace;
+    --blue: #2c5f8a;
+    --blue-light: #e8f0f8;
+    --blue-border: #a3c4e0;
+    --green: #2a7a4b;
+    --green-light: #e6f5ec;
+    --green-border: #8ec5a3;
+    --orange: #b8660d;
+    --orange-light: #fef4e6;
+    --orange-border: #e0c08a;
+    --purple: #6a3d8a;
+    --purple-light: #f3ecf8;
+    --purple-border: #c0a3d8;
+    --red: #a33030;
+    --red-light: #fce8e8;
+    --red-border: #dda0a0;
+    --gray: #555;
+    --gray-light: #f5f5f5;
+    --gray-border: #ccc;
+    --dark: #222;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #fff;
+    color: var(--dark);
+    font-family: var(--sans);
+    padding: 40px 60px;
+    max-width: 1300px;
+    margin: 0 auto;
+  }
+
+  h1.paper-title {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 6px;
+    color: var(--dark);
+  }
+  .paper-subtitle {
+    text-align: center;
+    font-family: var(--serif);
+    font-size: 13px;
+    color: #666;
+    font-style: italic;
+    margin-bottom: 30px;
+  }
+
+  .figure {
+    border: 1px solid #ddd;
+    padding: 28px 24px 16px;
+    margin-bottom: 28px;
+    background: #fff;
+    page-break-inside: avoid;
+  }
+  .figure svg {
+    display: block;
+    margin: 0 auto;
+  }
+  .fig-caption {
+    font-family: var(--serif);
+    font-size: 12.5px;
+    color: #333;
+    text-align: center;
+    margin-top: 14px;
+    line-height: 1.7;
+  }
+  .fig-caption b {
+    font-weight: 700;
+  }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+  @media (max-width: 900px) { .two-col { grid-template-columns: 1fr; } }
+
+  .mod-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11.5px;
+    font-family: var(--sans);
+    margin-top: 6px;
+  }
+  .mod-table th {
+    text-align: left;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 5px 8px;
+    border-bottom: 1.5px solid #333;
+    color: var(--dark);
+    letter-spacing: 0.3px;
+  }
+  .mod-table td {
+    padding: 3px 8px;
+    border-bottom: 0.5px solid #ddd;
+    vertical-align: top;
+    line-height: 1.4;
+  }
+  .mod-table td:first-child {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    white-space: nowrap;
+    color: var(--blue);
+  }
+  .mod-table td:nth-child(2) {
+    color: #444;
+  }
+  .mod-table tr.group-header td {
+    font-weight: 700;
+    color: var(--dark);
+    border-bottom: 1px solid #999;
+    padding-top: 8px;
+    font-family: var(--sans);
+    font-size: 11.5px;
+  }
+
+  footer.paper-footer {
+    text-align: center;
+    font-family: var(--serif);
+    font-size: 11px;
+    color: #999;
+    margin-top: 20px;
+    padding-top: 12px;
+    border-top: 0.5px solid #ddd;
+  }
+</style>
+</head>
+<body>
+
+<h1 class="paper-title">QuantAgent：面向边缘端 LLM 部署的 FSM 驱动自适应量化系统</h1>
+<p class="paper-subtitle">系统架构总览</p>
+
+<!-- ============================================================ -->
+<!-- 图 1：系统整体架构                                              -->
+<!-- ============================================================ -->
+<div class="figure">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 780" width="1100" height="780" font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 7" refX="10" refY="3.5" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#555"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 7" refX="10" refY="3.5" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#2c5f8a"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 7" refX="10" refY="3.5" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#2a7a4b"/>
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 7" refX="10" refY="3.5" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#b8660d"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 7" refX="10" refY="3.5" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#a33030"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 7" refX="10" refY="3.5" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#6a3d8a"/>
+    </marker>
+  </defs>
+
+  <!-- ======== 背景分区（虚线框） ======== -->
+
+  <!-- 配置层 -->
+  <rect x="20" y="15" width="200" height="100" rx="4" fill="#f9f9f9" stroke="#aaa" stroke-width="1" stroke-dasharray="5,3"/>
+  <text x="30" y="33" font-size="10.5" font-weight="700" fill="#666">配置层</text>
+
+  <!-- 感知与触发 -->
+  <rect x="240" y="15" width="210" height="100" rx="4" fill="#f9f9f9" stroke="#aaa" stroke-width="1" stroke-dasharray="5,3"/>
+  <text x="250" y="33" font-size="10.5" font-weight="700" fill="#666">感知与触发层</text>
+
+  <!-- 分析层 -->
+  <rect x="20" y="135" width="310" height="160" rx="4" fill="#e8f0f8" stroke="#a3c4e0" stroke-width="1" stroke-dasharray="5,3"/>
+  <text x="30" y="153" font-size="10.5" font-weight="700" fill="#2c5f8a">分析与建模层</text>
+
+  <!-- 规划层 -->
+  <rect x="350" y="135" width="220" height="160" rx="4" fill="#e8f0f8" stroke="#a3c4e0" stroke-width="1" stroke-dasharray="5,3"/>
+  <text x="360" y="153" font-size="10.5" font-weight="700" fill="#2c5f8a">规划层</text>
+
+  <!-- 执行层 -->
+  <rect x="590" y="135" width="250" height="160" rx="4" fill="#e6f5ec" stroke="#8ec5a3" stroke-width="1" stroke-dasharray="5,3"/>
+  <text x="600" y="153" font-size="10.5" font-weight="700" fill="#2a7a4b">量化执行层</text>
+
+  <!-- 微调层 -->
+  <rect x="860" y="135" width="220" height="160" rx="4" fill="#e6f5ec" stroke="#8ec5a3" stroke-width="1" stroke-dasharray="5,3"/>
+  <text x="870" y="153" font-size="10.5" font-weight="700" fill="#2a7a4b">任务微调层</text>
+
+  <!-- 评测层 -->
+  <rect x="20" y="320" width="560" height="195" rx="4" fill="#f3ecf8" stroke="#c0a3d8" stroke-width="1" stroke-dasharray="5,3"/>
+  <text x="30" y="338" font-size="10.5" font-weight="700" fill="#6a3d8a">统一评测层（9 个维度）</text>
+
+  <!-- 治理层 -->
+  <rect x="600" y="320" width="480" height="195" rx="4" fill="#fef4e6" stroke="#e0c08a" stroke-width="1" stroke-dasharray="5,3"/>
+  <text x="610" y="338" font-size="10.5" font-weight="700" fill="#b8660d">安全治理与版本管理</text>
+
+  <!-- 在线服务 -->
+  <rect x="20" y="545" width="350" height="100" rx="4" fill="#f9f9f9" stroke="#aaa" stroke-width="1" stroke-dasharray="5,3"/>
+  <text x="30" y="563" font-size="10.5" font-weight="700" fill="#666">在线推理服务</text>
+
+  <!-- FSM 状态机 -->
+  <rect x="400" y="545" width="680" height="100" rx="4" fill="#fff" stroke="#333" stroke-width="1.5"/>
+  <text x="410" y="563" font-size="10.5" font-weight="700" fill="#333">FSM 驱动的 Agent 主循环（core/fsm.py）</text>
+
+  <!-- 端侧任务 -->
+  <rect x="20" y="670" width="1060" height="95" rx="4" fill="#fce8e8" stroke="#dda0a0" stroke-width="1" stroke-dasharray="5,3"/>
+  <text x="30" y="688" font-size="10.5" font-weight="700" fill="#a33030">端侧任务评测基准（quant_task/）</text>
+
+
+  <!-- ======== 配置层模块 ======== -->
+  <rect x="32" y="42" width="80" height="32" rx="3" fill="#fff" stroke="#999" stroke-width="0.8"/>
+  <text x="72" y="62" text-anchor="middle" font-size="10" fill="#333">YAML 配置</text>
+
+  <rect x="128" y="42" width="80" height="32" rx="3" fill="#fff" stroke="#999" stroke-width="0.8"/>
+  <text x="168" y="55" text-anchor="middle" font-size="10" fill="#333">硬件探测</text>
+  <text x="168" y="67" text-anchor="middle" font-size="9" fill="#888">自动检测</text>
+
+  <rect x="32" y="80" width="176" height="28" rx="3" fill="#fff" stroke="#999" stroke-width="0.8"/>
+  <text x="120" y="98" text-anchor="middle" font-size="10" fill="#333">AgentConfig（8 子配置）</text>
+
+  <!-- ======== 感知与触发层 ======== -->
+  <rect x="252" y="42" width="88" height="32" rx="3" fill="#fff" stroke="#999" stroke-width="0.8"/>
+  <text x="296" y="55" text-anchor="middle" font-size="10" fill="#333">世界模型</text>
+  <text x="296" y="67" text-anchor="middle" font-size="8.5" fill="#888">任务分布感知</text>
+
+  <rect x="350" y="42" width="88" height="32" rx="3" fill="#fff" stroke="#999" stroke-width="0.8"/>
+  <text x="394" y="55" text-anchor="middle" font-size="10" fill="#333">触发器</text>
+  <text x="394" y="67" text-anchor="middle" font-size="8.5" fill="#888">漂移 / 定时</text>
+
+  <rect x="282" y="82" width="130" height="26" rx="3" fill="#fff" stroke="#999" stroke-width="0.8"/>
+  <text x="347" y="99" text-anchor="middle" font-size="10" fill="#333">任务路由器</text>
+
+  <!-- ======== 分析层模块 ======== -->
+  <rect x="32" y="165" width="130" height="38" rx="3" fill="#fff" stroke="#7ba8d0" stroke-width="0.8"/>
+  <text x="97" y="180" text-anchor="middle" font-size="10.5" font-weight="600" fill="#2c5f8a">敏感度</text>
+  <text x="97" y="194" text-anchor="middle" font-size="10.5" font-weight="600" fill="#2c5f8a">分析器</text>
+
+  <rect x="32" y="213" width="130" height="72" rx="3" fill="#fff" stroke="#7ba8d0" stroke-width="0.8"/>
+  <text x="97" y="228" text-anchor="middle" font-size="9.5" font-weight="600" fill="#2c5f8a">5 种观测器</text>
+  <text x="97" y="244" text-anchor="middle" font-size="8.5" fill="#555">权重幅值 · 最值范围</text>
+  <text x="97" y="257" text-anchor="middle" font-size="8.5" fill="#555">异常值 · KV 方差</text>
+  <text x="97" y="270" text-anchor="middle" font-size="8.5" fill="#555">Hessian 迹</text>
+
+  <rect x="178" y="165" width="140" height="38" rx="3" fill="#fff" stroke="#7ba8d0" stroke-width="0.8"/>
+  <text x="248" y="180" text-anchor="middle" font-size="10" fill="#2c5f8a">内存估算器</text>
+  <text x="248" y="194" text-anchor="middle" font-size="8.5" fill="#888">权重 + KV + 激活</text>
+
+  <rect x="178" y="213" width="140" height="32" rx="3" fill="#fff" stroke="#7ba8d0" stroke-width="0.8"/>
+  <text x="248" y="233" text-anchor="middle" font-size="10" fill="#2c5f8a">性能预测器</text>
+
+  <rect x="178" y="253" width="140" height="32" rx="3" fill="#fff" stroke="#7ba8d0" stroke-width="0.8"/>
+  <text x="248" y="266" text-anchor="middle" font-size="10" fill="#2c5f8a">KernelBench LUT</text>
+  <text x="248" y="278" text-anchor="middle" font-size="8.5" fill="#888">闭环延迟预测</text>
+
+  <!-- ======== 规划层模块 ======== -->
+  <rect x="362" y="165" width="196" height="42" rx="3" fill="#fff" stroke="#7ba8d0" stroke-width="0.8"/>
+  <text x="460" y="182" text-anchor="middle" font-size="11" font-weight="600" fill="#2c5f8a">确定性规划器</text>
+  <text x="460" y="197" text-anchor="middle" font-size="9" fill="#888">敏感度驱动的混合精度分配</text>
+
+  <rect x="362" y="217" width="196" height="36" rx="3" fill="#fff" stroke="#7ba8d0" stroke-width="0.8"/>
+  <text x="460" y="232" text-anchor="middle" font-size="10" fill="#2c5f8a">LLM 顾问（可选）</text>
+  <text x="460" y="245" text-anchor="middle" font-size="8.5" fill="#888">大模型辅助候选方案生成</text>
+
+  <!-- 规划器输出标注 -->
+  <rect x="380" y="261" width="160" height="24" rx="10" fill="#e8f0f8" stroke="#7ba8d0" stroke-width="0.8"/>
+  <text x="460" y="277" text-anchor="middle" font-size="9.5" font-weight="600" fill="#2c5f8a">QuantPlan</text>
+
+  <!-- ======== 量化执行层模块 ======== -->
+  <rect x="602" y="165" width="130" height="42" rx="3" fill="#fff" stroke="#6aab80" stroke-width="0.8"/>
+  <text x="667" y="182" text-anchor="middle" font-size="11" font-weight="600" fill="#2a7a4b">量化引擎</text>
+  <text x="667" y="197" text-anchor="middle" font-size="9" fill="#888">方案 → 量化产物</text>
+
+  <rect x="602" y="217" width="130" height="68" rx="3" fill="#fff" stroke="#6aab80" stroke-width="0.8"/>
+  <text x="667" y="232" text-anchor="middle" font-size="9.5" font-weight="600" fill="#2a7a4b">量化器注册表</text>
+  <text x="667" y="248" text-anchor="middle" font-size="8.5" fill="#555">GPTQ · AWQ · RTN</text>
+  <text x="667" y="261" text-anchor="middle" font-size="8.5" fill="#555">BnB NF4 · SmoothQuant</text>
+  <text x="667" y="274" text-anchor="middle" font-size="8.5" fill="#555">GGUF · 融合导出</text>
+
+  <rect x="745" y="165" width="82" height="42" rx="3" fill="#fff" stroke="#6aab80" stroke-width="0.8"/>
+  <text x="786" y="180" text-anchor="middle" font-size="10" fill="#2a7a4b">Recipe</text>
+  <text x="786" y="194" text-anchor="middle" font-size="10" fill="#2a7a4b">流水线</text>
+
+  <rect x="745" y="217" width="82" height="38" rx="3" fill="#fff" stroke="#6aab80" stroke-width="0.8"/>
+  <text x="786" y="233" text-anchor="middle" font-size="10" fill="#2a7a4b">内核</text>
+  <text x="786" y="247" text-anchor="middle" font-size="10" fill="#2a7a4b">后端</text>
+
+  <!-- ======== 微调层模块 ======== -->
+  <rect x="872" y="165" width="196" height="42" rx="3" fill="#fff" stroke="#6aab80" stroke-width="0.8"/>
+  <text x="970" y="182" text-anchor="middle" font-size="11" font-weight="600" fill="#2a7a4b">微调训练器</text>
+  <text x="970" y="197" text-anchor="middle" font-size="9" fill="#888">QLoRA / 蒸馏 / QAT</text>
+
+  <rect x="872" y="217" width="95" height="36" rx="3" fill="#fff" stroke="#6aab80" stroke-width="0.8"/>
+  <text x="919" y="232" text-anchor="middle" font-size="10" fill="#2a7a4b">校准数据</text>
+  <text x="919" y="245" text-anchor="middle" font-size="10" fill="#2a7a4b">管理器</text>
+
+  <rect x="977" y="217" width="90" height="36" rx="3" fill="#fff" stroke="#6aab80" stroke-width="0.8"/>
+  <text x="1022" y="232" text-anchor="middle" font-size="10" fill="#2a7a4b">训练</text>
+  <text x="1022" y="245" text-anchor="middle" font-size="10" fill="#2a7a4b">数据集</text>
+
+  <!-- "越用越好用"标注 -->
+  <text x="970" y="272" text-anchor="middle" font-size="8.5" font-style="italic" fill="#888">"越用越好用"闭环</text>
+  <text x="970" y="284" text-anchor="middle" font-size="8.5" font-style="italic" fill="#888">任务数据 → QLoRA → 增强模型 → 量化</text>
+
+  <!-- ======== 评测层模块 ======== -->
+  <!-- 通用能力 -->
+  <rect x="32" y="350" width="268" height="28" rx="3" fill="#fff" stroke="#9a7dba" stroke-width="0.8"/>
+  <text x="166" y="368" text-anchor="middle" font-size="10" font-weight="600" fill="#6a3d8a">通用能力评测</text>
+
+  <rect x="32" y="385" width="78" height="42" rx="3" fill="#f9f5fc" stroke="#c0a3d8" stroke-width="0.7"/>
+  <text x="71" y="401" text-anchor="middle" font-size="9.5" font-weight="600" fill="#6a3d8a">PPL</text>
+  <text x="71" y="415" text-anchor="middle" font-size="8" fill="#888">WikiText-2</text>
+
+  <rect x="118" y="385" width="78" height="42" rx="3" fill="#f9f5fc" stroke="#c0a3d8" stroke-width="0.7"/>
+  <text x="157" y="401" text-anchor="middle" font-size="9.5" font-weight="600" fill="#6a3d8a">MMLU</text>
+  <text x="157" y="415" text-anchor="middle" font-size="8" fill="#888">57 学科</text>
+
+  <rect x="204" y="385" width="78" height="42" rx="3" fill="#f9f5fc" stroke="#c0a3d8" stroke-width="0.7"/>
+  <text x="243" y="401" text-anchor="middle" font-size="9.5" font-weight="600" fill="#6a3d8a">MNLI</text>
+  <text x="243" y="415" text-anchor="middle" font-size="8" fill="#888">三分类推理</text>
+
+  <rect x="32" y="435" width="78" height="42" rx="3" fill="#f9f5fc" stroke="#c0a3d8" stroke-width="0.7"/>
+  <text x="71" y="451" text-anchor="middle" font-size="9.5" font-weight="600" fill="#6a3d8a">QNLI</text>
+  <text x="71" y="465" text-anchor="middle" font-size="8" fill="#888">问答推理</text>
+
+  <rect x="118" y="435" width="78" height="42" rx="3" fill="#f9f5fc" stroke="#c0a3d8" stroke-width="0.7"/>
+  <text x="157" y="451" text-anchor="middle" font-size="9.5" font-weight="600" fill="#6a3d8a">AdvGLUE</text>
+  <text x="157" y="465" text-anchor="middle" font-size="8" fill="#888">对抗鲁棒性</text>
+
+  <rect x="204" y="435" width="78" height="42" rx="3" fill="#f9f5fc" stroke="#c0a3d8" stroke-width="0.7"/>
+  <text x="243" y="451" text-anchor="middle" font-size="9.5" font-weight="600" fill="#6a3d8a">TruthfulQA</text>
+  <text x="243" y="465" text-anchor="middle" font-size="8" fill="#888">MC1 + MC2</text>
+
+  <!-- 端侧任务 -->
+  <rect x="312" y="350" width="256" height="28" rx="3" fill="#fff" stroke="#9a7dba" stroke-width="0.8"/>
+  <text x="440" y="368" text-anchor="middle" font-size="10" font-weight="600" fill="#6a3d8a">端侧任务评测</text>
+
+  <rect x="312" y="385" width="80" height="55" rx="3" fill="#f9f5fc" stroke="#c0a3d8" stroke-width="0.7"/>
+  <text x="352" y="403" text-anchor="middle" font-size="9.5" font-weight="600" fill="#6a3d8a">SimuHome</text>
+  <text x="352" y="416" text-anchor="middle" font-size="8" fill="#888">智能家居</text>
+  <text x="352" y="429" text-anchor="middle" font-size="8" fill="#888">动作匹配</text>
+
+  <rect x="400" y="385" width="80" height="55" rx="3" fill="#f9f5fc" stroke="#c0a3d8" stroke-width="0.7"/>
+  <text x="440" y="403" text-anchor="middle" font-size="9.5" font-weight="600" fill="#6a3d8a">MatPlot</text>
+  <text x="440" y="416" text-anchor="middle" font-size="8" fill="#888">代码生成</text>
+  <text x="440" y="429" text-anchor="middle" font-size="8" fill="#888">+ 沙箱执行</text>
+
+  <rect x="488" y="385" width="80" height="55" rx="3" fill="#f9f5fc" stroke="#c0a3d8" stroke-width="0.7"/>
+  <text x="528" y="403" text-anchor="middle" font-size="9.5" font-weight="600" fill="#6a3d8a">ChinaTravel</text>
+  <text x="528" y="416" text-anchor="middle" font-size="8" fill="#888">旅行规划</text>
+  <text x="528" y="429" text-anchor="middle" font-size="8" fill="#888">+ 约束验证</text>
+
+  <!-- 适配器标注 -->
+  <rect x="390" y="450" width="140" height="22" rx="10" fill="#f3ecf8" stroke="#c0a3d8" stroke-width="0.7"/>
+  <text x="460" y="465" text-anchor="middle" font-size="8.5" font-style="italic" fill="#6a3d8a">模型→对话适配器桥接</text>
+
+  <!-- 硬件实测 -->
+  <rect x="312" y="480" width="256" height="28" rx="3" fill="#fff" stroke="#9a7dba" stroke-width="0.8"/>
+  <text x="440" y="498" text-anchor="middle" font-size="10" font-weight="600" fill="#6a3d8a">硬件实测：延迟 / 吞吐 / 峰值内存</text>
+
+  <!-- EvalResult 标注 -->
+  <rect x="65" y="486" width="120" height="22" rx="10" fill="#f3ecf8" stroke="#c0a3d8" stroke-width="0.8"/>
+  <text x="125" y="501" text-anchor="middle" font-size="9.5" font-weight="600" fill="#6a3d8a">EvalResult</text>
+
+  <!-- ======== 治理层模块 ======== -->
+  <rect x="612" y="350" width="456" height="42" rx="3" fill="#fff" stroke="#c9a050" stroke-width="0.8"/>
+  <text x="840" y="367" text-anchor="middle" font-size="11" font-weight="600" fill="#b8660d">安全治理器 — 五道质量闸门</text>
+  <text x="840" y="383" text-anchor="middle" font-size="9" fill="#888">PPL ≤ 5% · MMLU 下降 ≤ 2.0 · 任务分下降 ≤ 1% · 逐版增益 · 内存预算</text>
+
+  <!-- 闸门流程 -->
+  <rect x="612" y="400" width="80" height="30" rx="3" fill="#fef4e6" stroke="#c9a050" stroke-width="0.7"/>
+  <text x="652" y="419" text-anchor="middle" font-size="9" font-weight="600" fill="#b8660d">G1: PPL</text>
+
+  <rect x="700" y="400" width="80" height="30" rx="3" fill="#fef4e6" stroke="#c9a050" stroke-width="0.7"/>
+  <text x="740" y="419" text-anchor="middle" font-size="9" font-weight="600" fill="#b8660d">G2: MMLU</text>
+
+  <rect x="788" y="400" width="80" height="30" rx="3" fill="#fef4e6" stroke="#c9a050" stroke-width="0.7"/>
+  <text x="828" y="419" text-anchor="middle" font-size="9" font-weight="600" fill="#b8660d">G3: 任务分</text>
+
+  <rect x="876" y="400" width="90" height="30" rx="3" fill="#fef4e6" stroke="#c9a050" stroke-width="0.7"/>
+  <text x="921" y="419" text-anchor="middle" font-size="9" font-weight="600" fill="#b8660d">G4: 逐版增益</text>
+
+  <rect x="974" y="400" width="90" height="30" rx="3" fill="#fef4e6" stroke="#c9a050" stroke-width="0.7"/>
+  <text x="1019" y="419" text-anchor="middle" font-size="9" font-weight="600" fill="#b8660d">G5: 内存</text>
+
+  <!-- 闸门箭头 -->
+  <line x1="692" y1="415" x2="700" y2="415" stroke="#c9a050" stroke-width="0.8" marker-end="url(#arrow-orange)"/>
+  <line x1="780" y1="415" x2="788" y2="415" stroke="#c9a050" stroke-width="0.8" marker-end="url(#arrow-orange)"/>
+  <line x1="868" y1="415" x2="876" y2="415" stroke="#c9a050" stroke-width="0.8" marker-end="url(#arrow-orange)"/>
+  <line x1="966" y1="415" x2="974" y2="415" stroke="#c9a050" stroke-width="0.8" marker-end="url(#arrow-orange)"/>
+
+  <!-- 裁决输出 -->
+  <rect x="622" y="445" width="135" height="22" rx="10" fill="#fef4e6" stroke="#c9a050" stroke-width="0.8"/>
+  <text x="689" y="460" text-anchor="middle" font-size="9.5" font-weight="600" fill="#b8660d">裁决 Verdict</text>
+
+  <!-- 三种结果 -->
+  <rect x="612" y="478" width="110" height="28" rx="3" fill="#e6f5ec" stroke="#6aab80" stroke-width="0.8"/>
+  <text x="667" y="496" text-anchor="middle" font-size="9.5" fill="#2a7a4b">发布灰度</text>
+
+  <rect x="732" y="478" width="100" height="28" rx="3" fill="#fef4e6" stroke="#c9a050" stroke-width="0.8"/>
+  <text x="782" y="496" text-anchor="middle" font-size="9.5" fill="#b8660d">放宽重试</text>
+
+  <rect x="842" y="478" width="75" height="28" rx="3" fill="#fce8e8" stroke="#dda0a0" stroke-width="0.8"/>
+  <text x="879" y="496" text-anchor="middle" font-size="9.5" fill="#a33030">拒绝</text>
+
+  <!-- 版本注册表 -->
+  <rect x="937" y="455" width="125" height="55" rx="3" fill="#fff" stroke="#c9a050" stroke-width="0.8"/>
+  <text x="999" y="474" text-anchor="middle" font-size="10" font-weight="600" fill="#b8660d">版本</text>
+  <text x="999" y="488" text-anchor="middle" font-size="10" font-weight="600" fill="#b8660d">注册表</text>
+  <text x="999" y="501" text-anchor="middle" font-size="8" fill="#888">候选 → 灰度 → 稳定</text>
+
+  <!-- ======== 在线服务模块 ======== -->
+  <rect x="32" y="575" width="100" height="36" rx="3" fill="#fff" stroke="#999" stroke-width="0.8"/>
+  <text x="82" y="590" text-anchor="middle" font-size="10" fill="#555">推理</text>
+  <text x="82" y="603" text-anchor="middle" font-size="10" fill="#555">引擎</text>
+
+  <rect x="142" y="575" width="100" height="36" rx="3" fill="#fff" stroke="#999" stroke-width="0.8"/>
+  <text x="192" y="590" text-anchor="middle" font-size="10" fill="#555">配置</text>
+  <text x="192" y="603" text-anchor="middle" font-size="10" fill="#555">选择器</text>
+
+  <rect x="252" y="575" width="106" height="36" rx="3" fill="#fff" stroke="#999" stroke-width="0.8"/>
+  <text x="305" y="590" text-anchor="middle" font-size="10" fill="#555">链路</text>
+  <text x="305" y="603" text-anchor="middle" font-size="10" fill="#555">采集器</text>
+
+  <!-- ======== FSM 状态流转 ======== -->
+  <rect x="412" y="570" width="54" height="22" rx="11" fill="#fff" stroke="#333" stroke-width="1"/>
+  <text x="439" y="585" text-anchor="middle" font-size="8.5" font-weight="600" fill="#333">空闲</text>
+
+  <rect x="474" y="570" width="52" height="22" rx="11" fill="#e8f0f8" stroke="#7ba8d0" stroke-width="0.8"/>
+  <text x="500" y="585" text-anchor="middle" font-size="7.5" font-weight="600" fill="#2c5f8a">收集</text>
+
+  <rect x="534" y="570" width="44" height="22" rx="11" fill="#e6f5ec" stroke="#6aab80" stroke-width="0.8"/>
+  <text x="556" y="585" text-anchor="middle" font-size="7.5" font-weight="600" fill="#2a7a4b">微调</text>
+
+  <rect x="586" y="570" width="54" height="22" rx="11" fill="#e8f0f8" stroke="#7ba8d0" stroke-width="0.8"/>
+  <text x="613" y="585" text-anchor="middle" font-size="7.5" font-weight="600" fill="#2c5f8a">规划</text>
+
+  <rect x="648" y="570" width="54" height="22" rx="11" fill="#e6f5ec" stroke="#6aab80" stroke-width="0.8"/>
+  <text x="675" y="585" text-anchor="middle" font-size="7.5" font-weight="600" fill="#2a7a4b">量化</text>
+
+  <rect x="710" y="570" width="52" height="22" rx="11" fill="#f3ecf8" stroke="#c0a3d8" stroke-width="0.8"/>
+  <text x="736" y="585" text-anchor="middle" font-size="7.5" font-weight="600" fill="#6a3d8a">评测</text>
+
+  <rect x="770" y="570" width="58" height="22" rx="11" fill="#f3ecf8" stroke="#c0a3d8" stroke-width="0.8"/>
+  <text x="799" y="585" text-anchor="middle" font-size="7.5" font-weight="600" fill="#6a3d8a">实测</text>
+
+  <rect x="836" y="570" width="58" height="22" rx="11" fill="#e6f5ec" stroke="#6aab80" stroke-width="0.8"/>
+  <text x="865" y="585" text-anchor="middle" font-size="7.5" font-weight="600" fill="#2a7a4b">灰度</text>
+
+  <rect x="902" y="570" width="58" height="22" rx="11" fill="#e6f5ec" stroke="#2a7a4b" stroke-width="1"/>
+  <text x="931" y="585" text-anchor="middle" font-size="7.5" font-weight="700" fill="#2a7a4b">稳定</text>
+
+  <!-- 归因（反馈） -->
+  <rect x="680" y="605" width="72" height="22" rx="11" fill="#fef4e6" stroke="#c9a050" stroke-width="0.8"/>
+  <text x="716" y="620" text-anchor="middle" font-size="7.5" font-weight="600" fill="#b8660d">归因</text>
+
+  <!-- 回滚 -->
+  <rect x="836" y="605" width="72" height="22" rx="11" fill="#fce8e8" stroke="#dda0a0" stroke-width="0.8"/>
+  <text x="872" y="620" text-anchor="middle" font-size="7.5" font-weight="600" fill="#a33030">回滚</text>
+
+  <!-- FSM 箭头 -->
+  <line x1="466" y1="581" x2="474" y2="581" stroke="#555" stroke-width="0.8" marker-end="url(#arrow)"/>
+  <line x1="526" y1="581" x2="534" y2="581" stroke="#555" stroke-width="0.8" marker-end="url(#arrow)"/>
+  <line x1="578" y1="581" x2="586" y2="581" stroke="#555" stroke-width="0.8" marker-end="url(#arrow)"/>
+  <line x1="640" y1="581" x2="648" y2="581" stroke="#555" stroke-width="0.8" marker-end="url(#arrow)"/>
+  <line x1="702" y1="581" x2="710" y2="581" stroke="#555" stroke-width="0.8" marker-end="url(#arrow)"/>
+  <line x1="762" y1="581" x2="770" y2="581" stroke="#555" stroke-width="0.8" marker-end="url(#arrow)"/>
+  <line x1="828" y1="581" x2="836" y2="581" stroke="#555" stroke-width="0.8" marker-end="url(#arrow)"/>
+  <line x1="894" y1="581" x2="902" y2="581" stroke="#555" stroke-width="0.8" marker-end="url(#arrow)"/>
+
+  <!-- 评测 → 归因 (不通过) -->
+  <path d="M 736 592 L 736 600 L 716 605" fill="none" stroke="#a33030" stroke-width="0.8" marker-end="url(#arrow-red)"/>
+  <!-- 实测 → 归因 (增益不足) -->
+  <path d="M 788 592 L 768 605" fill="none" stroke="#a33030" stroke-width="0.8" marker-end="url(#arrow-red)"/>
+  <!-- 归因 → 规划 (放宽重试) -->
+  <path d="M 680 616 L 622 608 L 613 592" fill="none" stroke="#b8660d" stroke-width="0.8" stroke-dasharray="4,2" marker-end="url(#arrow-orange)"/>
+  <!-- 灰度 → 回滚 -->
+  <path d="M 865 592 L 865 600 L 860 605" fill="none" stroke="#a33030" stroke-width="0.8" marker-end="url(#arrow-red)"/>
+  <!-- 稳定 → 空闲 -->
+  <path d="M 931 592 Q 940 640 439 640 Q 420 640 420 592" fill="none" stroke="#2a7a4b" stroke-width="0.8" marker-end="url(#arrow-green)"/>
+  <!-- 回滚 → 空闲 -->
+  <path d="M 872 627 Q 872 645 439 645 Q 415 645 415 592" fill="none" stroke="#a33030" stroke-width="0.8" stroke-dasharray="4,2" marker-end="url(#arrow-red)"/>
+
+  <!-- FSM 标注 -->
+  <text x="730" y="598" font-size="7" fill="#a33030" font-style="italic">不通过</text>
+  <text x="636" y="613" font-size="7" fill="#b8660d" font-style="italic">重试≤3</text>
+  <text x="940" y="620" font-size="7" fill="#2a7a4b" font-style="italic">完成</text>
+
+  <!-- ======== 端侧任务模块 ======== -->
+  <rect x="32" y="700" width="250" height="52" rx="3" fill="#fff" stroke="#cc8888" stroke-width="0.8"/>
+  <text x="157" y="717" text-anchor="middle" font-size="10.5" font-weight="600" fill="#a33030">SimuHome</text>
+  <text x="157" y="732" text-anchor="middle" font-size="8.5" fill="#666">智能家居指令理解</text>
+  <text x="157" y="744" text-anchor="middle" font-size="8.5" fill="#666">动作匹配 · 目标覆盖 · 在线/离线模式</text>
+
+  <rect x="300" y="700" width="250" height="52" rx="3" fill="#fff" stroke="#cc8888" stroke-width="0.8"/>
+  <text x="425" y="717" text-anchor="middle" font-size="10.5" font-weight="600" fill="#a33030">MatPlotAgent</text>
+  <text x="425" y="732" text-anchor="middle" font-size="8.5" fill="#666">数据可视化代码生成</text>
+  <text x="425" y="744" text-anchor="middle" font-size="8.5" fill="#666">Matplotlib 生成 + 沙箱执行验证</text>
+
+  <rect x="568" y="700" width="250" height="52" rx="3" fill="#fff" stroke="#cc8888" stroke-width="0.8"/>
+  <text x="693" y="717" text-anchor="middle" font-size="10.5" font-weight="600" fill="#a33030">ChinaTravel</text>
+  <text x="693" y="732" text-anchor="middle" font-size="8.5" fill="#666">多城市旅行规划</text>
+  <text x="693" y="744" text-anchor="middle" font-size="8.5" fill="#666">结构约束 + 常识约束验证</text>
+
+  <rect x="836" y="700" width="244" height="52" rx="3" fill="#fff" stroke="#cc8888" stroke-width="0.8"/>
+  <text x="958" y="715" text-anchor="middle" font-size="9" font-weight="600" fill="#a33030">BaseTask 抽象接口</text>
+  <text x="958" y="730" text-anchor="middle" font-size="8.5" font-family="Source Code Pro, monospace" fill="#666">load_data() · build_prompt()</text>
+  <text x="958" y="743" text-anchor="middle" font-size="8.5" font-family="Source Code Pro, monospace" fill="#666">evaluate() · run_item()</text>
+
+  <!-- ======== 主要数据流箭头 ======== -->
+
+  <!-- 分析层 → 规划层 -->
+  <line x1="162" y1="184" x2="178" y2="184" stroke="#7ba8d0" stroke-width="0.6"/>
+  <path d="M 320 200 L 362 200" fill="none" stroke="#2c5f8a" stroke-width="1.2" marker-end="url(#arrow-blue)"/>
+  <text x="330" y="196" font-size="8" fill="#2c5f8a" font-weight="600">SensitivityProfile[]</text>
+
+  <!-- 内存/性能 → 规划层 -->
+  <path d="M 318 230 L 362 215" fill="none" stroke="#2c5f8a" stroke-width="0.8" marker-end="url(#arrow-blue)"/>
+  <path d="M 318 265 L 362 240" fill="none" stroke="#2c5f8a" stroke-width="0.8" marker-end="url(#arrow-blue)"/>
+
+  <!-- 规划层 → 执行层 -->
+  <path d="M 558 185 L 602 185" fill="none" stroke="#555" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <text x="562" y="178" font-size="8" fill="#555" font-weight="600">QuantPlan</text>
+
+  <!-- 微调 → 执行（微调后模型） -->
+  <path d="M 872 186 L 840 186 Q 830 186 830 200 L 830 200 Q 830 210 820 210 L 745 195" fill="none" stroke="#2a7a4b" stroke-width="0.8" stroke-dasharray="4,2" marker-end="url(#arrow-green)"/>
+
+  <!-- 执行 → 评测 -->
+  <path d="M 667 285 L 500 320" fill="none" stroke="#555" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <text x="595" y="295" font-size="8" fill="#555" font-weight="600">量化模型</text>
+
+  <!-- 评测 → 治理 -->
+  <path d="M 185 501 L 185 510 Q 185 515 300 515 L 612 370" fill="none" stroke="#6a3d8a" stroke-width="1.2" marker-end="url(#arrow-purple)"/>
+
+  <!-- BenchResult → 治理 -->
+  <path d="M 568 494 L 612 480" fill="none" stroke="#6a3d8a" stroke-width="1" marker-end="url(#arrow-purple)"/>
+  <text x="570" y="480" font-size="8" fill="#6a3d8a" font-weight="600">BenchResult</text>
+
+  <!-- 裁决箭头 -->
+  <line x1="689" y1="467" x2="689" y2="478" stroke="#b8660d" stroke-width="0.8" marker-end="url(#arrow-orange)"/>
+  <line x1="700" y1="460" x2="732" y2="478" stroke="#b8660d" stroke-width="0.8"/>
+  <line x1="710" y1="460" x2="842" y2="478" stroke="#b8660d" stroke-width="0.8"/>
+
+  <!-- 注册表连接 -->
+  <line x1="917" y1="478" x2="937" y2="478" stroke="#c9a050" stroke-width="0.8"/>
+
+  <rect x="20" y="770" width="1060" height="1" fill="#ddd"/>
+
+</svg>
+
+<p class="fig-caption">
+  <b>图 1.</b> QuantAgent 系统整体架构。FSM 驱动的 Agent 主循环编排 8 个子系统，覆盖 11 个状态。
+  实线箭头表示主要数据流，标注了流转的数据类型（QuantPlan、EvalResult、Verdict 等）；
+  虚线箭头表示反馈/重试路径。统一评测体系涵盖 9 个维度：6 项通用能力评测和 3 项端侧任务评测，
+  所有量化产物须通过安全治理器的 5 道质量闸门方可晋升至生产环境。
+</p>
+</div>
+
+
+<!-- ============================================================ -->
+<!-- 图 2：核心数据类型关系                                           -->
+<!-- ============================================================ -->
+<div class="figure">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1050 340" width="1050" height="340" font-family="Noto Sans SC, PingFang SC, sans-serif">
+  <defs>
+    <marker id="a2" viewBox="0 0 10 7" refX="10" refY="3.5" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#555"/>
+    </marker>
+  </defs>
+
+  <!-- QuantPlan 量化方案 -->
+  <rect x="20" y="20" width="200" height="140" rx="3" fill="#e8f0f8" stroke="#7ba8d0" stroke-width="1"/>
+  <rect x="20" y="20" width="200" height="24" rx="3" fill="#2c5f8a"/>
+  <text x="120" y="37" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">QuantPlan 量化方案</text>
+  <text x="30" y="60" font-size="9.5" font-family="Source Code Pro, monospace" fill="#444">plan_id: str</text>
+  <text x="30" y="74" font-size="9.5" font-family="Source Code Pro, monospace" fill="#444">layers: LayerQuantSpec[]</text>
+  <text x="30" y="88" font-size="9.5" font-family="Source Code Pro, monospace" fill="#444">embedding: EmbeddingQuantSpec</text>
+  <text x="30" y="102" font-size="9.5" font-family="Source Code Pro, monospace" fill="#444">predicted_memory_gb: float</text>
+  <text x="30" y="116" font-size="9.5" font-family="Source Code Pro, monospace" fill="#444">predicted_ppl_delta: float</text>
+  <text x="30" y="130" font-size="9.5" font-family="Source Code Pro, monospace" fill="#444">predicted_tpot_ms: float</text>
+  <text x="30" y="150" font-size="9" fill="#888" font-style="italic">来源：确定性规划器</text>
+
+  <!-- LayerQuantSpec 逐层量化规格 -->
+  <rect x="20" y="180" width="200" height="115" rx="3" fill="#f5f9fd" stroke="#a3c4e0" stroke-width="0.8"/>
+  <rect x="20" y="180" width="200" height="22" rx="3" fill="#a3c4e0"/>
+  <text x="120" y="195" text-anchor="middle" font-size="10" font-weight="600" fill="#1a3a5a">LayerQuantSpec 逐层规格</text>
+  <text x="30" y="216" font-size="9" font-family="Source Code Pro, monospace" fill="#444">weight_bits: int  (2|4|8|16)</text>
+  <text x="30" y="230" font-size="9" font-family="Source Code Pro, monospace" fill="#444">{q,k,v,o}_proj_bits: int?</text>
+  <text x="30" y="244" font-size="9" font-family="Source Code Pro, monospace" fill="#444">{gate,up,down}_proj_bits: int?</text>
+  <text x="30" y="258" font-size="9" font-family="Source Code Pro, monospace" fill="#444">kv_bits: int, method: str</text>
+  <text x="30" y="278" font-size="8.5" fill="#888" font-style="italic">按组件独立控制的混合精度</text>
+
+  <!-- EvalResult 评估结果 -->
+  <rect x="280" y="20" width="200" height="155" rx="3" fill="#f3ecf8" stroke="#c0a3d8" stroke-width="1"/>
+  <rect x="280" y="20" width="200" height="24" rx="3" fill="#6a3d8a"/>
+  <text x="380" y="37" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">EvalResult 评估结果</text>
+  <text x="290" y="60" font-size="9.5" font-family="Source Code Pro, monospace" fill="#444">ppl: float</text>
+  <text x="290" y="74" font-size="9.5" font-family="Source Code Pro, monospace" fill="#444">ppl_delta: float</text>
+  <text x="290" y="88" font-size="9.5" font-family="Source Code Pro, monospace" fill="#444">mmlu_score: float</text>
+  <text x="290" y="102" font-size="9.5" font-family="Source Code Pro, monospace" fill="#444">mmlu_drop: float</text>
+  <text x="290" y="116" font-size="9.5" font-family="Source Code Pro, monospace" fill="#444">task_scores: Dict[str,float]</text>
+  <text x="290" y="130" font-size="9.5" font-family="Source Code Pro, monospace" fill="#444">task_baselines: Dict[str,float]</text>
+  <text x="290" y="144" font-size="9.5" font-family="Source Code Pro, monospace" fill="#444">general_bench: Dict[str,float]</text>
+  <text x="290" y="164" font-size="9" fill="#888" font-style="italic">来源：统一评测运行器</text>
+
+  <!-- BenchResult 硬件实测结果 -->
+  <rect x="280" y="195" width="200" height="115" rx="3" fill="#f3ecf8" stroke="#c0a3d8" stroke-width="0.8"/>
+  <rect x="280" y="195" width="200" height="22" rx="3" fill="#c0a3d8"/>
+  <text x="380" y="210" text-anchor="middle" font-size="10" font-weight="600" fill="#3a1a5a">BenchResult 实测结果</text>
+  <text x="290" y="232" font-size="9" font-family="Source Code Pro, monospace" fill="#444">prefill_tok_per_s: float</text>
+  <text x="290" y="246" font-size="9" font-family="Source Code Pro, monospace" fill="#444">decode_tok_per_s: float</text>
+  <text x="290" y="260" font-size="9" font-family="Source Code Pro, monospace" fill="#444">peak_memory_gb: float</text>
+  <text x="290" y="274" font-size="9" font-family="Source Code Pro, monospace" fill="#444">model_size_gb: float</text>
+  <text x="290" y="298" font-size="8.5" fill="#888" font-style="italic">来源：硬件实测器</text>
+
+  <!-- Verdict 裁决 -->
+  <rect x="540" y="20" width="200" height="120" rx="3" fill="#fef4e6" stroke="#e0c08a" stroke-width="1"/>
+  <rect x="540" y="20" width="200" height="24" rx="3" fill="#b8660d"/>
+  <text x="640" y="37" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">Verdict 裁决</text>
+  <text x="550" y="60" font-size="9.5" font-family="Source Code Pro, monospace" fill="#444">decision: str</text>
+  <text x="555" y="74" font-size="8.5" fill="#888">发布灰度 | 拒绝 | 放宽重试</text>
+  <text x="550" y="92" font-size="9.5" font-family="Source Code Pro, monospace" fill="#444">reasons: List[str]</text>
+  <text x="550" y="106" font-size="9.5" font-family="Source Code Pro, monospace" fill="#444">failed_gates: List[str]</text>
+  <text x="550" y="130" font-size="9" fill="#888" font-style="italic">来源：安全治理器</text>
+
+  <!-- ArtifactRecord 产物记录 -->
+  <rect x="540" y="160" width="200" height="155" rx="3" fill="#fef4e6" stroke="#e0c08a" stroke-width="0.8"/>
+  <rect x="540" y="160" width="200" height="22" rx="3" fill="#e0c08a"/>
+  <text x="640" y="175" text-anchor="middle" font-size="10" font-weight="600" fill="#5a3a0a">ArtifactRecord 产物记录</text>
+  <text x="550" y="198" font-size="9" font-family="Source Code Pro, monospace" fill="#444">artifact_id, version: int</text>
+  <text x="550" y="212" font-size="9" font-family="Source Code Pro, monospace" fill="#444">status: str</text>
+  <text x="555" y="226" font-size="8.5" fill="#888">候选 → 灰度 → 稳定</text>
+  <text x="550" y="244" font-size="9" font-family="Source Code Pro, monospace" fill="#444">plan: QuantPlan?</text>
+  <text x="550" y="258" font-size="9" font-family="Source Code Pro, monospace" fill="#444">eval_result: EvalResult?</text>
+  <text x="550" y="272" font-size="9" font-family="Source Code Pro, monospace" fill="#444">bench_result: BenchResult?</text>
+  <text x="550" y="286" font-size="9" font-family="Source Code Pro, monospace" fill="#444">verdict: Verdict?</text>
+  <text x="550" y="305" font-size="8.5" fill="#888" font-style="italic">来源：版本注册表</text>
+
+  <!-- SensitivityProfile 敏感度画像 -->
+  <rect x="800" y="20" width="220" height="130" rx="3" fill="#e8f0f8" stroke="#7ba8d0" stroke-width="0.8"/>
+  <rect x="800" y="20" width="220" height="22" rx="3" fill="#7ba8d0"/>
+  <text x="910" y="35" text-anchor="middle" font-size="10" font-weight="600" fill="#fff">SensitivityProfile 敏感度画像</text>
+  <text x="810" y="58" font-size="9" font-family="Source Code Pro, monospace" fill="#444">layer_idx: int</text>
+  <text x="810" y="72" font-size="9" font-family="Source Code Pro, monospace" fill="#444">weight_magnitude: float  (L2)</text>
+  <text x="810" y="86" font-size="9" font-family="Source Code Pro, monospace" fill="#444">outlier_ratio: float  (±3σ)</text>
+  <text x="810" y="100" font-size="9" font-family="Source Code Pro, monospace" fill="#444">kv_head_variance: float</text>
+  <text x="810" y="114" font-size="9" font-family="Source Code Pro, monospace" fill="#444">hessian_trace: float</text>
+  <text x="810" y="128" font-size="9" font-family="Source Code Pro, monospace" fill="#444">sensitivity_score: float</text>
+  <text x="810" y="145" font-size="8.5" fill="#888" font-style="italic">来源：敏感度分析器（5 种观测器）</text>
+
+  <!-- QuantRecipe 量化配方 -->
+  <rect x="800" y="175" width="220" height="90" rx="3" fill="#e6f5ec" stroke="#8ec5a3" stroke-width="0.8"/>
+  <rect x="800" y="175" width="220" height="22" rx="3" fill="#8ec5a3"/>
+  <text x="910" y="190" text-anchor="middle" font-size="10" font-weight="600" fill="#1a3a2a">QuantRecipe 量化配方</text>
+  <text x="810" y="213" font-size="9" font-family="Source Code Pro, monospace" fill="#444">steps: RecipeStep[]</text>
+  <text x="810" y="227" font-size="9" font-family="Source Code Pro, monospace" fill="#444">  .modifier_name: str</text>
+  <text x="810" y="241" font-size="9" font-family="Source Code Pro, monospace" fill="#444">  .config: ModifierConfig</text>
+  <text x="810" y="255" font-size="9" font-family="Source Code Pro, monospace" fill="#444">  .target_layers: int[]?</text>
+
+  <!-- 类型间关系箭头 -->
+  <path d="M 220 90 L 280 90" fill="none" stroke="#555" stroke-width="1" marker-end="url(#a2)"/>
+  <text x="237" y="85" font-size="8" fill="#555" font-style="italic">输入至</text>
+
+  <path d="M 480 90 L 540 60" fill="none" stroke="#555" stroke-width="1" marker-end="url(#a2)"/>
+  <text x="500" y="68" font-size="8" fill="#555" font-style="italic">裁决依据</text>
+
+  <path d="M 480 250 L 540 220" fill="none" stroke="#555" stroke-width="1" marker-end="url(#a2)"/>
+
+  <path d="M 640 140 L 640 160" fill="none" stroke="#555" stroke-width="1" marker-end="url(#a2)"/>
+  <text x="648" y="153" font-size="8" fill="#555" font-style="italic">存储于</text>
+
+  <path d="M 220 60 Q 250 -5 550 230 L 540 240" fill="none" stroke="#999" stroke-width="0.6" stroke-dasharray="4,2" marker-end="url(#a2)"/>
+
+  <!-- QuantPlan → QuantRecipe -->
+  <path d="M 220 120 Q 500 140 800 210" fill="none" stroke="#555" stroke-width="0.8" marker-end="url(#a2)"/>
+  <text x="500" y="145" font-size="8" fill="#555" font-style="italic">编译为</text>
+
+  <!-- SensitivityProfile → QuantPlan -->
+  <path d="M 800 80 Q 500 10 220 70" fill="none" stroke="#2c5f8a" stroke-width="0.8" marker-end="url(#arrow-blue)"/>
+  <text x="500" y="25" font-size="8" fill="#2c5f8a" font-style="italic">指导精度分配</text>
+
+</svg>
+
+<p class="fig-caption">
+  <b>图 2.</b> QuantAgent 管线中核心数据类型及其关系。
+  <b>QuantPlan</b>（来自规划器）基于 <b>SensitivityProfile</b> 指导逐层混合精度分配。
+  <b>EvalResult</b> 和 <b>BenchResult</b> 作为安全治理器的输入，产出 <b>Verdict</b> 裁决。
+  所有产物以 <b>ArtifactRecord</b> 形式记录在版本注册表中，
+  跟踪从<i>候选</i>到<i>灰度</i>再到<i>稳定</i>的完整生命周期。
+</p>
+</div>
+
+
+<!-- ============================================================ -->
+<!-- 表 1：模块清单                                                  -->
+<!-- ============================================================ -->
+<div class="figure" style="padding-top: 20px">
+
+<div class="two-col">
+<div>
+<table class="mod-table">
+  <tr><th>模块</th><th>功能描述</th></tr>
+  <tr class="group-header"><td colspan="2">core/ — 核心层</td></tr>
+  <tr><td>agent_loop.py</td><td>FSM 驱动主循环，编排所有子系统</td></tr>
+  <tr><td>fsm.py</td><td>11 状态有限状态机及转移表</td></tr>
+  <tr><td>types.py</td><td>QuantPlan、EvalResult、Verdict、ArtifactRecord 等</td></tr>
+  <tr class="group-header"><td colspan="2">config/ — 配置层</td></tr>
+  <tr><td>schema.py</td><td>AgentConfig 及 8 个嵌套子配置</td></tr>
+  <tr><td>loader.py</td><td>YAML → AgentConfig 反序列化</td></tr>
+  <tr><td>hardware_detect.py</td><td>自动探测 GPU 规格（TFLOPS、带宽、CC）</td></tr>
+  <tr class="group-header"><td colspan="2">world/ — 感知层</td></tr>
+  <tr><td>world_model.py</td><td>任务分布感知与集群管理</td></tr>
+  <tr><td>trigger.py</td><td>漂移检测 / 定时触发</td></tr>
+  <tr><td>task_router.py</td><td>多任务场景的集群路由</td></tr>
+  <tr class="group-header"><td colspan="2">profiler/ — 分析层</td></tr>
+  <tr><td>sensitivity.py</td><td>基于 5 种观测器的逐层敏感度评估</td></tr>
+  <tr><td>memory_calc.py</td><td>权重 + KV 缓存 + 激活内存估算</td></tr>
+  <tr><td>perf_predict.py</td><td>预填充 / 解码延迟预测</td></tr>
+  <tr><td>kernel_bench.py</td><td>硬件感知内核 LUT 闭环预测</td></tr>
+  <tr><td>hessian.py</td><td>逐层 Hessian 迹计算</td></tr>
+  <tr><td>observers/</td><td>权重幅值 · 最值 · 异常值 · KV 方差 · Hessian</td></tr>
+</table>
+</div>
+<div>
+<table class="mod-table">
+  <tr><th>模块</th><th>功能描述</th></tr>
+  <tr class="group-header"><td colspan="2">planner/ — 规划层</td></tr>
+  <tr><td>deterministic.py</td><td>敏感度驱动的混合精度比特分配</td></tr>
+  <tr><td>llm_advisor.py</td><td>可选的 LLM 辅助候选方案生成</td></tr>
+  <tr class="group-header"><td colspan="2">executor/ — 执行层</td></tr>
+  <tr><td>quant_engine.py</td><td>量化引擎：方案 → 产物</td></tr>
+  <tr><td>pipeline.py</td><td>多步 Recipe 量化编排</td></tr>
+  <tr><td>trainer.py</td><td>QLoRA / 蒸馏微调</td></tr>
+  <tr><td>calib_curator.py</td><td>校准数据收集与管理</td></tr>
+  <tr><td>modifier_registry.py</td><td>7 种量化器（GPTQ、AWQ、RTN 等）</td></tr>
+  <tr><td>kernel_backend/</td><td>硬件感知后端选择（注册表、选择器）</td></tr>
+  <tr class="group-header"><td colspan="2">evaluator/ — 评测层</td></tr>
+  <tr><td>eval_runner.py</td><td>统一评测入口（9 个维度）</td></tr>
+  <tr><td>general_bench.py</td><td>MMLU / MNLI / QNLI / AdvGLUE / TruthfulQA</td></tr>
+  <tr><td>simuhome_eval.py</td><td>SimuHome 离线评测（动作/目标匹配）</td></tr>
+  <tr><td>hardware_bench.py</td><td>推理延迟 / 吞吐 / 峰值内存实测</td></tr>
+  <tr class="group-header"><td colspan="2">governor/ — 治理层</td></tr>
+  <tr><td>safety.py</td><td>五道闸门确定性质量裁决</td></tr>
+  <tr><td>registry.py</td><td>产物版本管理（候选 → 灰度 → 稳定）</td></tr>
+  <tr class="group-header"><td colspan="2">quant_task/ — 端侧评测基准</td></tr>
+  <tr><td>tasks/</td><td>SimuHome · MatPlot · ChinaTravel（BaseTask ABC）</td></tr>
+  <tr><td>llm_client.py</td><td>本地模型客户端适配器</td></tr>
+</table>
+</div>
+</div>
+
+<p class="fig-caption" style="margin-top: 14px">
+  <b>表 1.</b> QuantAgent 系统模块清单。代码库按 8 个功能层组织于 <code>quant_agent/</code> 下，
+  另有 3 个外部端侧任务评测基准位于 <code>quant_task/</code>。
+</p>
+</div>
+
+
+<footer class="paper-footer">
+  QuantAgent：面向边缘端 LLM 部署的 FSM 驱动自适应量化系统
+</footer>
+
+</body>
+</html>

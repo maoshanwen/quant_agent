@@ -328,7 +328,7 @@ $$\hat W = T^{-1}\big(Q_\Lambda(T(W))\big),\qquad T = T_{\text{幅值}}(\text{CD
    - WSQ 全局误差更低: 最终层 MSE 仅 Uniform 的 **59.4%**
 3. **两类跳变**: sudden (L6) vs cascading (L33-39)
 
-**实验数据:**
+**实验数据:** (完整 40 层, `results/jump_comparison_full.json`)
 
 | Metric | Uniform | WSQ | WSQ/Uniform |
 |--------|---------|-----|-------------|
@@ -349,23 +349,26 @@ $$\hat W = T^{-1}\big(Q_\Lambda(T(W))\big),\qquad T = T_{\text{幅值}}(\text{CD
 2. attention 层 92-95% 通过正态检验；**mlp.down_proj 全层通过率 0%**（超额峰度 3-5，重尾）
 3. 论点: WSQ 对中等偏差鲁棒；高峰度模块更易在均匀量化下跳变
 
-**Part B — MSE-PPL 解耦 + warping 对比**
+**Part B — MSE-PPL 解耦 + warping 对比** (全 40 层量化)
 
 | 方法 | MSE vs Uniform | PPL | bits |
 |------|---------------|-----|------|
-| **WSQ (Lloyd-Max 质心)** | **62.5%** | **8.133** | 4.125 |
-| Asym (zero_point) | 71.2% | 8.138 | 4.156 |
-| μ-law (μ=255) | 353.6% | 8.154 | 4.125 |
-| Uniform (identity) | 100.0% | 8.239 | 4.125 |
-| WSQ-Quantile (分位数) | 63.2% | 8.387 | 4.125 |
-| E-WSQ (经验 CDF) | 196.3% | 50166.7 | 4.125 |
+| **WSQ (Lloyd-Max 质心)** | **64.7%** | **8.291** | 4.125 |
+| Laplace WSQ | 85.2% | 8.372 | 4.125 |
+| Asym (zero_point) | 71.4% | 8.430 | 4.156 |
+| Uniform (identity) | 100.0% | 8.544 | 4.125 |
+| WSQ-Quantile (分位数) | 65.2% | 8.630 | 4.125 |
+| μ-law (μ=255) | 353.6% | 8.967 | 4.125 |
+| E-WSQ (经验 CDF) | 178.1% | 888192 | 4.125 |
 
-- **关键发现**: WSQ-Quantile 与 WSQ MSE 差 <1%，但 **PPL 差 47 倍** → MSE 不是 PPL 可靠代理
+- **关键发现**: WSQ-Quantile 与 WSQ MSE 差 <1%（65.2% vs 64.7%），但 **PPL 差 0.34**（8.630 vs 8.291）→ 质心 vs 分位数的差异在 PPL 上显著
+- **E-WSQ 灾难**: 经验 CDF 过拟合 per-group 噪声，PPL 崩塌至 88 万 → 反证固定高斯假设的必要性
+- **分布族假设的鲁棒性**: Laplace WSQ（假设厚尾）也表现不错（8.372），说明关键不是精确的分布族，而是"非均匀级别"本身
 - [ ] Figure 2 — MSE vs PPL 散点（展示解耦）
 
 ### §5.3 D3: Why Engineering Tricks Can't Beat Theory — GPTQ/AWQ 负交互
 
-**实验设计**: 2×2 因子 {RTN, GPTQ} × {Uniform, WSQ}
+**实验设计**: 2×2 因子 {RTN, GPTQ} × {Uniform, WSQ}，layers 0-9
 
 | | Uniform | WSQ | WSQ 增益 |
 |--|---------|-----|---------|
@@ -373,9 +376,20 @@ $$\hat W = T^{-1}\big(Q_\Lambda(T(W))\big),\qquad T = T_{\text{幅值}}(\text{CD
 | **GPTQ** | 8.1601 | 8.1436 | +0.0165 |
 | **GPTQ 增益** | +0.0793 | **-0.0103** | |
 
-- GPTQ 误差传播修改权重使其偏离 N(0,1)，破坏 WSQ 级别最优性
-- AWQ 同理: activation-aware scaling 改变分布，与 WSQ 互斥
-- **论点**: 最优级别 > 最优舍入
+- GPTQ 的列间误差传播扭曲权重分布，使其偏离 N(0,1)，破坏 WSQ 级别最优性
+- RTN 下 WSQ 增益 +0.106，GPTQ 下仅 +0.016 → GPTQ 吃掉 WSQ 84% 的收益
+
+**补充实验**: AWQ-style activation-aware scaling × {Uniform, WSQ}
+
+| | Uniform | WSQ | WSQ 增益 |
+|--|---------|-----|---------|
+| **RTN (无缩放)** | 8.2393 | 8.1333 | **+0.1060** |
+| **AWQ-scale** | 8.2328 | 8.1267 | **+0.1061** |
+
+- 温和的 per-group activation-aware 缩放**不削弱 WSQ**（增益完全一致）
+- 对比 GPTQ：关键不是"激活感知"本身，而是**权重是否被误差传播扭曲**
+- GPTQ 修改了权重值（列间补偿），AWQ 只改变缩放因子（不影响归一化后分布形状）
+- **论点**: 最优级别 > 最优舍入；且 WSQ 对不改变权重的预处理具有鲁棒性
 
 ---
 
@@ -471,55 +485,40 @@ $$\hat W = T^{-1}\big(Q_\Lambda(T(W))\big),\qquad T = T_{\text{幅值}}(\text{CD
 
 ## Experiment TODOs — 使论文自圆其说需要补充的实验
 
-### E1: 完整 40 层逐层 MSE 数据 [关键]
-- **目的**: Figure 1 右面板需要真实 40 层数据，目前只有 7 个稀疏点插值
-- **实验设计**: 在 GPU 上跑 `scripts/exp_jump_comparison.py`，获取 Uniform vs WSQ 全 40 层激活 MSE / cosine / 放大率
-- **预期产出**: 完整 JSON 数据 → 替换 `plot_intro_figure.py` 中的插值曲线
-- **脚本**: `scripts/exp_jump_comparison.py`（已有，需 GPU）
-- **状态**: [ ] 需在远程 GPU 上运行
+### E1: 完整 40 层逐层 MSE 数据 [完成]
+- **目的**: Figure 1 右面板需要真实 40 层数据
+- **结果**: Uniform 7 跳变层 [33-39] MSE=35.6; WSQ 6 跳变层 [34-39] MSE=21.2 (59.4%)
+- **数据**: `results/jump_comparison_full.json`
+- **状态**: [x] 已完成 (2026-07-20, n1 GPU)
 
-### E2: 完整 10 种 warping 方法的 MSE + PPL 表 [关键]
-- **目的**: Figure 3 (MSE-PPL 散点) 需要完整数据点，目前只有 6 种
-- **实验设计**: 跑 `scripts/warped_space_quant.py` 的完整 10 种 warping 对比，记录每种的 weight MSE 和 PPL
-- **预期产出**: 完整 Table 4 + Figure 3 散点图
-- **脚本**: `scripts/warped_space_quant.py`（已有）
-- **状态**: [ ] 部分数据已有，需补全
+### E2: 完整 warping 方法的 MSE + PPL 表 [完成]
+- **目的**: Figure 3 (MSE-PPL 散点) 完整数据点
+- **结果**: 11 种方法 PPL 对比, WSQ(Lloyd-Max) 8.291 最优, E-WSQ 崩塌 888192
+- **数据**: `results/warped_full.json`
+- **状态**: [x] 已完成 (2026-07-20, n1 GPU)
 
-### E3: 逐模块正态性统计完整表 [中等]
-- **目的**: §5.2 Part A 的 Shapiro-Wilk 检验完整结果（Table 3）
-- **实验设计**: 40 层 × 7 模块 (q/k/v/o/gate/up/down)，200 groups/module
-- **预期产出**: 每模块的 Shapiro pass rate, kurtosis, skewness 完整表
-- **脚本**: `scripts/warped_space_quant.py --dist-analysis`
-- **状态**: [ ] 部分数据已有（attention 92-95%, mlp.down_proj 0%），需完整表
+### E3: 逐模块正态性统计完整表 [完成]
+- **目的**: §5.2 Part A 的 Shapiro-Wilk 检验
+- **结果**: 含在 warped_full.json 的 dist_analysis 字段中 (40层×7模块)
+- **状态**: [x] 已完成 (与 E2 同时)
 
 ### E4: LLaMA 3 8B 跨模型验证 [完成]
-- **目的**: 证明 WSQ 不依赖特定架构（目前只有 Qwen3-14B + Gemma 2 9B）
-- **实验设计**: 在 LLaMA 3 8B 上跑 WSQ 4-bit + 全栈 3/2-bit，对比 FP16/AWQ baseline
+- **目的**: 证明 WSQ 不依赖特定架构
 - **结果**: FP16=7.244, AWQ@4=7.513, WSQ@4=7.757, 全栈@3(d=5)=7.303, 全栈@2(d=8)=9.263
-- **脚本**: `scripts/eval_cross_model_ppl.py`、`scripts/run_wsq_qat.py --rot-vq`
 - **状态**: [x] 已完成，结果见 Appendix F
 
 ### E5: 跳变层与 attention 权重分布的关联分析 [中等]
-- **目的**: §5.1 D1 中提到 L6 突发跳变"与 attention 权重分布异常相关"，需要具体数据支撑
-- **实验设计**:
-  - 对 L6 做 per-neuron 误差归因（已有框架）
-  - 对比 L6 的 attention 权重分布 vs 其他层（kurtosis, 离群比例）
-  - 验证: 跳变层是否有显著不同的权重统计特征
+- **目的**: §5.1 D1 中 L6 突发跳变的具体归因
 - **脚本**: `scripts/exp_jump_comparison.py` 已有 per-neuron 归因
-- **状态**: [ ] 需运行
+- **状态**: [ ] 需运行（可选，非必须）
 
-### E6: 完整 2×2 因子实验 (含 AWQ 交互) [中等]
-- **目的**: §5.3 D3 目前只有 RTN×GPTQ × Uniform×WSQ，需补充 AWQ 的交互效应
-- **实验设计**:
-  - 2×2: {RTN, GPTQ} × {Uniform, WSQ} — 已有
-  - 新增: {No-AWQ, AWQ} × {Uniform, WSQ}
-  - 验证 AWQ 的 activation-aware scaling 是否同样破坏 WSQ 正态假设
-- **预期**: AWQ+WSQ 的增益 < AWQ+Uniform 的增益（与 GPTQ 模式一致）
-- **脚本**: 需新建或修改 `scripts/gptq_nf4_experiment.py`
-- **状态**: [ ] RTN/GPTQ 部分已有，AWQ 部分待补
+### E6: AWQ × WSQ 交互实验 [完成]
+- **目的**: 补充 AWQ 的交互效应
+- **结果**: 温和 AWQ 缩放不削弱 WSQ（增益一致 +0.106）；GPTQ 误差传播才真正破坏 WSQ
+- **数据**: `results/awq_wsq_interaction.json`
+- **状态**: [x] 已完成 (2026-07-20, n1 GPU)
 
-### E7: Figure 3 (SimuHome 难度折线) 的 Python 重绘 [低]
-- **目的**: 现有 `fig3_simuhome_difficulty.png` 是之前生成的，需要用论文统一风格重绘
-- **实验设计**: 用 Paper B 的配色和字体风格重绘
-- **脚本**: `scripts/plot_simuhome_difficulty.py`（已有，需调整样式）
-- **状态**: [ ] 数据已有，需重绘
+### E7: SimuHome 难度图重绘 [完成]
+- **结果**: Paper B 风格 + PAROQUANT 数据 + PDF 输出
+- **产出**: `results/fig3_simuhome_difficulty.png` + `.pdf`
+- **状态**: [x] 已完成 (2026-07-20, 本地)

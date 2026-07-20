@@ -1,0 +1,49 @@
+{
+  "matplot": {
+    "num_samples": 60,
+    "scores": {
+      "exec_success": 0.43333333333333335,
+      "plot_generated": 0.43333333333333335,
+      "has_data": 0.43333333333333335,
+      "has_title": 0.31666666666666665,
+      "has_xlabel": 0.18333333333333332,
+      "has_ylabel": 0.21666666666666667,
+      "has_legend": 0.13333333333333333,
+      "plot_completeness": 0.2875
+    }
+  },
+  "chinatravel": {
+    "num_samples": 60,
+    "scores": {
+      "has_dict": 0.9666666666666667,
+      "has_itinerary": 0.9666666666666667,
+      "has_meta_fields": 0.9666666666666667,
+      "days_correct": 0.9141666666666667,
+      "cities_correct": 0.925,
+      "activity_types_valid": 0.9666666666666667,
+      "time_format_valid": 0.9666666666666667,
+      "schema_full_pass": 0.9666666666666667,
+      "cs_intercity_transport": 0.0,
+      "cs_attractions": 0.05,
+      "cs_hotels": 0.0,
+      "cs_restaurants": 0.0,
+      "cs_inner_transport": 0.0,
+      "cs_time_order": 0.03333333333333333,
+      "cs_spatial_coherence": 0.0,
+      "commonsense_score": 0.015555555555555555,
+      "commonsense_pass": 0.0,
+      "all_pass": 0.0,
+      "parseable": 0.9666666666666667,
+      "schema_pass": 0.0,
+      "logical_pass": 0.0
+    }
+  },
+  "simuhome": {
+    "num_samples": 80,
+    "scores": {
+      "score": 0.3,
+      "action_match": 0.41875,
+      "goal_coverage": 0.3208333333333333
+    }
+  }
+}

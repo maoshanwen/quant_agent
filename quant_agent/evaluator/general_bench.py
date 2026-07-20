@@ -417,7 +417,7 @@ def eval_advglue(
         "qqp": {0: 1, 1: 0},
         "sst2": {0: 1, 1: 0},
         "qnli": {0: 0, 1: 1},
-        "rte": {0: 1, 1: 0},
+        "rte": {0: 0, 1: 1},   # FIX: RTE label 0=entailment,1=not_entailment (identity, same as qnli); was inverted -> 0.066
     }
 
     all_cors = []

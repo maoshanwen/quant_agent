@@ -1,0 +1,59 @@
+{
+  "task": "ChinaTravel",
+  "max_rounds": 15,
+  "episodes_per_round": 100,
+  "strategies": {
+    "learned": {
+      "initial_score": 0.7453897250092902,
+      "final_score": 0.8694179427620747,
+      "improvement": 0.1240282177527845,
+      "n_triggers": 9,
+      "trigger_efficiency": 0.013780913083642722,
+      "final_scores_by_diff": {
+        "L1": 0.9158840976136939,
+        "L2": 0.887505288712594,
+        "L3": 0.85048817565837,
+        "L4": 0.8237942090636412
+      }
+    },
+    "fixed": {
+      "initial_score": 0.7453897250092902,
+      "final_score": 0.8505528540124405,
+      "improvement": 0.10516312900315028,
+      "n_triggers": 4,
+      "trigger_efficiency": 0.02629078225078757,
+      "final_scores_by_diff": {
+        "L1": 0.8923178452783882,
+        "L2": 0.8742690072903705,
+        "L3": 0.8249094503927219,
+        "L4": 0.8107151130882813
+      }
+    },
+    "periodic": {
+      "initial_score": 0.7453897250092902,
+      "final_score": 0.8949335910919406,
+      "improvement": 0.14954386608265036,
+      "n_triggers": 15,
+      "trigger_efficiency": 0.00996959107217669,
+      "final_scores_by_diff": {
+        "L1": 0.9408566082121452,
+        "L2": 0.8910680023919518,
+        "L3": 0.8978097537636653,
+        "L4": 0.85
+      }
+    },
+    "random": {
+      "initial_score": 0.7453897250092902,
+      "final_score": 0.8578717970289778,
+      "improvement": 0.11248207201968752,
+      "n_triggers": 6,
+      "trigger_efficiency": 0.018747012003281254,
+      "final_scores_by_diff": {
+        "L1": 0.8982600453861893,
+        "L2": 0.8553238252415961,
+        "L3": 0.8546584223126246,
+        "L4": 0.8232448951755014
+      }
+    }
+  }
+}

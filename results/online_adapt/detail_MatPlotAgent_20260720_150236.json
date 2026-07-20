@@ -1,0 +1,1090 @@
+{
+  "learned": [
+    {
+      "round": 0,
+      "pre_score": 0.020833333333333332,
+      "post_score": 0.19946867632587464,
+      "scores_by_diff": {
+        "L1": 0.32738930148679757,
+        "L2": 0.15250221680036297,
+        "L3": 0.11851451069046343
+      },
+      "triggered": true,
+      "trigger_prob": 0.5930976975762637,
+      "episodes_this_round": 100,
+      "episodes_since_trigger": 0,
+      "n_adaptations_total": 1,
+      "adapt_delta": 0.16613534299254132,
+      "failure_entropy": 0.998461616724964,
+      "avg_difficulty": 0.505
+    },
+    {
+      "round": 1,
+      "pre_score": 0.2188855522188855,
+      "post_score": 0.26232722332675534,
+      "scores_by_diff": {
+        "L1": 0.42013102734679086,
+        "L2": 0.21348181915327813,
+        "L3": 0.15336882348019715
+      },
+      "triggered": true,
+      "trigger_prob": 0.5105048957471641,
+      "episodes_this_round": 100,
+      "episodes_since_trigger": 0,
+      "n_adaptations_total": 2,
+      "adapt_delta": 0.06285854700088073,
+      "failure_entropy": 0.9545258142257613,
+      "avg_difficulty": 0.525
+    },
+    {
+      "round": 2,
+      "pre_score": 0.20467171717171717,
+      "post_score": 0.26232722332675534,
+      "scores_by_diff": {
+        "L1": 0.42013102734679086,
+        "L2": 0.21348181915327813,
+        "L3": 0.15336882348019715
+      },
+      "triggered": false,
+      "trigger_prob": 0.49450479968069416,
+      "episodes_this_round": 100,
+      "episodes_since_trigger": 100,
+      "n_adaptations_total": 2,
+      "adapt_delta": 0.0,
+      "failure_entropy": 0.9898996930336893,
+      "avg_difficulty": 0.4925
+    },
+    {
+      "round": 3,
+      "pre_score": 0.19907407407407407,
+      "post_score": 0.2973075453443293,
+      "scores_by_diff": {
+        "L1": 0.48417048914738564,
+        "L2": 0.2543833234054051,
+        "L3": 0.15336882348019715
+      },
+      "triggered": true,
+      "trigger_prob": 0.5614653711755875,
+      "episodes_this_round": 100,
+      "episodes_since_trigger": 0,
+      "n_adaptations_total": 3,
+      "adapt_delta": 0.034980322017573916,
+      "failure_entropy": 0.9907003545877513,
+      "avg_difficulty": 0.46
+    },
+    {
+      "round": 4,
+      "pre_score": 0.2611925708699902,
+      "post_score": 0.3240084122770445,
+      "scores_by_diff": {
+        "L1": 0.5390424255886423,
+        "L2": 0.2545077048017608,
+        "L3": 0.17847510644073034
+      },
+      "triggered": true,
+      "trigger_prob": 0.5083239927338323,
+      "episodes_this_round": 100,
+      "episodes_since_trigger": 0,
+      "n_adaptations_total": 4,
+      "adapt_delta": 0.0267008669327152,
+      "failure_entropy": 0.9932471273913371,
+      "avg_difficulty": 0.4675
+    },
+    {
+      "round": 5,
+      "pre_score": 0.2651063829787234,
+      "post_score": 0.3432250583231277,
+      "scores_by_diff": {
+        "L1": 0.5659565226118362,
+        "L2": 0.2637186523575469,
+        "L3": 0.2
+      },
+      "triggered": true,
+      "trigger_prob": 0.5207690027300788,
+      "episodes_this_round": 100,
+      "episodes_since_trigger": 0,
+      "n_adaptations_total": 5,
+      "adapt_delta": 0.01957827635912915,
+      "failure_entropy": 0.9419886515137316,
+      "avg_difficulty": 0.5475
+    },
+    {
+      "round": 6,
+      "pre_score": 0.32552126162673833,
+      "post_score": 0.3432250583231277,
+      "scores_by_diff": {
+        "L1": 0.5659565226118362,
+        "L2": 0.2637186523575469,
+        "L3": 0.2
+      },
+      "triggered": false,
+      "trigger_prob": 0.49738495154553286,
+      "episodes_this_round": 100,
+      "episodes_since_trigger": 100,
+      "n_adaptations_total": 5,
+      "adapt_delta": 0.0,
+      "failure_entropy": 0.9294229739593572,
+      "avg_difficulty": 0.5075
+    },
+    {
+      "round": 7,
+      "pre_score": 0.3344114905981032,
+      "post_score": 0.3479533622038246,
+      "scores_by_diff": {
+        "L1": 0.5713915553333382,
+        "L2": 0.27246853127813553,
+        "L3": 0.2
+      },
+      "triggered": true,
+      "trigger_prob": 0.564586596070185,
+      "episodes_this_round": 100,
+      "episodes_since_trigger": 0,
+      "n_adaptations_total": 6,
+      "adapt_delta": 0.004728303880696898,
+      "failure_entropy": 0.9533429793715688,
+      "avg_difficulty": 0.5125
+    },
+    {
+      "round": 8,
+      "pre_score": 0.31269841269841264,
+      "post_score": 0.3479533622038246,
+      "scores_by_diff": {
+        "L1": 0.5713915553333382,
+        "L2": 0.27246853127813553,
+        "L3": 0.2
+      },
+      "triggered": false,
+      "trigger_prob": 0.49404274039149465,
+      "episodes_this_round": 100,
+      "episodes_since_trigger": 100,
+      "n_adaptations_total": 6,
+      "adapt_delta": 0.0,
+      "failure_entropy": 0.9785823087691626,
+      "avg_difficulty": 0.4875
+    },
+    {
+      "round": 9,
+      "pre_score": 0.3826322551812748,
+      "post_score": 0.35361940158600086,
+      "scores_by_diff": {
+        "L1": 0.588389673479867,
+        "L2": 0.27246853127813553,
+        "L3": 0.2
+      },
+      "triggered": true,
+      "trigger_prob": 0.562261618656693,
+      "episodes_this_round": 100,
+      "episodes_since_trigger": 0,
+      "n_adaptations_total": 7,
+      "adapt_delta": 0.006364986839715873,
+      "failure_entropy": 0.8867717987592656,
+      "avg_difficulty": 0.53
+    },
+    {
+      "round": 10,
+      "pre_score": 0.29347578347578346,
+      "post_score": 0.35706403906844386,
+      "scores_by_diff": {
+        "L1": 0.588389673479867,
+        "L2": 0.2828024437254646,
+        "L3": 0.2
+      },
+      "triggered": true,
+      "trigger_prob": 0.5012294213190933,
+      "episodes_this_round": 100,
+      "episodes_since_trigger": 0,
+      "n_adaptations_total": 8,
+      "adapt_delta": 0.0071233759181030705,
+      "failure_entropy": 0.9587380698622896,
+      "avg_difficulty": 0.5075
+    },
+    {
+      "round": 11,
+      "pre_score": 0.4726621417797889,
+      "post_score": 0.35706403906844386,
+      "scores_by_diff": {
+        "L1": 0.588389673479867,
+        "L2": 0.2828024437254646,
+        "L3": 0.2
+      },
+      "triggered": true,
+      "trigger_prob": 0.5201062168931144,
+      "episodes_this_round": 100,
+      "episodes_since_trigger": 0,
+      "n_adaptations_total": 9,
+      "adapt_delta": 0.0,
+      "failure_entropy": 0.8483120681144286,
+      "avg_difficulty": 0.52
+    },
+    {
+      "round": 12,
+      "pre_score": 0.29955468665146084,
+      "post_score": 0.35706403906844386,
+      "scores_by_diff": {
+        "L1": 0.588389673479867,
+        "L2": 0.2828024437254646,
+        "L3": 0.2
+      },
+      "triggered": false,
+      "trigger_prob": 0.4998976967777432,
+      "episodes_this_round": 100,
+      "episodes_since_trigger": 100,
+      "n_adaptations_total": 9,
+      "adapt_delta": 0.0,
+      "failure_entropy": 0.9755295305330178,
+      "avg_difficulty": 0.495
+    },
+    {
+      "round": 13,
+      "pre_score": 0.42781828481625644,
+      "post_score": 0.36292704291233924,
+      "scores_by_diff": {
+        "L1": 0.595972495425593,
+        "L2": 0.29280863331142465,
+        "L3": 0.2
+      },
+      "triggered": true,
+      "trigger_prob": 0.5662528629876622,
+      "episodes_this_round": 100,
+      "episodes_since_trigger": 0,
+      "n_adaptations_total": 10,
+      "adapt_delta": 0.005863003843895355,
+      "failure_entropy": 0.9209727312690484,
+      "avg_difficulty": 0.52
+    },
+    {
+      "round": 14,
+      "pre_score": 0.3444444444444444,
+      "post_score": 0.36443266041432504,
+      "scores_by_diff": {
+        "L1": 0.6004893479315505,
+        "L2": 0.29280863331142465,
+        "L3": 0.2
+      },
+      "triggered": true,
+      "trigger_prob": 0.5043379884441603,
+      "episodes_this_round": 100,
+      "episodes_since_trigger": 0,
+      "n_adaptations_total": 11,
+      "adapt_delta": 0.002989281520527127,
+      "failure_entropy": 0.9500327499872074,
+      "avg_difficulty": 0.525
+    }
+  ],
+  "fixed": [
+    {
+      "round": 0,
+      "pre_score": 0.020833333333333332,
+      "post_score": 0.19946867632587464,
+      "scores_by_diff": {
+        "L1": 0.32738930148679757,
+        "L2": 0.15250221680036297,
+        "L3": 0.11851451069046343
+      },
+      "triggered": true,
+      "trigger_prob": 1.0,
+      "episodes_this_round": 100,
+      "episodes_since_trigger": 0,
+      "n_adaptations_total": 1,
+      "adapt_delta": 0.16613534299254132,
+      "failure_entropy": 0.998461616724964,
+      "avg_difficulty": 0.505
+    },
+    {
+      "round": 1,
+      "pre_score": 0.2188855522188855,
+      "post_score": 0.26232722332675534,
+      "scores_by_diff": {
+        "L1": 0.42013102734679086,
+        "L2": 0.21348181915327813,
+        "L3": 0.15336882348019715
+      },
+      "triggered": true,
+      "trigger_prob": 0.9,
+      "episodes_this_round": 100,
+      "episodes_since_trigger": 0,
+      "n_adaptations_total": 2,
+      "adapt_delta": 0.06285854700088073,
+      "failure_entropy": 0.9545258142257613,
+      "avg_difficulty": 0.525
+    },
+    {
+      "round": 2,
+      "pre_score": 0.20467171717171717,
+      "post_score": 0.29491236632834394,
+      "scores_by_diff": {
+        "L1": 0.47323448824320985,
+        "L2": 0.2428923286693622,
+        "L3": 0.16861028207245976
+      },
+      "triggered": true,
+      "trigger_prob": 0.5,
+      "episodes_this_round": 100,
+      "episodes_since_trigger": 0,
+      "n_adaptations_total": 3,
+      "adapt_delta": 0.03258514300158855,
+      "failure_entropy": 0.9898996930336893,
+      "avg_difficulty": 0.4925
+    },
+    {
+      "round": 3,
+      "pre_score": 0.2175925925925926,
+      "post_score": 0.31384407534233705,
+      "scores_by_diff": {
+        "L1": 0.5120762498020073,
+        "L2": 0.25626137701726714,
+        "L3": 0.17319459920773678
+      },
+      "triggered": true,
+      "trigger_prob": 0.8,
+      "episodes_this_round": 100,
+      "episodes_since_trigger": 0,
+      "n_adaptations_total": 4,
+      "adapt_delta": 0.018931709013993155,
+      "failure_entropy": 0.9941887364439129,
+      "avg_difficulty": 0.46
+    },
+    {
+      "round": 4,
+      "pre_score": 0.2737887596899225,
+      "post_score": 0.3283917687672304,
+      "scores_by_diff": {
+        "L1": 0.5299854666010999,
+        "L2": 0.2753784661528898,
+        "L3": 0.17981137354770166
+      },
+      "triggered": true,
+      "trigger_prob": 0.7,
+      "episodes_this_round": 100,
+      "episodes_since_trigger": 0,
+      "n_adaptations_total": 5,
+      "adapt_delta": 0.014547693424893397,
+      "failure_entropy": 0.9931497855676202,
+      "avg_difficulty": 0.4725
+    },
+    {
+      "round": 5,
+      "pre_score": 0.28068783068783065,
+      "post_score": 0.3369232503564848,
+      "scores_by_diff": {
+        "L1": 0.555579911368863,
+        "L2": 0.2753784661528898,
+        "L3": 0.17981137354770166
+      },
+      "triggered": true,
+      "trigger_prob": 0.9,
+      "episodes_this_round": 100,
+      "episodes_since_trigger": 0,
+      "n_adaptations_total": 6,
+      "adapt_delta": 0.008531481589254356,
+      "failure_entropy": 0.9562716184481167,
+      "avg_difficulty": 0.5425
+    },
+    {
+      "round": 6,
+      "pre_score": 0.3027027027027027,
+      "post_score": 0.3498236619791615,
+      "scores_by_diff": {
+        "L1": 0.5760535382688465,
+        "L2": 0.2821889147979101,
+        "L3": 0.19122853287072777
+      },
+      "triggered": true,
+      "trigger_prob": 0.6,
+      "episodes_this_round": 100,
+      "episodes_since_trigger": 0,
+      "n_adaptations_total": 7,
+      "adapt_delta": 0.01290041162267666,
+      "failure_entropy": 0.9323544458797425,
+      "avg_difficulty": 0.505
+    },
+    {
+      "round": 7,
+      "pre_score": 0.3523809523809524,
+      "post_score": 0.35499476494320953,
+      "scores_by_diff": {
+        "L1": 0.5760535382688465,
+        "L2": 0.29213633168003234,
+        "L3": 0.19679442488074977
+      },
+      "triggered": true,
+      "trigger_prob": 0.7,
+      "episodes_this_round": 100,
+      "episodes_since_trigger": 0,
+      "n_adaptations_total": 8,
+      "adapt_delta": 0.005171102964048092,
+      "failure_entropy": 0.9477954545532473,
+      "avg_difficulty": 0.5125
+    },
+    {
+      "round": 8,
+      "pre_score": 0.30610021786492375,
+      "post_score": 0.3616169724772585,
+      "scores_by_diff": {
+        "L1": 0.5884428053589661,
+        "L2": 0.2996136871920596,
+        "L3": 0.19679442488074977
+      },
+      "triggered": true,
+      "trigger_prob": 0.9,
+      "episodes_this_round": 100,
+      "episodes_since_trigger": 0,
+      "n_adaptations_total": 9,
+      "adapt_delta": 0.006622207534048941,
+      "failure_entropy": 0.976440099171415,
+      "avg_difficulty": 0.49
+    },
+    {
+      "round": 9,
+      "pre_score": 0.3804141580003649,
+      "post_score": 0.3623604203971799,
+      "scores_by_diff": {
+        "L1": 0.5906731491187304,
+        "L2": 0.2996136871920596,
+        "L3": 0.19679442488074977
+      },
+      "triggered": true,
+      "trigger_prob": 0.6,
+      "episodes_this_round": 100,
+      "episodes_since_trigger": 0,
+      "n_adaptations_total": 10,
+      "adapt_delta": 0.0007434479199214316,
+      "failure_entropy": 0.9106859134543741,
+      "avg_difficulty": 0.5175
+    },
+    {
+      "round": 10,
+      "pre_score": 0.3014492753623188,
+      "post_score": 0.3647360017088394,
+      "scores_by_diff": {
+        "L1": 0.5974135802457683,
+        "L2": 0.3,
+        "L3": 0.19679442488074977
+      },
+      "triggered": true,
+      "trigger_prob": 0.4,
+      "episodes_this_round": 100,
+      "episodes_since_trigger": 0,
+      "n_adaptations_total": 11,
+      "adapt_delta": 0.004198318648767428,
+      "failure_entropy": 0.9402108316584138,
+      "avg_difficulty": 0.5175
+    },
+    {
+      "round": 11,
+      "pre_score": 0.4715354090354091,
+      "post_score": 0.36777847186493245,
+      "scores_by_diff": {
+        "L1": 0.6033354155947974,
+        "L2": 0.3,
+        "L3": 0.2
+      },
+      "triggered": true,
+      "trigger_prob": 0.7,
+      "episodes_this_round": 100,
+      "episodes_since_trigger": 0,
+      "n_adaptations_total": 12,
+      "adapt_delta": 0.0032804624679504883,
+      "failure_entropy": 0.8200848629673542,
+      "avg_difficulty": 0.515
+    },
+    {
+      "round": 12,
+      "pre_score": 0.3386634199134199,
+      "post_score": 0.36855257588615215,
+      "scores_by_diff": {
+        "L1": 0.6056577276584566,
+        "L2": 0.3,
+        "L3": 0.2
+      },
+      "triggered": true,
+      "trigger_prob": 0.6,
+      "episodes_this_round": 100,
+      "episodes_since_trigger": 0,
+      "n_adaptations_total": 13,
+      "adapt_delta": 0.003352672570600986,
+      "failure_entropy": 0.9741707427017494,
+      "avg_difficulty": 0.4975
+    },
+    {
+      "round": 13,
+      "pre_score": 0.41574530195219844,
+      "post_score": 0.3702031692629879,
+      "scores_by_diff": {
+        "L1": 0.6106095077889638,
+        "L2": 0.3,
+        "L3": 0.2
+      },
+      "triggered": true,
+      "trigger_prob": 0.8,
+      "episodes_this_round": 100,
+      "episodes_since_trigger": 0,
+      "n_adaptations_total": 14,
+      "adapt_delta": 0.0025843599849400874,
+      "failure_entropy": 0.9352862928743539,
+      "avg_difficulty": 0.5175
+    },
+    {
+      "round": 14,
+      "pre_score": 0.38200339558573854,
+      "post_score": 0.37340712991934694,
+      "scores_by_diff": {
+        "L1": 0.6202213897580409,
+        "L2": 0.3,
+        "L3": 0.2
+      },
+      "triggered": true,
+      "trigger_prob": 0.4,
+      "episodes_this_round": 100,
+      "episodes_since_trigger": 0,
+      "n_adaptations_total": 15,
+      "adapt_delta": 0.004922500466346622,
+      "failure_entropy": 0.9495757088591258,
+      "avg_difficulty": 0.5175
+    }
+  ],
+  "periodic": [
+    {
+      "round": 0,
+      "pre_score": 0.020833333333333332,
+      "post_score": 0.19946867632587464,
+      "scores_by_diff": {
+        "L1": 0.32738930148679757,
+        "L2": 0.15250221680036297,
+        "L3": 0.11851451069046343
+      },
+      "triggered": true,
+      "trigger_prob": 1.0,
+      "episodes_this_round": 100,
+      "episodes_since_trigger": 0,
+      "n_adaptations_total": 1,
+      "adapt_delta": 0.16613534299254132,
+      "failure_entropy": 0.998461616724964,
+      "avg_difficulty": 0.505
+    },
+    {
+      "round": 1,
+      "pre_score": 0.2188855522188855,
+      "post_score": 0.26232722332675534,
+      "scores_by_diff": {
+        "L1": 0.42013102734679086,
+        "L2": 0.21348181915327813,
+        "L3": 0.15336882348019715
+      },
+      "triggered": true,
+      "trigger_prob": 1.0,
+      "episodes_this_round": 100,
+      "episodes_since_trigger": 0,
+      "n_adaptations_total": 2,
+      "adapt_delta": 0.06285854700088073,
+      "failure_entropy": 0.9545258142257613,
+      "avg_difficulty": 0.525
+    },
+    {
+      "round": 2,
+      "pre_score": 0.20467171717171717,
+      "post_score": 0.29491236632834394,
+      "scores_by_diff": {
+        "L1": 0.47323448824320985,
+        "L2": 0.2428923286693622,
+        "L3": 0.16861028207245976
+      },
+      "triggered": true,
+      "trigger_prob": 1.0,
+      "episodes_this_round": 100,
+      "episodes_since_trigger": 0,
+      "n_adaptations_total": 3,
+      "adapt_delta": 0.03258514300158855,
+      "failure_entropy": 0.9898996930336893,
+      "avg_difficulty": 0.4925
+    },
+    {
+      "round": 3,
+      "pre_score": 0.2175925925925926,
+      "post_score": 0.31384407534233705,
+      "scores_by_diff": {
+        "L1": 0.5120762498020073,
+        "L2": 0.25626137701726714,
+        "L3": 0.17319459920773678
+      },
+      "triggered": true,
+      "trigger_prob": 1.0,
+      "episodes_this_round": 100,
+      "episodes_since_trigger": 0,
+      "n_adaptations_total": 4,
+      "adapt_delta": 0.018931709013993155,
+      "failure_entropy": 0.9941887364439129,
+      "avg_difficulty": 0.46
+    },
+    {
+      "round": 4,
+      "pre_score": 0.2737887596899225,
+      "post_score": 0.3283917687672304,
+      "scores_by_diff": {
+        "L1": 0.5299854666010999,
+        "L2": 0.2753784661528898,
+        "L3": 0.17981137354770166
+      },
+      "triggered": true,
+      "trigger_prob": 1.0,
+      "episodes_this_round": 100,
+      "episodes_since_trigger": 0,
+      "n_adaptations_total": 5,
+      "adapt_delta": 0.014547693424893397,
+      "failure_entropy": 0.9931497855676202,
+      "avg_difficulty": 0.4725
+    },
+    {
+      "round": 5,
+      "pre_score": 0.28068783068783065,
+      "post_score": 0.3369232503564848,
+      "scores_by_diff": {
+        "L1": 0.555579911368863,
+        "L2": 0.2753784661528898,
+        "L3": 0.17981137354770166
+      },
+      "triggered": true,
+      "trigger_prob": 1.0,
+      "episodes_this_round": 100,
+      "episodes_since_trigger": 0,
+      "n_adaptations_total": 6,
+      "adapt_delta": 0.008531481589254356,
+      "failure_entropy": 0.9562716184481167,
+      "avg_difficulty": 0.5425
+    },
+    {
+      "round": 6,
+      "pre_score": 0.3027027027027027,
+      "post_score": 0.3498236619791615,
+      "scores_by_diff": {
+        "L1": 0.5760535382688465,
+        "L2": 0.2821889147979101,
+        "L3": 0.19122853287072777
+      },
+      "triggered": true,
+      "trigger_prob": 1.0,
+      "episodes_this_round": 100,
+      "episodes_since_trigger": 0,
+      "n_adaptations_total": 7,
+      "adapt_delta": 0.01290041162267666,
+      "failure_entropy": 0.9323544458797425,
+      "avg_difficulty": 0.505
+    },
+    {
+      "round": 7,
+      "pre_score": 0.3523809523809524,
+      "post_score": 0.35499476494320953,
+      "scores_by_diff": {
+        "L1": 0.5760535382688465,
+        "L2": 0.29213633168003234,
+        "L3": 0.19679442488074977
+      },
+      "triggered": true,
+      "trigger_prob": 1.0,
+      "episodes_this_round": 100,
+      "episodes_since_trigger": 0,
+      "n_adaptations_total": 8,
+      "adapt_delta": 0.005171102964048092,
+      "failure_entropy": 0.9477954545532473,
+      "avg_difficulty": 0.5125
+    },
+    {
+      "round": 8,
+      "pre_score": 0.30610021786492375,
+      "post_score": 0.3616169724772585,
+      "scores_by_diff": {
+        "L1": 0.5884428053589661,
+        "L2": 0.2996136871920596,
+        "L3": 0.19679442488074977
+      },
+      "triggered": true,
+      "trigger_prob": 1.0,
+      "episodes_this_round": 100,
+      "episodes_since_trigger": 0,
+      "n_adaptations_total": 9,
+      "adapt_delta": 0.006622207534048941,
+      "failure_entropy": 0.976440099171415,
+      "avg_difficulty": 0.49
+    },
+    {
+      "round": 9,
+      "pre_score": 0.3804141580003649,
+      "post_score": 0.3623604203971799,
+      "scores_by_diff": {
+        "L1": 0.5906731491187304,
+        "L2": 0.2996136871920596,
+        "L3": 0.19679442488074977
+      },
+      "triggered": true,
+      "trigger_prob": 1.0,
+      "episodes_this_round": 100,
+      "episodes_since_trigger": 0,
+      "n_adaptations_total": 10,
+      "adapt_delta": 0.0007434479199214316,
+      "failure_entropy": 0.9106859134543741,
+      "avg_difficulty": 0.5175
+    },
+    {
+      "round": 10,
+      "pre_score": 0.3014492753623188,
+      "post_score": 0.3647360017088394,
+      "scores_by_diff": {
+        "L1": 0.5974135802457683,
+        "L2": 0.3,
+        "L3": 0.19679442488074977
+      },
+      "triggered": true,
+      "trigger_prob": 1.0,
+      "episodes_this_round": 100,
+      "episodes_since_trigger": 0,
+      "n_adaptations_total": 11,
+      "adapt_delta": 0.004198318648767428,
+      "failure_entropy": 0.9402108316584138,
+      "avg_difficulty": 0.5175
+    },
+    {
+      "round": 11,
+      "pre_score": 0.4715354090354091,
+      "post_score": 0.36777847186493245,
+      "scores_by_diff": {
+        "L1": 0.6033354155947974,
+        "L2": 0.3,
+        "L3": 0.2
+      },
+      "triggered": true,
+      "trigger_prob": 1.0,
+      "episodes_this_round": 100,
+      "episodes_since_trigger": 0,
+      "n_adaptations_total": 12,
+      "adapt_delta": 0.0032804624679504883,
+      "failure_entropy": 0.8200848629673542,
+      "avg_difficulty": 0.515
+    },
+    {
+      "round": 12,
+      "pre_score": 0.3386634199134199,
+      "post_score": 0.36855257588615215,
+      "scores_by_diff": {
+        "L1": 0.6056577276584566,
+        "L2": 0.3,
+        "L3": 0.2
+      },
+      "triggered": true,
+      "trigger_prob": 1.0,
+      "episodes_this_round": 100,
+      "episodes_since_trigger": 0,
+      "n_adaptations_total": 13,
+      "adapt_delta": 0.003352672570600986,
+      "failure_entropy": 0.9741707427017494,
+      "avg_difficulty": 0.4975
+    },
+    {
+      "round": 13,
+      "pre_score": 0.41574530195219844,
+      "post_score": 0.3702031692629879,
+      "scores_by_diff": {
+        "L1": 0.6106095077889638,
+        "L2": 0.3,
+        "L3": 0.2
+      },
+      "triggered": true,
+      "trigger_prob": 1.0,
+      "episodes_this_round": 100,
+      "episodes_since_trigger": 0,
+      "n_adaptations_total": 14,
+      "adapt_delta": 0.0025843599849400874,
+      "failure_entropy": 0.9352862928743539,
+      "avg_difficulty": 0.5175
+    },
+    {
+      "round": 14,
+      "pre_score": 0.38200339558573854,
+      "post_score": 0.37340712991934694,
+      "scores_by_diff": {
+        "L1": 0.6202213897580409,
+        "L2": 0.3,
+        "L3": 0.2
+      },
+      "triggered": true,
+      "trigger_prob": 1.0,
+      "episodes_this_round": 100,
+      "episodes_since_trigger": 0,
+      "n_adaptations_total": 15,
+      "adapt_delta": 0.004922500466346622,
+      "failure_entropy": 0.9495757088591258,
+      "avg_difficulty": 0.5175
+    }
+  ],
+  "random": [
+    {
+      "round": 0,
+      "pre_score": 0.020833333333333332,
+      "post_score": 0.03333333333333333,
+      "scores_by_diff": {
+        "L1": 0.1,
+        "L2": 0.0,
+        "L3": 0.0
+      },
+      "triggered": false,
+      "trigger_prob": 0.25,
+      "episodes_this_round": 100,
+      "episodes_since_trigger": 100,
+      "n_adaptations_total": 0,
+      "adapt_delta": 0.0,
+      "failure_entropy": 0.998461616724964,
+      "avg_difficulty": 0.505
+    },
+    {
+      "round": 1,
+      "pre_score": 0.05952380952380953,
+      "post_score": 0.03333333333333333,
+      "scores_by_diff": {
+        "L1": 0.1,
+        "L2": 0.0,
+        "L3": 0.0
+      },
+      "triggered": false,
+      "trigger_prob": 0.25,
+      "episodes_this_round": 100,
+      "episodes_since_trigger": 200,
+      "n_adaptations_total": 0,
+      "adapt_delta": 0.0,
+      "failure_entropy": 0.9817245559173597,
+      "avg_difficulty": 0.5225
+    },
+    {
+      "round": 2,
+      "pre_score": 0.04301075268817204,
+      "post_score": 0.19063746959607109,
+      "scores_by_diff": {
+        "L1": 0.3277854726325512,
+        "L2": 0.13376754335475313,
+        "L3": 0.11035939280090884
+      },
+      "triggered": true,
+      "trigger_prob": 0.25,
+      "episodes_this_round": 100,
+      "episodes_since_trigger": 0,
+      "n_adaptations_total": 1,
+      "adapt_delta": 0.15730413626273773,
+      "failure_entropy": 0.9936626487697716,
+      "avg_difficulty": 0.505
+    },
+    {
+      "round": 3,
+      "pre_score": 0.10714285714285714,
+      "post_score": 0.19063746959607109,
+      "scores_by_diff": {
+        "L1": 0.3277854726325512,
+        "L2": 0.13376754335475313,
+        "L3": 0.11035939280090884
+      },
+      "triggered": false,
+      "trigger_prob": 0.25,
+      "episodes_this_round": 100,
+      "episodes_since_trigger": 100,
+      "n_adaptations_total": 1,
+      "adapt_delta": 0.0,
+      "failure_entropy": 0.9860168926229289,
+      "avg_difficulty": 0.45
+    },
+    {
+      "round": 4,
+      "pre_score": 0.18800136542072024,
+      "post_score": 0.19063746959607109,
+      "scores_by_diff": {
+        "L1": 0.3277854726325512,
+        "L2": 0.13376754335475313,
+        "L3": 0.11035939280090884
+      },
+      "triggered": false,
+      "trigger_prob": 0.25,
+      "episodes_this_round": 100,
+      "episodes_since_trigger": 200,
+      "n_adaptations_total": 1,
+      "adapt_delta": 0.0,
+      "failure_entropy": 0.9891986003502492,
+      "avg_difficulty": 0.4725
+    },
+    {
+      "round": 5,
+      "pre_score": 0.20535714285714288,
+      "post_score": 0.19063746959607109,
+      "scores_by_diff": {
+        "L1": 0.3277854726325512,
+        "L2": 0.13376754335475313,
+        "L3": 0.11035939280090884
+      },
+      "triggered": false,
+      "trigger_prob": 0.25,
+      "episodes_this_round": 100,
+      "episodes_since_trigger": 300,
+      "n_adaptations_total": 1,
+      "adapt_delta": 0.0,
+      "failure_entropy": 0.9410348625581921,
+      "avg_difficulty": 0.55
+    },
+    {
+      "round": 6,
+      "pre_score": 0.17402042402042403,
+      "post_score": 0.19063746959607109,
+      "scores_by_diff": {
+        "L1": 0.3277854726325512,
+        "L2": 0.13376754335475313,
+        "L3": 0.11035939280090884
+      },
+      "triggered": false,
+      "trigger_prob": 0.25,
+      "episodes_this_round": 100,
+      "episodes_since_trigger": 400,
+      "n_adaptations_total": 1,
+      "adapt_delta": 0.0,
+      "failure_entropy": 0.9733302199296983,
+      "avg_difficulty": 0.515
+    },
+    {
+      "round": 7,
+      "pre_score": 0.2212418300653595,
+      "post_score": 0.19063746959607109,
+      "scores_by_diff": {
+        "L1": 0.3277854726325512,
+        "L2": 0.13376754335475313,
+        "L3": 0.11035939280090884
+      },
+      "triggered": false,
+      "trigger_prob": 0.25,
+      "episodes_this_round": 100,
+      "episodes_since_trigger": 500,
+      "n_adaptations_total": 1,
+      "adapt_delta": 0.0,
+      "failure_entropy": 0.9676813697091761,
+      "avg_difficulty": 0.51
+    },
+    {
+      "round": 8,
+      "pre_score": 0.16027846027846027,
+      "post_score": 0.19063746959607109,
+      "scores_by_diff": {
+        "L1": 0.3277854726325512,
+        "L2": 0.13376754335475313,
+        "L3": 0.11035939280090884
+      },
+      "triggered": false,
+      "trigger_prob": 0.25,
+      "episodes_this_round": 100,
+      "episodes_since_trigger": 600,
+      "n_adaptations_total": 1,
+      "adapt_delta": 0.0,
+      "failure_entropy": 0.9919762630614621,
+      "avg_difficulty": 0.4925
+    },
+    {
+      "round": 9,
+      "pre_score": 0.18755118755118758,
+      "post_score": 0.19063746959607109,
+      "scores_by_diff": {
+        "L1": 0.3277854726325512,
+        "L2": 0.13376754335475313,
+        "L3": 0.11035939280090884
+      },
+      "triggered": false,
+      "trigger_prob": 0.25,
+      "episodes_this_round": 100,
+      "episodes_since_trigger": 700,
+      "n_adaptations_total": 1,
+      "adapt_delta": 0.0,
+      "failure_entropy": 0.9812823349123565,
+      "avg_difficulty": 0.5175
+    },
+    {
+      "round": 10,
+      "pre_score": 0.15135135135135133,
+      "post_score": 0.19063746959607109,
+      "scores_by_diff": {
+        "L1": 0.3277854726325512,
+        "L2": 0.13376754335475313,
+        "L3": 0.11035939280090884
+      },
+      "triggered": false,
+      "trigger_prob": 0.25,
+      "episodes_this_round": 100,
+      "episodes_since_trigger": 800,
+      "n_adaptations_total": 1,
+      "adapt_delta": 0.0,
+      "failure_entropy": 0.9873886697384618,
+      "avg_difficulty": 0.505
+    },
+    {
+      "round": 11,
+      "pre_score": 0.20694980694980694,
+      "post_score": 0.24555395895033935,
+      "scores_by_diff": {
+        "L1": 0.41781767571039496,
+        "L2": 0.17788195867539225,
+        "L3": 0.14096224246523087
+      },
+      "triggered": true,
+      "trigger_prob": 0.25,
+      "episodes_this_round": 100,
+      "episodes_since_trigger": 0,
+      "n_adaptations_total": 2,
+      "adapt_delta": 0.0549164893542683,
+      "failure_entropy": 0.9835386311891136,
+      "avg_difficulty": 0.5225
+    },
+    {
+      "round": 12,
+      "pre_score": 0.22251155821135538,
+      "post_score": 0.2887962368598239,
+      "scores_by_diff": {
+        "L1": 0.4763818349571439,
+        "L2": 0.21791434488681677,
+        "L3": 0.17209253073551112
+      },
+      "triggered": true,
+      "trigger_prob": 0.25,
+      "episodes_this_round": 100,
+      "episodes_since_trigger": 0,
+      "n_adaptations_total": 3,
+      "adapt_delta": 0.043242277909484594,
+      "failure_entropy": 0.9917927820445334,
+      "avg_difficulty": 0.4875
+    },
+    {
+      "round": 13,
+      "pre_score": 0.2998680085794423,
+      "post_score": 0.2887962368598239,
+      "scores_by_diff": {
+        "L1": 0.4763818349571439,
+        "L2": 0.21791434488681677,
+        "L3": 0.17209253073551112
+      },
+      "triggered": false,
+      "trigger_prob": 0.25,
+      "episodes_this_round": 100,
+      "episodes_since_trigger": 100,
+      "n_adaptations_total": 3,
+      "adapt_delta": 0.0,
+      "failure_entropy": 0.9320942709786566,
+      "avg_difficulty": 0.5225
+    },
+    {
+      "round": 14,
+      "pre_score": 0.2757834757834758,
+      "post_score": 0.2887962368598239,
+      "scores_by_diff": {
+        "L1": 0.4763818349571439,
+        "L2": 0.21791434488681677,
+        "L3": 0.17209253073551112
+      },
+      "triggered": false,
+      "trigger_prob": 0.25,
+      "episodes_this_round": 100,
+      "episodes_since_trigger": 200,
+      "n_adaptations_total": 3,
+      "adapt_delta": 0.0,
+      "failure_entropy": 0.9609756444619222,
+      "avg_difficulty": 0.535
+    }
+  ]
+}

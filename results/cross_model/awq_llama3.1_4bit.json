@@ -1,0 +1,9 @@
+{
+  "model": "/home/wangsf/maosw/used/model/llama3.1_8b_instruct",
+  "method": "AWQ",
+  "bits": 4,
+  "group_size": 128,
+  "quant_elapsed": 663.2469775676727,
+  "awq_dir": "/home/wangsf/maosw/used/model/llama3.1_8b_instruct_awq_w4g128",
+  "awq_ppl": 7.513025789402209
+}

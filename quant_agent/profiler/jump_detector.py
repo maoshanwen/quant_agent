@@ -50,6 +50,7 @@ class JumpEvent:
     signal_source: str = ""   # activation | kv_cache | parameter
     jump_type: JumpType = JumpType.SUDDEN
     neuron_jumps: list[NeuronJump] = field(default_factory=list)
+    per_module_neuron_jumps: dict[str, list[NeuronJump]] = field(default_factory=dict)
     error_amplification: float = 1.0
 
 
@@ -84,12 +85,15 @@ class JumpDetector:
                 continue
 
             neuron_jumps: list[NeuronJump] = []
+            per_module_jumps: dict[str, list[NeuronJump]] = {}
 
-            # 来源 1: per-neuron 权重误差 (取 q_proj 或聚合所有模块)
             if snap.per_neuron_weight_mse:
                 all_errors: list[float] = []
-                for module_errors in snap.per_neuron_weight_mse.values():
+                for module_key, module_errors in snap.per_neuron_weight_mse.items():
                     all_errors.extend(module_errors)
+                    module_nj = self.detect_neuron_jumps(module_errors)
+                    if module_nj:
+                        per_module_jumps[module_key] = module_nj
                 if all_errors:
                     neuron_jumps.extend(self.detect_neuron_jumps(all_errors))
 
@@ -104,6 +108,7 @@ class JumpDetector:
             jump.neuron_jumps = sorted(
                 neuron_jumps, key=lambda nj: nj.severity, reverse=True,
             )
+            jump.per_module_neuron_jumps = per_module_jumps
             jump.error_amplification = snap.error_amplification
 
         # 跳变类型分类

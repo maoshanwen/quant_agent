@@ -1,4 +1,10 @@
-"""IterationTrigger — 判断何时启动新一轮 adapt."""
+"""IterationTrigger — 判断何时启动新一轮 adapt.
+
+提供多种触发策略:
+- IterationTrigger (HeuristicTrigger): 基于规则 (漂移/定时/新簇)
+- LearnedTriggerPolicy: 可学习策略 (见 learned_trigger.py)
+- PeriodicTrigger / RandomTrigger: 消融基线
+"""
 
 from __future__ import annotations
 
@@ -13,12 +19,14 @@ logger = logging.getLogger(__name__)
 
 
 class IterationTrigger:
-    """基于 WorldModel 状态判断是否触发 adapt.
+    """基于 WorldModel 状态判断是否触发 adapt (启发式规则).
 
     触发条件 (任一满足):
     1. 漂移超阈值
     2. 定时周期到达
     3. 新簇出现且 auto_trigger 开启
+
+    别名: HeuristicTrigger — 用于论文中与其他策略对比时统一命名.
     """
 
     def __init__(self, config: TriggerConfig) -> None:
@@ -66,3 +74,7 @@ class IterationTrigger:
                 return cid
 
         return None
+
+
+# 别名: 论文中与其他触发策略对比时统一命名
+HeuristicTrigger = IterationTrigger

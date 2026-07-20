@@ -38,22 +38,17 @@ class PackedWeightChunk(nn.Module):
         bits_map = qweight.bits_map.detach().cpu() if qweight.bits_map is not None else torch.empty(0, dtype=torch.long)
         self.register_buffer("zeros", zeros)
         self.register_buffer("bits_map", bits_map)
-        awq_s = qweight.metadata.get('awq_scale')
-        if awq_s is not None and isinstance(awq_s, torch.Tensor):
-            self.register_buffer("awq_scale", awq_s.detach().cpu())
-        else:
-            self.register_buffer("awq_scale", torch.empty(0))
         if bias is None:
             self.register_buffer("bias", torch.empty(0))
         else:
             self.register_buffer("bias", bias.detach().cpu())
 
-    def to_quantized_weight(self) -> QuantizedWeight:
+    def to_quantized_weight(self, awq_scale: Optional[torch.Tensor] = None) -> QuantizedWeight:
         zeros = self.zeros if self.zeros.numel() else None
         bits_map = self.bits_map if self.bits_map.numel() else None
         meta = dict(self.metadata)
-        if self.awq_scale.numel():
-            meta['awq_scale'] = self.awq_scale
+        if awq_scale is not None and awq_scale.numel():
+            meta['awq_scale'] = awq_scale
         return QuantizedWeight(
             data=self.data,
             scales=self.scales,
@@ -75,16 +70,17 @@ class PackedWeightChunk(nn.Module):
             "scales": self.scales.detach().cpu(),
             "zeros": self.zeros.detach().cpu(),
             "bits_map": self.bits_map.detach().cpu(),
-            "awq_scale": self.awq_scale.detach().cpu(),
             "bias": self.bias.detach().cpu(),
         }
 
     @classmethod
-    def from_state(cls, state: dict) -> "PackedWeightChunk":
+    def from_state(cls, state: dict, awq_scale: Optional[torch.Tensor] = None) -> "PackedWeightChunk":
         meta = dict(state["metadata"])
-        awq_s = state.get("awq_scale")
-        if awq_s is not None and isinstance(awq_s, torch.Tensor) and awq_s.numel():
-            meta['awq_scale'] = awq_s
+        if awq_scale is not None and isinstance(awq_scale, torch.Tensor) and awq_scale.numel():
+            meta['awq_scale'] = awq_scale
+        legacy_awq = state.get("awq_scale")
+        if awq_scale is None and legacy_awq is not None and isinstance(legacy_awq, torch.Tensor) and legacy_awq.numel():
+            meta['awq_scale'] = legacy_awq
         qweight = QuantizedWeight(
             data=state["data"],
             scales=state["scales"],
@@ -112,6 +108,7 @@ class PackedLinearAdapter(nn.Module):
         in_features: int,
         out_features: int,
         chunks: list[PackedWeightChunk],
+        awq_scale: Optional[torch.Tensor] = None,
         runtime: str = "fake_dequant_linear",
     ) -> None:
         super().__init__()
@@ -119,31 +116,41 @@ class PackedLinearAdapter(nn.Module):
         self.out_features = out_features
         self.runtime = runtime
         self.chunks = nn.ModuleList(chunks)
+        if awq_scale is not None and isinstance(awq_scale, torch.Tensor) and awq_scale.numel():
+            self.register_buffer("awq_scale", awq_scale.detach().cpu())
+        else:
+            self.register_buffer("awq_scale", torch.empty(0))
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
+        awq_s = self.awq_scale if self.awq_scale.numel() else None
         outputs = []
         for chunk in self.chunks:
-            qweight = chunk.to_quantized_weight()
+            qweight = chunk.to_quantized_weight(awq_scale=awq_s)
             weight = AtomicOps.dequantize(qweight).to(device=x.device, dtype=x.dtype)
             bias = chunk.bias.to(device=x.device, dtype=x.dtype) if chunk.bias.numel() else None
             outputs.append(F.linear(x, weight, bias))
         return torch.cat(outputs, dim=-1) if len(outputs) > 1 else outputs[0]
 
     def export_state(self) -> dict:
-        return {
+        state = {
             "in_features": self.in_features,
             "out_features": self.out_features,
             "runtime": self.runtime,
             "chunks": [chunk.export_state() for chunk in self.chunks],
         }
+        if self.awq_scale.numel():
+            state["awq_scale"] = self.awq_scale.detach().cpu()
+        return state
 
     @classmethod
     def from_state(cls, state: dict) -> "PackedLinearAdapter":
-        chunks = [PackedWeightChunk.from_state(chunk_state) for chunk_state in state["chunks"]]
+        awq_scale = state.get("awq_scale")
+        chunks = [PackedWeightChunk.from_state(cs, awq_scale=awq_scale) for cs in state["chunks"]]
         return cls(
             in_features=state["in_features"],
             out_features=state["out_features"],
             chunks=chunks,
+            awq_scale=awq_scale,
             runtime=state.get("runtime", "fake_dequant_linear"),
         )
 

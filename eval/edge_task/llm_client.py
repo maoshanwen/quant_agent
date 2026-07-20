@@ -30,6 +30,7 @@ class LocalModelClient:
     def _ensure_loaded(self):
         if self._model is not None:
             return
+        import os
         import torch
         from transformers import AutoModelForCausalLM, AutoTokenizer
 
@@ -37,12 +38,25 @@ class LocalModelClient:
         self.tokenizer = AutoTokenizer.from_pretrained(
             self.model_path, trust_remote_code=True,
         )
-        self._model = AutoModelForCausalLM.from_pretrained(
-            self.model_path,
-            torch_dtype=torch.bfloat16,
-            device_map=self._device,
-            trust_remote_code=True,
-        )
+
+        # Atomic packed format (WSQ / neuron_adaptive / etc.) can't be loaded by
+        # AutoModelForCausalLM — use the project's dequant-on-load loader.
+        if os.path.exists(os.path.join(self.model_path, "atomic_packed_manifest.json")):
+            import sys
+            proj_root = os.path.dirname(os.path.dirname(os.path.dirname(
+                os.path.abspath(__file__))))
+            if proj_root not in sys.path:
+                sys.path.insert(0, proj_root)
+            from quant_agent.evaluator.model_loader import load_causal_lm_dequantized
+            logger.info("Detected atomic packed model — dequantizing to dense for fast generation")
+            self._model = load_causal_lm_dequantized(self.model_path, device=self._device)
+        else:
+            self._model = AutoModelForCausalLM.from_pretrained(
+                self.model_path,
+                torch_dtype=torch.bfloat16,
+                device_map=self._device,
+                trust_remote_code=True,
+            )
         self._model.eval()
         logger.info("Model loaded: %s", self.model_path)
 

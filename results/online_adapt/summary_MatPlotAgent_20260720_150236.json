@@ -1,0 +1,55 @@
+{
+  "task": "MatPlotAgent",
+  "max_rounds": 15,
+  "episodes_per_round": 100,
+  "strategies": {
+    "learned": {
+      "initial_score": 0.020833333333333332,
+      "final_score": 0.36443266041432504,
+      "improvement": 0.3435993270809917,
+      "n_triggers": 11,
+      "trigger_efficiency": 0.03123630246190834,
+      "final_scores_by_diff": {
+        "L1": 0.6004893479315505,
+        "L2": 0.29280863331142465,
+        "L3": 0.2
+      }
+    },
+    "fixed": {
+      "initial_score": 0.020833333333333332,
+      "final_score": 0.37340712991934694,
+      "improvement": 0.3525737965860136,
+      "n_triggers": 15,
+      "trigger_efficiency": 0.02350491977240091,
+      "final_scores_by_diff": {
+        "L1": 0.6202213897580409,
+        "L2": 0.3,
+        "L3": 0.2
+      }
+    },
+    "periodic": {
+      "initial_score": 0.020833333333333332,
+      "final_score": 0.37340712991934694,
+      "improvement": 0.3525737965860136,
+      "n_triggers": 15,
+      "trigger_efficiency": 0.02350491977240091,
+      "final_scores_by_diff": {
+        "L1": 0.6202213897580409,
+        "L2": 0.3,
+        "L3": 0.2
+      }
+    },
+    "random": {
+      "initial_score": 0.020833333333333332,
+      "final_score": 0.2887962368598239,
+      "improvement": 0.2679629035264906,
+      "n_triggers": 3,
+      "trigger_efficiency": 0.08932096784216353,
+      "final_scores_by_diff": {
+        "L1": 0.4763818349571439,
+        "L2": 0.21791434488681677,
+        "L3": 0.17209253073551112
+      }
+    }
+  }
+}

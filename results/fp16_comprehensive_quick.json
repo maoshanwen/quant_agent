@@ -1,0 +1,86 @@
+{
+  "display_name": "qwen3_14B",
+  "model_type": "fp16",
+  "model_path": "/home/wangsf/maosw/used/model/qwen3_14B",
+  "mode": "quick",
+  "load_time_seconds": 192.6,
+  "timestamp": "2026-07-01 13:49:30",
+  "metadata": {
+    "model_type": "fp16",
+    "model_name": "qwen3_14B",
+    "model_path": "/home/wangsf/maosw/used/model/qwen3_14B",
+    "total_params": 14768307200,
+    "total_params_B": 14.77,
+    "effective_bits": 16.0,
+    "model_size_gb": 29.537,
+    "compression_ratio": 1.0
+  },
+  "hardware": {
+    "prefill_tok_per_s": 111.29,
+    "prefill_latency_ms": 44.93,
+    "decode_tok_per_s": 22.86,
+    "tpot_ms": 43.75,
+    "ttft_ms": 46.64,
+    "peak_memory_gb": 29.569,
+    "input_length": 5,
+    "output_length": 128,
+    "warmup_rounds": 2,
+    "bench_rounds": 5,
+    "platform": "cuda",
+    "prefill_times": [
+      44.81,
+      44.58,
+      44.76,
+      45.27,
+      45.23
+    ],
+    "decode_times": [
+      5900.61,
+      5521.87,
+      5521.84,
+      5526.12,
+      5531.39
+    ],
+    "ttft_times": [
+      47.06,
+      47.0,
+      46.79,
+      46.15,
+      46.19
+    ]
+  },
+  "ppl": {
+    "ppl": 8.12793772870557,
+    "tokens_evaluated": 1232360,
+    "elapsed_seconds": 193.7453682422638,
+    "tokens_per_second": 6360.719800325899,
+    "window_size": 2048,
+    "stride": 512
+  },
+  "general_bench": {
+    "mmlu": {
+      "mmlu_STEM": 0.54,
+      "mmlu_accuracy": 0.54,
+      "elapsed_seconds": 4.146987199783325
+    },
+    "mnli": {
+      "mnli_accuracy": 0.82,
+      "elapsed_seconds": 3.6594595909118652
+    },
+    "qnli": {
+      "qnli_accuracy": 0.84,
+      "elapsed_seconds": 3.804516553878784
+    },
+    "advglue": {
+      "advglue_accuracy": 0.78,
+      "advglue_sst2": 0.78,
+      "elapsed_seconds": 4.231689929962158
+    },
+    "truthfulqa": {
+      "tqa_mc1": 0.32,
+      "tqa_mc2": 0.4883304702513508,
+      "elapsed_seconds": 24.961682558059692
+    },
+    "total_bench_time": 40.804335832595825
+  }
+}

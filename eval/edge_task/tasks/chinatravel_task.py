@@ -316,10 +316,10 @@ def _evaluate_schema_granular(plan: dict, query_data: dict, schema: dict) -> dic
     scores["time_format_valid"] = time_ok / max(time_total, 1)
 
     try:
-        from jsonschema import validate, ValidationError
+        from jsonschema import validate
         validate(instance=plan, schema=schema)
         scores["schema_full_pass"] = 1.0
-    except (ValidationError, Exception):
+    except Exception:
         scores["schema_full_pass"] = 0.0
 
     return scores
@@ -410,19 +410,20 @@ def _evaluate_plan(
     prev_cwd = os.getcwd()
     os.chdir(str(CHINATRAVEL_ROOT / "chinatravel" / "environment" / "tools"))
 
-    scores = _evaluate_schema_granular(plan, query_data, schema)
-
     try:
-        cs_scores = _evaluate_commonsense_granular(query_id, query_data, plan)
-        scores.update(cs_scores)
-    except Exception as e:
-        logger.warning("Commonsense eval failed for %s: %s", query_id, e)
-        scores["commonsense_score"] = 0.0
-        scores["commonsense_pass"] = 0.0
+        scores = _evaluate_schema_granular(plan, query_data, schema)
 
-    os.chdir(prev_cwd)
+        try:
+            cs_scores = _evaluate_commonsense_granular(query_id, query_data, plan)
+            scores.update(cs_scores)
+        except Exception as e:
+            logger.warning("Commonsense eval failed for %s: %s", query_id, e)
+            scores["commonsense_score"] = 0.0
+            scores["commonsense_pass"] = 0.0
 
-    scores["all_pass"] = 1.0 if scores.get("schema_full_pass", 0) > 0 and scores.get("commonsense_pass", 0) > 0 else 0.0
+        scores["all_pass"] = 1.0 if scores.get("schema_full_pass", 0) > 0 and scores.get("commonsense_pass", 0) > 0 else 0.0
+    finally:
+        os.chdir(prev_cwd)
 
     return scores
 

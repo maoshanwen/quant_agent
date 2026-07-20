@@ -93,3 +93,54 @@ def load_causal_lm_for_inference(model_path: str, device: str = "auto"):
         if target_device != "cpu":
             model = model.to(target_device)
     return model
+
+
+def dequantize_atomic_to_dense(model):
+    """Replace every PackedLinearAdapter with a dense fp16 nn.Linear.
+
+    Same 4-bit-quantized weights (error preserved), but inference runs at full FP16
+    speed instead of re-dequantizing on every forward. The packed_fake_kernel path
+    is ~50-100x slower — unusable for PPL/MMLU/edge generation. This is the eval
+    fast-path (matches how run_nf4_quant.py measures PPL).
+    """
+    import torch
+    import torch.nn as nn
+    from ..atomic.packed_linear import PackedLinearAdapter
+    from ..atomic.ops import AtomicOps
+
+    replaced = 0
+    for name_m, module in list(model.named_modules()):
+        if isinstance(module, PackedLinearAdapter):
+            rows, biases = [], []
+            awq_s = module.awq_scale if module.awq_scale.numel() else None
+            for chunk in module.chunks:
+                qw = chunk.to_quantized_weight(awq_scale=awq_s)
+                rows.append(AtomicOps.dequantize(qw).float())
+                if chunk.bias.numel():
+                    biases.append(chunk.bias.float())
+            weight = torch.cat(rows, dim=0).half()
+            linear = nn.Linear(module.in_features, module.out_features, bias=len(biases) > 0)
+            linear.weight.data = weight
+            if biases:
+                linear.bias.data = torch.cat(biases, dim=0).half()
+            parent = model
+            parts = name_m.split(".")
+            for p in parts[:-1]:
+                parent = getattr(parent, p)
+            setattr(parent, parts[-1], linear)
+            replaced += 1
+    logger.info("Dequantized %d PackedLinearAdapter -> dense nn.Linear (fast eval path)", replaced)
+    return model
+
+
+def load_causal_lm_dequantized(model_path: str, device: str = "auto"):
+    """Load an atomic packed model and dequantize to dense nn.Linear for fast eval."""
+    import torch
+
+    model = load_causal_lm_for_inference(model_path, device="cpu")
+    model = dequantize_atomic_to_dense(model)
+    model = model.half()
+    if torch.cuda.is_available() and device != "cpu":
+        target = "cuda" if device == "auto" else device
+        model = model.to(target)
+    return model

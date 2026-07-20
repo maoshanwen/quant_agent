@@ -88,6 +88,96 @@ def eval_ppl(model, tokenizer, device, text: str, stride: int = 512) -> float:
     return ppl
 
 
+def compute_atomic_bits(model_path: str) -> float:
+    """Compute precise effective bits/param for Atomic packed model."""
+    from quant_agent.evaluator.model_loader import load_causal_lm_for_inference
+    from quant_agent.atomic.packed_linear import PackedLinearAdapter
+    import torch
+
+    model = load_causal_lm_for_inference(model_path, device="cpu")
+    total_weight_bits = 0
+    total_scale_bits = 0
+    total_awq_bits = 0
+    total_params = 0
+
+    for _, module in model.named_modules():
+        if not isinstance(module, PackedLinearAdapter):
+            continue
+        module_params = 0
+        for chunk in module.chunks:
+            qw = chunk.to_quantized_weight()
+            out_f = chunk.row_end - chunk.row_start
+            in_f = module.in_features
+            params = out_f * in_f
+            bits = qw.metadata.get("bits", 4)
+            gs = qw.group_size if qw.group_size > 0 else in_f
+            n_groups = math.ceil(in_f / gs)
+
+            total_weight_bits += params * bits
+            total_scale_bits += out_f * n_groups * 16
+            total_params += params
+            module_params += params
+
+        if module.awq_scale.numel():
+            total_awq_bits += module.awq_scale.numel() * 16
+
+    del model
+    gc.collect()
+
+    if total_params == 0:
+        return 0.0
+    return (total_weight_bits + total_scale_bits + total_awq_bits) / total_params
+
+
+def compute_awq_bits(model_path: str) -> float:
+    """Compute precise effective bits/param for AWQ model from state dict."""
+    import torch
+
+    state = {}
+    sd_path = Path(model_path)
+    for f in sd_path.glob("*.safetensors"):
+        from safetensors.torch import load_file
+        state.update(load_file(str(f)))
+
+    total_weight_bits = 0
+    total_scale_bits = 0
+    total_zero_bits = 0
+    total_params = 0
+
+    seen_prefixes = set()
+    for key in state:
+        if key.endswith(".qweight"):
+            prefix = key[:-len(".qweight")]
+            if prefix in seen_prefixes:
+                continue
+            seen_prefixes.add(prefix)
+            qw = state[key]
+            # AWQ GEMM: qweight [in_features/8, out_features] int32 → 4 bits/param
+            in_8, out_f = qw.shape
+            in_f = in_8 * 8
+            params = in_f * out_f
+            total_weight_bits += params * 4
+            total_params += params
+
+            scales_key = prefix + ".scales"
+            if scales_key in state:
+                s = state[scales_key]
+                total_scale_bits += s.numel() * 16  # FP16
+
+            zeros_key = prefix + ".qzeros"
+            if zeros_key in state:
+                z = state[zeros_key]
+                # qzeros [in/gs, out/8] int32 → each int32 packs 8×4bit zeros
+                total_zero_bits += z.numel() * 32
+
+    del state
+    gc.collect()
+
+    if total_params == 0:
+        return 0.0
+    return (total_weight_bits + total_scale_bits + total_zero_bits) / total_params
+
+
 def load_and_eval(model_path: str, wikitext_text: str) -> dict:
     import torch
 
@@ -129,8 +219,9 @@ def load_and_eval(model_path: str, wikitext_text: str) -> dict:
             if isinstance(module, PackedLinearAdapter):
                 rows = []
                 biases = []
+                awq_s = module.awq_scale if module.awq_scale.numel() else None
                 for chunk in module.chunks:
-                    qw = chunk.to_quantized_weight()
+                    qw = chunk.to_quantized_weight(awq_scale=awq_s)
                     rows.append(AtomicOps.dequantize(qw).float())
                     if chunk.bias.numel():
                         biases.append(chunk.bias.float())
@@ -165,15 +256,32 @@ def load_and_eval(model_path: str, wikitext_text: str) -> dict:
         ppl = eval_ppl(model, tokenizer, device, wikitext_text)
 
     elapsed = time.time() - start
-    logger.info(f"  {name}: PPL={ppl:.4f} ({elapsed:.0f}s)")
+
+    eff_bits = 16.0
+    if is_awq:
+        try:
+            eff_bits = compute_awq_bits(model_path)
+            logger.info(f"  AWQ effective bits: {eff_bits:.4f}")
+        except Exception as e:
+            logger.warning(f"  Could not compute AWQ bits: {e}")
+            eff_bits = 4.1563  # fallback
+    elif is_atomic:
+        try:
+            eff_bits = compute_atomic_bits(model_path)
+            logger.info(f"  Atomic effective bits: {eff_bits:.4f}")
+        except Exception as e:
+            logger.warning(f"  Could not compute Atomic bits: {e}")
+            eff_bits = 4.135  # fallback
+
+    logger.info(f"  {name}: PPL={ppl:.4f} bits={eff_bits:.4f} ({elapsed:.0f}s)")
 
     del model
     gc.collect()
     if torch.cuda.is_available():
         torch.cuda.empty_cache()
 
-    return {"name": name, "path": model_path, "ppl": ppl, "elapsed": elapsed,
-            "type": "awq" if is_awq else ("atomic" if is_atomic else "fp16")}
+    return {"name": name, "path": model_path, "ppl": ppl, "effective_bits": eff_bits,
+            "elapsed": elapsed, "type": "awq" if is_awq else ("atomic" if is_atomic else "fp16")}
 
 
 def main():
@@ -185,16 +293,19 @@ def main():
     for mp in args.model:
         results.append(load_and_eval(mp, wikitext_text))
 
-    print("\n" + "=" * 65)
+    print("\n" + "=" * 80)
     print("PPL Comparison (WikiText-2, full, window=2048, stride=512)")
-    print("=" * 65)
+    print("=" * 80)
+    print(f"  {'Model':<40} {'PPL':<10} {'Bits':<8} {'Delta':<10}")
+    print("-" * 80)
     fp16_ppl = next((r["ppl"] for r in results if r["type"] == "fp16"), 0)
     for r in results:
         delta = ""
         if fp16_ppl > 0 and r["type"] != "fp16":
             delta = f"+{(r['ppl'] - fp16_ppl) / fp16_ppl * 100:.2f}%"
-        print(f"  {r['name']:<45} PPL={r['ppl']:<10.4f} {delta}")
-    print("=" * 65)
+        bits_str = f"{r.get('effective_bits', 16.0):.4f}"
+        print(f"  {r['name']:<40} {r['ppl']:<10.4f} {bits_str:<8} {delta}")
+    print("=" * 80)
 
     output_path = Path(args.output)
     output_path.parent.mkdir(parents=True, exist_ok=True)

@@ -1,0 +1,69 @@
+{
+  "experiment": "AWQ_WSQ_interaction",
+  "model": "/home/wangsf/maosw/used/model/qwen3_14B",
+  "layers": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "group_size": 128,
+  "smooth_strength": 0.3,
+  "fp16_ppl": 8.12793772870557,
+  "results": [
+    {
+      "name": "FP16",
+      "ppl": 8.12793772870557,
+      "q_time": 1.3812415599822998,
+      "ppl_time": 193.1957848072052,
+      "use_awq": false,
+      "qmode": null
+    },
+    {
+      "name": "RTN Uniform",
+      "ppl": 8.239319818011579,
+      "q_time": 8.722486734390259,
+      "ppl_time": 192.5586233139038,
+      "use_awq": false,
+      "qmode": "uniform"
+    },
+    {
+      "name": "RTN WSQ",
+      "ppl": 8.133282918246284,
+      "q_time": 13.423913717269897,
+      "ppl_time": 192.29131650924683,
+      "use_awq": false,
+      "qmode": "wsq"
+    },
+    {
+      "name": "AWQ Uniform",
+      "ppl": 8.232834772395874,
+      "q_time": 9.393660545349121,
+      "ppl_time": 192.0234830379486,
+      "use_awq": true,
+      "qmode": "uniform"
+    },
+    {
+      "name": "AWQ WSQ",
+      "ppl": 8.12672367213636,
+      "q_time": 14.686515808105469,
+      "ppl_time": 193.63000774383545,
+      "use_awq": true,
+      "qmode": "wsq"
+    }
+  ],
+  "factorial": {
+    "rtn_uniform": 8.239319818011579,
+    "rtn_wsq": 8.133282918246284,
+    "awq_uniform": 8.232834772395874,
+    "awq_wsq": 8.12672367213636,
+    "wsq_benefit_rtn": 0.10603689976529473,
+    "wsq_benefit_awq": 0.10611110025951476
+  }
+}

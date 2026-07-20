@@ -109,7 +109,7 @@ class AtomicPolicyEngine:
             )
 
             if can_compress:
-                method = "hadamard" if idx in jump_layers else "uniform"
+                method = "neuron_adaptive" if idx in jump_layers else "wsq"
 
                 new_layers.append(AtomicLayerPlan(
                     layer_idx=idx,
@@ -134,10 +134,10 @@ class AtomicPolicyEngine:
         bits_dist = {}
         for l in new_layers:
             bits_dist[l.base_bits] = bits_dist.get(l.base_bits, 0) + 1
-        hadamard_count = sum(1 for l in new_layers if l.method == "hadamard")
+        adaptive_count = sum(1 for l in new_layers if l.method == "neuron_adaptive")
         logger.info(
             f"Compress plan {plan.plan_id}: {compressed_count}/{len(new_layers)} layers compressed "
-            f"({hadamard_count} jump layers with hadamard rotation), "
+            f"({adaptive_count} jump layers with neuron_adaptive gs), "
             f"bits distribution={bits_dist}"
         )
 
@@ -183,7 +183,7 @@ class AtomicPolicyEngine:
                 layer_idx=s.layer_idx,
                 base_bits=initial,
                 high_bits=initial,
-                method="uniform",
+                method="wsq",
                 kv_bits=self.config.kv_initial_bits,
                 kv_granularity=self.config.kv_default_granularity,
             ))
@@ -329,6 +329,7 @@ class AtomicPolicyEngine:
         if diag.param_perturbation > 0.1:
             if fix_key("switch_method") not in tried:
                 new_method = {
+                    "wsq": "outlier_split",
                     "uniform": "outlier_split",
                     "outlier_split": "neuron_mixed",
                     "neuron_mixed": "neuron_mixed",
