@@ -1,0 +1,20 @@
+{
+  "model": "/home/wangsf/maosw/used/model/llama3.1_8b_instruct",
+  "method": "wsq_rotvq_qat",
+  "bits": 2,
+  "group_size": 128,
+  "stages": [
+    "general"
+  ],
+  "rot_vq": true,
+  "vq_dim": 8,
+  "lora_rank": 16,
+  "lora_alpha": 32,
+  "max_seq_len": 1024,
+  "n_replaced": 224,
+  "ppl_pre_qat": 48.3857635926834,
+  "stage_times": {
+    "general": 868.1
+  },
+  "ppl_post_qat": 9.263243828191392
+}
