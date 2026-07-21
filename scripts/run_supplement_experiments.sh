@@ -12,9 +12,9 @@
 
 set -e
 
-BASE_MODEL="/data/models/Qwen/Qwen3-14B"
-RESULTS_DIR="/data/quant_agent/results"
-LOG_DIR="/data/quant_agent/logs/supplement"
+BASE_MODEL="/home/wangsf/maosw/used/model/qwen3_14B"
+RESULTS_DIR="/home/wangsf/maosw/quant_agent/results"
+LOG_DIR="/home/wangsf/maosw/quant_agent/logs/supplement"
 
 mkdir -p "$LOG_DIR"
 

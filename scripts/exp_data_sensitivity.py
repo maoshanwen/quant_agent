@@ -2,7 +2,7 @@
 """数据量敏感性实验：不同校准数据量对 QAT 效果的影响。
 
 在 n2 上运行:
-    python scripts/exp_data_sensitivity.py --base /data/models/Qwen/Qwen3-14B --output results/data_sensitivity/
+    python scripts/exp_data_sensitivity.py --base /home/wangsf/maosw/used/model/Qwen3-14B
 """
 
 from __future__ import annotations
@@ -31,24 +31,24 @@ def run_qat_with_data(base_model: str, output_dir: Path, n_samples: int, bit_wid
     print(f"Running QAT: {tag}")
     print(f"{'='*60}")
     
-    # 构建命令
+    # 使用 run_wsq_qat.py
+    script_dir = Path(__file__).resolve().parent
     cmd = [
-        sys.executable, "-m", "quant_agent.executor.trainer",
-        "--base-model", str(base_model),
-        "--scheme", f"wsq{bit_width}",
-        "--rot",
-        "--vq", "--vq-dim", "8",
-        "--qat",
-        "--qat-lora-rank", "8",
-        "--qat-train-samples", str(n_samples),
-        "--qat-max-steps", "200",
-        "--qat-lr", "5e-5",
+        sys.executable, str(script_dir / "run_wsq_qat.py"),
+        "--model", str(base_model),
+        "--bits", str(bit_width),
+        "--rot-vq",
+        "--vq-dim", "8",
+        "--general-samples", str(n_samples),
+        "--epochs", "1.0",
+        "--lora-rank", "8",
+        "--lora-alpha", "16",
+        "--lr", "2e-5",
         "--save-merged", str(save_path),
-        "--skip-eval",
     ]
     
     print(f"CMD: {' '.join(cmd)}")
-    result = subprocess.run(cmd, capture_output=True, text=True)
+    result = subprocess.run(cmd, capture_output=True, text=True, timeout=3600)
     
     if result.returncode != 0:
         print(f"[ERROR] {tag}: {result.stderr[:500]}")
@@ -60,11 +60,11 @@ def run_qat_with_data(base_model: str, output_dir: Path, n_samples: int, bit_wid
 
 def evaluate_model(model_path: Path, bit_width: int, n_samples: int):
     """评估模型的 PPL."""
+    script_dir = Path(__file__).resolve().parent
     cmd = [
-        sys.executable, "-m", "quant_agent",
+        sys.executable, str(script_dir / "eval_ppl_only.py"),
         "--model", str(model_path),
-        "--task", "eval",
-        "--bench", "wikitext2",
+        "--output", str(model_path.parent / f"{model_path.name}_ppl.json"),
     ]
     
     print(f"  Evaluating {model_path.name}...")
@@ -74,14 +74,15 @@ def evaluate_model(model_path: Path, bit_width: int, n_samples: int):
         print(f"  [EVAL ERROR] {result.stderr[:300]}")
         return None
     
-    # 解析 PPL
-    for line in result.stdout.split("\n"):
-        if "perplexity" in line.lower():
-            try:
-                ppl = float(line.split(":")[-1].strip())
-                return ppl
-            except:
-                pass
+    # 从输出 JSON 读取 PPL
+    ppl_json = model_path.parent / f"{model_path.name}_ppl.json"
+    if ppl_json.exists():
+        with open(ppl_json) as f:
+            data = json.load(f)
+        for model_name, model_data in data.items():
+            if "perplexity" in model_data:
+                return model_data["perplexity"]
+    
     return None
 
 

@@ -105,15 +105,17 @@ def run_method_b(base_model: str, output_dir: Path):
 
 def evaluate_model(model_path: Path, adapter_path: Path = None):
     """评估模型 PPL."""
+    script_dir = Path(__file__).resolve().parent
     cmd = [
-        sys.executable, "-m", "quant_agent",
+        sys.executable, str(script_dir / "eval_ppl_only.py"),
         "--model", str(model_path),
-        "--task", "eval",
-        "--bench", "wikitext2",
+        "--output", str(model_path.parent / f"{model_path.name}_ppl.json"),
     ]
     
     if adapter_path:
-        cmd.extend(["--adapter", str(adapter_path)])
+        # eval_ppl_only.py 不支持 adapter，需要合并后评测
+        print(f"  [WARN] Adapter mode not supported directly, skipping adapter eval")
+        return None
     
     print(f"  Evaluating {model_path.name}...")
     result = subprocess.run(cmd, capture_output=True, text=True, timeout=600)
@@ -122,12 +124,15 @@ def evaluate_model(model_path: Path, adapter_path: Path = None):
         print(f"  [EVAL ERROR] {result.stderr[:300]}")
         return None
     
-    for line in result.stdout.split("\n"):
-        if "perplexity" in line.lower():
-            try:
-                return float(line.split(":")[-1].strip())
-            except:
-                pass
+    # 从输出 JSON 读取 PPL
+    ppl_json = model_path.parent / f"{model_path.name}_ppl.json"
+    if ppl_json.exists():
+        with open(ppl_json) as f:
+            data = json.load(f)
+        for model_name, model_data in data.items():
+            if "perplexity" in model_data:
+                return model_data["perplexity"]
+    
     return None
 
 
