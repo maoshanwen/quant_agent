@@ -54,8 +54,9 @@ def load_wikitext(path: str) -> str:
     return "\n\n".join(ds["text"])
 
 
-def eval_ppl(model, tokenizer, device, text: str, stride: int = 512) -> float:
+def eval_ppl(model, tokenizer, device, text: str, stride: int = 512) -> tuple:
     import torch
+    import numpy as np
 
     input_ids = tokenizer(text, return_tensors="pt")["input_ids"]
     model_max = getattr(model.config, "max_position_embeddings", 2048)
@@ -65,6 +66,7 @@ def eval_ppl(model, tokenizer, device, text: str, stride: int = 512) -> float:
     logger.info(f"PPL eval: {seq_len} tokens, window={window_size}, stride={stride}")
 
     nlls = []
+    target_lens = []
     count = 0
     for begin in range(0, seq_len - 1, stride):
         end = min(begin + window_size, seq_len)
@@ -82,10 +84,37 @@ def eval_ppl(model, tokenizer, device, text: str, stride: int = 512) -> float:
             nll = outputs.loss.item() * target_len
 
         nlls.append(nll)
+        target_lens.append(target_len)
         count += target_len
 
     ppl = math.exp(sum(nlls) / count) if count > 0 else float("inf")
-    return ppl
+
+    # Compute per-chunk per-token NLL stats for variance estimation
+    per_token_nlls = [n / t for n, t in zip(nlls, target_lens)]
+    mean_nll = sum(per_token_nlls) / len(per_token_nlls)
+    std_nll = float(np.std(per_token_nlls))
+    n_chunks = len(per_token_nlls)
+    se_mean = std_nll / math.sqrt(n_chunks) if n_chunks > 0 else 0.0
+
+    # Delta method: SE(PPL) ≈ PPL * SE(mean_nll)
+    se_ppl = ppl * se_mean
+    ci95_low = math.exp(mean_nll - 1.96 * se_mean)
+    ci95_high = math.exp(mean_nll + 1.96 * se_mean)
+
+    variance_info = {
+        "n_chunks": n_chunks,
+        "mean_per_token_nll": mean_nll,
+        "std_per_token_nll": std_nll,
+        "se_mean_nll": se_mean,
+        "ppl": ppl,
+        "se_ppl": se_ppl,
+        "ci95_low": ci95_low,
+        "ci95_high": ci95_high,
+    }
+    logger.info(f"PPL variance: n_chunks={n_chunks}, std_nll={std_nll:.4f}, "
+                f"SE(PPL)={se_ppl:.4f}, 95% CI=[{ci95_low:.3f}, {ci95_high:.3f}]")
+
+    return ppl, variance_info
 
 
 def compute_atomic_bits(model_path: str) -> float:
@@ -204,7 +233,7 @@ def load_and_eval(model_path: str, wikitext_text: str) -> dict:
         tokenizer = AutoTokenizer.from_pretrained(model_path, trust_remote_code=True)
         device = next(model.parameters()).device
         model.eval()
-        ppl = eval_ppl(model.model, tokenizer, device, wikitext_text)
+        ppl, variance_info = eval_ppl(model.model, tokenizer, device, wikitext_text)
     elif is_atomic:
         import torch.nn as nn
         from quant_agent.evaluator.model_loader import load_causal_lm_for_inference
@@ -243,7 +272,7 @@ def load_and_eval(model_path: str, wikitext_text: str) -> dict:
         else:
             device = torch.device("cpu")
         model.eval()
-        ppl = eval_ppl(model, tokenizer, device, wikitext_text)
+        ppl, variance_info = eval_ppl(model, tokenizer, device, wikitext_text)
     else:
         from transformers import AutoModelForCausalLM, AutoTokenizer
         logger.info("Loading as FP16 model")
@@ -253,7 +282,7 @@ def load_and_eval(model_path: str, wikitext_text: str) -> dict:
         )
         device = next(model.parameters()).device
         model.eval()
-        ppl = eval_ppl(model, tokenizer, device, wikitext_text)
+        ppl, variance_info = eval_ppl(model, tokenizer, device, wikitext_text)
 
     elapsed = time.time() - start
 
@@ -281,7 +310,8 @@ def load_and_eval(model_path: str, wikitext_text: str) -> dict:
         torch.cuda.empty_cache()
 
     return {"name": name, "path": model_path, "ppl": ppl, "effective_bits": eff_bits,
-            "elapsed": elapsed, "type": "awq" if is_awq else ("atomic" if is_atomic else "fp16")}
+            "elapsed": elapsed, "type": "awq" if is_awq else ("atomic" if is_atomic else "fp16"),
+            "variance": variance_info}
 
 
 def main():
@@ -293,19 +323,21 @@ def main():
     for mp in args.model:
         results.append(load_and_eval(mp, wikitext_text))
 
-    print("\n" + "=" * 80)
+    print("\n" + "=" * 100)
     print("PPL Comparison (WikiText-2, full, window=2048, stride=512)")
-    print("=" * 80)
-    print(f"  {'Model':<40} {'PPL':<10} {'Bits':<8} {'Delta':<10}")
-    print("-" * 80)
+    print("=" * 100)
+    print(f"  {'Model':<35} {'PPL':<10} {'95% CI':<20} {'Bits':<8} {'Delta':<10}")
+    print("-" * 100)
     fp16_ppl = next((r["ppl"] for r in results if r["type"] == "fp16"), 0)
     for r in results:
         delta = ""
         if fp16_ppl > 0 and r["type"] != "fp16":
             delta = f"+{(r['ppl'] - fp16_ppl) / fp16_ppl * 100:.2f}%"
         bits_str = f"{r.get('effective_bits', 16.0):.4f}"
-        print(f"  {r['name']:<40} {r['ppl']:<10.4f} {bits_str:<8} {delta}")
-    print("=" * 80)
+        v = r.get("variance", {})
+        ci_str = f"[{v.get('ci95_low', 0):.3f}, {v.get('ci95_high', 0):.3f}]" if v else "N/A"
+        print(f"  {r['name']:<35} {r['ppl']:<10.4f} {ci_str:<20} {bits_str:<8} {delta}")
+    print("=" * 100)
 
     output_path = Path(args.output)
     output_path.parent.mkdir(parents=True, exist_ok=True)

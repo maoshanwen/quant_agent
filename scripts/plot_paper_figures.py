@@ -100,45 +100,91 @@ print("✓ fig2_method_pipeline.png saved")
 
 
 # ============================================================
-# Figure: MSE-PPL Decoupling Scatter
+# Figure: MSE-PPL Decoupling Scatter (broken y-axis)
 # ============================================================
-fig, ax = plt.subplots(1, 1, figsize=(7, 5))
+import matplotlib.gridspec as gridspec
+
+fig = plt.figure(figsize=(7, 6))
+gs = gridspec.GridSpec(2, 1, height_ratios=[1, 3], hspace=0.08)
+
+ax_top = fig.add_subplot(gs[0])
+ax_bot = fig.add_subplot(gs[1])
 
 # Data from Table 4
 data = [
-    ('WSQ\n(Lloyd-Max)', 62.5, 8.133, '#2ecc71', 'o', 120),
-    ('Asym\n(zero_point)', 71.2, 8.138, '#3498db', 's', 100),
-    ('μ-law\n(μ=255)', 353.6, 8.154, '#9b59b6', '^', 100),
+    ('WSQ (Lloyd-Max)', 62.5, 8.133, '#2ecc71', 'o', 120),
+    ('Asym (zero_point)', 71.2, 8.138, '#3498db', 's', 100),
+    ('μ-law (μ=255)', 353.6, 8.154, '#9b59b6', '^', 100),
     ('Uniform', 100.0, 8.239, '#95a5a6', 'D', 100),
     ('WSQ-Quantile', 63.2, 8.387, '#e67e22', 'v', 100),
-    ('E-WSQ\n(empirical CDF)', 196.3, 50166.7, '#e74c3c', '*', 200),
 ]
+# E-WSQ goes in top panel only
+ewsq_mse, ewsq_ppl = 196.3, 50166.7
 
+# Bottom panel: main cluster (PPL 8.10 - 8.45)
 for label, mse, ppl, color, marker, size in data:
-    ax.scatter(mse, ppl, c=color, marker=marker, s=size, zorder=5, edgecolors='k', linewidth=0.5)
-    offset_y = 2000 if label.startswith('E-WSQ') else 0.05
-    ax.annotate(label, (mse, ppl), textcoords="offset points", xytext=(8, 5 + offset_y),
-                fontsize=8, color=color, fontweight='bold')
+    ax_bot.scatter(mse, ppl, c=color, marker=marker, s=size, zorder=5, edgecolors='k', linewidth=0.5)
+    # Smart label offsets to avoid overlap
+    offsets = {
+        'WSQ (Lloyd-Max)': (10, 8),
+        'Asym (zero_point)': (10, -12),
+        'μ-law (μ=255)': (10, 8),
+        'Uniform': (10, 8),
+        'WSQ-Quantile': (10, -12),
+    }
+    ox, oy = offsets.get(label, (10, 5))
+    ax_bot.annotate(label, (mse, ppl), textcoords="offset points", xytext=(ox, oy),
+                    fontsize=8, color=color, fontweight='bold')
 
-# Highlight μ-law vs E-WSQ: MSE worse but PPL better
-ax.plot([353.6, 196.3], [8.154, 50166.7], 'r--', alpha=0.6, lw=1.5)
-ax.text(275, 500, 'MSE worse\nbut PPL better!', fontsize=8, color='red', ha='center',
-        bbox=dict(boxstyle='round,pad=0.3', facecolor='#ffeaa7', edgecolor='red', alpha=0.8))
+# Highlight WSQ vs WSQ-Quantile (close MSE, different PPL)
+ax_bot.plot([62.5, 63.2], [8.133, 8.387], 'r--', alpha=0.6, lw=1.5)
+ax_bot.annotate('', xy=(63.2, 8.387), xytext=(62.5, 8.133),
+                arrowprops=dict(arrowstyle='->', color='red', lw=1.5))
+ax_bot.text(75, 8.26, '<1% MSE diff\nbut PPL differs', fontsize=7, color='red', ha='left',
+            bbox=dict(boxstyle='round,pad=0.2', facecolor='#ffeaa7', edgecolor='red', alpha=0.8))
 
-# MSE != PPL annotation
-ax.annotate('', xy=(196.3, 50166.7), xytext=(353.6, 8.154),
-            arrowprops=dict(arrowstyle='->', color='red', lw=2, connectionstyle='arc3,rad=0.3'))
-ax.text(280, 2000, 'MSE ≠ PPL', fontsize=14, fontweight='bold', color='red',
-        ha='center', rotation=45, alpha=0.7)
+# μ-law annotation: highest MSE but good PPL
+ax_bot.annotate('', xy=(353.6, 8.154), xytext=(100, 8.239),
+                arrowprops=dict(arrowstyle='->', color='#9b59b6', lw=1.5, linestyle='dashed'))
+ax_bot.text(220, 8.28, 'μ-law: MSE worst (353.6%)\nbut PPL good (8.154)', fontsize=7,
+            color='#9b59b6', ha='center', style='italic')
 
-ax.set_xlabel('Weight MSE (% of Uniform)', fontsize=11)
-ax.set_ylabel('Perplexity (log scale)', fontsize=11)
-ax.set_yscale('log')
-ax.set_title('MSE-PPL Decoupling: Quantile vs Lloyd-Max Centroid', fontsize=12, fontweight='bold')
-ax.grid(True, alpha=0.3)
-ax.set_xlim(0, 400)
+ax_bot.set_ylabel('Perplexity', fontsize=11)
+ax_bot.set_xlabel('Weight MSE (% of Uniform)', fontsize=11)
+ax_bot.set_xlim(40, 400)
+ax_bot.set_ylim(8.08, 8.50)
+ax_bot.grid(True, alpha=0.3)
 
-plt.tight_layout()
+# Top panel: E-WSQ outlier
+ax_top.scatter(ewsq_mse, ewsq_ppl, c='#e74c3c', marker='*', s=200, zorder=5, edgecolors='k', linewidth=0.5)
+ax_top.annotate('E-WSQ (empirical CDF)\nPPL = 50,166.7!', (ewsq_mse, ewsq_ppl),
+                textcoords="offset points", xytext=(-80, -25),
+                fontsize=8, color='#e74c3c', fontweight='bold',
+                arrowprops=dict(arrowstyle='->', color='#e74c3c', lw=1))
+
+ax_top.set_xlim(40, 400)
+ax_top.set_ylim(40000, 60000)
+ax_top.grid(True, alpha=0.3)
+
+# Broken axis marks
+d = 0.015
+kwargs = dict(transform=ax_top.transAxes, color='k', clip_on=False, linewidth=1)
+ax_top.plot((-d, +d), (-d, +d), **kwargs)
+ax_top.plot((1 - d, 1 + d), (-d, +d), **kwargs)
+kwargs.update(transform=ax_bot.transAxes)
+ax_bot.plot((-d, +d), (1 - d, 1 + d), **kwargs)
+ax_bot.plot((1 - d, 1 + d), (1 - d, 1 + d), **kwargs)
+
+ax_top.tick_params(bottom=False, labelbottom=False)
+ax_top.spines['bottom'].set_visible(False)
+ax_bot.spines['top'].set_visible(False)
+
+# MSE ≠ PPL annotation spanning both panels
+fig.text(0.72, 0.52, 'MSE ≠ PPL', fontsize=16, fontweight='bold', color='red',
+         ha='center', rotation=0, alpha=0.5)
+
+ax_top.set_title('MSE-PPL Decoupling: Weight MSE Does Not Predict Perplexity', fontsize=12, fontweight='bold')
+
 plt.savefig('docs/paper_wsq/figures/fig_mse_ppl_scatter.png', dpi=200, bbox_inches='tight')
 plt.close()
 print("✓ fig_mse_ppl_scatter.png saved")
