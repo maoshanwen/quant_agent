@@ -1,0 +1,437 @@
+[
+  {
+    "task_name": "chinatravel",
+    "task_id": "mini_easy_01",
+    "scores": {
+      "has_dict": 1.0,
+      "has_itinerary": 1.0,
+      "has_meta_fields": 1.0,
+      "days_correct": 1.0,
+      "cities_correct": 1.0,
+      "activity_types_valid": 1.0,
+      "time_format_valid": 1.0,
+      "schema_full_pass": 1.0,
+      "cs_intercity_transport": 0.0,
+      "cs_attractions": 0.0,
+      "cs_hotels": 0.0,
+      "cs_restaurants": 0.0,
+      "cs_inner_transport": 0.0,
+      "cs_time_order": 0.0,
+      "cs_spatial_coherence": 0.0,
+      "commonsense_score": 0.0,
+      "commonsense_pass": 0.0,
+      "all_pass": 0.0,
+      "parseable": 1.0
+    },
+    "metadata": {
+      "difficulty": "L1"
+    },
+    "response": "```json\n{\n  \"people_number\": 1,\n  \"start_city\": \"北京\",\n  \"target_city\": \"上海\",\n  \"itinerary\": [\n    {\n      \"day\": 1,\n      \"activities\": [\n        {\n          \"type\": \"train\",\n          \"start\": \"北京\",\n          \"end\": \"上海\",\n          \"TrainID\": \"G1\",\n          \"start_time\": \"08:00\",\n          \"end_time\": \"12:30\",\n          \"price\": 553,\n          \"tickets\": 1,\n          \"cost\": 553,\n          \"transports\": []\n        },\n        {\n          \"type\": \"attraction\",\n          \"position\": \"外滩\",\n          \"start_time\": \"14:00\",\n          \"end_time\": \"16:00\",\n          \"price\": 0,\n          \"tickets\": 1,\n          \"cost\": 0,\n          \"transports\": []\n        },\n        {\n          \"type\": \"dinner\",\n          \"position\": \"南京大牌档(外滩店)\",\n          \"start_time\": \"18:00\",\n          \"end_time\": \"19:30\",\n          \"price\": 80,\n          \"cost\": 80,\n          \"transports\": []\n        },\n        {\n          \"type\": \"accommodation\",\n          \"position\": \"全季酒店(上海外滩店)\",\n          \"start_time\": \"20:00\",\n          \"end_time\": \"08:00\",\n          \"price\": 400,\n          \"room_type\": 1,\n          \"rooms\": 1,\n          \"cost\": 400,\n          \"transports\": []\n        }\n      ]\n    },\n    {\n      \"day\": 2,\n      \"activities\": [\n        {\n          \"type\": \"attraction\",\n          \"position\": \"东方明珠\",\n          \"start_time\": \"09:00\",\n          \"end_time\": \"12:00\",\n          \"price\": 150,\n          \"tickets\": 1,\n          \"cost\": 150,\n          \"transports\": []\n        },\n        {\n          \"type\": \"lunch\",\n          \"position\": \"上海老正兴菜馆\",\n          \"start_time\": \"12:30\",\n          \"end_time\": \"13:30\",\n          \"price\": 60,\n          \"cost\": 60,\n          \"transports\": []\n        },\n        {\n          \"type\": \"attraction\",\n          \"position\": \"上海博物馆\",\n          \"start_time\": \"14:00\",\n          \"end_time\": \"16:30\",\n          \"price\": 0,\n          \"tickets\": 1,\n          \"cost\": 0,\n          \"transports\": []\n        },\n        {\n          \"type\": \"dinner\",\n          \"position\": \"新世界城美食广场\",\n          \"start_time\": \"18:00\",\n          \"end_time\": \"19:30\",\n          \"price\": 50,\n          \"cost\": 50,\n          \"transports\": []\n        },\n        {\n          \"type\": \"accommodation\",\n          \"position\": \"全季酒店(上海外滩店)\",\n          \"start_time\": \"20:00\",\n          \"end_time\": \"08:00\",\n          \"price\": 400,\n          \"room_type\": 1,\n          \"rooms\": 1,\n          \"cost\": 400,\n          \"transports\": []\n        }\n      ]\n    },\n    {\n      \"day\": 3,\n      \"activities\": [\n        {\n          \"type\": \"breakfast\",\n          \"position\": \"全季酒店(上海外滩店)早餐\",\n          \"start_time\": \"07:00\",\n          \"end_time\": \"08:00\",\n          \"price\": 30,\n          \"cost\": 30,\n          \"transports\": []\n        },\n        {\n          \"type\": \"attraction\",\n          \"position\": \"豫园\",\n          \"start_time\": \"09:00\",\n          \"end_time\": \"11:30\",\n          \"price\": 40,\n          \"tickets\": 1,\n          \"cost\": 40,\n          \"transports\": []\n        },\n        {\n          \"type\": \"lunch\",\n          \"position\": \"南翔馒头店\",\n          \"start_time\": \"12:00\",\n          \"end_time\": \"13:00\",\n          \"price\": 45,\n          \"cost\": 45,\n          \"transports\": []\n        },\n        {\n          \"type\": \"train\",\n          \"start\": \"上海\",\n          \"end\": \"北京\",\n          \"TrainID\": \"G1\",\n          \"start_time\": \"14:00\",\n          \"end_time\": \"18:30\",\n          \"price\": 553,\n          \"tickets\": 1,\n          \"cost\": 553,\n          \"transports\": []\n        }\n      ]\n    }\n  ]\n}\n```"
+  },
+  {
+    "task_name": "chinatravel",
+    "task_id": "mini_easy_02",
+    "scores": {
+      "has_dict": 1.0,
+      "has_itinerary": 1.0,
+      "has_meta_fields": 1.0,
+      "days_correct": 1.0,
+      "cities_correct": 1.0,
+      "activity_types_valid": 1.0,
+      "time_format_valid": 1.0,
+      "schema_full_pass": 1.0,
+      "cs_intercity_transport": 0.0,
+      "cs_attractions": 0.0,
+      "cs_hotels": 0.0,
+      "cs_restaurants": 0.0,
+      "cs_inner_transport": 0.0,
+      "cs_time_order": 0.0,
+      "cs_spatial_coherence": 0.0,
+      "commonsense_score": 0.0,
+      "commonsense_pass": 0.0,
+      "all_pass": 0.0,
+      "parseable": 1.0
+    },
+    "metadata": {
+      "difficulty": "L1"
+    },
+    "response": "```json\n{\n  \"people_number\": 2,\n  \"start_city\": \"上海\",\n  \"target_city\": \"杭州\",\n  \"itinerary\": [\n    {\n      \"day\": 1,\n      \"activities\": [\n        {\n          \"type\": \"train\",\n          \"start\": \"上海\",\n          \"end\": \"杭州\",\n          \"TrainID\": \"G7587\",\n          \"start_time\": \"08:00\",\n          \"end_time\": \"09:30\",\n          \"price\": 73,\n          \"tickets\": 2,\n          \"cost\": 146,\n          \"transports\": []\n        },\n        {\n          \"type\": \"attraction\",\n          \"position\": \"西湖\",\n          \"start_time\": \"11:00\",\n          \"end_time\": \"13:00\",\n          \"price\": 0,\n          \"tickets\": 2,\n          \"cost\": 0,\n          \"transports\": []\n        },\n        {\n          \"type\": \"lunch\",\n          \"position\": \"楼外楼\",\n          \"start_time\": \"13:30\",\n          \"end_time\": \"14:30\",\n          \"price\": 60,\n          \"cost\": 120,\n          \"transports\": []\n        },\n        {\n          \"type\": \"attraction\",\n          \"position\": \"灵隐寺\",\n          \"start_time\": \"15:00\",\n          \"end_time\": \"17:00\",\n          \"price\": 45,\n          \"tickets\": 2,\n          \"cost\": 90,\n          \"transports\": []\n        },\n        {\n          \"type\": \"dinner\",\n          \"position\": \"外婆家(灵隐店)\",\n          \"start_time\": \"18:00\",\n          \"end_time\": \"19:30\",\n          \"price\": 50,\n          \"cost\": 100,\n          \"transports\": []\n        },\n        {\n          \"type\": \"accommodation\",\n          \"position\": \"杭州西湖四季酒店\",\n          \"start_time\": \"20:00\",\n          \"end_time\": \"08:00\",\n          \"price\": 300,\n          \"room_type\": 1,\n          \"rooms\": 1,\n          \"cost\": 300,\n          \"transports\": []\n        }\n      ]\n    },\n    {\n      \"day\": 2,\n      \"activities\": [\n        {\n          \"type\": \"breakfast\",\n          \"position\": \"杭州小笼包\",\n          \"start_time\": \"07:30\",\n          \"end_time\": \"08:30\",\n          \"price\": 30,\n          \"cost\": 60,\n          \"transports\": []\n        },\n        {\n          \"type\": \"attraction\",\n          \"position\": \"雷峰塔\",\n          \"start_time\": \"09:00\",\n          \"end_time\": \"11:00\",\n          \"price\": 40,\n          \"tickets\": 2,\n          \"cost\": 80,\n          \"transports\": []\n        },\n        {\n          \"type\": \"lunch\",\n          \"position\": \"知味观\",\n          \"start_time\": \"11:30\",\n          \"end_time\": \"12:30\",\n          \"price\": 45,\n          \"cost\": 90,\n          \"transports\": []\n        },\n        {\n          \"type\": \"attraction\",\n          \"position\": \"宋城\",\n          \"start_time\": \"14:00\",\n          \"end_time\": \"16:00\",\n          \"price\": 250,\n          \"tickets\": 2,\n          \"cost\": 500,\n          \"transports\": []\n        },\n        {\n          \"type\": \"dinner\",\n          \"position\": \"外婆家(西湖店)\",\n          \"start_time\": \"18:00\",\n          \"end_time\": \"19:30\",\n          \"price\": 50,\n          \"cost\": 100,\n          \"transports\": []\n        },\n        {\n          \"type\": \"train\",\n          \"start\": \"杭州\",\n          \"end\": \"上海\",\n          \"TrainID\": \"G7588\",\n          \"start_time\": \"20:00\",\n          \"end_time\": \"21:30\",\n          \"price\": 73,\n          \"tickets\": 2,\n          \"cost\": 146,\n          \"transports\": []\n        }\n      ]\n    }\n  ]\n}\n```"
+  },
+  {
+    "task_name": "chinatravel",
+    "task_id": "mini_easy_03",
+    "scores": {
+      "has_dict": 1.0,
+      "has_itinerary": 1.0,
+      "has_meta_fields": 1.0,
+      "days_correct": 1.0,
+      "cities_correct": 1.0,
+      "activity_types_valid": 1.0,
+      "time_format_valid": 1.0,
+      "schema_full_pass": 1.0,
+      "cs_intercity_transport": 0.0,
+      "cs_attractions": 0.0,
+      "cs_hotels": 0.0,
+      "cs_restaurants": 0.0,
+      "cs_inner_transport": 0.0,
+      "cs_time_order": 0.0,
+      "cs_spatial_coherence": 0.0,
+      "commonsense_score": 0.0,
+      "commonsense_pass": 0.0,
+      "all_pass": 0.0,
+      "parseable": 1.0
+    },
+    "metadata": {
+      "difficulty": "L1"
+    },
+    "response": "```json\n{\n  \"people_number\": 1,\n  \"start_city\": \"广州\",\n  \"target_city\": \"深圳\",\n  \"itinerary\": [\n    {\n      \"day\": 1,\n      \"activities\": [\n        {\n          \"type\": \"train\",\n          \"start\": \"广州\",\n          \"end\": \"深圳\",\n          \"TrainID\": \"G6147\",\n          \"start_time\": \"08:00\",\n          \"end_time\": \"09:30\",\n          \"price\": 150,\n          \"tickets\": 1,\n          \"cost\": 150,\n          \"transports\": []\n        },\n        {\n          \"type\": \"attraction\",\n          \"position\": \"世界之窗\",\n          \"start_time\": \"11:00\",\n          \"end_time\": \"13:00\",\n          \"price\": 120,\n          \"tickets\": 1,\n          \"cost\": 120,\n          \"transports\": []\n        },\n        {\n          \"type\": \"lunch\",\n          \"position\": \"深圳本地餐厅\",\n          \"start_time\": \"12:30\",\n          \"end_time\": \"13:30\",\n          \"price\": 50,\n          \"cost\": 50,\n          \"transports\": []\n        },\n        {\n          \"type\": \"attraction\",\n          \"position\": \"欢乐谷\",\n          \"start_time\": \"14:00\",\n          \"end_time\": \"17:00\",\n          \"price\": 190,\n          \"tickets\": 1,\n          \"cost\": 190,\n          \"transports\": []\n        },\n        {\n          \"type\": \"dinner\",\n          \"position\": \"深圳本地餐厅\",\n          \"start_time\": \"18:00\",\n          \"end_time\": \"19:30\",\n          \"price\": 60,\n          \"cost\": 60,\n          \"transports\": []\n        },\n        {\n          \"type\": \"accommodation\",\n          \"position\": \"深圳某经济型酒店\",\n          \"start_time\": \"20:00\",\n          \"end_time\": \"07:00\",\n          \"price\": 200,\n          \"room_type\": 1,\n          \"rooms\": 1,\n          \"cost\": 200,\n          \"transports\": []\n        }\n      ]\n    }\n  ]\n}\n```"
+  },
+  {
+    "task_name": "chinatravel",
+    "task_id": "mini_easy_04",
+    "scores": {
+      "has_dict": 1.0,
+      "has_itinerary": 1.0,
+      "has_meta_fields": 1.0,
+      "days_correct": 1.0,
+      "cities_correct": 1.0,
+      "activity_types_valid": 1.0,
+      "time_format_valid": 1.0,
+      "schema_full_pass": 1.0,
+      "cs_intercity_transport": 0.0,
+      "cs_attractions": 0.0,
+      "cs_hotels": 0.0,
+      "cs_restaurants": 0.0,
+      "cs_inner_transport": 0.0,
+      "cs_time_order": 0.0,
+      "cs_spatial_coherence": 0.0,
+      "commonsense_score": 0.0,
+      "commonsense_pass": 0.0,
+      "all_pass": 0.0,
+      "parseable": 1.0
+    },
+    "metadata": {
+      "difficulty": "L1"
+    },
+    "response": "```json\n{\n  \"people_number\": 3,\n  \"start_city\": \"成都\",\n  \"target_city\": \"重庆\",\n  \"itinerary\": [\n    {\n      \"day\": 1,\n      \"activities\": [\n        {\n          \"type\": \"train\",\n          \"start\": \"成都\",\n          \"end\": \"重庆\",\n          \"TrainID\": \"G8521\",\n          \"start_time\": \"09:00\",\n          \"end_time\": \"11:30\",\n          \"price\": 250,\n          \"tickets\": 3,\n          \"cost\": 750,\n          \"transports\": []\n        },\n        {\n          \"type\": \"attraction\",\n          \"position\": \"洪崖洞\",\n          \"start_time\": \"14:00\",\n          \"end_time\": \"16:00\",\n          \"price\": 0,\n          \"tickets\": 3,\n          \"cost\": 0,\n          \"transports\": []\n        },\n        {\n          \"type\": \"dinner\",\n          \"position\": \"珮姐珮姐火锅(洪崖洞店)\",\n          \"start_time\": \"18:00\",\n          \"end_time\": \"20:00\",\n          \"price\": 100,\n          \"cost\": 300,\n          \"transports\": []\n        },\n        {\n          \"type\": \"accommodation\",\n          \"position\": \"如家酒店(重庆解放碑店)\",\n          \"start_time\": \"21:00\",\n          \"end_time\": \"07:00\",\n          \"price\": 300,\n          \"room_type\": 1,\n          \"rooms\": 1,\n          \"cost\": 300,\n          \"transports\": []\n        }\n      ]\n    },\n    {\n      \"day\": 2,\n      \"activities\": [\n        {\n          \"type\": \"attraction\",\n          \"position\": \"解放碑\",\n          \"start_time\": \"09:00\",\n          \"end_time\": \"11:00\",\n          \"price\": 0,\n          \"tickets\": 3,\n          \"cost\": 0,\n          \"transports\": []\n        },\n        {\n          \"type\": \"lunch\",\n          \"position\": \"周师兄火锅(解放碑店)\",\n          \"start_time\": \"12:00\",\n          \"end_time\": \"13:30\",\n          \"price\": 90,\n          \"cost\": 270,\n          \"transports\": []\n        },\n        {\n          \"type\": \"train\",\n          \"start\": \"重庆\",\n          \"end\": \"成都\",\n          \"TrainID\": \"G8522\",\n          \"start_time\": \"15:00\",\n          \"end_time\": \"17:30\",\n          \"price\": 250,\n          \"tickets\": 3,\n          \"cost\": 750,\n          \"transports\": []\n        }\n      ]\n    }\n  ]\n}\n```"
+  },
+  {
+    "task_name": "chinatravel",
+    "task_id": "mini_easy_05",
+    "scores": {
+      "has_dict": 1.0,
+      "has_itinerary": 1.0,
+      "has_meta_fields": 1.0,
+      "days_correct": 1.0,
+      "cities_correct": 1.0,
+      "activity_types_valid": 1.0,
+      "time_format_valid": 1.0,
+      "schema_full_pass": 1.0,
+      "cs_intercity_transport": 0.0,
+      "cs_attractions": 0.0,
+      "cs_hotels": 0.0,
+      "cs_restaurants": 0.0,
+      "cs_inner_transport": 0.0,
+      "cs_time_order": 0.0,
+      "cs_spatial_coherence": 0.0,
+      "commonsense_score": 0.0,
+      "commonsense_pass": 0.0,
+      "all_pass": 0.0,
+      "parseable": 1.0
+    },
+    "metadata": {
+      "difficulty": "L1"
+    },
+    "response": "```json\n{\n  \"people_number\": 2,\n  \"start_city\": \"南京\",\n  \"target_city\": \"苏州\",\n  \"itinerary\": [\n    {\n      \"day\": 1,\n      \"activities\": [\n        {\n          \"type\": \"train\",\n          \"start\": \"南京\",\n          \"end\": \"苏州\",\n          \"TrainID\": \"G7585\",\n          \"start_time\": \"08:00\",\n          \"end_time\": \"08:30\",\n          \"price\": 75,\n          \"tickets\": 2,\n          \"cost\": 150,\n          \"transports\": []\n        },\n        {\n          \"type\": \"attraction\",\n          \"position\": \"拙政园\",\n          \"start_time\": \"09:30\",\n          \"end_time\": \"11:30\",\n          \"price\": 90,\n          \"tickets\": 2,\n          \"cost\": 180,\n          \"transports\": []\n        },\n        {\n          \"type\": \"lunch\",\n          \"position\": \"苏州观前街\",\n          \"start_time\": \"12:00\",\n          \"end_time\": \"13:30\",\n          \"price\": 60,\n          \"cost\": 120,\n          \"transports\": []\n        },\n        {\n          \"type\": \"attraction\",\n          \"position\": \"虎丘\",\n          \"start_time\": \"14:00\",\n          \"end_time\": \"16:00\",\n          \"price\": 80,\n          \"tickets\": 2,\n          \"cost\": 160,\n          \"transports\": []\n        },\n        {\n          \"type\": \"dinner\",\n          \"position\": \"苏州评弹博物馆附近餐厅\",\n          \"start_time\": \"18:00\",\n          \"end_time\": \"19:30\",\n          \"price\": 70,\n          \"cost\": 140,\n          \"transports\": []\n        },\n        {\n          \"type\": \"accommodation\",\n          \"position\": \"苏州观前街汉庭酒店\",\n          \"start_time\": \"20:00\",\n          \"end_time\": \"08:00\",\n          \"price\": 300,\n          \"room_type\": 1,\n          \"rooms\": 1,\n          \"cost\": 300,\n          \"transports\": []\n        }\n      ]\n    },\n    {\n      \"day\": 2,\n      \"activities\": [\n        {\n          \"type\": \"breakfast\",\n          \"position\": \"苏州观前街早餐店\",\n          \"start_time\": \"07:30\",\n          \"end_time\": \"08:30\",\n          \"price\": 20,\n          \"cost\": 40,\n          \"transports\": []\n        },\n        {\n          \"type\": \"attraction\",\n          \"position\": \"苏州博物馆\",\n          \"start_time\": \"09:00\",\n          \"end_time\": \"11:00\",\n          \"price\": 60,\n          \"tickets\": 2,\n          \"cost\": 120,\n          \"transports\": []\n        },\n        {\n          \"type\": \"lunch\",\n          \"position\": \"平江路附近餐厅\",\n          \"start_time\": \"12:00\",\n          \"end_time\": \"13:30\",\n          \"price\": 60,\n          \"cost\": 120,\n          \"transports\": []\n        },\n        {\n          \"type\": \"train\",\n          \"start\": \"苏州\",\n          \"end\": \"南京\",\n          \"TrainID\": \"G7586\",\n          \"start_time\": \"14:00\",\n          \"end_time\": \"14:30\",\n          \"price\": 75,\n          \"tickets\": 2,\n          \"cost\": 150,\n          \"transports\": []\n        }\n      ]\n    }\n  ]\n}\n```"
+  },
+  {
+    "task_name": "chinatravel",
+    "task_id": "strat_med_01",
+    "scores": {
+      "has_dict": 1.0,
+      "has_itinerary": 1.0,
+      "has_meta_fields": 1.0,
+      "days_correct": 0.75,
+      "cities_correct": 1.0,
+      "activity_types_valid": 1.0,
+      "time_format_valid": 1.0,
+      "schema_full_pass": 1.0,
+      "cs_intercity_transport": 0.0,
+      "cs_attractions": 0.0,
+      "cs_hotels": 0.0,
+      "cs_restaurants": 0.0,
+      "cs_inner_transport": 0.0,
+      "cs_time_order": 0.0,
+      "cs_spatial_coherence": 0.0,
+      "commonsense_score": 0.0,
+      "commonsense_pass": 0.0,
+      "all_pass": 0.0,
+      "parseable": 1.0
+    },
+    "metadata": {
+      "difficulty": "L2"
+    },
+    "response": "```json\n{\n  \"people_number\": 2,\n  \"start_city\": \"北京\",\n  \"target_city\": \"上海\",\n  \"itinerary\": [\n    {\n      \"day\": 1,\n      \"activities\": [\n        {\n          \"type\": \"train\",\n          \"start\": \"北京\",\n          \"end\": \"南京\",\n          \"TrainID\": \"G157\",\n          \"start_time\": \"08:00\",\n          \"end_time\": \"12:30\",\n          \"price\": 553,\n          \"tickets\": 2,\n          \"cost\": 1106,\n          \"transports\": []\n        },\n        {\n          \"type\": \"attraction\",\n          \"position\": \"中山陵\",\n          \"start_time\": \"14:00\",\n          \"end_time\": \"16:00\",\n          \"price\": 0,\n          \"tickets\": 2,\n          \"cost\": 0,\n          \"transports\": []\n        },\n        {\n          \"type\": \"dinner\",\n          \"position\": \"南京大牌档(夫子庙店)\",\n          \"start_time\": \"18:00\",\n          \"end_time\": \"19:30\",\n          \"price\": 80,\n          \"cost\": 160,\n          \"transports\": []\n        },\n        {\n          \"type\": \"accommodation\",\n          \"position\": \"全季酒店(南京夫子庙店)\",\n          \"start_time\": \"20:00\",\n          \"end_time\": \"08:00\",\n          \"price\": 350,\n          \"room_type\": 1,\n          \"rooms\": 1,\n          \"cost\": 350,\n          \"transports\": []\n        }\n      ]\n    },\n    {\n      \"day\": 2,\n      \"activities\": [\n        {\n          \"type\": \"breakfast\",\n          \"position\": \"全季酒店(南京夫子庙店)\",\n          \"start_time\": \"07:00\",\n          \"end_time\": \"08:00\",\n          \"price\": 30,\n          \"cost\": 60,\n          \"transports\": []\n        },\n        {\n          \"type\": \"attraction\",\n          \"position\": \"夫子庙\",\n          \"start_time\": \"09:00\",\n          \"end_time\": \"12:00\",\n          \"price\": 0,\n          \"tickets\": 2,\n          \"cost\": 0,\n          \"transports\": []\n        },\n        {\n          \"type\": \"lunch\",\n          \"position\": \"南京大牌档(夫子庙店)\",\n          \"start_time\": \"12:30\",\n          \"end_time\": \"13:30\",\n          \"price\": 60,\n          \"cost\": 120,\n          \"transports\": []\n        },\n        {\n          \"type\": \"attraction\",\n          \"position\": \"秦淮河\",\n          \"start_time\": \"14:00\",\n          \"end_time\": \"16:00\",\n          \"price\": 0,\n          \"tickets\": 2,\n          \"cost\": 0,\n          \"transports\": []\n        },\n        {\n          \"type\": \"dinner\",\n          \"position\": \"南京大牌档(夫子庙店)\",\n          \"start_time\": \"18:00\",\n          \"end_time\": \"19:30\",\n          \"price\": 80,\n          \"cost\": 160,\n          \"transports\": []\n        },\n        {\n          \"type\": \"accommodation\",\n          \"position\": \"全季酒店(南京夫子庙店)\",\n          \"start_time\": \"20:00\",\n          \"end_time\": \"08:00\",\n          \"price\": 350,\n          \"room_type\": 1,\n          \"rooms\": 1,\n          \"cost\": 350,\n          \"transports\": []\n        }\n      ]\n    },\n    {\n      \"day\": 3,\n      \"activities\": [\n        {\n          \"type\": \"train\",\n          \"start\": \"南京\",\n          \"end\": \"上海\",\n          \"TrainID\": \"G128\",\n          \"start_time\": \"08:00\",\n          \"end_time\": \"10:30\",\n          \"price\": 553,\n          \"tickets\": 2,\n          \"cost\": 1106,\n          \"transports\": []\n        },\n        {\n          \"type\": \"attraction\",\n          \"position\": \"外滩\",\n          \"start_time\": \"12:00\",\n          \"end_time\": \"14:00\",\n          \"price\": 0,\n          \"tickets\": 2,\n          \"cost\": 0,\n          \"transports\": []\n        },\n        {\n          \"type\": \"lunch\",\n          \"position\": \"上海老正兴菜馆(南京东路店)\",\n          \"start_time\": \"14:30\",\n          \"end_time\": \"15:30\",\n          \"price\": 60,\n          \"cost\": 120,\n          \"transports\": []\n        },\n        {\n          \"type\": \"attraction\",\n          \"position\": \"南京路步行街\",\n          \"start_time\": \"16:00\",\n          \"end_time\": \"18:00\",\n          \"price\": 0,\n          \"tickets\": 2,\n          \"cost\": 0,\n          \"transports\": []\n        },\n        {\n          \"type\": \"dinner\",\n          \"position\": \"南京大牌档(外滩店)\",\n          \"start_time\": \"18:00\",\n          \"end_time\": \"19:30\",\n          \"price\": 80,\n          \"cost\": 160,\n          \"transports\": []\n        },\n        {\n          \"type\": \"accommodation\",\n          \"position\": \"全季酒店(上海外滩店)\",\n          \"start_time\": \"20:00\",\n          \"end_time\": \"08:00\",\n          \"price\": 400,\n          \"room_type\": 1,\n          \"rooms\": 1,\n          \"cost\": 400,\n          \"transports\": []\n        }\n      ]\n    },\n    {\n      \"day\": 4,\n      \"activities\": [\n        {\n          \"type\": \"breakfast\",\n          \"position\": \"全季酒店(上海外滩店)\",\n          \"start_time\": \"07:00\",\n          \"end_time\": \"08:00\",\n          \"price\": 30,\n          \"cost\": 60,\n          \"transports\": []\n        },\n        {\n          \"type\": \"attraction\",\n          \"position\": \"豫园\",\n          \"start_time\": \"09:00\",\n          \"end_time\": \"11:00\",\n          \"price\": 0,\n          \"tickets\": 2,\n          \"cost\": 0,\n          \"transports\": []\n        },\n        {\n          \"type\": \"lunch\",\n          \"position\": \"上海老正兴菜馆(南京东路店)\",\n          \"start_time\": \"11:30\",\n          \"end_time\": \"12:30\",\n          \"price\": 60,\n          \"cost\": 120,\n          \"transports\": []\n        },\n        {\n          \"type\": \"attraction\",\n          \"position\": \"上海博物馆\",\n          \"start_time\": \"13:00\",\n          \"end_time\": \"15:00\",\n          \"price\": 0,\n          \"tickets\": 2,\n          \"cost\": 0,\n          \"transports\": []\n        },\n        {\n          \"type\": \"dinner\",\n          \"position\": \"南京大牌档(外滩店)\",\n          \"start_time\": \"18:00\",\n          \"end_time\": \"19:30\",\n          \"price\": 80,\n          \"cost\": 160,\n          \"transports\": []\n        },\n        {\n          \"type\": \"accommodation\",\n          \"position\": \"全季酒店(上海外滩店)\",\n          \"start_time\": \"20:00\",\n          \"end_time\": \"08:00\",\n          \"price\": 400,\n          \"room_type\": 1,\n          \"rooms\": 1,\n          \"cost\": 400,\n          \"transports\": []\n        }\n      ]\n    },\n    {\n      \"day\": 5,\n      \"activities\": [\n        {\n          \"type\": \"breakfast\",\n          \"position\": \"全季酒店(上海外滩店)\",\n          \"start_time\": \"07:00\",\n          \"end_time\": \"08:00\",\n          \"price\": 30,\n          \"cost\": 60,\n          \"transports\": []\n        },\n        {\n          \"type\": \"train\",\n          \"start\": \"上海\",\n          \"end\": \"北京\",\n          \"TrainID\": \"G127\",\n          \"start_time\": \"09:00\",\n          \"end_time\": \"13:30\",\n          \"price\": 553,\n          \"tickets\": 2,\n          \"cost\": 1106,\n          \"transports\": []\n        }\n      ]\n    }\n  ]\n}\n```"
+  },
+  {
+    "task_name": "chinatravel",
+    "task_id": "strat_med_02",
+    "scores": {
+      "has_dict": 1.0,
+      "has_itinerary": 1.0,
+      "has_meta_fields": 1.0,
+      "days_correct": 1.0,
+      "cities_correct": 0.5,
+      "activity_types_valid": 1.0,
+      "time_format_valid": 1.0,
+      "schema_full_pass": 1.0,
+      "cs_intercity_transport": 0.0,
+      "cs_attractions": 0.0,
+      "cs_hotels": 0.0,
+      "cs_restaurants": 0.0,
+      "cs_inner_transport": 0.0,
+      "cs_time_order": 0.0,
+      "cs_spatial_coherence": 0.0,
+      "commonsense_score": 0.0,
+      "commonsense_pass": 0.0,
+      "all_pass": 0.0,
+      "parseable": 1.0
+    },
+    "metadata": {
+      "difficulty": "L2"
+    },
+    "response": "```json\n{\n  \"people_number\": 3,\n  \"start_city\": \"广州\",\n  \"target_city\": \"成都\",\n  \"itinerary\": [\n    {\n      \"day\": 1,\n      \"activities\": [\n        {\n          \"type\": \"airplane\",\n          \"start\": \"广州\",\n          \"end\": \"成都\",\n          \"FlightID\": \"CA4455\",\n          \"start_time\": \"09:00\",\n          \"end_time\": \"12:30\",\n          \"price\": 800,\n          \"tickets\": 3,\n          \"cost\": 2400,\n          \"transports\": []\n        },\n        {\n          \"type\": \"attraction\",\n          \"position\": \"成都大熊猫繁育研究基地\",\n          \"start_time\": \"15:00\",\n          \"end_time\": \"17:00\",\n          \"price\": 50,\n          \"tickets\": 3,\n          \"cost\": 150,\n          \"transports\": []\n        },\n        {\n          \"type\": \"dinner\",\n          \"position\": \"蜀九香火锅(熊猫基地店)\",\n          \"start_time\": \"19:00\",\n          \"end_time\": \"20:30\",\n          \"price\": 60,\n          \"cost\": 180,\n          \"transports\": []\n        },\n        {\n          \"type\": \"accommodation\",\n          \"position\": \"成都保利公园皇冠假日酒店\",\n          \"start_time\": \"21:00\",\n          \"end_time\": \"07:00\",\n          \"price\": 500,\n          \"room_type\": 1,\n          \"rooms\": 2,\n          \"cost\": 1000,\n          \"transports\": []\n        }\n      ]\n    },\n    {\n      \"day\": 2,\n      \"activities\": [\n        {\n          \"type\": \"breakfast\",\n          \"position\": \"成都小吃街\",\n          \"start_time\": \"07:30\",\n          \"end_time\": \"08:30\",\n          \"price\": 20,\n          \"cost\": 60,\n          \"transports\": []\n        },\n        {\n          \"type\": \"attraction\",\n          \"position\": \"宽窄巷子\",\n          \"start_time\": \"09:30\",\n          \"end_time\": \"12:00\",\n          \"price\": 0,\n          \"tickets\": 3,\n          \"cost\": 0,\n          \"transports\": []\n        },\n        {\n          \"type\": \"lunch\",\n          \"position\": \"宽窄巷子小吃\",\n          \"start_time\": \"12:30\",\n          \"end_time\": \"13:30\",\n          \"price\": 30,\n          \"cost\": 90,\n          \"transports\": []\n        },\n        {\n          \"type\": \"attraction\",\n          \"position\": \"锦里古街\",\n          \"start_time\": \"14:00\",\n          \"end_time\": \"16:30\",\n          \"price\": 0,\n          \"tickets\": 3,\n          \"cost\": 0,\n          \"transports\": []\n        },\n        {\n          \"type\": \"dinner\",\n          \"position\": \"锦里小吃\",\n          \"start_time\": \"17:30\",\n          \"end_time\": \"19:00\",\n          \"price\": 35,\n          \"cost\": 105,\n          \"transports\": []\n        },\n        {\n          \"type\": \"accommodation\",\n          \"position\": \"成都保利公园皇冠假日酒店\",\n          \"start_time\": \"20:00\",\n          \"end_time\": \"07:00\",\n          \"price\": 500,\n          \"room_type\": 1,\n          \"rooms\": 2,\n          \"cost\": 1000,\n          \"transports\": []\n        }\n      ]\n    },\n    {\n      \"day\": 3,\n      \"activities\": [\n        {\n          \"type\": \"train\",\n          \"start\": \"成都\",\n          \"end\": \"重庆\",\n          \"TrainID\": \"D5112\",\n          \"start_time\": \"08:00\",\n          \"end_time\": \"10:30\",\n          \"price\": 150,\n          \"tickets\": 3,\n          \"cost\": 450,\n          \"transports\": []\n        },\n        {\n          \"type\": \"lunch\",\n          \"position\": \"重庆北站附近小吃\",\n          \"start_time\": \"12:00\",\n          \"end_time\": \"13:00\",\n          \"price\": 25,\n          \"cost\": 75,\n          \"transports\": []\n        },\n        {\n          \"type\": \"attraction\",\n          \"position\": \"洪崖洞\",\n          \"start_time\": \"14:00\",\n          \"end_time\": \"16:30\",\n          \"price\": 0,\n          \"tickets\": 3,\n          \"cost\": 0,\n          \"transports\": []\n        },\n        {\n          \"type\": \"dinner\",\n          \"position\": \"洪崖洞火锅\",\n          \"start_time\": \"18:00\",\n          \"end_time\": \"19:30\",\n          \"price\": 65,\n          \"cost\": 195,\n          \"transports\": []\n        },\n        {\n          \"type\": \"accommodation\",\n          \"position\": \"重庆洪崖洞凯悦酒店\",\n          \"start_time\": \"20:00\",\n          \"end_time\": \"07:00\",\n          \"price\": 600,\n          \"room_type\": 1,\n          \"rooms\": 2,\n          \"cost\": 1200,\n          \"transports\": []\n        }\n      ]\n    },\n    {\n      \"day\": 4,\n      \"activities\": [\n        {\n          \"type\": \"breakfast\",\n          \"position\": \"重庆小吃街\",\n          \"start_time\": \"07:30\",\n          \"end_time\": \"08:30\",\n          \"price\": 20,\n          \"cost\": 60,\n          \"transports\": []\n        },\n        {\n          \"type\": \"attraction\",\n          \"position\": \"磁器口古镇\",\n          \"start_time\": \"09:30\",\n          \"end_time\": \"12:00\",\n          \"price\": 0,\n          \"tickets\": 3,\n          \"cost\": 0,\n          \"transports\": []\n        },\n        {\n          \"type\": \"lunch\",\n          \"position\": \"磁器口小吃\",\n          \"start_time\": \"12:30\",\n          \"end_time\": \"13:30\",\n          \"price\": 30,\n          \"cost\": 90,\n          \"transports\": []\n        },\n        {\n          \"type\": \"attraction\",\n          \"position\": \"长江索道\",\n          \"start_time\": \"14:00\",\n          \"end_time\": \"15:30\",\n          \"price\": 30,\n          \"tickets\": 3,\n          \"cost\": 90,\n          \"transports\": []\n        },\n        {\n          \"type\": \"dinner\",\n          \"position\": \"重庆火锅(磁器口店)\",\n          \"start_time\": \"17:30\",\n          \"end_time\": \"19:00\",\n          \"price\": 60,\n          \"cost\": 180,\n          \"transports\": []\n        },\n        {\n          \"type\": \"airplane\",\n          \"start\": \"重庆\",\n          \"end\": \"广州\",\n          \"FlightID\": \"CZ6677\",\n          \"start_time\": \"20:00\",\n          \"end_time\": \"23:30\",\n          \"price\": 850,\n          \"tickets\": 3,\n          \"cost\": 2550,\n          \"transports\": []\n        }\n      ]\n    }\n  ]\n}\n```"
+  },
+  {
+    "task_name": "chinatravel",
+    "task_id": "strat_med_03",
+    "scores": {
+      "has_dict": 1.0,
+      "has_itinerary": 1.0,
+      "has_meta_fields": 1.0,
+      "days_correct": 1.0,
+      "cities_correct": 0.5,
+      "activity_types_valid": 1.0,
+      "time_format_valid": 1.0,
+      "schema_full_pass": 1.0,
+      "cs_intercity_transport": 0.0,
+      "cs_attractions": 0.0,
+      "cs_hotels": 0.0,
+      "cs_restaurants": 0.0,
+      "cs_inner_transport": 0.0,
+      "cs_time_order": 0.0,
+      "cs_spatial_coherence": 0.0,
+      "commonsense_score": 0.0,
+      "commonsense_pass": 0.0,
+      "all_pass": 0.0,
+      "parseable": 1.0
+    },
+    "metadata": {
+      "difficulty": "L2"
+    },
+    "response": "```json\n{\n  \"people_number\": 1,\n  \"start_city\": \"上海\",\n  \"target_city\": \"杭州\",\n  \"itinerary\": [\n    {\n      \"day\": 1,\n      \"activities\": [\n        {\n          \"type\": \"train\",\n          \"start\": \"上海\",\n          \"end\": \"杭州\",\n          \"TrainID\": \"G7587\",\n          \"start_time\": \"08:00\",\n          \"end_time\": \"09:30\",\n          \"price\": 75,\n          \"tickets\": 1,\n          \"cost\": 75,\n          \"transports\": []\n        },\n        {\n          \"type\": \"attraction\",\n          \"position\": \"西湖\",\n          \"start_time\": \"10:00\",\n          \"end_time\": \"12:00\",\n          \"price\": 0,\n          \"tickets\": 1,\n          \"cost\": 0,\n          \"transports\": []\n        },\n        {\n          \"type\": \"lunch\",\n          \"position\": \"楼外楼\",\n          \"start_time\": \"12:30\",\n          \"end_time\": \"13:30\",\n          \"price\": 60,\n          \"cost\": 60,\n          \"transports\": []\n        },\n        {\n          \"type\": \"attraction\",\n          \"position\": \"灵隐寺\",\n          \"start_time\": \"14:00\",\n          \"end_time\": \"16:00\",\n          \"price\": 30,\n          \"tickets\": 1,\n          \"cost\": 30,\n          \"transports\": []\n        },\n        {\n          \"type\": \"dinner\",\n          \"position\": \"外婆家(西湖店)\",\n          \"start_time\": \"18:00\",\n          \"end_time\": \"19:30\",\n          \"price\": 50,\n          \"cost\": 50,\n          \"transports\": []\n        },\n        {\n          \"type\": \"accommodation\",\n          \"position\": \"杭州西湖区民宿\",\n          \"start_time\": \"20:00\",\n          \"end_time\": \"08:00\",\n          \"price\": 200,\n          \"room_type\": 1,\n          \"rooms\": 1,\n          \"cost\": 200,\n          \"transports\": []\n        }\n      ]\n    },\n    {\n      \"day\": 2,\n      \"activities\": [\n        {\n          \"type\": \"train\",\n          \"start\": \"杭州\",\n          \"end\": \"苏州\",\n          \"TrainID\": \"G7591\",\n          \"start_time\": \"08:30\",\n          \"end_time\": \"09:45\",\n          \"price\": 80,\n          \"tickets\": 1,\n          \"cost\": 80,\n          \"transports\": []\n        },\n        {\n          \"type\": \"attraction\",\n          \"position\": \"拙政园\",\n          \"start_time\": \"10:30\",\n          \"end_time\": \"12:30\",\n          \"price\": 60,\n          \"tickets\": 1,\n          \"cost\": 60,\n          \"transports\": []\n        },\n        {\n          \"type\": \"lunch\",\n          \"position\": \"松鹤楼\",\n          \"start_time\": \"13:00\",\n          \"end_time\": \"14:00\",\n          \"price\": 50,\n          \"cost\": 50,\n          \"transports\": []\n        },\n        {\n          \"type\": \"attraction\",\n          \"position\": \"平江路\",\n          \"start_time\": \"15:00\",\n          \"end_time\": \"17:00\",\n          \"price\": 0,\n          \"tickets\": 1,\n          \"cost\": 0,\n          \"transports\": []\n        },\n        {\n          \"type\": \"dinner\",\n          \"position\": \"得月楼\",\n          \"start_time\": \"18:30\",\n          \"end_time\": \"20:00\",\n          \"price\": 60,\n          \"cost\": 60,\n          \"transports\": []\n        },\n        {\n          \"type\": \"accommodation\",\n          \"position\": \"苏州姑苏区民宿\",\n          \"start_time\": \"21:00\",\n          \"end_time\": \"08:00\",\n          \"price\": 200,\n          \"room_type\": 1,\n          \"rooms\": 1,\n          \"cost\": 200,\n          \"transports\": []\n        }\n      ]\n    },\n    {\n      \"day\": 3,\n      \"activities\": [\n        {\n          \"type\": \"train\",\n          \"start\": \"苏州\",\n          \"end\": \"上海\",\n          \"TrainID\": \"G7593\",\n          \"start_time\": \"09:00\",\n          \"end_time\": \"10:30\",\n          \"price\": 80,\n          \"tickets\": 1,\n          \"cost\": 80,\n          \"transports\": []\n        }\n      ]\n    }\n  ]\n}\n```"
+  },
+  {
+    "task_name": "chinatravel",
+    "task_id": "strat_med_04",
+    "scores": {
+      "has_dict": 1.0,
+      "has_itinerary": 1.0,
+      "has_meta_fields": 1.0,
+      "days_correct": 1.0,
+      "cities_correct": 1.0,
+      "activity_types_valid": 1.0,
+      "time_format_valid": 1.0,
+      "schema_full_pass": 1.0,
+      "cs_intercity_transport": 0.0,
+      "cs_attractions": 0.0,
+      "cs_hotels": 0.0,
+      "cs_restaurants": 0.0,
+      "cs_inner_transport": 0.0,
+      "cs_time_order": 0.0,
+      "cs_spatial_coherence": 0.0,
+      "commonsense_score": 0.0,
+      "commonsense_pass": 0.0,
+      "all_pass": 0.0,
+      "parseable": 1.0
+    },
+    "metadata": {
+      "difficulty": "L2"
+    },
+    "response": "```json\n{\n  \"people_number\": 4,\n  \"start_city\": \"武汉\",\n  \"target_city\": \"北京\",\n  \"itinerary\": [\n    {\n      \"day\": 1,\n      \"activities\": [\n        {\n          \"type\": \"airplane\",\n          \"start\": \"武汉\",\n          \"end\": \"北京\",\n          \"FlightID\": \"CA1852\",\n          \"start_time\": \"09:00\",\n          \"end_time\": \"12:30\",\n          \"price\": 1200,\n          \"tickets\": 4,\n          \"cost\": 4800,\n          \"transports\": []\n        },\n        {\n          \"type\": \"accommodation\",\n          \"position\": \"北京四星级酒店\",\n          \"start_time\": \"14:00\",\n          \"end_time\": \"08:00\",\n          \"price\": 600,\n          \"room_type\": 2,\n          \"rooms\": 2,\n          \"cost\": 1200,\n          \"transports\": []\n        }\n      ]\n    },\n    {\n      \"day\": 2,\n      \"activities\": [\n        {\n          \"type\": \"attraction\",\n          \"position\": \"故宫\",\n          \"start_time\": \"08:30\",\n          \"end_time\": \"12:00\",\n          \"price\": 60,\n          \"tickets\": 4,\n          \"cost\": 240,\n          \"transports\": []\n        },\n        {\n          \"type\": \"lunch\",\n          \"position\": \"故宫附近餐厅\",\n          \"start_time\": \"12:30\",\n          \"end_time\": \"13:30\",\n          \"price\": 50,\n          \"cost\": 200,\n          \"transports\": []\n        },\n        {\n          \"type\": \"attraction\",\n          \"position\": \"天坛\",\n          \"start_time\": \"14:00\",\n          \"end_time\": \"17:00\",\n          \"price\": 15,\n          \"tickets\": 4,\n          \"cost\": 60,\n          \"transports\": []\n        },\n        {\n          \"type\": \"dinner\",\n          \"position\": \"天坛附近餐厅\",\n          \"start_time\": \"18:00\",\n          \"end_time\": \"19:30\",\n          \"price\": 60,\n          \"cost\": 240,\n          \"transports\": []\n        },\n        {\n          \"type\": \"accommodation\",\n          \"position\": \"北京四星级酒店\",\n          \"start_time\": \"20:00\",\n          \"end_time\": \"08:00\",\n          \"price\": 600,\n          \"room_type\": 2,\n          \"rooms\": 2,\n          \"cost\": 1200,\n          \"transports\": []\n        }\n      ]\n    },\n    {\n      \"day\": 3,\n      \"activities\": [\n        {\n          \"type\": \"attraction\",\n          \"position\": \"长城\",\n          \"start_time\": \"07:30\",\n          \"end_time\": \"12:00\",\n          \"price\": 40,\n          \"tickets\": 4,\n          \"cost\": 160,\n          \"transports\": []\n        },\n        {\n          \"type\": \"lunch\",\n          \"position\": \"长城附近餐厅\",\n          \"start_time\": \"12:30\",\n          \"end_time\": \"13:30\",\n          \"price\": 50,\n          \"cost\": 200,\n          \"transports\": []\n        },\n        {\n          \"type\": \"dinner\",\n          \"position\": \"北京四星级酒店餐厅\",\n          \"start_time\": \"18:00\",\n          \"end_time\": \"19:30\",\n          \"price\": 80,\n          \"cost\": 320,\n          \"transports\": []\n        },\n        {\n          \"type\": \"accommodation\",\n          \"position\": \"北京四星级酒店\",\n          \"start_time\": \"20:00\",\n          \"end_time\": \"08:00\",\n          \"price\": 600,\n          \"room_type\": 2,\n          \"rooms\": 2,\n          \"cost\": 1200,\n          \"transports\": []\n        }\n      ]\n    },\n    {\n      \"day\": 4,\n      \"activities\": [\n        {\n          \"type\": \"attraction\",\n          \"position\": \"颐和园\",\n          \"start_time\": \"08:30\",\n          \"end_time\": \"12:00\",\n          \"price\": 30,\n          \"tickets\": 4,\n          \"cost\": 120,\n          \"transports\": []\n        },\n        {\n          \"type\": \"lunch\",\n          \"position\": \"颐和园附近餐厅\",\n          \"start_time\": \"12:30\",\n          \"end_time\": \"13:30\",\n          \"price\": 50,\n          \"cost\": 200,\n          \"transports\": []\n        },\n        {\n          \"type\": \"dinner\",\n          \"position\": \"北京四星级酒店餐厅\",\n          \"start_time\": \"18:00\",\n          \"end_time\": \"19:30\",\n          \"price\": 80,\n          \"cost\": 320,\n          \"transports\": []\n        },\n        {\n          \"type\": \"accommodation\",\n          \"position\": \"北京四星级酒店\",\n          \"start_time\": \"20:00\",\n          \"end_time\": \"08:00\",\n          \"price\": 600,\n          \"room_type\": 2,\n          \"rooms\": 2,\n          \"cost\": 1200,\n          \"transports\": []\n        }\n      ]\n    },\n    {\n      \"day\": 5,\n      \"activities\": [\n        {\n          \"type\": \"breakfast\",\n          \"position\": \"北京四星级酒店早餐\",\n          \"start_time\": \"07:00\",\n          \"end_time\": \"08:00\",\n          \"price\": 30,\n          \"cost\": 120,\n          \"transports\": []\n        },\n        {\n          \"type\": \"airplane\",\n          \"start\": \"北京\",\n          \"end\": \"武汉\",\n          \"FlightID\": \"CA1853\",\n          \"start_time\": \"09:00\",\n          \"end_time\": \"12:30\",\n          \"price\": 1200,\n          \"tickets\": 4,\n          \"cost\": 4800,\n          \"transports\": []\n        }\n      ]\n    }\n  ]\n}\n```"
+  },
+  {
+    "task_name": "chinatravel",
+    "task_id": "strat_med_05",
+    "scores": {
+      "has_dict": 1.0,
+      "has_itinerary": 1.0,
+      "has_meta_fields": 1.0,
+      "days_correct": 1.0,
+      "cities_correct": 1.0,
+      "activity_types_valid": 1.0,
+      "time_format_valid": 1.0,
+      "schema_full_pass": 1.0,
+      "cs_intercity_transport": 0.0,
+      "cs_attractions": 0.0,
+      "cs_hotels": 0.0,
+      "cs_restaurants": 0.0,
+      "cs_inner_transport": 0.0,
+      "cs_time_order": 0.0,
+      "cs_spatial_coherence": 0.0,
+      "commonsense_score": 0.0,
+      "commonsense_pass": 0.0,
+      "all_pass": 0.0,
+      "parseable": 1.0
+    },
+    "metadata": {
+      "difficulty": "L2"
+    },
+    "response": "```json\n{\n  \"people_number\": 2,\n  \"start_city\": \"深圳\",\n  \"target_city\": \"杭州\",\n  \"itinerary\": [\n    {\n      \"day\": 1,\n      \"activities\": [\n        {\n          \"type\": \"airplane\",\n          \"start\": \"深圳\",\n          \"end\": \"杭州\",\n          \"FlightID\": \"CZ3101\",\n          \"start_time\": \"09:00\",\n          \"end_time\": \"12:00\",\n          \"price\": 800,\n          \"tickets\": 2,\n          \"cost\": 1600,\n          \"transports\": []\n        },\n        {\n          \"type\": \"lunch\",\n          \"position\": \"杭州东站附近餐厅\",\n          \"start_time\": \"13:00\",\n          \"end_time\": \"14:00\",\n          \"price\": 60,\n          \"cost\": 120,\n          \"transports\": []\n        },\n        {\n          \"type\": \"attraction\",\n          \"position\": \"西湖\",\n          \"start_time\": \"15:00\",\n          \"end_time\": \"18:00\",\n          \"price\": 0,\n          \"tickets\": 2,\n          \"cost\": 0,\n          \"transports\": []\n        },\n        {\n          \"type\": \"dinner\",\n          \"position\": \"楼外楼\",\n          \"start_time\": \"19:00\",\n          \"end_time\": \"20:30\",\n          \"price\": 100,\n          \"cost\": 200,\n          \"transports\": []\n        },\n        {\n          \"type\": \"accommodation\",\n          \"position\": \"杭州西湖四季酒店\",\n          \"start_time\": \"21:00\",\n          \"end_time\": \"07:00\",\n          \"price\": 600,\n          \"room_type\": 1,\n          \"rooms\": 1,\n          \"cost\": 600,\n          \"transports\": []\n        }\n      ]\n    },\n    {\n      \"day\": 2,\n      \"activities\": [\n        {\n          \"type\": \"breakfast\",\n          \"position\": \"酒店早餐\",\n          \"start_time\": \"07:30\",\n          \"end_time\": \"08:30\",\n          \"price\": 30,\n          \"cost\": 60,\n          \"transports\": []\n        },\n        {\n          \"type\": \"attraction\",\n          \"position\": \"灵隐寺\",\n          \"start_time\": \"09:00\",\n          \"end_time\": \"12:00\",\n          \"price\": 45,\n          \"tickets\": 2,\n          \"cost\": 90,\n          \"transports\": []\n        },\n        {\n          \"type\": \"lunch\",\n          \"position\": \"灵隐寺附近餐厅\",\n          \"start_time\": \"12:30\",\n          \"end_time\": \"13:30\",\n          \"price\": 50,\n          \"cost\": 100,\n          \"transports\": []\n        },\n        {\n          \"type\": \"attraction\",\n          \"position\": \"西溪湿地\",\n          \"start_time\": \"14:00\",\n          \"end_time\": \"17:00\",\n          \"price\": 80,\n          \"tickets\": 2,\n          \"cost\": 160,\n          \"transports\": []\n        },\n        {\n          \"type\": \"dinner\",\n          \"position\": \"西溪湿地附近餐厅\",\n          \"start_time\": \"18:00\",\n          \"end_time\": \"19:30\",\n          \"price\": 70,\n          \"cost\": 140,\n          \"transports\": []\n        },\n        {\n          \"type\": \"accommodation\",\n          \"position\": \"杭州西湖四季酒店\",\n          \"start_time\": \"20:00\",\n          \"end_time\": \"07:00\",\n          \"price\": 600,\n          \"room_type\": 1,\n          \"rooms\": 1,\n          \"cost\": 600,\n          \"transports\": []\n        }\n      ]\n    },\n    {\n      \"day\": 3,\n      \"activities\": [\n        {\n          \"type\": \"breakfast\",\n          \"position\": \"酒店早餐\",\n          \"start_time\": \"07:30\",\n          \"end_time\": \"08:30\",\n          \"price\": 30,\n          \"cost\": 60,\n          \"transports\": []\n        },\n        {\n          \"type\": \"airplane\",\n          \"start\": \"杭州\",\n          \"end\": \"深圳\",\n          \"FlightID\": \"CZ3102\",\n          \"start_time\": \"10:00\",\n          \"end_time\": \"13:00\",\n          \"price\": 800,\n          \"tickets\": 2,\n          \"cost\": 1600,\n          \"transports\": []\n        }\n      ]\n    }\n  ]\n}\n```"
+  },
+  {
+    "task_name": "chinatravel",
+    "task_id": "strat_hard_01",
+    "scores": {
+      "has_dict": 1.0,
+      "has_itinerary": 1.0,
+      "has_meta_fields": 1.0,
+      "days_correct": 1.0,
+      "cities_correct": 1.0,
+      "activity_types_valid": 1.0,
+      "time_format_valid": 1.0,
+      "schema_full_pass": 1.0,
+      "cs_intercity_transport": 0.0,
+      "cs_attractions": 0.0,
+      "cs_hotels": 0.0,
+      "cs_restaurants": 0.0,
+      "cs_inner_transport": 0.0,
+      "cs_time_order": 0.0,
+      "cs_spatial_coherence": 0.0,
+      "commonsense_score": 0.0,
+      "commonsense_pass": 0.0,
+      "all_pass": 0.0,
+      "parseable": 1.0
+    },
+    "metadata": {
+      "difficulty": "L3"
+    },
+    "response": "```json\n{\n  \"people_number\": 2,\n  \"start_city\": \"北京\",\n  \"target_city\": \"杭州\",\n  \"itinerary\": [\n    {\n      \"day\": 1,\n      \"activities\": [\n        {\n          \"type\": \"train\",\n          \"start\": \"北京\",\n          \"end\": \"上海\",\n          \"TrainID\": \"G1\",\n          \"start_time\": \"08:00\",\n          \"end_time\": \"12:30\",\n          \"price\": 553,\n          \"tickets\": 2,\n          \"cost\": 1106,\n          \"transports\": []\n        },\n        {\n          \"type\": \"attraction\",\n          \"position\": \"外滩\",\n          \"start_time\": \"14:00\",\n          \"end_time\": \"16:00\",\n          \"price\": 0,\n          \"tickets\": 2,\n          \"cost\": 0,\n          \"transports\": []\n        },\n        {\n          \"type\": \"dinner\",\n          \"position\": \"南京大牌档(外滩店)\",\n          \"start_time\": \"18:00\",\n          \"end_time\": \"19:30\",\n          \"price\": 80,\n          \"cost\": 160,\n          \"transports\": []\n        },\n        {\n          \"type\": \"accommodation\",\n          \"position\": \"全季酒店(上海外滩店)\",\n          \"start_time\": \"20:00\",\n          \"end_time\": \"08:00\",\n          \"price\": 400,\n          \"room_type\": 1,\n          \"rooms\": 1,\n          \"cost\": 400,\n          \"transports\": []\n        }\n      ]\n    },\n    {\n      \"day\": 2,\n      \"activities\": [\n        {\n          \"type\": \"train\",\n          \"start\": \"上海\",\n          \"end\": \"南京\",\n          \"TrainID\": \"G7111\",\n          \"start_time\": \"08:30\",\n          \"end_time\": \"10:15\",\n          \"price\": 255,\n          \"tickets\": 2,\n          \"cost\": 510,\n          \"transports\": []\n        },\n        {\n          \"type\": \"attraction\",\n          \"position\": \"中山陵\",\n          \"start_time\": \"12:00\",\n          \"end_time\": \"14:00\",\n          \"price\": 0,\n          \"tickets\": 2,\n          \"cost\": 0,\n          \"transports\": []\n        },\n        {\n          \"type\": \"lunch\",\n          \"position\": \"南京大牌档(夫子庙店)\",\n          \"start_time\": \"12:30\",\n          \"end_time\": \"13:30\",\n          \"price\": 60,\n          \"cost\": 120,\n          \"transports\": []\n        },\n        {\n          \"type\": \"attraction\",\n          \"position\": \"夫子庙\",\n          \"start_time\": \"14:30\",\n          \"end_time\": \"16:30\",\n          \"price\": 0,\n          \"tickets\": 2,\n          \"cost\": 0,\n          \"transports\": []\n        },\n        {\n          \"type\": \"dinner\",\n          \"position\": \"南京大牌档(夫子庙店)\",\n          \"start_time\": \"18:00\",\n          \"end_time\": \"19:30\",\n          \"price\": 60,\n          \"cost\": 120,\n          \"transports\": []\n        },\n        {\n          \"type\": \"accommodation\",\n          \"position\": \"全季酒店(南京夫子庙店)\",\n          \"start_time\": \"20:00\",\n          \"end_time\": \"08:00\",\n          \"price\": 350,\n          \"room_type\": 1,\n          \"rooms\": 1,\n          \"cost\": 350,\n          \"transports\": []\n        }\n      ]\n    },\n    {\n      \"day\": 3,\n      \"activities\": [\n        {\n          \"type\": \"train\",\n          \"start\": \"南京\",\n          \"end\": \"苏州\",\n          \"TrainID\": \"G7587\",\n          \"start_time\": \"08:00\",\n          \"end_time\": \"09:30\",\n          \"price\": 150,\n          \"tickets\": 2,\n          \"cost\": 300,\n          \"transports\": []\n        },\n        {\n          \"type\": \"attraction\",\n          \"position\": \"拙政园\",\n          \"start_time\": \"10:30\",\n          \"end_time\": \"12:30\",\n          \"price\": 50,\n          \"tickets\": 2,\n          \"cost\": 100,\n          \"transports\": []\n        },\n        {\n          \"type\": \"lunch\",\n          \"position\": \"苏州评弹博物馆附近餐厅\",\n          \"start_time\": \"12:30\",\n          \"end_time\": \"13:30\",\n          \"price\": 50,\n          \"cost\": 100,\n          \"transports\": []\n        },\n        {\n          \"type\": \"attraction\",\n          \"position\": \"虎丘\",\n          \"start_time\": \"14:00\",\n          \"end_time\": \"16:00\",\n          \"price\": 0,\n          \"tickets\": 2,\n          \"cost\": 0,\n          \"transports\": []\n        },\n        {\n          \"type\": \"dinner\",\n          \"position\": \"苏州评弹博物馆附近餐厅\",\n          \"start_time\": \"18:00\",\n          \"end_time\": \"19:30\",\n          \"price\": 50,\n          \"cost\": 100,\n          \"transports\": []\n        },\n        {\n          \"type\": \"accommodation\",\n          \"position\": \"全季酒店(苏州观前街店)\",\n          \"start_time\": \"20:00\",\n          \"end_time\": \"08:00\",\n          \"price\": 350,\n          \"room_type\": 1,\n          \"rooms\": 1,\n          \"cost\": 350,\n          \"transports\": []\n        }\n      ]\n    },\n    {\n      \"day\": 4,\n      \"activities\": [\n        {\n          \"type\": \"train\",\n          \"start\": \"苏州\",\n          \"end\": \"杭州\",\n          \"TrainID\": \"G7588\",\n          \"start_time\": \"08:30\",\n          \"end_time\": \"10:00\",\n          \"price\": 120,\n          \"tickets\": 2,\n          \"cost\": 240,\n          \"transports\": []\n        },\n        {\n          \"type\": \"attraction\",\n          \"position\": \"西湖\",\n          \"start_time\": \"11:00\",\n          \"end_time\": \"13:00\",\n          \"price\": 0,\n          \"tickets\": 2,\n          \"cost\": 0,\n          \"transports\": []\n        },\n        {\n          \"type\": \"lunch\",\n          \"position\": \"西湖边餐厅\",\n          \"start_time\": \"13:30\",\n          \"end_time\": \"14:30\",\n          \"price\": 60,\n          \"cost\": 120,\n          \"transports\": []\n        },\n        {\n          \"type\": \"attraction\",\n          \"position\": \"灵隐寺\",\n          \"start_time\": \"15:00\",\n          \"end_time\": \"17:00\",\n          \"price\": 30,\n          \"tickets\": 2,\n          \"cost\": 60,\n          \"transports\": []\n        },\n        {\n          \"type\": \"dinner\",\n          \"position\": \"西湖边餐厅\",\n          \"start_time\": \"18:00\",\n          \"end_time\": \"19:30\",\n          \"price\": 60,\n          \"cost\": 120,\n          \"transports\": []\n        },\n        {\n          \"type\": \"accommodation\",\n          \"position\": \"全季酒店(杭州西湖店)\",\n          \"start_time\": \"20:00\",\n          \"end_time\": \"08:00\",\n          \"price\": 400,\n          \"room_type\": 1,\n          \"rooms\": 1,\n          \"cost\": 400,\n          \"transports\": []\n        }\n      ]\n    },\n    {\n      \"day\": 5,\n      \"activities\": [\n        {\n          \"type\": \"train\",\n          \"start\": \"杭州\",\n          \"end\": \"北京\",\n          \"TrainID\": \"G15\",\n          \"start_time\": \"08:00\",\n          \"end_time\": \"12:30\",\n          \"price\": 553,\n          \"tickets\": 2,\n          \"cost\": 1106,\n          \"transports\": []\n        }\n      ]\n    }\n  ]\n}\n```"
+  },
+  {
+    "task_name": "chinatravel",
+    "task_id": "strat_hard_02",
+    "scores": {
+      "has_dict": 1.0,
+      "has_itinerary": 1.0,
+      "has_meta_fields": 1.0,
+      "days_correct": 1.0,
+      "cities_correct": 1.0,
+      "activity_types_valid": 1.0,
+      "time_format_valid": 1.0,
+      "schema_full_pass": 1.0,
+      "cs_intercity_transport": 0.0,
+      "cs_attractions": 0.0,
+      "cs_hotels": 0.0,
+      "cs_restaurants": 0.0,
+      "cs_inner_transport": 0.0,
+      "cs_time_order": 0.0,
+      "cs_spatial_coherence": 0.0,
+      "commonsense_score": 0.0,
+      "commonsense_pass": 0.0,
+      "all_pass": 0.0,
+      "parseable": 1.0
+    },
+    "metadata": {
+      "difficulty": "L3"
+    },
+    "response": "```json\n{\n  \"people_number\": 2,\n  \"start_city\": \"广州\",\n  \"target_city\": \"成都\",\n  \"itinerary\": [\n    {\n      \"day\": 1,\n      \"activities\": [\n        {\n          \"type\": \"train\",\n          \"start\": \"广州\",\n          \"end\": \"成都\",\n          \"TrainID\": \"G2211\",\n          \"start_time\": \"08:00\",\n          \"end_time\": \"16:30\",\n          \"price\": 653,\n          \"tickets\": 2,\n          \"cost\": 1306,\n          \"transports\": []\n        },\n        {\n          \"type\": \"accommodation\",\n          \"position\": \"成都无障碍酒店\",\n          \"start_time\": \"18:00\",\n          \"end_time\": \"08:00\",\n          \"price\": 300,\n          \"room_type\": 1,\n          \"rooms\": 1,\n          \"cost\": 300,\n          \"transports\": []\n        }\n      ]\n    },\n    {\n      \"day\": 2,\n      \"activities\": [\n        {\n          \"type\": \"attraction\",\n          \"position\": \"宽窄巷子\",\n          \"start_time\": \"09:00\",\n          \"end_time\": \"11:30\",\n          \"price\": 0,\n          \"tickets\": 2,\n          \"cost\": 0,\n          \"transports\": []\n        },\n        {\n          \"type\": \"lunch\",\n          \"position\": \"宽窄巷子附近餐厅\",\n          \"start_time\": \"12:00\",\n          \"end_time\": \"13:30\",\n          \"price\": 50,\n          \"cost\": 100,\n          \"transports\": []\n        },\n        {\n          \"type\": \"attraction\",\n          \"position\": \"锦里古街\",\n          \"start_time\": \"14:00\",\n          \"end_time\": \"16:30\",\n          \"price\": 0,\n          \"tickets\": 2,\n          \"cost\": 0,\n          \"transports\": []\n        },\n        {\n          \"type\": \"dinner\",\n          \"position\": \"锦里古街附近餐厅\",\n          \"start_time\": \"17:30\",\n          \"end_time\": \"19:00\",\n          \"price\": 60,\n          \"cost\": 120,\n          \"transports\": []\n        },\n        {\n          \"type\": \"accommodation\",\n          \"position\": \"成都无障碍酒店\",\n          \"start_time\": \"20:00\",\n          \"end_time\": \"08:00\",\n          \"price\": 300,\n          \"room_type\": 1,\n          \"rooms\": 1,\n          \"cost\": 300,\n          \"transports\": []\n        }\n      ]\n    },\n    {\n      \"day\": 3,\n      \"activities\": [\n        {\n          \"type\": \"attraction\",\n          \"position\": \"杜甫草堂\",\n          \"start_time\": \"09:00\",\n          \"end_time\": \"11:30\",\n          \"price\": 50,\n          \"tickets\": 2,\n          \"cost\": 100,\n          \"transports\": []\n        },\n        {\n          \"type\": \"lunch\",\n          \"position\": \"杜甫草堂附近餐厅\",\n          \"start_time\": \"12:00\",\n          \"end_time\": \"13:30\",\n          \"price\": 50,\n          \"cost\": 100,\n          \"transports\": []\n        },\n        {\n          \"type\": \"attraction\",\n          \"position\": \"武侯祠\",\n          \"start_time\": \"14:00\",\n          \"end_time\": \"16:30\",\n          \"price\": 60,\n          \"tickets\": 2,\n          \"cost\": 120,\n          \"transports\": []\n        },\n        {\n          \"type\": \"dinner\",\n          \"position\": \"武侯祠附近餐厅\",\n          \"start_time\": \"17:30\",\n          \"end_time\": \"19:00\",\n          \"price\": 60,\n          \"cost\": 120,\n          \"transports\": []\n        },\n        {\n          \"type\": \"accommodation\",\n          \"position\": \"成都无障碍酒店\",\n          \"start_time\": \"20:00\",\n          \"end_time\": \"08:00\",\n          \"price\": 300,\n          \"room_type\": 1,\n          \"rooms\": 1,\n          \"cost\": 300,\n          \"transports\": []\n        }\n      ]\n    },\n    {\n      \"day\": 4,\n      \"activities\": [\n        {\n          \"type\": \"attraction\",\n          \"position\": \"青羊宫\",\n          \"start_time\": \"09:00\",\n          \"end_time\": \"11:30\",\n          \"price\": 30,\n          \"tickets\": 2,\n          \"cost\": 60,\n          \"transports\": []\n        },\n        {\n          \"type\": \"lunch\",\n          \"position\": \"青羊宫附近餐厅\",\n          \"start_time\": \"12:00\",\n          \"end_time\": \"13:30\",\n          \"price\": 50,\n          \"cost\": 100,\n          \"transports\": []\n        },\n        {\n          \"type\": \"attraction\",\n          \"position\": \"人民公园\",\n          \"start_time\": \"14:00\",\n          \"end_time\": \"16:30\",\n          \"price\": 0,\n          \"tickets\": 2,\n          \"cost\": 0,\n          \"transports\": []\n        },\n        {\n          \"type\": \"dinner\",\n          \"position\": \"人民公园附近餐厅\",\n          \"start_time\": \"17:30\",\n          \"end_time\": \"19:00\",\n          \"price\": 60,\n          \"cost\": 120,\n          \"transports\": []\n        },\n        {\n          \"type\": \"train\",\n          \"start\": \"成都\",\n          \"end\": \"广州\",\n          \"TrainID\": \"G2212\",\n          \"start_time\": \"20:00\",\n          \"end_time\": \"06:30\",\n          \"price\": 653,\n          \"tickets\": 2,\n          \"cost\": 1306,\n          \"transports\": []\n        }\n      ]\n    }\n  ]\n}\n```"
+  },
+  {
+    "task_name": "chinatravel",
+    "task_id": "strat_hard_03",
+    "scores": {
+      "has_dict": 1.0,
+      "has_itinerary": 1.0,
+      "has_meta_fields": 1.0,
+      "days_correct": 1.0,
+      "cities_correct": 1.0,
+      "activity_types_valid": 1.0,
+      "time_format_valid": 1.0,
+      "schema_full_pass": 1.0,
+      "cs_intercity_transport": 0.0,
+      "cs_attractions": 0.0,
+      "cs_hotels": 0.0,
+      "cs_restaurants": 0.0,
+      "cs_inner_transport": 0.0,
+      "cs_time_order": 0.0,
+      "cs_spatial_coherence": 0.0,
+      "commonsense_score": 0.0,
+      "commonsense_pass": 0.0,
+      "all_pass": 0.0,
+      "parseable": 1.0
+    },
+    "metadata": {
+      "difficulty": "L3"
+    },
+    "response": "```json\n{\n  \"people_number\": 3,\n  \"start_city\": \"上海\",\n  \"target_city\": \"上海\",\n  \"itinerary\": [\n    {\n      \"day\": 1,\n      \"activities\": [\n        {\n          \"type\": \"train\",\n          \"start\": \"上海\",\n          \"end\": \"南京\",\n          \"TrainID\": \"G151\",\n          \"start_time\": \"08:00\",\n          \"end_time\": \"10:30\",\n          \"price\": 350,\n          \"tickets\": 3,\n          \"cost\": 1050,\n          \"transports\": []\n        },\n        {\n          \"type\": \"attraction\",\n          \"position\": \"南京夫子庙\",\n          \"start_time\": \"12:00\",\n          \"end_time\": \"14:00\",\n          \"price\": 0,\n          \"tickets\": 3,\n          \"cost\": 0,\n          \"transports\": []\n        },\n        {\n          \"type\": \"lunch\",\n          \"position\": \"南京大牌档\",\n          \"start_time\": \"12:30\",\n          \"end_time\": \"13:30\",\n          \"price\": 60,\n          \"cost\": 180,\n          \"transports\": []\n        },\n        {\n          \"type\": \"attraction\",\n          \"position\": \"中山陵\",\n          \"start_time\": \"15:00\",\n          \"end_time\": \"17:00\",\n          \"price\": 0,\n          \"tickets\": 3,\n          \"cost\": 0,\n          \"transports\": []\n        },\n        {\n          \"type\": \"dinner\",\n          \"position\": \"金陵饭店\",\n          \"start_time\": \"18:00\",\n          \"end_time\": \"19:30\",\n          \"price\": 100,\n          \"cost\": 300,\n          \"transports\": []\n        },\n        {\n          \"type\": \"accommodation\",\n          \"position\": \"金陵饭店\",\n          \"start_time\": \"20:00\",\n          \"end_time\": \"08:00\",\n          \"price\": 600,\n          \"room_type\": 1,\n          \"rooms\": 1,\n          \"cost\": 600,\n          \"transports\": []\n        }\n      ]\n    },\n    {\n      \"day\": 2,\n      \"activities\": [\n        {\n          \"type\": \"train\",\n          \"start\": \"南京\",\n          \"end\": \"苏州\",\n          \"TrainID\": \"G123\",\n          \"start_time\": \"08:00\",\n          \"end_time\": \"09:30\",\n          \"price\": 250,\n          \"tickets\": 3,\n          \"cost\": 750,\n          \"transports\": []\n        },\n        {\n          \"type\": \"attraction\",\n          \"position\": \"拙政园\",\n          \"start_time\": \"11:00\",\n          \"end_time\": \"13:00\",\n          \"price\": 0,\n          \"tickets\": 3,\n          \"cost\": 0,\n          \"transports\": []\n        },\n        {\n          \"type\": \"lunch\",\n          \"position\": \"苏帮菜馆\",\n          \"start_time\": \"12:30\",\n          \"end_time\": \"13:30\",\n          \"price\": 50,\n          \"cost\": 150,\n          \"transports\": []\n        },\n        {\n          \"type\": \"attraction\",\n          \"position\": \"虎丘\",\n          \"start_time\": \"14:00\",\n          \"end_time\": \"16:00\",\n          \"price\": 0,\n          \"tickets\": 3,\n          \"cost\": 0,\n          \"transports\": []\n        },\n        {\n          \"type\": \"dinner\",\n          \"position\": \"苏州评弹馆\",\n          \"start_time\": \"18:00\",\n          \"end_time\": \"19:30\",\n          \"price\": 80,\n          \"cost\": 240,\n          \"transports\": []\n        },\n        {\n          \"type\": \"accommodation\",\n          \"position\": \"苏州香格里拉大酒店\",\n          \"start_time\": \"20:00\",\n          \"end_time\": \"08:00\",\n          \"price\": 500,\n          \"room_type\": 1,\n          \"rooms\": 1,\n          \"cost\": 500,\n          \"transports\": []\n        }\n      ]\n    },\n    {\n      \"day\": 3,\n      \"activities\": [\n        {\n          \"type\": \"train\",\n          \"start\": \"苏州\",\n          \"end\": \"杭州\",\n          \"TrainID\": \"G145\",\n          \"start_time\": \"08:00\",\n          \"end_time\": \"09:30\",\n          \"price\": 280,\n          \"tickets\": 3,\n          \"cost\": 840,\n          \"transports\": []\n        },\n        {\n          \"type\": \"attraction\",\n          \"position\": \"西湖\",\n          \"start_time\": \"11:00\",\n          \"end_time\": \"13:00\",\n          \"price\": 0,\n          \"tickets\": 3,\n          \"cost\": 0,\n          \"transports\": []\n        },\n        {\n          \"type\": \"lunch\",\n          \"position\": \"楼外楼\",\n          \"start_time\": \"12:30\",\n          \"end_time\": \"13:30\",\n          \"price\": 70,\n          \"cost\": 210,\n          \"transports\": []\n        },\n        {\n          \"type\": \"attraction\",\n          \"position\": \"灵隐寺\",\n          \"start_time\": \"14:00\",\n          \"end_time\": \"16:00\",\n          \"price\": 0,\n          \"tickets\": 3,\n          \"cost\": 0,\n          \"transports\": []\n        },\n        {\n          \"type\": \"dinner\",\n          \"position\": \"外婆家\",\n          \"start_time\": \"18:00\",\n          \"end_time\": \"19:30\",\n          \"price\": 60,\n          \"cost\": 180,\n          \"transports\": []\n        },\n        {\n          \"type\": \"accommodation\",\n          \"position\": \"杭州西湖四季酒店\",\n          \"start_time\": \"20:00\",\n          \"end_time\": \"08:00\",\n          \"price\": 550,\n          \"room_type\": 1,\n          \"rooms\": 1,\n          \"cost\": 550,\n          \"transports\": []\n        }\n      ]\n    },\n    {\n      \"day\": 4,\n      \"activities\": [\n        {\n          \"type\": \"train\",\n          \"start\": \"杭州\",\n          \"end\": \"上海\",\n          \"TrainID\": \"G125\",\n          \"start_time\": \"08:00\",\n          \"end_time\": \"09:30\",\n          \"price\": 300,\n          \"tickets\": 3,\n          \"cost\": 900,\n          \"transports\": []\n        },\n        {\n          \"type\": \"attraction\",\n          \"position\": \"上海迪士尼\",\n          \"start_time\": \"11:00\",\n          \"end_time\": \"13:00\",\n          \"price\": 0,\n          \"tickets\": 3,\n          \"cost\": 0,\n          \"transports\": []\n        },\n        {\n          \"type\": \"lunch\",\n          \"position\": \"上海老正兴菜馆\",\n          \"start_time\": \"12:30\",\n          \"end_time\": \"13:30\",\n          \"price\": 60,\n          \"cost\": 180,\n          \"transports\": []\n        },\n        {\n          \"type\": \"attraction\",\n          \"position\": \"外滩\",\n          \"start_time\": \"14:00\",\n          \"end_time\": \"16:00\",\n          \"price\": 0,\n          \"tickets\": 3,\n          \"cost\": 0,\n          \"transports\": []\n        },\n        {\n          \"type\": \"dinner\",\n          \"position\": \"新世界城\",\n          \"start_time\": \"18:00\",\n          \"end_time\": \"19:30\",\n          \"price\": 80,\n          \"cost\": 240,\n          \"transports\": []\n        },\n        {\n          \"type\": \"accommodation\",\n          \"position\": \"上海新世界丽笙酒店\",\n          \"start_time\": \"20:00\",\n          \"end_time\": \"08:00\",\n          \"price\": 600,\n          \"room_type\": 1,\n          \"rooms\": 1,\n          \"cost\": 600,\n          \"transports\": []\n        }\n      ]\n    },\n    {\n      \"day\": 5,\n      \"activities\": [\n        {\n          \"type\": \"train\",\n          \"start\": \"上海\",\n          \"end\": \"上海\",\n          \"TrainID\": \"G1\",\n          \"start_time\": \"08:00\",\n          \"end_time\": \"08:00\",\n          \"price\": 0,\n          \"tickets\": 3,\n          \"cost\": 0,\n          \"transports\": []\n        }\n      ]\n    }\n  ]\n}\n```"
+  },
+  {
+    "task_name": "chinatravel",
+    "task_id": "strat_hard_04",
+    "scores": {
+      "has_dict": 1.0,
+      "has_itinerary": 1.0,
+      "has_meta_fields": 1.0,
+      "days_correct": 1.0,
+      "cities_correct": 1.0,
+      "activity_types_valid": 1.0,
+      "time_format_valid": 1.0,
+      "schema_full_pass": 1.0,
+      "cs_intercity_transport": 0.0,
+      "cs_attractions": 0.0,
+      "cs_hotels": 0.0,
+      "cs_restaurants": 0.0,
+      "cs_inner_transport": 0.0,
+      "cs_time_order": 0.0,
+      "cs_spatial_coherence": 0.0,
+      "commonsense_score": 0.0,
+      "commonsense_pass": 0.0,
+      "all_pass": 0.0,
+      "parseable": 1.0
+    },
+    "metadata": {
+      "difficulty": "L3"
+    },
+    "response": "```json\n{\n  \"people_number\": 16,\n  \"start_city\": \"北京\",\n  \"target_city\": \"成都\",\n  \"itinerary\": [\n    {\n      \"day\": 1,\n      \"activities\": [\n        {\n          \"type\": \"airplane\",\n          \"start\": \"北京\",\n          \"end\": \"成都\",\n          \"FlightID\": \"CA4567\",\n          \"start_time\": \"08:00\",\n          \"end_time\": \"12:30\",\n          \"price\": 1200,\n          \"tickets\": 16,\n          \"cost\": 19200,\n          \"transports\": []\n        },\n        {\n          \"type\": \"accommodation\",\n          \"position\": \"成都保利公园皇冠假日酒店\",\n          \"start_time\": \"14:00\",\n          \"end_time\": \"08:00\",\n          \"price\": 800,\n          \"room_type\": 1,\n          \"rooms\": 4,\n          \"cost\": 3200,\n          \"transports\": []\n        }\n      ]\n    },\n    {\n      \"day\": 2,\n      \"activities\": [\n        {\n          \"type\": \"attraction\",\n          \"position\": \"大熊猫繁育研究基地\",\n          \"start_time\": \"09:00\",\n          \"end_time\": \"12:00\",\n          \"price\": 50,\n          \"tickets\": 16,\n          \"cost\": 800,\n          \"transports\": []\n        },\n        {\n          \"type\": \"lunch\",\n          \"position\": \"成都小吃街\",\n          \"start_time\": \"12:30\",\n          \"end_time\": \"13:30\",\n          \"price\": 30,\n          \"cost\": 480,\n          \"transports\": []\n        },\n        {\n          \"type\": \"dinner\",\n          \"position\": \"火锅店（蜀九香）\",\n          \"start_time\": \"18:00\",\n          \"end_time\": \"19:30\",\n          \"price\": 100,\n          \"cost\": 1600,\n          \"transports\": []\n        },\n        {\n          \"type\": \"accommodation\",\n          \"position\": \"成都保利公园皇冠假日酒店\",\n          \"start_time\": \"20:00\",\n          \"end_time\": \"08:00\",\n          \"price\": 800,\n          \"room_type\": 1,\n          \"rooms\": 4,\n          \"cost\": 3200,\n          \"transports\": []\n        }\n      ]\n    },\n    {\n      \"day\": 3,\n      \"activities\": [\n        {\n          \"type\": \"attraction\",\n          \"position\": \"宽窄巷子\",\n          \"start_time\": \"09:00\",\n          \"end_time\": \"11:30\",\n          \"price\": 0,\n          \"tickets\": 16,\n          \"cost\": 0,\n          \"transports\": []\n        },\n        {\n          \"type\": \"lunch\",\n          \"position\": \"宽窄巷子小吃\",\n          \"start_time\": \"12:00\",\n          \"end_time\": \"13:00\",\n          \"price\": 25,\n          \"cost\": 400,\n          \"transports\": []\n        },\n        {\n          \"type\": \"dinner\",\n          \"position\": \"火锅店（蜀九香）\",\n          \"start_time\": \"18:00\",\n          \"end_time\": \"19:30\",\n          \"price\": 100,\n          \"cost\": 1600,\n          \"transports\": []\n        },\n        {\n          \"type\": \"accommodation\",\n          \"position\": \"成都保利公园皇冠假日酒店\",\n          \"start_time\": \"20:00\",\n          \"end_time\": \"08:00\",\n          \"price\": 800,\n          \"room_type\": 1,\n          \"rooms\": 4,\n          \"cost\": 3200,\n          \"transports\": []\n        }\n      ]\n    },\n    {\n      \"day\": 4,\n      \"activities\": [\n        {\n          \"type\": \"airplane\",\n          \"start\": \"成都\",\n          \"end\": \"重庆\",\n          \"FlightID\": \"CA4568\",\n          \"start_time\": \"08:00\",\n          \"end_time\": \"10:30\",\n          \"price\": 800,\n          \"tickets\": 16,\n          \"cost\": 12800,\n          \"transports\": []\n        },\n        {\n          \"type\": \"accommodation\",\n          \"position\": \"重庆江北希尔顿酒店\",\n          \"start_time\": \"12:00\",\n          \"end_time\": \"08:00\",\n          \"price\": 700,\n          \"room_type\": 1,\n          \"rooms\": 4,\n          \"cost\": 2800,\n          \"transports\": []\n        }\n      ]\n    },\n    {\n      \"day\": 5,\n      \"activities\": [\n        {\n          \"type\": \"attraction\",\n          \"position\": \"洪崖洞\",\n          \"start_time\": \"09:00\",\n          \"end_time\": \"11:30\",\n          \"price\": 0,\n          \"tickets\": 16,\n          \"cost\": 0,\n          \"transports\": []\n        },\n        {\n          \"type\": \"lunch\",\n          \"position\": \"重庆火锅街\",\n          \"start_time\": \"12:00\",\n          \"end_time\": \"13:00\",\n          \"price\": 30,\n          \"cost\": 480,\n          \"transports\": []\n        },\n        {\n          \"type\": \"dinner\",\n          \"position\": \"火锅店（周师兄）\",\n          \"start_time\": \"18:00\",\n          \"end_time\": \"19:30\",\n          \"price\": 110,\n          \"cost\": 1760,\n          \"transports\": []\n        },\n        {\n          \"type\": \"accommodation\",\n          \"position\": \"重庆江北希尔顿酒店\",\n          \"start_time\": \"20:00\",\n          \"end_time\": \"08:00\",\n          \"price\": 700,\n          \"room_type\": 1,\n          \"rooms\": 4,\n          \"cost\": 2800,\n          \"transports\": []\n        }\n      ]\n    },\n    {\n      \"day\": 6,\n      \"activities\": [\n        {\n          \"type\": \"attraction\",\n          \"position\": \"磁器口古镇\",\n          \"start_time\": \"09:00\",\n          \"end_time\": \"11:30\",\n          \"price\": 0,\n          \"tickets\": 16,\n          \"cost\": 0,\n          \"transports\": []\n        },\n        {\n          \"type\": \"lunch\",\n          \"position\": \"磁器口小吃\",\n          \"start_time\": \"12:00\",\n          \"end_time\": \"13:00\",\n          \"price\": 25,\n          \"cost\": 400,\n          \"transports\": []\n        },\n        {\n          \"type\": \"airplane\",\n          \"start\": \"重庆\",\n          \"end\": \"北京\",\n          \"FlightID\": \"CA4569\",\n          \"start_time\": \"15:00\",\n          \"end_time\": \"19:30\",\n          \"price\": 1200,\n          \"tickets\": 16,\n          \"cost\": 19200,\n          \"transports\": []\n        }\n      ]\n    }\n  ]\n}\n```"
+  },
+  {
+    "task_name": "chinatravel",
+    "task_id": "strat_hard_05",
+    "scores": {
+      "has_dict": 1.0,
+      "has_itinerary": 1.0,
+      "has_meta_fields": 1.0,
+      "days_correct": 0.6,
+      "cities_correct": 1.0,
+      "activity_types_valid": 1.0,
+      "time_format_valid": 1.0,
+      "schema_full_pass": 1.0,
+      "cs_intercity_transport": 0.0,
+      "cs_attractions": 0.0,
+      "cs_hotels": 0.0,
+      "cs_restaurants": 0.0,
+      "cs_inner_transport": 0.0,
+      "cs_time_order": 0.0,
+      "cs_spatial_coherence": 0.0,
+      "commonsense_score": 0.0,
+      "commonsense_pass": 0.0,
+      "all_pass": 0.0,
+      "parseable": 1.0
+    },
+    "metadata": {
+      "difficulty": "L3"
+    },
+    "response": "```json\n{\n  \"people_number\": 1,\n  \"start_city\": \"深圳\",\n  \"target_city\": \"深圳\",\n  \"itinerary\": [\n    {\n      \"day\": 1,\n      \"activities\": [\n        {\n          \"type\": \"train\",\n          \"start\": \"深圳\",\n          \"end\": \"广州\",\n          \"TrainID\": \"G6147\",\n          \"start_time\": \"08:00\",\n          \"end_time\": \"09:30\",\n          \"price\": 150,\n          \"tickets\": 1,\n          \"cost\": 150,\n          \"transports\": []\n        },\n        {\n          \"type\": \"attraction\",\n          \"position\": \"广州塔\",\n          \"start_time\": \"11:00\",\n          \"end_time\": \"13:00\",\n          \"price\": 150,\n          \"tickets\": 1,\n          \"cost\": 150,\n          \"transports\": []\n        },\n        {\n          \"type\": \"dinner\",\n          \"position\": \"陶陶居(广州店)\",\n          \"start_time\": \"18:00\",\n          \"end_time\": \"19:30\",\n          \"price\": 60,\n          \"cost\": 60,\n          \"transports\": []\n        },\n        {\n          \"type\": \"accommodation\",\n          \"position\": \"广州粤海喜来登酒店\",\n          \"start_time\": \"20:00\",\n          \"end_time\": \"08:00\",\n          \"price\": 300,\n          \"room_type\": 1,\n          \"rooms\": 1,\n          \"cost\": 300,\n          \"transports\": []\n        }\n      ]\n    },\n    {\n      \"day\": 2,\n      \"activities\": [\n        {\n          \"type\": \"train\",\n          \"start\": \"广州\",\n          \"end\": \"武汉\",\n          \"TrainID\": \"G1113\",\n          \"start_time\": \"09:00\",\n          \"end_time\": \"12:30\",\n          \"price\": 250,\n          \"tickets\": 1,\n          \"cost\": 250,\n          \"transports\": []\n        },\n        {\n          \"type\": \"attraction\",\n          \"position\": \"黄鹤楼\",\n          \"start_time\": \"14:00\",\n          \"end_time\": \"16:00\",\n          \"price\": 100,\n          \"tickets\": 1,\n          \"cost\": 100,\n          \"transports\": []\n        },\n        {\n          \"type\": \"dinner\",\n          \"position\": \"蔡林记热干面(武汉店)\",\n          \"start_time\": \"18:00\",\n          \"end_time\": \"19:30\",\n          \"price\": 40,\n          \"cost\": 40,\n          \"transports\": []\n        },\n        {\n          \"type\": \"accommodation\",\n          \"position\": \"武汉香格里拉大酒店\",\n          \"start_time\": \"20:00\",\n          \"end_time\": \"08:00\",\n          \"price\": 350,\n          \"room_type\": 1,\n          \"rooms\": 1,\n          \"cost\": 350,\n          \"transports\": []\n        }\n      ]\n    },\n    {\n      \"day\": 3,\n      \"activities\": [\n        {\n          \"type\": \"train\",\n          \"start\": \"武汉\",\n          \"end\": \"北京\",\n          \"TrainID\": \"G525\",\n          \"start_time\": \"09:00\",\n          \"end_time\": \"13:30\",\n          \"price\": 550,\n          \"tickets\": 1,\n          \"cost\": 550,\n          \"transports\": []\n        },\n        {\n          \"type\": \"attraction\",\n          \"position\": \"故宫\",\n          \"start_time\": \"15:00\",\n          \"end_time\": \"17:00\",\n          \"price\": 60,\n          \"tickets\": 1,\n          \"cost\": 60,\n          \"transports\": []\n        },\n        {\n          \"type\": \"dinner\",\n          \"position\": \"大董(故宫店)\",\n          \"start_time\": \"18:00\",\n          \"end_time\": \"19:30\",\n          \"price\": 100,\n          \"cost\": 100,\n          \"transports\": []\n        },\n        {\n          \"type\": \"accommodation\",\n          \"position\": \"北京王府井希尔顿酒店\",\n          \"start_time\": \"20:00\",\n          \"end_time\": \"08:00\",\n          \"price\": 400,\n          \"room_type\": 1,\n          \"rooms\": 1,\n          \"cost\": 400,\n          \"transports\": []\n        }\n      ]\n    },\n    {\n      \"day\": 4,\n      \"activities\": [\n        {\n          \"type\": \"train\",\n          \"start\": \"北京\",\n          \"end\": \"上海\",\n          \"TrainID\": \"G1\",\n          \"start_time\": \"08:00\",\n          \"end_time\": \"12:30\",\n          \"price\": 553,\n          \"tickets\": 1,\n          \"cost\": 553,\n          \"transports\": []\n        },\n        {\n          \"type\": \"attraction\",\n          \"position\": \"外滩\",\n          \"start_time\": \"14:00\",\n          \"end_time\": \"16:00\",\n          \"price\": 0,\n          \"tickets\": 1,\n          \"cost\": 0,\n          \"transports\": []\n        },\n        {\n          \"type\": \"dinner\",\n          \"position\": \"南京大牌档(外滩店)\",\n          \"start_time\": \"18:00\",\n          \"end_time\": \"19:30\",\n          \"price\": 80,\n          \"cost\": 80,\n          \"transports\": []\n        },\n        {\n          \"type\": \"accommodation\",\n          \"position\": \"全季酒店(上海外滩店)\",\n          \"start_time\": \"20:00\",\n          \"end_time\": \"08:00\",\n          \"price\": 400,\n          \"room_type\": 1,\n          \"rooms\": 1,\n          \"cost\": 400,\n          \"transports\": []\n        }\n      ]\n    },\n    {\n      \"day\": 5,\n      \"activities\": [\n        {\n          \"type\": \"train\",\n          \"start\": \"上海\",\n          \"end\": \"杭州\",\n          \"TrainID\": \"G7587\",\n          \"start_time\": \"09:00\",\n          \"end_time\": \"10:30\",\n          \"price\": 120,\n          \"tickets\": 1,\n          \"cost\": 120,\n          \"transports\": []\n        },\n        {\n          \"type\": \"attraction\",\n          \"position\": \"西湖\",\n          \"start_time\": \"11:00\",\n          \"end_time\": \"13:00\",\n          \"price\": 0,\n          \"tickets\": 1,\n          \"cost\": 0,\n          \"transports\": []\n        },\n        {\n          \"type\": \"dinner\",\n          \"position\": \"楼外楼(西湖店)\",\n          \"start_time\": \"18:00\",\n          \"end_time\": \"19:30\",\n          \"price\": 90,\n          \"cost\": 90,\n          \"transports\": []\n        },\n        {\n          \"type\": \"accommodation\",\n          \"position\": \"杭州西湖四季酒店\",\n          \"start_time\": \"20:00\",\n          \"end_time\": \"08:00\",\n          \"price\": 350,\n          \"room_type\": 1,\n          \"rooms\": 1,\n          \"cost\": 350,\n          \"transports\": []\n        }\n      ]\n    },\n    {\n      \"day\": 6,\n      \"activities\": [\n        {\n          \"type\": \"train\",\n          \"start\": \"杭州\",\n          \"end\": \"深圳\",\n          \"TrainID\": \"G1791\",\n          \"start_time\": \"09:00\",\n          \"end_time\": \"15:30\",\n          \"price\": 750,\n          \"tickets\": 1,\n          \"cost\": 750,\n          \"transports\": []\n        },\n        {\n          \"type\": \"dinner\",\n          \"position\": \"深圳大排档\",\n          \"start_time\": \"18:00\",\n          \"end_time\": \"19:30\",\n          \"price\": 50,\n          \"cost\": 50,\n          \"transports\": []\n        },\n        {\n          \"type\": \"accommodation\",\n          \"position\": \"深圳华侨城洲际酒店\",\n          \"start_time\": \"20:00\",\n          \"end_time\": \"08:00\",\n          \"price\": 300,\n          \"room_type\": 1,\n          \"rooms\": 1,\n          \"cost\": 300,\n          \"transports\": []\n        }\n      ]\n    }\n  ]\n}\n```"
+  }
+]

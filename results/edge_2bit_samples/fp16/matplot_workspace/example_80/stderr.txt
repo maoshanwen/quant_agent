@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "/tmp/tmp__axk9e7/plot_script.py", line 31, in <module>
+    ax.w_xaxis.set_major_locator(plt.MaxNLocator(5))
+AttributeError: 'Axes3D' object has no attribute 'w_xaxis'. Did you mean: 'xaxis'?

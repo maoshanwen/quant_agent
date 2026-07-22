@@ -1,0 +1,33 @@
+{
+  "matplot": {
+    "num_samples": 15,
+    "scores": {
+      "exec_success": 0.0,
+      "plot_generated": 0.0,
+      "has_data": 0.0,
+      "has_title": 0.0,
+      "has_xlabel": 0.0,
+      "has_ylabel": 0.0,
+      "has_legend": 0.0,
+      "plot_completeness": 0.0
+    }
+  },
+  "chinatravel": {
+    "num_samples": 15,
+    "scores": {
+      "parseable": 0.0,
+      "schema_pass": 0.0,
+      "commonsense_pass": 0.0,
+      "logical_pass": 0.0,
+      "all_pass": 0.0
+    }
+  },
+  "simuhome": {
+    "num_samples": 20,
+    "scores": {
+      "score": 0.0,
+      "action_match": 0.0,
+      "goal_coverage": 0.0
+    }
+  }
+}

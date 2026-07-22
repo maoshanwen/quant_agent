@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "/tmp/tmpyt5wq0ab/plot_script.py", line 33, in <module>
+    bars[-1].set_color('black')
+TypeError: 'Poly3DCollection' object is not subscriptable

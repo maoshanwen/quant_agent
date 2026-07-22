@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "/tmp/tmp2bso9ssb/plot_script.py", line 30, in <module>
+    rgb_colors = plt.colors.hsv_to_rgb(hsv_colors)
+AttributeError: module 'matplotlib.pyplot' has no attribute 'colors'. Did you mean: 'pcolor'?

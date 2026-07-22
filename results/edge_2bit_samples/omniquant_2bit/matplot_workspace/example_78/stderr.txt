@@ -1,0 +1,4 @@
+  File "/tmp/tmpx0cs1q0y/plot_script.py", line 1130
+    (1) 2020-07-07 07:00:00
+             ^
+SyntaxError: leading zeros in decimal integer literals are not permitted; use an 0o prefix for octal integers

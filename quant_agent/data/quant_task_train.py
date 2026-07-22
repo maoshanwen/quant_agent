@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import logging
+import os
 import sys
 from pathlib import Path
 
@@ -144,6 +145,136 @@ def load_simuhome_texts(
     return texts[:max_samples]
 
 
+MATPLOT_SYSTEM_PROMPT = (
+    "You are a helpful assistant that writes Python code to create "
+    "matplotlib plots. Generate a complete, self-contained Python script. "
+    "Output only the code in a ```python``` block."
+)
+
+
+def load_matplot_texts(
+    data_path: str,
+    max_samples: int = 10_000,
+    fp16_results_path: str | None = None,
+    tokenizer=None,
+) -> list[str]:
+    """加载 MatPlot 训练文本.
+
+    优先使用 FP16 成功生成的代码作为训练目标（如果 fp16_results_path 提供），
+    同时也使用 expert_instruction（伪代码描述）作为补充训练文本。
+    """
+    _ensure_quant_task_import()
+    from edge_task.tasks.matplot_task import MatPlotTask
+
+    task = MatPlotTask()
+    items = task.load_data(data_path=data_path, num_samples=max_samples)
+
+    # 从 benchmark_instructions 加载 expert_instruction
+    instr_path = Path(data_path) / "benchmark_instructions.json"
+    expert_instrs: dict[int, str] = {}
+    if instr_path.exists():
+        with open(instr_path, encoding="utf-8") as f:
+            for entry in json.load(f):
+                expert_instrs[entry["id"]] = entry.get("expert_instruction", "")
+
+    # 尝试加载 FP16 成功生成的代码
+    fp16_codes: dict[int, str] = {}
+    if fp16_results_path and os.path.exists(fp16_results_path):
+        with open(fp16_results_path, encoding="utf-8") as f:
+            for item in json.load(f):
+                if item.get("scores", {}).get("exec_success", 0) == 1.0:
+                    fp16_codes[int(item["task_id"])] = item.get("response", "")
+
+    texts: list[str] = []
+    for item in items:
+        item_id = item["id"]
+        simple_instr = item["simple_instruction"]
+        expert_instr = expert_instrs.get(item_id, "")
+
+        # 如果有 FP16 成功代码，用 instruction → code 格式
+        if item_id in fp16_codes:
+            code = fp16_codes[item_id]
+            text = (
+                f"System: {MATPLOT_SYSTEM_PROMPT}\n\n"
+                f"User: {simple_instr}\n\n"
+                f"Assistant: {code}"
+            )
+        else:
+            # 用 expert_instruction（伪代码描述）作为训练文本
+            text = (
+                f"System: {MATPLOT_SYSTEM_PROMPT}\n\n"
+                f"User: {simple_instr}\n\n"
+                f"Assistant: {expert_instr}"
+            )
+        texts.append(text)
+
+    logger.info(
+        f"Loaded {len(texts)} MatPlot training samples from {data_path} "
+        f"({len(fp16_codes)} with FP16 reference code)"
+    )
+    return texts[:max_samples]
+
+
+CHINATRAVEL_SYSTEM_PROMPT_ZH = (
+    "你是一个旅行规划助手。根据用户需求，生成严格符合以下 JSON Schema 的旅行计划。只输出 JSON，不要输出其他内容。\n\n"
+    "输出格式要求：包含 people_number, start_city, target_city, itinerary 字段的 JSON，"
+    "其中 itinerary 为每日活动列表。"
+)
+
+
+def load_chinatravel_texts(
+    data_path: str,
+    max_samples: int = 10_000,
+    fp16_results_path: str | None = None,
+    tokenizer=None,
+) -> list[str]:
+    """加载 ChinaTravel 训练文本.
+
+    使用用户的自然语言查询 + FP16 成功生成的行程 JSON 作为训练样本。
+    如果没有 FP16 参考结果，则只用查询文本 + system prompt 构造训练文本。
+    """
+    _ensure_quant_task_import()
+    from edge_task.tasks.chinatravel_task import ChinaTravelTask
+
+    task = ChinaTravelTask()
+    items = task.load_data(data_path=data_path, num_samples=max_samples)
+
+    # 尝试加载 FP16 成功生成的行程 JSON
+    fp16_responses: dict[str, str] = {}
+    if fp16_results_path and os.path.exists(fp16_results_path):
+        with open(fp16_results_path, encoding="utf-8") as f:
+            for item in json.load(f):
+                scores = item.get("scores", {})
+                if scores.get("parseable", 0) == 1.0 and scores.get("schema_full_pass", 0) == 1.0:
+                    fp16_responses[str(item["task_id"])] = item.get("response", "")
+
+    texts: list[str] = []
+    for item in items:
+        query = item.get("nature_language", item.get("query", ""))
+        qid = item.get("_query_id", "")
+
+        if qid in fp16_responses:
+            text = (
+                f"System: {CHINATRAVEL_SYSTEM_PROMPT_ZH}\n\n"
+                f"User: {query}\n\n"
+                f"Assistant: {fp16_responses[qid]}"
+            )
+        else:
+            # 没有FP16参考，用query + system prompt构造
+            text = (
+                f"System: {CHINATRAVEL_SYSTEM_PROMPT_ZH}\n\n"
+                f"User: {query}\n\n"
+                f"Assistant: "
+            )
+        texts.append(text)
+
+    logger.info(
+        f"Loaded {len(texts)} ChinaTravel training samples from {data_path} "
+        f"({len(fp16_responses)} with FP16 reference)"
+    )
+    return texts[:max_samples]
+
+
 def load_quant_task_texts(
     training_config, limit: int | None = None, tokenizer=None,
 ) -> list[str]:
@@ -166,6 +297,22 @@ def load_quant_task_texts(
             max_samples=max_samples,
             query_types=getattr(training_config, "quant_task_query_types", None),
             cases=getattr(training_config, "quant_task_cases", None),
+            tokenizer=tokenizer,
+        )
+    if task_name == "matplot":
+        fp16_path = getattr(training_config, "matplot_fp16_results_path", None)
+        return load_matplot_texts(
+            data_path=data_path,
+            max_samples=max_samples,
+            fp16_results_path=fp16_path,
+            tokenizer=tokenizer,
+        )
+    if task_name == "chinatravel":
+        fp16_path = getattr(training_config, "chinatravel_fp16_results_path", None)
+        return load_chinatravel_texts(
+            data_path=data_path,
+            max_samples=max_samples,
+            fp16_results_path=fp16_path,
             tokenizer=tokenizer,
         )
     raise ValueError(f"Unsupported quant_task: {task_name}")

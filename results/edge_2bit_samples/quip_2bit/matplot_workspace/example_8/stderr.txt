@@ -1,0 +1,2 @@
+/tmp/tmpdy_iuh8k/plot_script.py:30: UserWarning: No data for colormapping provided via 'c'. Parameters 'cmap' will be ignored
+  sc = ax.scatter(theta, r, c=colors, s=area, cmap='hsv', alpha=0.6)

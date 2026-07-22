@@ -1,0 +1,204 @@
+2026-07-21 19:25:15,990 [INFO] quant_task: ==================================================
+2026-07-21 19:25:15,990 [INFO] quant_task: Task: matplot
+2026-07-21 19:25:15,990 [INFO] quant_task: ==================================================
+2026-07-21 19:25:16,028 [INFO] quant_task: Loaded 15 items for matplot
+2026-07-21 19:26:13,758 [INFO] edge_task.llm_client: Loading model from /home/wangsf/maosw/used/model/qwen3_14B_wsq2_rotvq8_qat_fq ...
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/443 [00:00<?, ?it/s]Loading weights:   0%|          | 1/443 [00:23<2:54:39, 23.71s/it]Loading weights:  11%|█         | 48/443 [00:24<02:24,  2.74it/s] Loading weights:  12%|█▏        | 54/443 [00:25<02:07,  3.05it/s]Loading weights:  13%|█▎        | 59/443 [00:26<02:06,  3.04it/s]Loading weights:  14%|█▍        | 61/443 [00:27<02:03,  3.10it/s]Loading weights:  16%|█▌        | 70/443 [00:29<01:45,  3.54it/s]Loading weights:  16%|█▋        | 72/443 [00:29<01:37,  3.82it/s]Loading weights:  18%|█▊        | 81/443 [00:31<01:32,  3.92it/s]Loading weights:  21%|██        | 92/443 [00:33<01:18,  4.45it/s]Loading weights:  21%|██        | 93/443 [00:33<01:20,  4.35it/s]Loading weights:  21%|██        | 94/443 [00:34<01:17,  4.50it/s]Loading weights:  23%|██▎       | 103/443 [00:35<01:11,  4.74it/s]Loading weights:  24%|██▎       | 105/443 [00:36<01:09,  4.87it/s]Loading weights:  26%|██▌       | 114/443 [00:38<01:09,  4.75it/s]Loading weights:  28%|██▊       | 125/443 [00:40<01:08,  4.63it/s]Loading weights:  29%|██▊       | 127/443 [00:40<01:03,  4.99it/s]Loading weights:  31%|███       | 136/443 [00:42<01:00,  5.06it/s]Loading weights:  31%|███       | 137/443 [00:42<01:03,  4.79it/s]Loading weights:  31%|███       | 138/443 [00:42<01:01,  4.98it/s]Loading weights:  33%|███▎      | 147/443 [00:44<01:00,  4.89it/s]Loading weights:  34%|███▎      | 149/443 [00:45<01:05,  4.47it/s]Loading weights:  36%|███▌      | 158/443 [00:47<01:04,  4.42it/s]Loading weights:  36%|███▌      | 159/443 [00:48<01:08,  4.12it/s]Loading weights:  38%|███▊      | 167/443 [00:48<00:38,  7.10it/s]Loading weights:  38%|███▊      | 170/443 [00:50<01:10,  3.87it/s]Loading weights:  41%|████      | 180/443 [00:52<01:01,  4.25it/s]Loading weights:  41%|████      | 182/443 [00:52<01:02,  4.19it/s]Loading weights:  43%|████▎     | 191/443 [00:54<00:55,  4.55it/s]Loading weights:  43%|████▎     | 192/443 [00:55<01:06,  3.79it/s]Loading weights:  44%|████▎     | 193/443 [00:55<01:03,  3.91it/s]Loading weights:  46%|████▌     | 202/443 [00:57<00:54,  4.46it/s]Loading weights:  46%|████▌     | 203/443 [00:57<00:52,  4.59it/s]Loading weights:  46%|████▌     | 204/443 [00:57<00:52,  4.54it/s]Loading weights:  48%|████▊     | 213/443 [00:59<00:51,  4.49it/s]Loading weights:  49%|████▊     | 215/443 [01:00<00:47,  4.82it/s]Loading weights:  51%|█████     | 224/443 [01:02<00:53,  4.08it/s]Loading weights:  53%|█████▎    | 235/443 [01:04<00:45,  4.53it/s]Loading weights:  53%|█████▎    | 236/443 [01:05<00:45,  4.59it/s]Loading weights:  56%|█████▌    | 246/443 [01:06<00:39,  4.97it/s]Loading weights:  56%|█████▌    | 247/443 [01:07<00:40,  4.86it/s]Loading weights:  56%|█████▌    | 248/443 [01:07<00:38,  5.01it/s]Loading weights:  58%|█████▊    | 257/443 [01:09<00:43,  4.29it/s]Loading weights:  58%|█████▊    | 259/443 [01:09<00:40,  4.51it/s]Loading weights:  60%|██████    | 268/443 [01:12<00:39,  4.38it/s]Loading weights:  61%|██████    | 270/443 [01:12<00:35,  4.85it/s]Loading weights:  63%|██████▎   | 279/443 [01:14<00:39,  4.19it/s]Loading weights:  63%|██████▎   | 280/443 [01:14<00:37,  4.30it/s]Loading weights:  65%|██████▌   | 290/443 [01:16<00:31,  4.82it/s]Loading weights:  66%|██████▌   | 291/443 [01:16<00:31,  4.88it/s]Loading weights:  66%|██████▌   | 292/443 [01:17<00:30,  4.91it/s]Loading weights:  68%|██████▊   | 301/443 [01:19<00:30,  4.66it/s]Loading weights:  68%|██████▊   | 303/443 [01:19<00:27,  5.07it/s]Loading weights:  70%|███████   | 312/443 [01:21<00:27,  4.69it/s]Loading weights:  73%|███████▎  | 323/443 [01:23<00:26,  4.57it/s]Loading weights:  73%|███████▎  | 324/443 [01:23<00:25,  4.59it/s]Loading weights:  75%|███████▌  | 334/443 [01:25<00:22,  4.82it/s]Loading weights:  76%|███████▌  | 335/443 [01:26<00:22,  4.85it/s]Loading weights:  76%|███████▌  | 336/443 [01:26<00:22,  4.83it/s]Loading weights:  78%|███████▊  | 345/443 [01:28<00:20,  4.80it/s]Loading weights:  78%|███████▊  | 347/443 [01:28<00:18,  5.29it/s]Loading weights:  80%|████████  | 356/443 [01:36<00:45,  1.90it/s]Loading weights:  81%|████████  | 357/443 [01:36<00:43,  2.00it/s]Loading weights:  83%|████████▎ | 368/443 [01:39<00:26,  2.86it/s]Loading weights:  85%|████████▌ | 378/443 [01:40<00:16,  3.91it/s]Loading weights:  86%|████████▌ | 380/443 [01:41<00:19,  3.26it/s]Loading weights:  88%|████████▊ | 389/443 [01:42<00:11,  4.51it/s]Loading weights:  88%|████████▊ | 390/443 [01:42<00:11,  4.64it/s]Loading weights:  88%|████████▊ | 391/443 [01:43<00:12,  4.09it/s]Loading weights:  90%|█████████ | 400/443 [01:45<00:10,  4.25it/s]Loading weights:  91%|█████████ | 402/443 [01:45<00:09,  4.45it/s]Loading weights:  93%|█████████▎| 411/443 [01:47<00:07,  4.30it/s]Loading weights:  95%|█████████▌| 422/443 [01:49<00:04,  4.71it/s]Loading weights:  95%|█████████▌| 423/443 [01:49<00:04,  4.80it/s]Loading weights:  98%|█████████▊| 433/443 [01:51<00:01,  5.07it/s]Loading weights:  98%|█████████▊| 434/443 [01:52<00:01,  5.01it/s]Loading weights: 100%|██████████| 443/443 [01:52<00:00,  3.95it/s]
+2026-07-21 19:28:38,350 [INFO] edge_task.llm_client: Model loaded: /home/wangsf/maosw/used/model/qwen3_14B_wsq2_rotvq8_qat_fq
+2026-07-21 19:31:37,362 [WARNING] edge_task.tasks.matplot_task: [matplot #1] Exec failed. stderr:   File "/tmp/tmpn5ng48zj/plot_script.py", line 1
+    ```python
+    ^
+SyntaxError: invalid syntax
+
+2026-07-21 19:31:37,362 [INFO] quant_task: [1/15] matplot #1 — {'exec_success': '0.00', 'plot_generated': '0.00', 'has_data': '0.00', 'has_title': '0.00', 'has_xlabel': '0.00', 'has_ylabel': '0.00', 'has_legend': '0.00', 'plot_completeness': '0.00'}
+2026-07-21 19:34:29,264 [WARNING] edge_task.tasks.matplot_task: [matplot #2] Exec failed. stderr:   File "/tmp/tmpoerwwbzg/plot_script.py", line 1
+    ```python
+    ^
+SyntaxError: invalid syntax
+
+2026-07-21 19:34:29,264 [INFO] quant_task: [2/15] matplot #2 — {'exec_success': '0.00', 'plot_generated': '0.00', 'has_data': '0.00', 'has_title': '0.00', 'has_xlabel': '0.00', 'has_ylabel': '0.00', 'has_legend': '0.00', 'plot_completeness': '0.00'}
+2026-07-21 19:37:21,029 [WARNING] edge_task.tasks.matplot_task: [matplot #3] Exec failed. stderr:   File "/tmp/tmpylo_5suj/plot_script.py", line 1
+    ```python
+    ^
+SyntaxError: invalid syntax
+
+2026-07-21 19:37:21,030 [INFO] quant_task: [3/15] matplot #3 — {'exec_success': '0.00', 'plot_generated': '0.00', 'has_data': '0.00', 'has_title': '0.00', 'has_xlabel': '0.00', 'has_ylabel': '0.00', 'has_legend': '0.00', 'plot_completeness': '0.00'}
+2026-07-21 19:39:48,571 [WARNING] edge_task.tasks.matplot_task: [matplot #4] Exec failed. stderr:   File "/tmp/tmpd2tjwpuw/plot_script.py", line 1
+    ```python
+    ^
+SyntaxError: invalid syntax
+
+2026-07-21 19:39:48,572 [INFO] quant_task: [4/15] matplot #4 — {'exec_success': '0.00', 'plot_generated': '0.00', 'has_data': '0.00', 'has_title': '0.00', 'has_xlabel': '0.00', 'has_ylabel': '0.00', 'has_legend': '0.00', 'plot_completeness': '0.00'}
+2026-07-21 19:42:40,150 [WARNING] edge_task.tasks.matplot_task: [matplot #5] Exec failed. stderr:   File "/tmp/tmph58yh36d/plot_script.py", line 1
+    ```python
+    ^
+SyntaxError: invalid syntax
+
+2026-07-21 19:42:40,150 [INFO] quant_task: [5/15] matplot #5 — {'exec_success': '0.00', 'plot_generated': '0.00', 'has_data': '0.00', 'has_title': '0.00', 'has_xlabel': '0.00', 'has_ylabel': '0.00', 'has_legend': '0.00', 'plot_completeness': '0.00'}
+2026-07-21 19:45:31,691 [WARNING] edge_task.tasks.matplot_task: [matplot #76] Exec failed. stderr:   File "/tmp/tmprwc8nssx/plot_script.py", line 1
+    ```python
+    ^
+SyntaxError: invalid syntax
+
+2026-07-21 19:45:31,691 [INFO] quant_task: [6/15] matplot #76 — {'exec_success': '0.00', 'plot_generated': '0.00', 'has_data': '0.00', 'has_title': '0.00', 'has_xlabel': '0.00', 'has_ylabel': '0.00', 'has_legend': '0.00', 'plot_completeness': '0.00'}
+2026-07-21 19:48:23,248 [WARNING] edge_task.tasks.matplot_task: [matplot #77] Exec failed. stderr:   File "/tmp/tmp2re6c_57/plot_script.py", line 15
+    df = df.drop(columns=["Country", "Red Meat", "White Meat", "Eggs", "Milk", "Fish", "Cereals", "Starch", "Nuts", "Fruits & Vegetables"]).drop(columns=["Red Meat", "White Meat", "Eggs", "Milk", "Fish", "Cereals", "Starch", "Nuts", "Fruits & Vegetab
+2026-07-21 19:48:23,248 [INFO] quant_task: [7/15] matplot #77 — {'exec_success': '0.00', 'plot_generated': '0.00', 'has_data': '0.00', 'has_title': '0.00', 'has_xlabel': '0.00', 'has_ylabel': '0.00', 'has_legend': '0.00', 'plot_completeness': '0.00'}
+2026-07-21 19:51:15,389 [WARNING] edge_task.tasks.matplot_task: [matplot #78] Exec failed. stderr:   File "/tmp/tmp3vtva2bb/plot_script.py", line 1
+    ```python
+    ^
+SyntaxError: invalid syntax
+
+2026-07-21 19:51:15,390 [INFO] quant_task: [8/15] matplot #78 — {'exec_success': '0.00', 'plot_generated': '0.00', 'has_data': '0.00', 'has_title': '0.00', 'has_xlabel': '0.00', 'has_ylabel': '0.00', 'has_legend': '0.00', 'plot_completeness': '0.00'}
+2026-07-21 19:54:07,237 [WARNING] edge_task.tasks.matplot_task: [matplot #79] Exec failed. stderr:   File "/tmp/tmp1qnnyuig/plot_script.py", line 1
+    ```python
+    ^
+SyntaxError: invalid syntax
+
+2026-07-21 19:54:07,238 [INFO] quant_task: [9/15] matplot #79 — {'exec_success': '0.00', 'plot_generated': '0.00', 'has_data': '0.00', 'has_title': '0.00', 'has_xlabel': '0.00', 'has_ylabel': '0.00', 'has_legend': '0.00', 'plot_completeness': '0.00'}
+2026-07-21 19:56:59,045 [WARNING] edge_task.tasks.matplot_task: [matplot #80] Exec failed. stderr:   File "/tmp/tmpvv48vl5k/plot_script.py", line 1
+    ```python
+    ^
+SyntaxError: invalid syntax
+
+2026-07-21 19:56:59,045 [INFO] quant_task: [10/15] matplot #80 — {'exec_success': '0.00', 'plot_generated': '0.00', 'has_data': '0.00', 'has_title': '0.00', 'has_xlabel': '0.00', 'has_ylabel': '0.00', 'has_legend': '0.00', 'plot_completeness': '0.00'}
+2026-07-21 19:59:50,631 [WARNING] edge_task.tasks.matplot_task: [matplot #6] Exec failed. stderr:   File "/tmp/tmpqifcuh9l/plot_script.py", line 1
+    ```python
+    ^
+SyntaxError: invalid syntax
+
+2026-07-21 19:59:50,632 [INFO] quant_task: [11/15] matplot #6 — {'exec_success': '0.00', 'plot_generated': '0.00', 'has_data': '0.00', 'has_title': '0.00', 'has_xlabel': '0.00', 'has_ylabel': '0.00', 'has_legend': '0.00', 'plot_completeness': '0.00'}
+2026-07-21 19:59:58,799 [WARNING] edge_task.tasks.matplot_task: [matplot #7] Exec failed. stderr:   File "/tmp/tmpep2omqqj/plot_script.py", line 8
+    fig, ax = plt.subplots(subplotn=1, subplotn=1, polar=True, facecolor='lightgray', edgecolor='black', linewidth=0.5)
+                                       ^^^^^^^^^^
+SyntaxError: keyword argument repeated: subplotn
+
+2026-07-21 19:59:58,800 [INFO] quant_task: [12/15] matplot #7 — {'exec_success': '0.00', 'plot_generated': '0.00', 'has_data': '0.00', 'has_title': '0.00', 'has_xlabel': '0.00', 'has_ylabel': '0.00', 'has_legend': '0.00', 'plot_completeness': '0.00'}
+2026-07-21 20:02:50,242 [WARNING] edge_task.tasks.matplot_task: [matplot #8] Exec failed. stderr:   File "/tmp/tmp8sor39a8/plot_script.py", line 1
+    ```python
+    ^
+SyntaxError: invalid syntax
+
+2026-07-21 20:02:50,242 [INFO] quant_task: [13/15] matplot #8 — {'exec_success': '0.00', 'plot_generated': '0.00', 'has_data': '0.00', 'has_title': '0.00', 'has_xlabel': '0.00', 'has_ylabel': '0.00', 'has_legend': '0.00', 'plot_completeness': '0.00'}
+2026-07-21 20:05:42,237 [WARNING] edge_task.tasks.matplot_task: [matplot #13] Exec failed. stderr:   File "/tmp/tmpmhhfxf8o/plot_script.py", line 1
+    ```python
+    ^
+SyntaxError: invalid syntax
+
+2026-07-21 20:05:42,237 [INFO] quant_task: [14/15] matplot #13 — {'exec_success': '0.00', 'plot_generated': '0.00', 'has_data': '0.00', 'has_title': '0.00', 'has_xlabel': '0.00', 'has_ylabel': '0.00', 'has_legend': '0.00', 'plot_completeness': '0.00'}
+2026-07-21 20:06:11,071 [WARNING] edge_task.tasks.matplot_task: [matplot #20] Exec failed. stderr: Traceback (most recent call last):
+  File "/tmp/tmpi6yturh7/plot_script.py", line 30, in <module>
+    ax.bar3D(x, y, z, x_dir=0, y_dir=1, z_dir=1, color=colors[i], alpha=0.8, label=f"Layer {i+1}")
+AttributeError: 'Axes3D' object has no attribute 'bar3D'. Did you mean: 'bar3d'?
+
+2026-07-21 20:06:11,071 [INFO] quant_task: [15/15] matplot #20 — {'exec_success': '0.00', 'plot_generated': '0.00', 'has_data': '0.00', 'has_title': '0.00', 'has_xlabel': '0.00', 'has_ylabel': '0.00', 'has_legend': '0.00', 'plot_completeness': '0.00'}
+2026-07-21 20:06:11,071 [INFO] quant_task: matplot completed in 2455.0s
+2026-07-21 20:06:11,071 [INFO] quant_task: ==================================================
+2026-07-21 20:06:11,071 [INFO] quant_task: Task: chinatravel
+2026-07-21 20:06:11,071 [INFO] quant_task: ==================================================
+2026-07-21 20:06:11,114 [INFO] edge_task.tasks.chinatravel_task: Loaded 15 ChinaTravel tasks (splits=easy)
+2026-07-21 20:06:11,114 [INFO] quant_task: Loaded 15 items for chinatravel
+2026-07-21 20:07:08,102 [INFO] quant_task: [1/15] chinatravel #mini_easy_01 — {'has_dict': '1.00', 'has_itinerary': '1.00', 'has_meta_fields': '1.00', 'days_correct': '1.00', 'cities_correct': '1.00', 'activity_types_valid': '1.00', 'time_format_valid': '1.00', 'schema_full_pass': '1.00', 'cs_intercity_transport': '0.00', 'cs_attractions': '0.00', 'cs_hotels': '0.00', 'cs_restaurants': '0.00', 'cs_inner_transport': '0.00', 'cs_time_order': '0.00', 'cs_spatial_coherence': '0.00', 'commonsense_score': '0.00', 'commonsense_pass': '0.00', 'all_pass': '0.00', 'parseable': '1.00'}
+2026-07-21 20:07:36,897 [INFO] quant_task: [2/15] chinatravel #mini_easy_02 — {'has_dict': '1.00', 'has_itinerary': '1.00', 'has_meta_fields': '1.00', 'days_correct': '1.00', 'cities_correct': '1.00', 'activity_types_valid': '1.00', 'time_format_valid': '1.00', 'schema_full_pass': '1.00', 'cs_intercity_transport': '0.00', 'cs_attractions': '0.00', 'cs_hotels': '0.00', 'cs_restaurants': '0.00', 'cs_inner_transport': '0.00', 'cs_time_order': '0.00', 'cs_spatial_coherence': '0.00', 'commonsense_score': '0.00', 'commonsense_pass': '0.00', 'all_pass': '0.00', 'parseable': '1.00'}
+2026-07-21 20:07:52,052 [INFO] quant_task: [3/15] chinatravel #mini_easy_03 — {'has_dict': '1.00', 'has_itinerary': '1.00', 'has_meta_fields': '1.00', 'days_correct': '1.00', 'cities_correct': '1.00', 'activity_types_valid': '1.00', 'time_format_valid': '1.00', 'schema_full_pass': '1.00', 'cs_intercity_transport': '0.00', 'cs_attractions': '0.00', 'cs_hotels': '0.00', 'cs_restaurants': '0.00', 'cs_inner_transport': '0.00', 'cs_time_order': '0.00', 'cs_spatial_coherence': '0.00', 'commonsense_score': '0.00', 'commonsense_pass': '0.00', 'all_pass': '0.00', 'parseable': '1.00'}
+2026-07-21 20:08:17,700 [INFO] quant_task: [4/15] chinatravel #mini_easy_04 — {'has_dict': '1.00', 'has_itinerary': '1.00', 'has_meta_fields': '1.00', 'days_correct': '1.00', 'cities_correct': '1.00', 'activity_types_valid': '1.00', 'time_format_valid': '1.00', 'schema_full_pass': '1.00', 'cs_intercity_transport': '0.00', 'cs_attractions': '0.00', 'cs_hotels': '0.00', 'cs_restaurants': '0.00', 'cs_inner_transport': '0.00', 'cs_time_order': '0.00', 'cs_spatial_coherence': '0.00', 'commonsense_score': '0.00', 'commonsense_pass': '0.00', 'all_pass': '0.00', 'parseable': '1.00'}
+2026-07-21 20:08:49,774 [INFO] quant_task: [5/15] chinatravel #mini_easy_05 — {'has_dict': '1.00', 'has_itinerary': '1.00', 'has_meta_fields': '1.00', 'days_correct': '1.00', 'cities_correct': '1.00', 'activity_types_valid': '1.00', 'time_format_valid': '1.00', 'schema_full_pass': '1.00', 'cs_intercity_transport': '0.00', 'cs_attractions': '0.00', 'cs_hotels': '0.00', 'cs_restaurants': '0.00', 'cs_inner_transport': '0.00', 'cs_time_order': '0.00', 'cs_spatial_coherence': '0.00', 'commonsense_score': '0.00', 'commonsense_pass': '0.00', 'all_pass': '0.00', 'parseable': '1.00'}
+2026-07-21 20:09:53,053 [INFO] quant_task: [6/15] chinatravel #strat_med_01 — {'has_dict': '1.00', 'has_itinerary': '1.00', 'has_meta_fields': '1.00', 'days_correct': '1.00', 'cities_correct': '0.50', 'activity_types_valid': '1.00', 'time_format_valid': '1.00', 'schema_full_pass': '1.00', 'cs_intercity_transport': '0.00', 'cs_attractions': '0.00', 'cs_hotels': '0.00', 'cs_restaurants': '0.00', 'cs_inner_transport': '0.00', 'cs_time_order': '0.00', 'cs_spatial_coherence': '0.00', 'commonsense_score': '0.00', 'commonsense_pass': '0.00', 'all_pass': '0.00', 'parseable': '1.00'}
+2026-07-21 20:10:27,392 [INFO] quant_task: [7/15] chinatravel #strat_med_02 — {'has_dict': '1.00', 'has_itinerary': '1.00', 'has_meta_fields': '1.00', 'days_correct': '0.50', 'cities_correct': '0.50', 'activity_types_valid': '1.00', 'time_format_valid': '1.00', 'schema_full_pass': '1.00', 'cs_intercity_transport': '0.00', 'cs_attractions': '0.00', 'cs_hotels': '0.00', 'cs_restaurants': '0.00', 'cs_inner_transport': '0.00', 'cs_time_order': '0.00', 'cs_spatial_coherence': '0.00', 'commonsense_score': '0.00', 'commonsense_pass': '0.00', 'all_pass': '0.00', 'parseable': '1.00'}
+2026-07-21 20:11:06,594 [INFO] quant_task: [8/15] chinatravel #strat_med_03 — {'has_dict': '1.00', 'has_itinerary': '1.00', 'has_meta_fields': '1.00', 'days_correct': '1.00', 'cities_correct': '1.00', 'activity_types_valid': '1.00', 'time_format_valid': '1.00', 'schema_full_pass': '1.00', 'cs_intercity_transport': '0.00', 'cs_attractions': '0.00', 'cs_hotels': '0.00', 'cs_restaurants': '0.00', 'cs_inner_transport': '0.00', 'cs_time_order': '0.00', 'cs_spatial_coherence': '0.00', 'commonsense_score': '0.00', 'commonsense_pass': '0.00', 'all_pass': '0.00', 'parseable': '1.00'}
+2026-07-21 20:11:43,045 [INFO] quant_task: [9/15] chinatravel #strat_med_04 — {'has_dict': '1.00', 'has_itinerary': '1.00', 'has_meta_fields': '1.00', 'days_correct': '1.00', 'cities_correct': '1.00', 'activity_types_valid': '1.00', 'time_format_valid': '1.00', 'schema_full_pass': '1.00', 'cs_intercity_transport': '0.00', 'cs_attractions': '0.00', 'cs_hotels': '0.00', 'cs_restaurants': '0.00', 'cs_inner_transport': '0.00', 'cs_time_order': '0.00', 'cs_spatial_coherence': '0.00', 'commonsense_score': '0.00', 'commonsense_pass': '0.00', 'all_pass': '0.00', 'parseable': '1.00'}
+2026-07-21 20:12:29,519 [INFO] quant_task: [10/15] chinatravel #strat_med_05 — {'has_dict': '1.00', 'has_itinerary': '1.00', 'has_meta_fields': '1.00', 'days_correct': '1.00', 'cities_correct': '1.00', 'activity_types_valid': '1.00', 'time_format_valid': '1.00', 'schema_full_pass': '1.00', 'cs_intercity_transport': '0.00', 'cs_attractions': '0.00', 'cs_hotels': '0.00', 'cs_restaurants': '0.00', 'cs_inner_transport': '0.00', 'cs_time_order': '0.00', 'cs_spatial_coherence': '0.00', 'commonsense_score': '0.00', 'commonsense_pass': '0.00', 'all_pass': '0.00', 'parseable': '1.00'}
+2026-07-21 20:13:40,581 [INFO] quant_task: [11/15] chinatravel #strat_hard_01 — {'has_dict': '1.00', 'has_itinerary': '1.00', 'has_meta_fields': '1.00', 'days_correct': '1.00', 'cities_correct': '0.50', 'activity_types_valid': '1.00', 'time_format_valid': '1.00', 'schema_full_pass': '1.00', 'cs_intercity_transport': '0.00', 'cs_attractions': '0.00', 'cs_hotels': '0.00', 'cs_restaurants': '0.00', 'cs_inner_transport': '0.00', 'cs_time_order': '0.00', 'cs_spatial_coherence': '0.00', 'commonsense_score': '0.00', 'commonsense_pass': '0.00', 'all_pass': '0.00', 'parseable': '1.00'}
+2026-07-21 20:14:26,403 [INFO] quant_task: [12/15] chinatravel #strat_hard_02 — {'has_dict': '1.00', 'has_itinerary': '1.00', 'has_meta_fields': '1.00', 'days_correct': '1.00', 'cities_correct': '1.00', 'activity_types_valid': '1.00', 'time_format_valid': '1.00', 'schema_full_pass': '1.00', 'cs_intercity_transport': '0.00', 'cs_attractions': '0.00', 'cs_hotels': '0.00', 'cs_restaurants': '0.00', 'cs_inner_transport': '0.00', 'cs_time_order': '0.00', 'cs_spatial_coherence': '0.00', 'commonsense_score': '0.00', 'commonsense_pass': '0.00', 'all_pass': '0.00', 'parseable': '1.00'}
+2026-07-21 20:15:31,937 [INFO] quant_task: [13/15] chinatravel #strat_hard_03 — {'has_dict': '1.00', 'has_itinerary': '1.00', 'has_meta_fields': '1.00', 'days_correct': '1.00', 'cities_correct': '1.00', 'activity_types_valid': '1.00', 'time_format_valid': '1.00', 'schema_full_pass': '1.00', 'cs_intercity_transport': '0.00', 'cs_attractions': '0.00', 'cs_hotels': '0.00', 'cs_restaurants': '0.00', 'cs_inner_transport': '0.00', 'cs_time_order': '0.00', 'cs_spatial_coherence': '0.00', 'commonsense_score': '0.00', 'commonsense_pass': '0.00', 'all_pass': '0.00', 'parseable': '1.00'}
+2026-07-21 20:16:53,805 [INFO] quant_task: [14/15] chinatravel #strat_hard_04 — {'parseable': '0.00', 'schema_pass': '0.00', 'commonsense_pass': '0.00', 'logical_pass': '0.00', 'all_pass': '0.00'}
+2026-07-21 20:18:06,496 [INFO] quant_task: [15/15] chinatravel #strat_hard_05 — {'has_dict': '1.00', 'has_itinerary': '1.00', 'has_meta_fields': '1.00', 'days_correct': '1.00', 'cities_correct': '1.00', 'activity_types_valid': '1.00', 'time_format_valid': '1.00', 'schema_full_pass': '1.00', 'cs_intercity_transport': '0.00', 'cs_attractions': '0.00', 'cs_hotels': '0.00', 'cs_restaurants': '0.00', 'cs_inner_transport': '0.00', 'cs_time_order': '0.00', 'cs_spatial_coherence': '0.00', 'commonsense_score': '0.00', 'commonsense_pass': '0.00', 'all_pass': '0.00', 'parseable': '1.00'}
+2026-07-21 20:18:06,496 [INFO] quant_task: chinatravel completed in 715.4s
+2026-07-21 20:18:06,496 [INFO] quant_task: ==================================================
+2026-07-21 20:18:06,496 [INFO] quant_task: Task: simuhome
+2026-07-21 20:18:06,496 [INFO] quant_task: ==================================================
+2026-07-21 20:18:06,692 [INFO] edge_task.tasks.simuhome_task: Loaded 20 SimuHome tasks (difficulty=all)
+2026-07-21 20:18:06,693 [INFO] quant_task: Loaded 20 items for simuhome
+2026-07-21 20:18:06,695 [WARNING] edge_task.tasks.simuhome_task: SimuHome simulator not running at http://localhost:8080. Using offline mode (static action matching). For full evaluation, start the simulator: cd quant_task/SimuHome && python -m uvicorn src.simulator.api.app:app --port 8080
+2026-07-21 20:18:13,031 [INFO] quant_task: [1/20] simuhome #qt1_feasible_seed_1.json — {'score': '0.00', 'action_match': '0.00', 'goal_coverage': '1.00'}
+2026-07-21 20:18:14,965 [INFO] quant_task: [2/20] simuhome #qt1_feasible_seed_10.json — {'score': '0.00', 'action_match': '0.00', 'goal_coverage': '1.00'}
+2026-07-21 20:21:01,215 [INFO] quant_task: [3/20] simuhome #qt1_feasible_seed_11.json — {'score': '0.00', 'action_match': '0.00', 'goal_coverage': '0.00'}
+2026-07-21 20:21:03,842 [INFO] quant_task: [4/20] simuhome #qt1_feasible_seed_12.json — {'score': '1.00', 'action_match': '1.00', 'goal_coverage': '1.00'}
+2026-07-21 20:21:06,553 [INFO] quant_task: [5/20] simuhome #qt1_feasible_seed_13.json — {'score': '1.00', 'action_match': '1.00', 'goal_coverage': '1.00'}
+2026-07-21 20:21:09,506 [INFO] quant_task: [6/20] simuhome #qt2_feasible_seed_1.json — {'score': '0.00', 'action_match': '0.00', 'goal_coverage': '0.00'}
+2026-07-21 20:23:20,062 [INFO] quant_task: [7/20] simuhome #qt2_feasible_seed_12.json — {'score': '0.00', 'action_match': '0.00', 'goal_coverage': '0.00'}
+2026-07-21 20:24:31,284 [INFO] quant_task: [8/20] simuhome #qt2_feasible_seed_13.json — {'score': '0.00', 'action_match': '0.00', 'goal_coverage': '0.00'}
+2026-07-21 20:27:17,552 [INFO] quant_task: [9/20] simuhome #qt2_feasible_seed_16.json — {'score': '0.00', 'action_match': '0.00', 'goal_coverage': '0.00'}
+2026-07-21 20:30:03,817 [INFO] quant_task: [10/20] simuhome #qt2_feasible_seed_18.json — {'score': '0.00', 'action_match': '0.00', 'goal_coverage': '0.00'}
+2026-07-21 20:32:53,717 [INFO] quant_task: [11/20] simuhome #qt3_feasible_seed_1.json — {'score': '0.00', 'action_match': '0.00', 'goal_coverage': '0.00'}
+2026-07-21 20:35:42,710 [INFO] quant_task: [12/20] simuhome #qt3_feasible_seed_10.json — {'score': '0.00', 'action_match': '0.00', 'goal_coverage': '0.00'}
+2026-07-21 20:36:55,956 [INFO] quant_task: [13/20] simuhome #qt3_feasible_seed_11.json — {'score': '0.00', 'action_match': '0.00', 'goal_coverage': '0.00'}
+2026-07-21 20:39:43,031 [INFO] quant_task: [14/20] simuhome #qt3_feasible_seed_12.json — {'score': '0.00', 'action_match': '0.00', 'goal_coverage': '0.00'}
+2026-07-21 20:41:21,673 [INFO] quant_task: [15/20] simuhome #qt3_feasible_seed_13.json — {'score': '0.00', 'action_match': '0.00', 'goal_coverage': '0.00'}
+2026-07-21 20:41:34,042 [INFO] quant_task: [16/20] simuhome #qt4-1_feasible_seed_1.json — {'score': '0.00', 'action_match': '0.00', 'goal_coverage': '0.00'}
+2026-07-21 20:44:20,975 [INFO] quant_task: [17/20] simuhome #qt4-1_feasible_seed_10.json — {'score': '0.00', 'action_match': '0.00', 'goal_coverage': '0.00'}
+2026-07-21 20:44:30,406 [INFO] quant_task: [18/20] simuhome #qt4-1_feasible_seed_11.json — {'score': '0.00', 'action_match': '0.00', 'goal_coverage': '0.00'}
+2026-07-21 20:44:39,847 [INFO] quant_task: [19/20] simuhome #qt4-1_feasible_seed_12.json — {'score': '0.00', 'action_match': '0.00', 'goal_coverage': '0.00'}
+2026-07-21 20:46:42,258 [INFO] quant_task: [20/20] simuhome #qt4-1_feasible_seed_13.json — {'score': '0.00', 'action_match': '0.00', 'goal_coverage': '0.00'}
+2026-07-21 20:46:42,258 [INFO] quant_task: simuhome completed in 1715.6s
+2026-07-21 20:46:42,282 [INFO] quant_task: Saved 15 results to /home/wangsf/maosw/quant_agent/results/edge_2bit_samples/fullstack_2bit_d8/matplot_results.json
+2026-07-21 20:46:42,297 [INFO] quant_task: Saved 15 results to /home/wangsf/maosw/quant_agent/results/edge_2bit_samples/fullstack_2bit_d8/chinatravel_results.json
+2026-07-21 20:46:42,316 [INFO] quant_task: Saved 20 results to /home/wangsf/maosw/quant_agent/results/edge_2bit_samples/fullstack_2bit_d8/simuhome_results.json
+2026-07-21 20:46:42,332 [INFO] quant_task: Summary saved to /home/wangsf/maosw/quant_agent/results/edge_2bit_samples/fullstack_2bit_d8/summary.json
+
+=================================================================
+  quant_task Evaluation Report
+=================================================================
+
+  matplot (15 samples):
+    exec_success              0.0%
+    plot_generated            0.0%
+    has_data                  0.0%
+    has_title                 0.0%
+    has_xlabel                0.0%
+    has_ylabel                0.0%
+    has_legend                0.0%
+    plot_completeness         0.0%
+      L1     ( 5):  exec_success=0%  plot_generated=0%  has_data=0%  has_title=0%  has_xlabel=0%  has_ylabel=0%  has_legend=0%  plot_completeness=0%
+      L2     ( 5):  exec_success=0%  plot_generated=0%  has_data=0%  has_title=0%  has_xlabel=0%  has_ylabel=0%  has_legend=0%  plot_completeness=0%
+      L3     ( 5):  exec_success=0%  plot_generated=0%  has_data=0%  has_title=0%  has_xlabel=0%  has_ylabel=0%  has_legend=0%  plot_completeness=0%
+
+  chinatravel (15 samples):
+    has_dict                  93.3%
+    has_itinerary             93.3%
+    has_meta_fields           93.3%
+    days_correct              90.0%
+    cities_correct            83.3%
+    activity_types_valid      93.3%
+    time_format_valid         93.3%
+    schema_full_pass          93.3%
+    cs_intercity_transport    0.0%
+    cs_attractions            0.0%
+    cs_hotels                 0.0%
+    cs_restaurants            0.0%
+    cs_inner_transport        0.0%
+    cs_time_order             0.0%
+    cs_spatial_coherence      0.0%
+    commonsense_score         0.0%
+    commonsense_pass          0.0%
+    all_pass                  0.0%
+    parseable                 93.3%
+    schema_pass               0.0%
+    logical_pass              0.0%
+      L1     ( 5):  has_dict=100%  has_itinerary=100%  has_meta_fields=100%  days_correct=100%  cities_correct=100%  activity_types_valid=100%  time_format_valid=100%  schema_full_pass=100%  cs_intercity_transport=0%  cs_attractions=0%  cs_hotels=0%  cs_restaurants=0%  cs_inner_transport=0%  cs_time_order=0%  cs_spatial_coherence=0%  commonsense_score=0%  commonsense_pass=0%  all_pass=0%  parseable=100%
+      L2     ( 5):  has_dict=100%  has_itinerary=100%  has_meta_fields=100%  days_correct=90%  cities_correct=80%  activity_types_valid=100%  time_format_valid=100%  schema_full_pass=100%  cs_intercity_transport=0%  cs_attractions=0%  cs_hotels=0%  cs_restaurants=0%  cs_inner_transport=0%  cs_time_order=0%  cs_spatial_coherence=0%  commonsense_score=0%  commonsense_pass=0%  all_pass=0%  parseable=100%
+      L3     ( 5):  has_dict=80%  has_itinerary=80%  has_meta_fields=80%  days_correct=80%  cities_correct=70%  activity_types_valid=80%  time_format_valid=80%  schema_full_pass=80%  cs_intercity_transport=0%  cs_attractions=0%  cs_hotels=0%  cs_restaurants=0%  cs_inner_transport=0%  cs_time_order=0%  cs_spatial_coherence=0%  commonsense_score=0%  commonsense_pass=0%  all_pass=0%  parseable=80%  schema_pass=0%  logical_pass=0%
+
+  simuhome (20 samples):
+    score                     10.0%
+    action_match              10.0%
+    goal_coverage             20.0%
+      L1     ( 5):  score=40%  action_match=40%  goal_coverage=80%
+      L2     ( 5):  score=0%  action_match=0%  goal_coverage=0%
+      L3     ( 5):  score=0%  action_match=0%  goal_coverage=0%
+      L4     ( 5):  score=0%  action_match=0%  goal_coverage=0%
+
+  Overall (main metric avg): 34.4%
+=================================================================
+

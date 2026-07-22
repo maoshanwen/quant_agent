@@ -145,6 +145,7 @@ def _run_offline(episode: dict, llm_client) -> dict:
         },
         "tools_invoked": predicted,
         "mode": "offline",
+        "response": response,
     }
 
 
@@ -379,4 +380,5 @@ class SimuHomeTask(BaseTask):
                 "error_type": eval_result.get("error_type"),
                 "difficulty": item.get("_difficulty", "all"),
             },
+            response=result.get("response", ""),
         )

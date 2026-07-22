@@ -1,0 +1,149 @@
+2026-07-21 16:41:32,619 [INFO] quant_task: ==================================================
+2026-07-21 16:41:32,619 [INFO] quant_task: Task: matplot
+2026-07-21 16:41:32,619 [INFO] quant_task: ==================================================
+2026-07-21 16:41:32,674 [INFO] quant_task: Loaded 15 items for matplot
+2026-07-21 16:42:22,954 [INFO] edge_task.llm_client: Loading model from /home/wangsf/maosw/used/model/qwen3_14B_atomic_wsq_2bit ...
+2026-07-21 16:42:25,106 [INFO] edge_task.llm_client: Detected atomic packed model — dequantizing to dense for fast generation
+2026-07-21 16:42:26,112 [INFO] quant_agent.evaluator.model_loader: Loading atomic packed base model from /home/wangsf/maosw/used/model/qwen3_14B
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/443 [00:00<?, ?it/s]Loading weights:   0%|          | 1/443 [00:19<2:26:33, 19.90s/it]Loading weights:   0%|          | 2/443 [00:23<1:14:13, 10.10s/it]Loading weights:  11%|█         | 48/443 [00:23<01:43,  3.82it/s] Loading weights:  13%|█▎        | 57/443 [00:25<01:35,  4.04it/s]Loading weights:  14%|█▍        | 62/443 [00:27<01:48,  3.51it/s]Loading weights:  16%|█▌        | 70/443 [00:29<01:44,  3.57it/s]Loading weights:  16%|█▋        | 73/443 [00:30<01:36,  3.85it/s]Loading weights:  18%|█▊        | 81/443 [00:33<01:44,  3.48it/s]Loading weights:  20%|██        | 90/443 [00:33<01:14,  4.74it/s]Loading weights:  21%|██        | 92/443 [00:35<01:44,  3.37it/s]Loading weights:  21%|██        | 93/443 [00:35<01:39,  3.51it/s]Loading weights:  23%|██▎       | 103/443 [00:37<01:22,  4.12it/s]Loading weights:  23%|██▎       | 104/443 [00:38<01:22,  4.11it/s]Loading weights:  26%|██▌       | 114/443 [00:40<01:16,  4.31it/s]Loading weights:  26%|██▌       | 116/443 [00:40<01:11,  4.57it/s]Loading weights:  28%|██▊       | 125/443 [00:42<01:08,  4.67it/s]Loading weights:  28%|██▊       | 126/443 [00:42<01:08,  4.62it/s]Loading weights:  31%|███       | 136/443 [00:45<01:10,  4.36it/s]Loading weights:  31%|███       | 137/443 [00:45<01:11,  4.29it/s]Loading weights:  33%|███▎      | 147/443 [00:47<01:04,  4.57it/s]Loading weights:  33%|███▎      | 148/443 [00:47<01:04,  4.57it/s]Loading weights:  34%|███▎      | 149/443 [00:47<01:03,  4.65it/s]Loading weights:  36%|███▌      | 158/443 [00:50<01:15,  3.75it/s]Loading weights:  38%|███▊      | 169/443 [00:53<01:12,  3.78it/s]Loading weights:  41%|████      | 180/443 [00:54<00:56,  4.69it/s]Loading weights:  41%|████      | 182/443 [00:55<01:00,  4.32it/s]Loading weights:  43%|████▎     | 191/443 [00:57<00:53,  4.74it/s]Loading weights:  43%|████▎     | 192/443 [00:57<00:52,  4.76it/s]Loading weights:  44%|████▎     | 193/443 [00:57<00:51,  4.85it/s]Loading weights:  46%|████▌     | 202/443 [01:00<01:00,  3.99it/s]Loading weights:  48%|████▊     | 213/443 [01:02<00:53,  4.30it/s]Loading weights:  48%|████▊     | 214/443 [01:03<00:54,  4.24it/s]Loading weights:  51%|█████     | 224/443 [01:05<00:49,  4.40it/s]Loading weights:  51%|█████     | 226/443 [01:06<00:58,  3.69it/s]Loading weights:  53%|█████▎    | 235/443 [01:07<00:47,  4.40it/s]Loading weights:  53%|█████▎    | 236/443 [01:08<00:52,  3.95it/s]Loading weights:  56%|█████▌    | 246/443 [01:10<00:40,  4.85it/s]Loading weights:  56%|█████▌    | 247/443 [01:10<00:45,  4.30it/s]Loading weights:  56%|█████▌    | 248/443 [01:11<00:47,  4.15it/s]Loading weights:  58%|█████▊    | 257/443 [01:13<00:43,  4.29it/s]Loading weights:  58%|█████▊    | 259/443 [01:13<00:39,  4.71it/s]Loading weights:  60%|██████    | 268/443 [01:15<00:40,  4.30it/s]Loading weights:  61%|██████    | 270/443 [01:15<00:36,  4.73it/s]Loading weights:  63%|██████▎   | 279/443 [01:17<00:35,  4.65it/s]Loading weights:  63%|██████▎   | 280/443 [01:17<00:35,  4.62it/s]Loading weights:  65%|██████▌   | 290/443 [01:20<00:32,  4.70it/s]Loading weights:  66%|██████▌   | 291/443 [01:20<00:31,  4.79it/s]Loading weights:  66%|██████▌   | 292/443 [01:20<00:32,  4.67it/s]Loading weights:  68%|██████▊   | 301/443 [01:22<00:32,  4.36it/s]Loading weights:  68%|██████▊   | 303/443 [01:23<00:31,  4.42it/s]Loading weights:  70%|███████   | 312/443 [01:24<00:23,  5.48it/s]Loading weights:  71%|███████   | 313/443 [01:24<00:23,  5.64it/s]Loading weights:  71%|███████   | 314/443 [01:24<00:27,  4.65it/s]Loading weights:  73%|███████▎  | 323/443 [01:26<00:25,  4.77it/s]Loading weights:  73%|███████▎  | 324/443 [01:26<00:24,  4.90it/s]Loading weights:  73%|███████▎  | 325/443 [01:27<00:24,  4.73it/s]Loading weights:  75%|███████▌  | 334/443 [01:29<00:24,  4.48it/s]Loading weights:  76%|███████▌  | 336/443 [01:29<00:21,  4.99it/s]Loading weights:  78%|███████▊  | 345/443 [01:31<00:21,  4.53it/s]Loading weights:  78%|███████▊  | 347/443 [01:31<00:19,  5.03it/s]Loading weights:  80%|████████  | 356/443 [01:33<00:18,  4.63it/s]Loading weights:  81%|████████  | 358/443 [01:33<00:16,  5.10it/s]Loading weights:  83%|████████▎ | 367/443 [01:36<00:17,  4.32it/s]Loading weights:  85%|████████▌ | 378/443 [01:37<00:11,  5.45it/s]Loading weights:  86%|████████▌ | 380/443 [01:39<00:17,  3.69it/s]Loading weights:  88%|████████▊ | 389/443 [01:40<00:09,  5.65it/s]Loading weights:  88%|████████▊ | 391/443 [01:40<00:09,  5.28it/s]Loading weights:  89%|████████▉ | 395/443 [01:41<00:08,  5.79it/s]Loading weights:  90%|████████▉ | 397/443 [01:41<00:07,  6.32it/s]Loading weights:  90%|█████████ | 400/443 [01:43<00:12,  3.58it/s]Loading weights:  91%|█████████ | 402/443 [01:43<00:11,  3.72it/s]Loading weights:  93%|█████████▎| 411/443 [01:45<00:07,  4.00it/s]Loading weights:  93%|█████████▎| 413/443 [01:46<00:06,  4.50it/s]Loading weights:  95%|█████████▌| 422/443 [01:48<00:05,  3.99it/s]Loading weights:  95%|█████████▌| 423/443 [01:48<00:04,  4.13it/s]Loading weights:  96%|█████████▌| 424/443 [01:48<00:04,  4.09it/s]Loading weights:  98%|█████████▊| 433/443 [01:50<00:02,  4.52it/s]Loading weights: 100%|██████████| 443/443 [01:50<00:00,  4.00it/s]
+2026-07-21 16:47:46,072 [INFO] quant_agent.evaluator.model_loader: Dequantized 280 PackedLinearAdapter -> dense nn.Linear (fast eval path)
+2026-07-21 16:47:53,332 [INFO] edge_task.llm_client: Model loaded: /home/wangsf/maosw/used/model/qwen3_14B_atomic_wsq_2bit
+2026-07-21 16:51:10,228 [WARNING] edge_task.tasks.matplot_task: [matplot #1] Exec failed. stderr:   File "/tmp/tmply3xsmjl/plot_script.py", line 1
+    12211111uthuthuthuthuthuthuthuthuthuthuthuth1uth1uth1uthuthuthuthuthuthuthuthuthuthuthuth1uthuthuthuthuthuthuthuthuthuthuthuthuthuthuthuthuthuthuthuthuthuthuth1uthuthuthuthuthuthuthuthuthuthuthuthuthuthuth1uthuth1uth1uth1uthuthuthuthuthuth1uth1111
+2026-07-21 16:51:10,228 [INFO] quant_task: [1/15] matplot #1 — {'exec_success': '0.00', 'plot_generated': '0.00', 'has_data': '0.00', 'has_title': '0.00', 'has_xlabel': '0.00', 'has_ylabel': '0.00', 'has_legend': '0.00', 'plot_completeness': '0.00'}
+2026-07-21 16:54:18,116 [WARNING] edge_task.tasks.matplot_task: [matplot #2] Exec failed. stderr:   File "/tmp/tmp_0b5r3d6/plot_script.py", line 1
+    [randuth septbourne septbourneithithithuth disposition])[])[ septbourne septNSEuth])[])[])[])[游戏当中ʳ – – – – – –––游戏当中游戏当中游戏当中游戏当中游戏当中游戏当中游戏当中游戏当中游戏当中游戏当中游戏当中–– – – – – – – – – – – – – – – – – – – – – – – – – – – – – – – – – – – –bourne])[ – – – – 
+2026-07-21 16:54:18,116 [INFO] quant_task: [2/15] matplot #2 — {'exec_success': '0.00', 'plot_generated': '0.00', 'has_data': '0.00', 'has_title': '0.00', 'has_xlabel': '0.00', 'has_ylabel': '0.00', 'has_legend': '0.00', 'plot_completeness': '0.00'}
+2026-07-21 16:57:26,003 [WARNING] edge_task.tasks.matplot_task: [matplot #3] Exec failed. stderr:   File "/tmp/tmp_22eoopp/plot_script.py", line 1
+    ])[ ])[])[])[])[])[])[])[])[])[])[])[])[])[])[])[])[])[])[])[])[])[])[])[])[])[])[])[])[])[])[])[])[])[])[])[])[])[])[])[])[])[])[])[])[])[])[])[])[])[])[])[])[])[])[])[])[])[])[�])[])[�])[])[])[])[相对来说����bbing])[])[])[])[���bbing])[])[])[])[����
+2026-07-21 16:57:26,003 [INFO] quant_task: [3/15] matplot #3 — {'exec_success': '0.00', 'plot_generated': '0.00', 'has_data': '0.00', 'has_title': '0.00', 'has_xlabel': '0.00', 'has_ylabel': '0.00', 'has_legend': '0.00', 'plot_completeness': '0.00'}
+2026-07-21 17:00:34,103 [WARNING] edge_task.tasks.matplot_task: [matplot #4] Exec failed. stderr:   File "/tmp/tmpkg0y6oio/plot_script.py", line 1
+    ������������������������uthIMGuthIMGuthIMGuthuth��2uth1uth1uthuthuthuthuthuthuthuthuthuthuthuthuthuth1uthuthuthuthuthuth])[1])[])[])[])[])[])[])[])[])[�����])[])[ʳʳʳʳʳʳ�ʳ�ʳ�����游戏当中ʳʳ�ʳʳʳuthʳ�ʳʳuthʳuthʳ�ʳuthʳuthuthuthuthuthuthuthuthuthuthuthuthuth
+2026-07-21 17:00:34,103 [INFO] quant_task: [4/15] matplot #4 — {'exec_success': '0.00', 'plot_generated': '0.00', 'has_data': '0.00', 'has_title': '0.00', 'has_xlabel': '0.00', 'has_ylabel': '0.00', 'has_legend': '0.00', 'plot_completeness': '0.00'}
+2026-07-21 17:03:40,615 [WARNING] edge_task.tasks.matplot_task: [matplot #5] Exec failed. stderr:   File "/tmp/tmpj071ka3m/plot_script.py", line 1
+    ���ʳ各种各样ʳʳ ʳ                                                                                                                                                                 IMG甬��PING���ʳʳʳʳʳʳʳʳ2ʳ                                                   
+2026-07-21 17:03:40,615 [INFO] quant_task: [5/15] matplot #5 — {'exec_success': '0.00', 'plot_generated': '0.00', 'has_data': '0.00', 'has_title': '0.00', 'has_xlabel': '0.00', 'has_ylabel': '0.00', 'has_legend': '0.00', 'plot_completeness': '0.00'}
+2026-07-21 17:06:47,270 [WARNING] edge_task.tasks.matplot_task: [matplot #76] Exec failed. stderr:   File "/tmp/tmp2bglnbm9/plot_script.py", line 1
+    ʳʳʳʳʳʳʳʳʳʳʳʳʳʳʳʳʳʳʳʳʳʳʳʳʳʳʳʳ�dg/ns/nsdgdgdgdgdgdgdgdgdgdgdg/pgdgdgdgdgdg/pg/pg/pgdgdgdgdg/pg/pgdg/pg/pgdg/pg/pg/pg/pg/pg/pg/pg/pg/pg/pg/pg/pg/pg/pg/pg/pg/pg/pg/pg/pg/pg/pg/pg/pg/pg/pg/pg/pg/pgdg相对来说dgdgdg相对来说>[>[>[>[>[dgdg>[>[dg/pgdg/pgdg/pgdg/pgd
+2026-07-21 17:06:47,270 [INFO] quant_task: [6/15] matplot #76 — {'exec_success': '0.00', 'plot_generated': '0.00', 'has_data': '0.00', 'has_title': '0.00', 'has_xlabel': '0.00', 'has_ylabel': '0.00', 'has_legend': '0.00', 'plot_completeness': '0.00'}
+2026-07-21 17:09:54,051 [WARNING] edge_task.tasks.matplot_task: [matplot #77] Exec failed. stderr:   File "/tmp/tmpplu32y0x/plot_script.py", line 1
+    ʳʳ PSPʳ –      –   ---––ʳ  --- --- --- --- --- --- --- --- --- --- --- --- --- --- --- --- --- --- --- --- --- --- --- --- --- --- --- --- --- --- --- --- --- --- --- --- --- --- --- --- --- --- --- --- --- --- --- --- --- --- --- --- --- --- --- 
+2026-07-21 17:09:54,051 [INFO] quant_task: [7/15] matplot #77 — {'exec_success': '0.00', 'plot_generated': '0.00', 'has_data': '0.00', 'has_title': '0.00', 'has_xlabel': '0.00', 'has_ylabel': '0.00', 'has_legend': '0.00', 'plot_completeness': '0.00'}
+2026-07-21 17:13:00,899 [WARNING] edge_task.tasks.matplot_task: [matplot #78] Exec failed. stderr:   File "/tmp/tmpypiewy1g/plot_script.py", line 1
+    ʳʳʳʳʳʳʳ各种各样各种各样各种各样ʳ各种各样ʳ各种各样ʳIMG ʳʳʳ ʳʳʳʳʳʳʳʳ各种各样各种各样各种各样ʳʳʳʳ各种各样各种各样各种各样ʳToIntʳʳʳʳʳʳʳʳʳʳʳʳʳʳʳʳʳʳʳʳʳʳʳʳʳʳʳʳʳʳʳʳʳʳʳʳʳʳʳʳʳʳʳʳʳʳʳʳʳʳʳbourneʳbourneʳʳʳʳʳʳʳʳʳbourneʳʳʳʳʳʳbourneʳʳʳbourneʳʳʳbourneʳʳʳbourneʳʳbourneʳʳ飾 nightbournePINGʳʳbournebournebourneʳʳ
+2026-07-21 17:13:00,899 [INFO] quant_task: [8/15] matplot #78 — {'exec_success': '0.00', 'plot_generated': '0.00', 'has_data': '0.00', 'has_title': '0.00', 'has_xlabel': '0.00', 'has_ylabel': '0.00', 'has_legend': '0.00', 'plot_completeness': '0.00'}
+2026-07-21 17:16:09,190 [WARNING] edge_task.tasks.matplot_task: [matplot #79] Exec failed. stderr:   File "/tmp/tmp8pdq50t8/plot_script.py", line 1
+    ʳʳʳʳʳʳʳʳʳʳʳʳ night���ʳbbing游戏当中ʳbbingʳʳ各种各样bournebournebournebournebourneʳ游戏当中 nightbournebournebournebourneʳ游戏当中 nightbournebournebournebourne游戏当中游戏当中游戏当中ʳ游戏当中游戏当中游戏当中游戏当中ʳ游戏当中游戏当中ʳ游戏当中游戏当中ʳ游戏当中游戏当中ʳ游戏当中游戏当中游戏当中ʳ游戏当中ʳ游戏当中游戏当中 Ngoʳ –])[])[])[])[游戏
+2026-07-21 17:16:09,190 [INFO] quant_task: [9/15] matplot #79 — {'exec_success': '0.00', 'plot_generated': '0.00', 'has_data': '0.00', 'has_title': '0.00', 'has_xlabel': '0.00', 'has_ylabel': '0.00', 'has_legend': '0.00', 'plot_completeness': '0.00'}
+2026-07-21 17:19:17,052 [WARNING] edge_task.tasks.matplot_task: [matplot #80] Exec failed. stderr:   File "/tmp/tmpbh9zrog1/plot_script.py", line 1
+    PINGPINGʳPED])[])[])[])[])[])[])[])[])[])[])[])[])[])[])[ʳʳ])[])[])[])[])[])[])[])[ʳ])[])[])[])[])[])[])[])[])[ʳ])[])[])[])[])[])[])[])[])[])[])[])[])[])[])[оч])[])[])[])[])[])[])[])[])[])[])[])[])[])[])[])[])[])[])[])[])[ʳ])[ʳочочоч])[])[])[])[])
+2026-07-21 17:19:17,052 [INFO] quant_task: [10/15] matplot #80 — {'exec_success': '0.00', 'plot_generated': '0.00', 'has_data': '0.00', 'has_title': '0.00', 'has_xlabel': '0.00', 'has_ylabel': '0.00', 'has_legend': '0.00', 'plot_completeness': '0.00'}
+2026-07-21 17:22:25,101 [WARNING] edge_task.tasks.matplot_task: [matplot #6] Exec failed. stderr:   File "/tmp/tmp7yb9nzcu/plot_script.py", line 1
+    ʳ ʳ ʳ ʳ ʳ bbingʳ ʳ          ʳ ʳ                ʳ ʳ                                                   --- ʳ   ʳ ʳ ʳ   ʳ ʳʳʳʳ ʳʳʳʳʳ ʳʳʳ ʳʳ ʳʳʳ ʳʳ ʳ ʳ ʳ ʳ ʳ   --- --- --- ---ʳ --- --- --- --- --- --- --- --- ---ʳ ʳ  --- --- ---ʳ  --- --- --- --- --- 
+2026-07-21 17:22:25,101 [INFO] quant_task: [11/15] matplot #6 — {'exec_success': '0.00', 'plot_generated': '0.00', 'has_data': '0.00', 'has_title': '0.00', 'has_xlabel': '0.00', 'has_ylabel': '0.00', 'has_legend': '0.00', 'plot_completeness': '0.00'}
+2026-07-21 17:25:32,775 [WARNING] edge_task.tasks.matplot_task: [matplot #7] Exec failed. stderr:   File "/tmp/tmp_nz_795d/plot_script.py", line 1
+    甬甬游戏当中ʳ˙ existenceʳ˙ʳʳʳʳʳʳʳʳʳʳʳʳʳʳʳʳ牌照dgdgbournebourneʳbournebournedgdgdgdgdgdg Newcastle Newcastle Newcastle Newcastle Newcastle甫甫甫 Newcastle Newcastle甫甫/pg Newcastle Newcastle甫甫甫甫甫甫甫甫甫甫 sept septdgdgdgdgdgdgdgdgdgdgdgdgdgdgdgdgdgdgdgdgdgdg Newca
+2026-07-21 17:25:32,775 [INFO] quant_task: [12/15] matplot #7 — {'exec_success': '0.00', 'plot_generated': '0.00', 'has_data': '0.00', 'has_title': '0.00', 'has_xlabel': '0.00', 'has_ylabel': '0.00', 'has_legend': '0.00', 'plot_completeness': '0.00'}
+2026-07-21 17:28:39,257 [WARNING] edge_task.tasks.matplot_task: [matplot #8] Exec failed. stderr:   File "/tmp/tmplz157m2m/plot_script.py", line 1
+    authorised authorised authorised authorised sept authorised authorised sept甫 sept authorised sept authorised甫甫甫甫甫甫甫甫甫甫甫甫甫甫甫 sept sept septdgdgdgdgdgdgdgdgdgdg authorised septdgdgdg septdgdgdgdg游戏当中dg游戏当中dgdgdgdgdgdgdgdgdgdgdgdg游戏当中游戏当中dgdgdgdgdgdg
+2026-07-21 17:28:39,258 [INFO] quant_task: [13/15] matplot #8 — {'exec_success': '0.00', 'plot_generated': '0.00', 'has_data': '0.00', 'has_title': '0.00', 'has_xlabel': '0.00', 'has_ylabel': '0.00', 'has_legend': '0.00', 'plot_completeness': '0.00'}
+2026-07-21 17:31:45,821 [WARNING] edge_task.tasks.matplot_task: [matplot #13] Exec failed. stderr:   File "/tmp/tmp70ufp6w6/plot_script.py", line 1
+    miễn authorised游戏当中 authorised游戏当中 authorised游戏当中.sgdgdgdgdgど.sgdgdgど.sg £dgdgdgdgdgdg £dgdgdgdgdgdgdgdg游戏当中dg游戏当中dgdgdgITHdgdgdgdgdgdgdgdgdgdg˙dgdg.sg.sg.sg.sg.sg.sgdgdgdgdg.sg.sg.sg.sg.sg.sg.sg.sg游戏当中ITH游戏当中游戏当中游戏当中.sg.sg.sg.sg.sg.sgITHITHITE游戏当
+2026-07-21 17:31:45,822 [INFO] quant_task: [14/15] matplot #13 — {'exec_success': '0.00', 'plot_generated': '0.00', 'has_data': '0.00', 'has_title': '0.00', 'has_xlabel': '0.00', 'has_ylabel': '0.00', 'has_legend': '0.00', 'plot_completeness': '0.00'}
+2026-07-21 17:34:52,361 [WARNING] edge_task.tasks.matplot_task: [matplot #20] Exec failed. stderr:   File "/tmp/tmp4d2hgz1o/plot_script.py", line 1
+    苗苗dg苗dg苗NV dgʳdgʳʳððdgðððððððððð ���  �                          uth  uth  night nv nvuth-mouth nightdg nightdgdgʳdguthuthuthuthuthuth night night night night night night night night night night nightuthuthuthuth])[])[])[])[])[])[])[])[])[])[uth])
+2026-07-21 17:34:52,361 [INFO] quant_task: [15/15] matplot #20 — {'exec_success': '0.00', 'plot_generated': '0.00', 'has_data': '0.00', 'has_title': '0.00', 'has_xlabel': '0.00', 'has_ylabel': '0.00', 'has_legend': '0.00', 'plot_completeness': '0.00'}
+2026-07-21 17:34:52,362 [INFO] quant_task: matplot completed in 3199.7s
+2026-07-21 17:34:52,362 [INFO] quant_task: ==================================================
+2026-07-21 17:34:52,362 [INFO] quant_task: Task: chinatravel
+2026-07-21 17:34:52,362 [INFO] quant_task: ==================================================
+2026-07-21 17:34:52,405 [INFO] edge_task.tasks.chinatravel_task: Loaded 15 ChinaTravel tasks (splits=easy)
+2026-07-21 17:34:52,405 [INFO] quant_task: Loaded 15 items for chinatravel
+2026-07-21 17:38:00,549 [INFO] quant_task: [1/15] chinatravel #mini_easy_01 — {'parseable': '0.00', 'schema_pass': '0.00', 'commonsense_pass': '0.00', 'logical_pass': '0.00', 'all_pass': '0.00'}
+2026-07-21 17:41:08,983 [INFO] quant_task: [2/15] chinatravel #mini_easy_02 — {'parseable': '0.00', 'schema_pass': '0.00', 'commonsense_pass': '0.00', 'logical_pass': '0.00', 'all_pass': '0.00'}
+2026-07-21 17:44:17,296 [INFO] quant_task: [3/15] chinatravel #mini_easy_03 — {'parseable': '0.00', 'schema_pass': '0.00', 'commonsense_pass': '0.00', 'logical_pass': '0.00', 'all_pass': '0.00'}
+2026-07-21 17:47:25,950 [INFO] quant_task: [4/15] chinatravel #mini_easy_04 — {'parseable': '0.00', 'schema_pass': '0.00', 'commonsense_pass': '0.00', 'logical_pass': '0.00', 'all_pass': '0.00'}
+2026-07-21 17:50:34,607 [INFO] quant_task: [5/15] chinatravel #mini_easy_05 — {'parseable': '0.00', 'schema_pass': '0.00', 'commonsense_pass': '0.00', 'logical_pass': '0.00', 'all_pass': '0.00'}
+2026-07-21 17:53:50,007 [INFO] quant_task: [6/15] chinatravel #strat_med_01 — {'parseable': '0.00', 'schema_pass': '0.00', 'commonsense_pass': '0.00', 'logical_pass': '0.00', 'all_pass': '0.00'}
+2026-07-21 17:56:59,118 [INFO] quant_task: [7/15] chinatravel #strat_med_02 — {'parseable': '0.00', 'schema_pass': '0.00', 'commonsense_pass': '0.00', 'logical_pass': '0.00', 'all_pass': '0.00'}
+2026-07-21 18:00:08,008 [INFO] quant_task: [8/15] chinatravel #strat_med_03 — {'parseable': '0.00', 'schema_pass': '0.00', 'commonsense_pass': '0.00', 'logical_pass': '0.00', 'all_pass': '0.00'}
+2026-07-21 18:03:16,961 [INFO] quant_task: [9/15] chinatravel #strat_med_04 — {'parseable': '0.00', 'schema_pass': '0.00', 'commonsense_pass': '0.00', 'logical_pass': '0.00', 'all_pass': '0.00'}
+2026-07-21 18:06:25,974 [INFO] quant_task: [10/15] chinatravel #strat_med_05 — {'parseable': '0.00', 'schema_pass': '0.00', 'commonsense_pass': '0.00', 'logical_pass': '0.00', 'all_pass': '0.00'}
+2026-07-21 18:09:35,040 [INFO] quant_task: [11/15] chinatravel #strat_hard_01 — {'parseable': '0.00', 'schema_pass': '0.00', 'commonsense_pass': '0.00', 'logical_pass': '0.00', 'all_pass': '0.00'}
+2026-07-21 18:12:44,021 [INFO] quant_task: [12/15] chinatravel #strat_hard_02 — {'parseable': '0.00', 'schema_pass': '0.00', 'commonsense_pass': '0.00', 'logical_pass': '0.00', 'all_pass': '0.00'}
+2026-07-21 18:15:53,283 [INFO] quant_task: [13/15] chinatravel #strat_hard_03 — {'parseable': '0.00', 'schema_pass': '0.00', 'commonsense_pass': '0.00', 'logical_pass': '0.00', 'all_pass': '0.00'}
+2026-07-21 18:19:02,360 [INFO] quant_task: [14/15] chinatravel #strat_hard_04 — {'parseable': '0.00', 'schema_pass': '0.00', 'commonsense_pass': '0.00', 'logical_pass': '0.00', 'all_pass': '0.00'}
+2026-07-21 18:22:11,157 [INFO] quant_task: [15/15] chinatravel #strat_hard_05 — {'parseable': '0.00', 'schema_pass': '0.00', 'commonsense_pass': '0.00', 'logical_pass': '0.00', 'all_pass': '0.00'}
+2026-07-21 18:22:11,158 [INFO] quant_task: chinatravel completed in 2838.8s
+2026-07-21 18:22:11,158 [INFO] quant_task: ==================================================
+2026-07-21 18:22:11,158 [INFO] quant_task: Task: simuhome
+2026-07-21 18:22:11,158 [INFO] quant_task: ==================================================
+2026-07-21 18:22:11,376 [INFO] edge_task.tasks.simuhome_task: Loaded 20 SimuHome tasks (difficulty=all)
+2026-07-21 18:22:11,376 [INFO] quant_task: Loaded 20 items for simuhome
+2026-07-21 18:22:11,442 [WARNING] edge_task.tasks.simuhome_task: SimuHome simulator not running at http://localhost:8080. Using offline mode (static action matching). For full evaluation, start the simulator: cd quant_task/SimuHome && python -m uvicorn src.simulator.api.app:app --port 8080
+2026-07-21 18:25:19,559 [INFO] quant_task: [1/20] simuhome #qt1_feasible_seed_1.json — {'score': '0.00', 'action_match': '0.00', 'goal_coverage': '0.00'}
+2026-07-21 18:28:27,977 [INFO] quant_task: [2/20] simuhome #qt1_feasible_seed_10.json — {'score': '0.00', 'action_match': '0.00', 'goal_coverage': '0.00'}
+2026-07-21 18:31:36,361 [INFO] quant_task: [3/20] simuhome #qt1_feasible_seed_11.json — {'score': '0.00', 'action_match': '0.00', 'goal_coverage': '0.00'}
+2026-07-21 18:34:44,731 [INFO] quant_task: [4/20] simuhome #qt1_feasible_seed_12.json — {'score': '0.00', 'action_match': '0.00', 'goal_coverage': '0.00'}
+2026-07-21 18:37:53,351 [INFO] quant_task: [5/20] simuhome #qt1_feasible_seed_13.json — {'score': '0.00', 'action_match': '0.00', 'goal_coverage': '0.00'}
+2026-07-21 18:41:05,163 [INFO] quant_task: [6/20] simuhome #qt2_feasible_seed_1.json — {'score': '0.00', 'action_match': '0.00', 'goal_coverage': '0.00'}
+2026-07-21 18:44:13,561 [INFO] quant_task: [7/20] simuhome #qt2_feasible_seed_12.json — {'score': '0.00', 'action_match': '0.00', 'goal_coverage': '0.00'}
+2026-07-21 18:47:21,490 [INFO] quant_task: [8/20] simuhome #qt2_feasible_seed_13.json — {'score': '0.00', 'action_match': '0.00', 'goal_coverage': '0.00'}
+2026-07-21 18:50:29,571 [INFO] quant_task: [9/20] simuhome #qt2_feasible_seed_16.json — {'score': '0.00', 'action_match': '0.00', 'goal_coverage': '0.00'}
+2026-07-21 18:53:37,576 [INFO] quant_task: [10/20] simuhome #qt2_feasible_seed_18.json — {'score': '0.00', 'action_match': '0.00', 'goal_coverage': '0.00'}
+2026-07-21 18:56:45,923 [INFO] quant_task: [11/20] simuhome #qt3_feasible_seed_1.json — {'score': '0.00', 'action_match': '0.00', 'goal_coverage': '0.00'}
+2026-07-21 18:59:56,895 [INFO] quant_task: [12/20] simuhome #qt3_feasible_seed_10.json — {'score': '0.00', 'action_match': '0.00', 'goal_coverage': '0.00'}
+2026-07-21 19:03:04,212 [INFO] quant_task: [13/20] simuhome #qt3_feasible_seed_11.json — {'score': '0.00', 'action_match': '0.00', 'goal_coverage': '0.00'}
+2026-07-21 19:06:11,582 [INFO] quant_task: [14/20] simuhome #qt3_feasible_seed_12.json — {'score': '0.00', 'action_match': '0.00', 'goal_coverage': '0.00'}
+2026-07-21 19:09:19,138 [INFO] quant_task: [15/20] simuhome #qt3_feasible_seed_13.json — {'score': '0.00', 'action_match': '0.00', 'goal_coverage': '0.00'}
+2026-07-21 19:12:26,575 [INFO] quant_task: [16/20] simuhome #qt4-1_feasible_seed_1.json — {'score': '0.00', 'action_match': '0.00', 'goal_coverage': '0.00'}
+2026-07-21 19:15:33,919 [INFO] quant_task: [17/20] simuhome #qt4-1_feasible_seed_10.json — {'score': '0.00', 'action_match': '0.00', 'goal_coverage': '0.00'}
+2026-07-21 19:18:40,868 [INFO] quant_task: [18/20] simuhome #qt4-1_feasible_seed_11.json — {'score': '0.00', 'action_match': '0.00', 'goal_coverage': '0.00'}
+2026-07-21 19:21:48,412 [INFO] quant_task: [19/20] simuhome #qt4-1_feasible_seed_12.json — {'score': '0.00', 'action_match': '0.00', 'goal_coverage': '0.00'}
+2026-07-21 19:24:55,641 [INFO] quant_task: [20/20] simuhome #qt4-1_feasible_seed_13.json — {'score': '0.00', 'action_match': '0.00', 'goal_coverage': '0.00'}
+2026-07-21 19:24:55,641 [INFO] quant_task: simuhome completed in 3764.3s
+2026-07-21 19:24:55,733 [INFO] quant_task: Saved 15 results to /home/wangsf/maosw/quant_agent/results/edge_2bit_samples/wsq2_pure/matplot_results.json
+2026-07-21 19:24:55,736 [INFO] quant_task: Saved 15 results to /home/wangsf/maosw/quant_agent/results/edge_2bit_samples/wsq2_pure/chinatravel_results.json
+2026-07-21 19:24:55,740 [INFO] quant_task: Saved 20 results to /home/wangsf/maosw/quant_agent/results/edge_2bit_samples/wsq2_pure/simuhome_results.json
+2026-07-21 19:24:55,749 [INFO] quant_task: Summary saved to /home/wangsf/maosw/quant_agent/results/edge_2bit_samples/wsq2_pure/summary.json
+
+=================================================================
+  quant_task Evaluation Report
+=================================================================
+
+  matplot (15 samples):
+    exec_success              0.0%
+    plot_generated            0.0%
+    has_data                  0.0%
+    has_title                 0.0%
+    has_xlabel                0.0%
+    has_ylabel                0.0%
+    has_legend                0.0%
+    plot_completeness         0.0%
+      L1     ( 5):  exec_success=0%  plot_generated=0%  has_data=0%  has_title=0%  has_xlabel=0%  has_ylabel=0%  has_legend=0%  plot_completeness=0%
+      L2     ( 5):  exec_success=0%  plot_generated=0%  has_data=0%  has_title=0%  has_xlabel=0%  has_ylabel=0%  has_legend=0%  plot_completeness=0%
+      L3     ( 5):  exec_success=0%  plot_generated=0%  has_data=0%  has_title=0%  has_xlabel=0%  has_ylabel=0%  has_legend=0%  plot_completeness=0%
+
+  chinatravel (15 samples):
+    parseable                 0.0%
+    schema_pass               0.0%
+    commonsense_pass          0.0%
+    logical_pass              0.0%
+    all_pass                  0.0%
+      L1     ( 5):  parseable=0%  schema_pass=0%  commonsense_pass=0%  logical_pass=0%  all_pass=0%
+      L2     ( 5):  parseable=0%  schema_pass=0%  commonsense_pass=0%  logical_pass=0%  all_pass=0%
+      L3     ( 5):  parseable=0%  schema_pass=0%  commonsense_pass=0%  logical_pass=0%  all_pass=0%
+
+  simuhome (20 samples):
+    score                     0.0%
+    action_match              0.0%
+    goal_coverage             0.0%
+      L1     ( 5):  score=0%  action_match=0%  goal_coverage=0%
+      L2     ( 5):  score=0%  action_match=0%  goal_coverage=0%
+      L3     ( 5):  score=0%  action_match=0%  goal_coverage=0%
+      L4     ( 5):  score=0%  action_match=0%  goal_coverage=0%
+
+  Overall (main metric avg): 0.0%
+=================================================================
+

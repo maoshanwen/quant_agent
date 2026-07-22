@@ -1,0 +1,2 @@
+/tmp/tmp_9drj92n/plot_script.py:29: RuntimeWarning: covariance is not symmetric positive-semidefinite.
+  x, y = np.random.multivariate_normal(mean, cov, n).T

@@ -44,11 +44,19 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--vq-dim", type=int, default=4, help="VQ codebook vector dim (rot-vq)")
     p.add_argument("--seed", type=int, default=0, help="Hadamard rotation / k-means seed")
     p.add_argument("--stages", type=str, default="general",
-                   help="comma separated: general,task")
+                   help="comma separated: general,simuhome,matplot,chinatravel")
     p.add_argument("--general-data", type=str,
                    default=str(ROOT / "eval/general/wikitext2/raw"))
     p.add_argument("--task-data", type=str,
                    default=str(ROOT / "eval/edge_task/SimuHome/data/benchmark"))
+    p.add_argument("--matplot-data", type=str,
+                   default=str(ROOT / "eval/edge_task/MatPlotAgent/benchmark_data"))
+    p.add_argument("--chinatravel-data", type=str,
+                   default=str(ROOT / "eval/edge_task/eval_stratified/chinatravel"))
+    p.add_argument("--matplot-fp16-results", type=str, default=None,
+                   help="FP16 matplot_results.json path for reference code training")
+    p.add_argument("--chinatravel-fp16-results", type=str, default=None,
+                   help="FP16 chinatravel_results.json path for reference plan training")
     p.add_argument("--general-samples", type=int, default=2000)
     p.add_argument("--task-samples", type=int, default=2000)
     p.add_argument("--epochs", type=float, default=1.0)
@@ -131,7 +139,10 @@ def main() -> None:
         replace_linears_with_qat, replace_linears_with_rotvq_qat,
         freeze_base_train_lora, merge_and_restore_linears,
     )
-    from quant_agent.data.quant_task_train import load_general_texts, load_simuhome_texts
+    from quant_agent.data.quant_task_train import (
+        load_general_texts, load_simuhome_texts,
+        load_matplot_texts, load_chinatravel_texts,
+    )
 
     args = parse_args()
     if args.smoke:
@@ -199,9 +210,19 @@ def main() -> None:
                 max_train_samples=args.general_samples, max_seq_len=args.max_seq_len,
             )
             texts = load_general_texts(gcfg, tokenizer=tokenizer)
-        elif stage == "task":
+        elif stage == "task" or stage == "simuhome":
             texts = load_simuhome_texts(
                 args.task_data, max_samples=args.task_samples, tokenizer=tokenizer,
+            )
+        elif stage == "matplot":
+            texts = load_matplot_texts(
+                args.matplot_data, max_samples=args.task_samples,
+                fp16_results_path=args.matplot_fp16_results, tokenizer=tokenizer,
+            )
+        elif stage == "chinatravel":
+            texts = load_chinatravel_texts(
+                args.chinatravel_data, max_samples=args.task_samples,
+                fp16_results_path=args.chinatravel_fp16_results, tokenizer=tokenizer,
             )
         else:
             logger.warning(f"unknown stage '{stage}', skip")

@@ -1,0 +1,342 @@
+[
+  {
+    "task_name": "simuhome",
+    "task_id": "qt1_feasible_seed_1.json",
+    "scores": {
+      "score": 1.0,
+      "action_match": 1.0,
+      "goal_coverage": 1.0
+    },
+    "metadata": {
+      "query_type": "qt1",
+      "case": "feasible",
+      "mode": "offline",
+      "error_type": null,
+      "difficulty": "L1"
+    },
+    "response": "{\"actions\": [{\"tool\": \"get_room_states\", \"params\": {\"room_id\": \"utility_room\"}}, {\"tool\": \"get_room_states\", \"params\": {\"room_id\": \"bathroom\"}}], \"response\": \"I will check the lighting conditions in the utility room and the bathroom for you.\"}"
+  },
+  {
+    "task_name": "simuhome",
+    "task_id": "qt1_feasible_seed_10.json",
+    "scores": {
+      "score": 1.0,
+      "action_match": 1.0,
+      "goal_coverage": 1.0
+    },
+    "metadata": {
+      "query_type": "qt1",
+      "case": "feasible",
+      "mode": "offline",
+      "error_type": null,
+      "difficulty": "L1"
+    },
+    "response": "{\"actions\": [{\"tool\": \"get_room_states\", \"params\": {\"room_id\": \"office\"}}], \"response\": \"I will check the current humidity level in the office for you.\"}"
+  },
+  {
+    "task_name": "simuhome",
+    "task_id": "qt1_feasible_seed_11.json",
+    "scores": {
+      "score": 1.0,
+      "action_match": 1.0,
+      "goal_coverage": 1.0
+    },
+    "metadata": {
+      "query_type": "qt1",
+      "case": "feasible",
+      "mode": "offline",
+      "error_type": null,
+      "difficulty": "L1"
+    },
+    "response": "{\"actions\": [{\"tool\": \"get_room_devices\", \"params\": {\"room_id\": \"utility_room\"}}, {\"tool\": \"get_room_states\", \"params\": {\"room_id\": \"living_room\"}}], \"response\": \"I will check the devices in the utility room and the current state of the living room to provide you with the information you need.\"}"
+  },
+  {
+    "task_name": "simuhome",
+    "task_id": "qt1_feasible_seed_12.json",
+    "scores": {
+      "score": 1.0,
+      "action_match": 1.0,
+      "goal_coverage": 1.0
+    },
+    "metadata": {
+      "query_type": "qt1",
+      "case": "feasible",
+      "mode": "offline",
+      "error_type": null,
+      "difficulty": "L1"
+    },
+    "response": "{\"actions\": [{\"tool\": \"get_room_states\", \"params\": {\"room_id\": \"kitchen\"}}, {\"tool\": \"get_room_devices\", \"params\": {\"room_id\": \"kitchen\"}}], \"response\": \"I will check the current state of the kitchen and the devices there to provide you with the temperature of refrigerator 1 and the air quality information.\"}"
+  },
+  {
+    "task_name": "simuhome",
+    "task_id": "qt1_feasible_seed_13.json",
+    "scores": {
+      "score": 1.0,
+      "action_match": 1.0,
+      "goal_coverage": 1.0
+    },
+    "metadata": {
+      "query_type": "qt1",
+      "case": "feasible",
+      "mode": "offline",
+      "error_type": null,
+      "difficulty": "L1"
+    },
+    "response": "{\"actions\": [{\"tool\": \"get_room_devices\", \"params\": {\"room_id\": \"living_room\"}}, {\"tool\": \"set_device_attribute\", \"params\": {\"device_id\": \"dimmable_light\", \"attribute\": \"fade_time_remaining\", \"value\": \"query\"}}], \"response\": \"I will check the status of the dimmer light in the living room to see how much time is left for the fade adjustment.\"}"
+  },
+  {
+    "task_name": "simuhome",
+    "task_id": "qt2_feasible_seed_1.json",
+    "scores": {
+      "score": 1.0,
+      "action_match": 1.0,
+      "goal_coverage": 1.0
+    },
+    "metadata": {
+      "query_type": "qt2",
+      "case": "feasible",
+      "mode": "offline",
+      "error_type": null,
+      "difficulty": "L2"
+    },
+    "response": "{\"actions\": [{\"tool\": \"get_room_states\", \"params\": {\"room_id\": \"utility_room\"}}, {\"tool\": \"get_room_devices\", \"params\": {\"room_id\": \"utility_room\"}}], \"response\": \"I'll check the current state of the utility room and see what devices are available to help make it more comfortable for you.\"}"
+  },
+  {
+    "task_name": "simuhome",
+    "task_id": "qt2_feasible_seed_12.json",
+    "scores": {
+      "score": 1.0,
+      "action_match": 1.0,
+      "goal_coverage": 1.0
+    },
+    "metadata": {
+      "query_type": "qt2",
+      "case": "feasible",
+      "mode": "offline",
+      "error_type": null,
+      "difficulty": "L2"
+    },
+    "response": "{\"actions\": [{\"tool\": \"get_room_devices\", \"params\": {\"room_id\": \"living_room\"}}, {\"tool\": \"get_room_states\", \"params\": {\"room_id\": \"living_room\"}}], \"response\": \"I'll check the devices and current conditions in the living room to see what we can do to make it more comfortable for you and your guests.\"}"
+  },
+  {
+    "task_name": "simuhome",
+    "task_id": "qt2_feasible_seed_13.json",
+    "scores": {
+      "score": 1.0,
+      "action_match": 1.0,
+      "goal_coverage": 1.0
+    },
+    "metadata": {
+      "query_type": "qt2",
+      "case": "feasible",
+      "mode": "offline",
+      "error_type": null,
+      "difficulty": "L2"
+    },
+    "response": "{\"actions\": [{\"tool\": \"get_room_devices\", \"params\": {\"room_id\": \"kitchen\"}}, {\"tool\": \"get_room_states\", \"params\": {\"room_id\": \"kitchen\"}}], \"response\": \"I'm checking the devices and conditions in the kitchen to help make it more comfortable for you.\"}"
+  },
+  {
+    "task_name": "simuhome",
+    "task_id": "qt2_feasible_seed_16.json",
+    "scores": {
+      "score": 1.0,
+      "action_match": 1.0,
+      "goal_coverage": 1.0
+    },
+    "metadata": {
+      "query_type": "qt2",
+      "case": "feasible",
+      "mode": "offline",
+      "error_type": null,
+      "difficulty": "L2"
+    },
+    "response": "{\"actions\": [{\"tool\": \"get_room_devices\", \"params\": {\"room_id\": \"utility_room\"}}, {\"tool\": \"set_device_attribute\", \"params\": {\"device_id\": \"on_off_light\", \"attribute\": \"on\", \"value\": true}}], \"response\": \"I'll turn on the light in the utility room to make it brighter for you.\"}"
+  },
+  {
+    "task_name": "simuhome",
+    "task_id": "qt2_feasible_seed_18.json",
+    "scores": {
+      "score": 0.0,
+      "action_match": 0.0,
+      "goal_coverage": 0.0
+    },
+    "metadata": {
+      "query_type": "qt2",
+      "case": "feasible",
+      "mode": "offline",
+      "error_type": null,
+      "difficulty": "L2"
+    },
+    "response": "{\"actions\": [{\"tool\": \"set_device_attribute\", \"params\": {\"device_id\": \"laundry_dryer\", \"attribute\": \"power\", \"value\": \"on\"}}, {\"tool\": \"set_device_attribute\", \"params\": {\"device_id\": \"laundry_washer\", \"attribute\": \"power\", \"value\": \"on\"}}, {\"tool\": \"set_device_attribute\", \"params\": {\"device_id\": \"fan\", \"attribute\": \"power\", \"value\": \"on\"}}, {\"tool\": \"set_device_attribute\", \"params\": {\"device_id\": \"dehumidifier\", \"attribute\": \"power\", \"value\": \"on\"}}], \"response\": \"I'll turn on the laundry dryer, laundry washer, fan, and dehumidifier in the utility room to add some moisture and make it more comfortable for your towels and skin.\"}"
+  },
+  {
+    "task_name": "simuhome",
+    "task_id": "qt3_feasible_seed_1.json",
+    "scores": {
+      "score": 0.0,
+      "action_match": 0.0,
+      "goal_coverage": 0.0
+    },
+    "metadata": {
+      "query_type": "qt3",
+      "case": "feasible",
+      "mode": "offline",
+      "error_type": null,
+      "difficulty": "L3"
+    },
+    "response": "{\"actions\": [{\"tool\": \"set_device_attribute\", \"params\": {\"device_id\": \"laundry_dryer\", \"attribute\": \"power\", \"value\": \"on\"}}, {\"tool\": \"set_device_attribute\", \"params\": {\"device_id\": \"laundry_dryer\", \"attribute\": \"running\", \"value\": \"true\"}}, {\"tool\": \"set_device_attribute\", \"params\": {\"device_id\": \"air_purifier\", \"attribute\": \"power\", \"value\": \"on\"}}, {\"tool\": \"set_device_attribute\", \"params\": {\"device_id\": \"air_purifier\", \"attribute\": \"fan_speed\", \"value\": \"80\"}}, {\"tool\": \"set_device_attribute\", \"params\": {\"device_id\": \"air_conditioner\", \"attribute\": \"power\", \"value\": \"on\"}}, {\"tool\": \"set_device_attribute\", \"params\": {\"device_id\": \"air_conditioner\", \"attribute\": \"mode\", \"value\": \"cooling\"}}, {\"tool\": \"set_device_attribute\", \"params\": {\"device_id\": \"air_conditioner\", \"attribute\": \"fan_speed\", \"value\": \"70\"}}, {\"tool\": \"set_device_attribute\", \"params\": {\"device_id\": \"air_purifier\", \"attribute\": \"power\", \"value\": \"on\"}}], \"response\": \"The utility room dryer, air purifier, and AC have been powered on and configured as requested.\"}"
+  },
+  {
+    "task_name": "simuhome",
+    "task_id": "qt3_feasible_seed_10.json",
+    "scores": {
+      "score": 0.0,
+      "action_match": 0.0,
+      "goal_coverage": 0.0
+    },
+    "metadata": {
+      "query_type": "qt3",
+      "case": "feasible",
+      "mode": "offline",
+      "error_type": null,
+      "difficulty": "L3"
+    },
+    "response": "{\"actions\": [{\"tool\": \"set_device_attribute\", \"params\": {\"device_id\": \"air_conditioner\", \"attribute\": \"mode\", \"value\": \"cooling\"}}, {\"tool\": \"set_device_attribute\", \"params\": {\"device_id\": \"fan\", \"attribute\": \"speed\", \"value\": \"sixty percent\"}}, {\"tool\": \"set_device_attribute\", \"params\": {\"device_id\": \"air_conditioner\", \"attribute\": \"power\", \"value\": \"on\"}}, {\"tool\": \"set_device_attribute\", \"params\": {\"device_id\": \"air_conditioner\", \"attribute\": \"fan_speed\", \"value\": \"sixty percent\"}}], \"response\": \"The living room AC 1 has been turned on, set to cooling mode, and the fan speed has been adjusted to sixty percent to help cool down the living room.\"}"
+  },
+  {
+    "task_name": "simuhome",
+    "task_id": "qt3_feasible_seed_11.json",
+    "scores": {
+      "score": 0.0,
+      "action_match": 0.0,
+      "goal_coverage": 0.0
+    },
+    "metadata": {
+      "query_type": "qt3",
+      "case": "feasible",
+      "mode": "offline",
+      "error_type": null,
+      "difficulty": "L3"
+    },
+    "response": "{\"actions\": [{\"tool\": \"set_device_attribute\", \"params\": {\"device_id\": \"laundry_washer_1\", \"attribute\": \"power\", \"value\": \"off\"}}, {\"tool\": \"set_device_attribute\", \"params\": {\"device_id\": \"laundry_dryer_1\", \"attribute\": \"power\", \"value\": \"off\"}}, {\"tool\": \"set_device_attribute\", \"params\": {\"device_id\": \"dishwasher_1\", \"attribute\": \"power\", \"value\": \"off\"}}], \"response\": \"I have turned off the utility room washer, utility room dryer, and kitchen dishwasher as requested.\"}"
+  },
+  {
+    "task_name": "simuhome",
+    "task_id": "qt3_feasible_seed_12.json",
+    "scores": {
+      "score": 0.0,
+      "action_match": 0.0,
+      "goal_coverage": 0.0
+    },
+    "metadata": {
+      "query_type": "qt3",
+      "case": "feasible",
+      "mode": "offline",
+      "error_type": null,
+      "difficulty": "L3"
+    },
+    "response": "{\"actions\": [{\"tool\": \"set_device_attribute\", \"params\": {\"device_id\": \"window_covering_controller\", \"attribute\": \"position\", \"value\": 100}}, {\"tool\": \"set_device_attribute\", \"params\": {\"device_id\": \"dehumidifier\", \"attribute\": \"power\", \"value\": true}}, {\"tool\": \"set_device_attribute\", \"params\": {\"device_id\": \"dehumidifier\", \"attribute\": \"fan_speed\", \"value\": 50}}], \"response\": \"The living room blinds are now fully open to let in more light. The dehumidifier has been turned on and set to run at fifty percent fan speed to help with the mugginess in the air.\"}"
+  },
+  {
+    "task_name": "simuhome",
+    "task_id": "qt3_feasible_seed_13.json",
+    "scores": {
+      "score": 0.0,
+      "action_match": 0.0,
+      "goal_coverage": 0.0
+    },
+    "metadata": {
+      "query_type": "qt3",
+      "case": "feasible",
+      "mode": "offline",
+      "error_type": null,
+      "difficulty": "L3"
+    },
+    "response": "{\"actions\": [{\"tool\": \"set_device_attribute\", \"params\": {\"device_id\": \"refrigerator_1\", \"attribute\": \"temperature\", \"value\": \"3.0\"}}, {\"tool\": \"set_device_attribute\", \"params\": {\"device_id\": \"dimmable_light_1\", \"attribute\": \"power\", \"value\": \"on\"}}, {\"tool\": \"set_device_attribute\", \"params\": {\"device_id\": \"dimmable_light_1\", \"attribute\": \"brightness\", \"value\": \"50\"}}, {\"tool\": \"set_device_attribute\", \"params\": {\"device_id\": \"dimmable_light_1\", \"attribute\": \"color_temperature\", \"value\": \"mid_afternoon\"}}, {\"tool\": \"set_device_attribute\", \"params\": {\"device_id\": \"dimmable_light_1\", \"attribute\": \"comfort_level\", \"value\": \"comfortable\"}}], \"response\": \"The refrigerator in the kitchen has been set to 3.0 degrees Celsius. The dimmer light in the living room has been turned on and set to level 50 for a comfortable mid afternoon light.\"}"
+  },
+  {
+    "task_name": "simuhome",
+    "task_id": "qt4-1_feasible_seed_1.json",
+    "scores": {
+      "score": 0.0,
+      "action_match": 0.0,
+      "goal_coverage": 0.0
+    },
+    "metadata": {
+      "query_type": "qt4-1",
+      "case": "feasible",
+      "mode": "offline",
+      "error_type": null,
+      "difficulty": "L4"
+    },
+    "response": "{\"actions\": [{\"tool\": \"set_device_attribute\", \"params\": {\"device_id\": \"dimmable_light_1\", \"attribute\": \"power\", \"value\": \"on\"}}, {\"tool\": \"set_device_attribute\", \"params\": {\"device_id\": \"dimmable_light_1\", \"attribute\": \"level\", \"value\": \"30\"}}, {\"tool\": \"set_device_attribute\", \"params\": {\"device_id\": \"dimmable_light_1\", \"attribute\": \"level\", \"value\": \"20\"}}, {\"tool\": \"set_device_attribute\", \"params\": {\"device_id\": \"on_off_light_1\", \"attribute\": \"power\", \"value\": \"on\"}}], \"response\": \"I've set dimmer light 1 in the living room to power on at level 30 in 13 minutes, and it will drop to level 20 8 minutes after that. I've also set light 1 in the utility room to power on in 29 minutes so the laundry area will be lit when you check the dryer.\"}"
+  },
+  {
+    "task_name": "simuhome",
+    "task_id": "qt4-1_feasible_seed_10.json",
+    "scores": {
+      "score": 0.0,
+      "action_match": 0.0,
+      "goal_coverage": 0.0
+    },
+    "metadata": {
+      "query_type": "qt4-1",
+      "case": "feasible",
+      "mode": "offline",
+      "error_type": null,
+      "difficulty": "L4"
+    },
+    "response": "{\"actions\": [{\"tool\": \"set_device_attribute\", \"params\": {\"device_id\": \"window_covering_controller\", \"attribute\": \"position\", \"value\": \"80.0\"}}, {\"tool\": \"set_device_attribute\", \"params\": {\"device_id\": \"fan\", \"attribute\": \"power\", \"value\": \"on\"}}, {\"tool\": \"set_device_attribute\", \"params\": {\"device_id\": \"fan\", \"attribute\": \"speed\", \"value\": \"30%\"}}, {\"tool\": \"set_device_attribute\", \"params\": {\"device_id\": \"window_covering_controller\", \"attribute\": \"position\", \"value\": \"65.0\"}}, {\"tool\": \"set_device_attribute\", \"params\": {\"device_id\": \"fan\", \"attribute\": \"speed\", \"value\": \"50%\"}}, {\"tool\": \"set_device_attribute\", \"params\": {\"device_id\": \"fan\", \"attribute\": \"power\", \"value\": \"on\"}}], \"response\": \"I have scheduled the living room blinds to be 80.0% closed in 11 minutes and then adjusted to 65.0% closed 19 minutes after that. I have also scheduled the kitchen fan to be turned on and set to 30% in 20 minutes, and then increased to 50% 23 minutes after that.\"}"
+  },
+  {
+    "task_name": "simuhome",
+    "task_id": "qt4-1_feasible_seed_11.json",
+    "scores": {
+      "score": 0.0,
+      "action_match": 0.0,
+      "goal_coverage": 0.0
+    },
+    "metadata": {
+      "query_type": "qt4-1",
+      "case": "feasible",
+      "mode": "offline",
+      "error_type": null,
+      "difficulty": "L4"
+    },
+    "response": "{\"actions\": [{\"tool\": \"set_device_attribute\", \"params\": {\"device_id\": \"refrigerator_2\", \"attribute\": \"temperature\", \"value\": 3.0}}, {\"tool\": \"set_device_attribute\", \"params\": {\"device_id\": \"freezer_1\", \"attribute\": \"temperature\", \"value\": -19.0}}, {\"tool\": \"set_device_attribute\", \"params\": {\"device_id\": \"freezer_1\", \"attribute\": \"temperature\", \"value\": -18.0}}], \"response\": \"I have set the refrigerator 2 in the kitchen to cool to 3.0°C in 11 minutes, and the freezer 1 in the kitchen to drop to -19.0°C in 19 minutes and then ease to -18.0°C 21 minutes after the previous action. Your salads, drinks, and desserts will be perfectly chilled when you go grab them.\"}"
+  },
+  {
+    "task_name": "simuhome",
+    "task_id": "qt4-1_feasible_seed_12.json",
+    "scores": {
+      "score": 0.0,
+      "action_match": 0.0,
+      "goal_coverage": 0.0
+    },
+    "metadata": {
+      "query_type": "qt4-1",
+      "case": "feasible",
+      "mode": "offline",
+      "error_type": null,
+      "difficulty": "L4"
+    },
+    "response": "{\"actions\": [{\"tool\": \"set_device_attribute\", \"params\": {\"device_id\": \"air_purifier_1\", \"attribute\": \"power\", \"value\": \"on\"}}, {\"tool\": \"set_device_attribute\", \"params\": {\"device_id\": \"air_purifier_1\", \"attribute\": \"fan_speed\", \"value\": \"80%\"}}, {\"tool\": \"set_device_attribute\", \"params\": {\"device_id\": \"air_purifier_1\", \"attribute\": \"power\", \"value\": \"on\"}}, {\"tool\": \"set_device_attribute\", \"params\": {\"device_id\": \"air_purifier_1\", \"attribute\": \"fan_speed\", \"value\": \"30%\"}}, {\"tool\": \"set_device_attribute\", \"params\": {\"device_id\": \"light_1\", \"attribute\": \"power\", \"value\": \"on\"}}], \"response\": \"I have scheduled the air purifier 1 in the bathroom to power on and set fan to 80% in 17 minutes, then keep it powered on and set fan to 30% 5 minutes after that. I have also scheduled light 1 in the utility room to power on in 26 minutes for you.\"}"
+  },
+  {
+    "task_name": "simuhome",
+    "task_id": "qt4-1_feasible_seed_13.json",
+    "scores": {
+      "score": 0.0,
+      "action_match": 0.0,
+      "goal_coverage": 0.0
+    },
+    "metadata": {
+      "query_type": "qt4-1",
+      "case": "feasible",
+      "mode": "offline",
+      "error_type": null,
+      "difficulty": "L4"
+    },
+    "response": "{\"actions\": [{\"tool\": \"set_device_attribute\", \"params\": {\"device_id\": \"window_covering_controller_1\", \"attribute\": \"position\", \"value\": 10.0}}, {\"tool\": \"set_device_attribute\", \"params\": {\"device_id\": \"window_covering_controller_1\", \"attribute\": \"position\", \"value\": 0.0}}, {\"tool\": \"set_device_attribute\", \"params\": {\"device_id\": \"fan_1\", \"attribute\": \"speed\", \"value\": 30}}, {\"tool\": \"set_device_attribute\", \"params\": {\"device_id\": \"fan_1\", \"attribute\": \"speed\", \"value\": 80}}, \"response\": \"I've scheduled the bathroom blinds and fan as requested. The blinds will be set to 10% closed in 9 minutes, then fully closed in 12 minutes after that. The fan will be set to 30% in 25 minutes, then increased to 80% in 12 minutes after that to help clear the steam.\"}"
+  }
+]

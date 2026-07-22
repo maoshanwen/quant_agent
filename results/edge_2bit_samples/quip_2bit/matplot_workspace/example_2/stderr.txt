@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "/tmp/tmppw8wyhii/plot_script.py", line 49, in <module>
+    if ax.is_last_row():
+AttributeError: 'Axes' object has no attribute 'is_last_row'

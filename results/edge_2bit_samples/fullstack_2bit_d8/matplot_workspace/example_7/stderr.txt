@@ -1,0 +1,4 @@
+  File "/tmp/tmpep2omqqj/plot_script.py", line 8
+    fig, ax = plt.subplots(subplotn=1, subplotn=1, polar=True, facecolor='lightgray', edgecolor='black', linewidth=0.5)
+                                       ^^^^^^^^^^
+SyntaxError: keyword argument repeated: subplotn

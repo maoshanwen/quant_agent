@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "/tmp/tmpi6yturh7/plot_script.py", line 30, in <module>
+    ax.bar3D(x, y, z, x_dir=0, y_dir=1, z_dir=1, color=colors[i], alpha=0.8, label=f"Layer {i+1}")
+AttributeError: 'Axes3D' object has no attribute 'bar3D'. Did you mean: 'bar3d'?

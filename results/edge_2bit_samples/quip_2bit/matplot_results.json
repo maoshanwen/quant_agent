@@ -1,0 +1,436 @@
+[
+  {
+    "task_name": "matplot",
+    "task_id": "1",
+    "scores": {
+      "exec_success": 1.0,
+      "plot_generated": 1.0,
+      "has_data": 1.0,
+      "has_title": 1.0,
+      "has_xlabel": 0.0,
+      "has_ylabel": 0.0,
+      "has_legend": 0.0,
+      "plot_completeness": 0.5
+    },
+    "metadata": {
+      "code_length": 1189,
+      "stderr": "",
+      "error_type": "",
+      "fig_meta": {
+        "num_figures": 1,
+        "num_axes": 6,
+        "num_lines": 41,
+        "num_patches": 0,
+        "num_collections": 0,
+        "num_images": 0,
+        "num_data_points": 106,
+        "has_title": true,
+        "has_xlabel": false,
+        "has_ylabel": false,
+        "has_legend": false,
+        "has_ticks": true
+      },
+      "difficulty": "L1"
+    },
+    "response": "```python\nimport numpy as np\nimport matplotlib.pyplot as plt\n\n# Set random seed for reproducibility\nnp.random.seed(42)\n\n# Generate random data\ndata = np.random.randn(100, 6)  # 100 samples, 6 features\n\n# Create a figure with 2 rows and 3 columns of subplots\nfig, axes = plt.subplots(2, 3, figsize=(15, 10))\nfig.suptitle('Boxplot Examples', fontsize=16)\n\n# Basic boxplot\naxes[0, 0].boxplot(data[:, 0])\naxes[0, 0].set_title('Basic Boxplot')\n\n# Notched boxplot\naxes[0, 1].boxplot(data[:, 1], notch=True)\naxes[0, 1].set_title('Notched Boxplot')\n\n# Changed outlier point symbols\naxes[0, 2].boxplot(data[:, 2], flierprops=dict(marker='o', markerfacecolor='red', markersize=8))\naxes[0, 2].set_title('Custom Outlier Symbols')\n\n# Boxplot without outlier points\naxes[1, 0].boxplot(data[:, 3], showfliers=False)\naxes[1, 0].set_title('No Outlier Points')\n\n# Horizontal boxplot\naxes[1, 1].boxplot(data[:, 4], vert=False)\naxes[1, 1].set_title('Horizontal Boxplot')\n\n# Boxplot with changed whisker length (whis=1.5 is default, here we use 1.0)\naxes[1, 2].boxplot(data[:, 5], whis=1.0)\naxes[1, 2].set_title('Custom Whisker Length')\n\n# Adjust layout\nplt.tight_layout(rect=[0, 0, 1, 0.96])\n\n# Show the plot\nplt.show()\n```"
+  },
+  {
+    "task_name": "matplot",
+    "task_id": "2",
+    "scores": {
+      "exec_success": 0.0,
+      "plot_generated": 0.0,
+      "has_data": 0.0,
+      "has_title": 0.0,
+      "has_xlabel": 0.0,
+      "has_ylabel": 0.0,
+      "has_legend": 0.0,
+      "plot_completeness": 0.0
+    },
+    "metadata": {
+      "code_length": 1384,
+      "stderr": "Traceback (most recent call last):\n  File \"/tmp/tmppw8wyhii/plot_script.py\", line 49, in <module>\n    if ax.is_last_row():\nAttributeError: 'Axes' object has no attribute 'is_last_row'\n",
+      "error_type": "AttributeError",
+      "fig_meta": {},
+      "difficulty": "L1"
+    },
+    "response": "```python\nimport matplotlib.pyplot as plt\nimport numpy as np\n\n# Generate sample data\nw = np.linspace(-2, 2, 100)\nz = np.linspace(-2, 2, 100)\n\n# Create a 3x3 grid of subplots with shared x-axis per column and y-axis per row\nfig, axes = plt.subplots(3, 3, figsize=(12, 12), sharex='col', sharey='row', gridspec_kw={'wspace': 0, 'hspace': 0})\n\n# Remove spacing between subplots\nplt.subplots_adjust(wspace=0, hspace=0)\n\n# Set the overall title\nfig.suptitle('Sharing x per column, y per row', fontsize=16)\n\n# Define the plots\nplots = [\n    (z, w),\n    (z**3, w),\n    (-z, w + 1),\n    (-z**3, w + 2),\n    (z**2, w**2),\n    (-z**2, w**2 + 1),\n    (z**2, -w**2 + 2),\n    (-z**2, -w**2 + 3),\n    (z, -w)\n]\n\n# Define colors\ncolors = ['black', 'blue', 'yellow', 'purple', 'brown', 'pink', 'grey', 'black', 'white']\n\n# Plot each subplot\nfor i in range(3):\n    for j in range(3):\n        ax = axes[i, j]\n        x, y = plots[i * 3 + j]\n        ax.plot(x, y, color=colors[i * 3 + j])\n        # Remove labels for inner subplots\n        if i != 2 and j != 2:\n            ax.set_xticks([])\n            ax.set_yticks([])\n        else:\n            ax.set_xticks(np.arange(-2, 3, 1))\n            ax.set_yticks(np.arange(-2, 3, 1))\n\n# Set labels only for the outermost subplots\nfor ax in axes.flat:\n    if ax.is_last_row():\n        ax.set_xlabel('w')\n    if ax.is_first_col():\n        ax.set_ylabel('z')\n\nplt.show()\n```"
+  },
+  {
+    "task_name": "matplot",
+    "task_id": "3",
+    "scores": {
+      "exec_success": 1.0,
+      "plot_generated": 1.0,
+      "has_data": 1.0,
+      "has_title": 1.0,
+      "has_xlabel": 0.0,
+      "has_ylabel": 0.0,
+      "has_legend": 0.0,
+      "plot_completeness": 0.5
+    },
+    "metadata": {
+      "code_length": 2341,
+      "stderr": "",
+      "error_type": "",
+      "fig_meta": {
+        "num_figures": 1,
+        "num_axes": 2,
+        "num_lines": 20,
+        "num_patches": 0,
+        "num_collections": 15,
+        "num_images": 0,
+        "num_data_points": 40,
+        "has_title": true,
+        "has_xlabel": false,
+        "has_ylabel": false,
+        "has_legend": false,
+        "has_ticks": true
+      },
+      "difficulty": "L1"
+    },
+    "response": "```python\nimport numpy as np\nimport matplotlib.pyplot as plt\nimport matplotlib.patches as patches\nfrom matplotlib.collections import PolyCollection\nfrom matplotlib.path import Path\nfrom matplotlib.ticker import FuncFormatter\n\n# Set seed for reproducibility\nnp.random.seed(12345678)\n\n# Generate data: 5 arrays of 150 sorted random numbers each\n# Standard deviations from 2 to 6\ndata = [np.sort(np.random.normal(loc=0, scale=std, size=150)) for std in range(2, 7)]\n\n# Calculate first quartile, median, third quartile, and whiskers\ndef calculate_stats(arr):\n    q1 = np.percentile(arr, 25)\n    med = np.percentile(arr, 50)\n    q3 = np.percentile(arr, 75)\n    whisker_low = np.min(arr)\n    whisker_high = np.max(arr)\n    return q1, med, q3, whisker_low, whisker_high\n\nstats = [calculate_stats(arr) for arr in data]\n\n# Create figure and subplots\nfig, (ax1, ax2) = plt.subplots(1, 2, sharey=True, figsize=(12, 6))\nfig.subplots_adjust(bottom=0.2, wspace=0.3)\n\n# Function to create violin plot with custom stats\ndef custom_violin(ax, data, positions, stats, color='blue', edgecolor='black', alpha=0.5):\n    # Create violin plot without internal features\n    parts = ax.violinplot(data, positions=positions, showmeans=False, showmedians=False, showextrema=False)\n    for pc in parts['bodies']:\n        pc.set_facecolor(color)\n        pc.set_edgecolor(edgecolor)\n        pc.set_alpha(alpha)\n    \n    # Plot whiskers\n    for i, (pos, (q1, med, q3, whisker_low, whisker_high)) in enumerate(zip(positions, stats)):\n        ax.plot([pos, pos], [whisker_low, whisker_high], color='black', linewidth=1.5)\n        ax.plot([pos, pos], [q1, q1], color='black', linewidth=1.5)\n        ax.plot([pos, pos], [q3, q3], color='black', linewidth=1.5)\n        ax.plot([pos, pos], [med, med], color='red', marker='o', markersize=6)\n\n# First subplot: default violin plot\npositions = [1, 2, 3, 4, 5]\nparts = ax1.violinplot(data, positions=positions, showmeans=True, showmedians=True, showextrema=True)\nax1.set_title('Default Violin Plot')\nax1.set_xticks(positions)\nax1.set_xticklabels(['E', 'F', 'G', 'H', 'I'])\n\n# Second subplot: customized violin plot\ncustom_violin(ax2, data, positions, stats, color='blue', edgecolor='black', alpha=0.5)\nax2.set_title('Customized Violin Plot')\nax2.set_xticks(positions)\nax2.set_xticklabels(['E', 'F', 'G', 'H', 'I'])\n\n# Show the plot\nplt.show()\n```"
+  },
+  {
+    "task_name": "matplot",
+    "task_id": "4",
+    "scores": {
+      "exec_success": 1.0,
+      "plot_generated": 1.0,
+      "has_data": 1.0,
+      "has_title": 1.0,
+      "has_xlabel": 0.0,
+      "has_ylabel": 0.0,
+      "has_legend": 1.0,
+      "plot_completeness": 0.5
+    },
+    "metadata": {
+      "code_length": 1848,
+      "stderr": "/tmp/tmp_9drj92n/plot_script.py:29: RuntimeWarning: covariance is not symmetric positive-semidefinite.\n  x, y = np.random.multivariate_normal(mean, cov, n).T\n",
+      "error_type": "",
+      "fig_meta": {
+        "num_figures": 1,
+        "num_axes": 1,
+        "num_lines": 3,
+        "num_patches": 3,
+        "num_collections": 1,
+        "num_images": 0,
+        "num_data_points": 5,
+        "has_title": true,
+        "has_xlabel": false,
+        "has_ylabel": false,
+        "has_legend": true,
+        "has_ticks": true
+      },
+      "difficulty": "L1"
+    },
+    "response": "```python\nimport numpy as np\nimport matplotlib.pyplot as plt\nfrom matplotlib.patches import Ellipse\nimport matplotlib.transforms as transforms\n\ndef confidence_ellipse(x, y, ax, n_std=1, facecolor='none', **kwargs):\n    if x.size != y.size:\n        raise ValueError(\"x and y must be the same size\")\n\n    cov = np.cov(x, y)\n    pearson = cov[0, 1]/np.sqrt(cov[0, 0] * cov[1, 1])\n    # Using a formula from https://carstenschelp.github.io/2018/05/19/ellipse.html\n    ell_radius_x = np.sqrt(1 + pearson) * n_std * np.sqrt(cov[0, 0])\n    ell_radius_y = np.sqrt(1 - pearson) * n_std * np.sqrt(cov[1, 1])\n    angle = np.arctan2(cov[1, 0], cov[0, 0])\n\n    ellipse = Ellipse((np.mean(x), np.mean(y)), width=ell_radius_x * 2, height=ell_radius_y * 2,\n                      angle=180 * angle / np.pi, facecolor=facecolor, **kwargs)\n\n    ax.add_patch(ellipse)\n\n    return ellipse\n\n# Generate correlated data\nnp.random.seed(42)\nn = 700\nmean = [4, 3.5]\ncov = [[0.6, 0.85], [-0.3, 0.25]]\nx, y = np.random.multivariate_normal(mean, cov, n).T\n\n# Create the plot\nfig, ax = plt.subplots(figsize=(6, 6))\nax.scatter(x, y, s=10, alpha=0.6, label='Data points')\n\n# Add vertical and horizontal lines through the mean\nax.axvline(np.mean(x), color='grey', linestyle='--', alpha=0.7)\nax.axhline(np.mean(y), color='grey', linestyle='--', alpha=0.7)\n\n# Overlay confidence ellipses\nconfidence_ellipse(x, y, ax, n_std=1, edgecolor='firebrick', label='$1\\sigma$')\nconfidence_ellipse(x, y, ax, n_std=2, edgecolor='fuchsia', linestyle='dashed', label='$2\\sigma$')\nconfidence_ellipse(x, y, ax, n_std=3, edgecolor='blue', linestyle='dotted', label='$3\\sigma$')\n\n# Highlight the specific point (1, 1)\nax.plot(1, 1, 'ro', markersize=8, label='Highlighted Point (1, 1)')\n\n# Set title and legend\nax.set_title('Different standard deviations')\nax.legend(loc='upper right')\n\n# Show the plot\nplt.show()\n```"
+  },
+  {
+    "task_name": "matplot",
+    "task_id": "5",
+    "scores": {
+      "exec_success": 0.0,
+      "plot_generated": 0.0,
+      "has_data": 0.0,
+      "has_title": 0.0,
+      "has_xlabel": 0.0,
+      "has_ylabel": 0.0,
+      "has_legend": 0.0,
+      "plot_completeness": 0.0
+    },
+    "metadata": {
+      "code_length": 1678,
+      "stderr": "Traceback (most recent call last):\n  File \"/tmp/tmp8qigywgd/plot_script.py\", line 16, in <module>\n    wedges, texts = ax1.pie(proportions, labels=fruits, autopct='%1.1f%%', startangle=90)\nValueError: too many values to unpack (expected 2)\n",
+      "error_type": "ValueError",
+      "fig_meta": {},
+      "difficulty": "L1"
+    },
+    "response": "```python\nimport matplotlib.pyplot as plt\nimport numpy as np\n\n# Data for the pie chart\nfruits = ['Apples', 'Oranges', 'Bananas']\nproportions = [35, 45, 20]\n\n# Data for the stacked bar chart\nage_groups = ['Under 18', '18-30', '30-50', 'Over 50']\napple_support = [25, 40, 20, 15]\n\n# Create a figure with two subplots: one for pie chart, one for stacked bar\nfig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 6))\n\n# Pie chart\nwedges, texts = ax1.pie(proportions, labels=fruits, autopct='%1.1f%%', startangle=90)\nax1.set_title('Fruit Distribution in Basket')\nax1.axis('equal')  # Equal aspect ratio ensures the pie is circular\n\n# Separate the 'Apples' slice\nfor wedge in wedges:\n    if wedge.get_label() == 'Apples':\n        wedge.set_edgecolor('black')\n        wedge.set_linewidth(1.5)\n        wedge.set_label('Apples (Separated)')\n\n# Stacked bar chart\nbar_width = 0.4\nbar_positions = np.arange(len(age_groups))\n\nax2.bar(bar_positions, apple_support, label='Apples', color='lightblue', width=bar_width)\nax2.set_xticks(bar_positions)\nax2.set_xticklabels(age_groups)\nax2.set_ylabel('Percentage of Support')\nax2.set_title('Support for Apples by Age Group')\nax2.legend()\n\n# Connect the separated pie slice to the stacked bar chart\n# Get the center of the 'Apples' wedge\nfor wedge in wedges:\n    if wedge.get_label() == 'Apples':\n        center_angle = wedge.theta2\n        radius = wedge.r\n        x = radius * np.cos(np.deg2rad(center_angle))\n        y = radius * np.sin(np.deg2rad(center_angle))\n        ax1.plot([x, 0], [y, 0], color='black', linewidth=1)\n        ax2.plot([0, bar_positions[0]], [0, apple_support[0]], color='black', linewidth=1)\n\n# Adjust layout\nplt.tight_layout()\nplt.show()\n```"
+  },
+  {
+    "task_name": "matplot",
+    "task_id": "76",
+    "scores": {
+      "exec_success": 0.0,
+      "plot_generated": 0.0,
+      "has_data": 0.0,
+      "has_title": 0.0,
+      "has_xlabel": 0.0,
+      "has_ylabel": 0.0,
+      "has_legend": 0.0,
+      "plot_completeness": 0.0
+    },
+    "metadata": {
+      "code_length": 1978,
+      "stderr": "Traceback (most recent call last):\n  File \"/home/wangsf/.conda/envs/quant_agent/lib/python3.10/site-packages/pandas/core/indexes/base.py\", line 3812, in get_loc\n    return self._engine.get_loc(casted_key)\n  File \"pandas/_libs/index.pyx\", line 167, in pandas._libs.index.IndexEngine.get_loc\n  File \"pandas/_libs/index.pyx\", line 196, in pandas._libs.index.IndexEngine.get_loc\n  File \"pandas/_libs/hashtable_class_helper.pxi\", line 7088, in pandas._libs.hashtable.PyObjectHashTable.get_item\n  File \"pan",
+      "error_type": "KeyError",
+      "fig_meta": {},
+      "difficulty": "L2"
+    },
+    "response": "```python\nimport pandas as pd\nimport matplotlib.pyplot as plt\nimport numpy as np\n\n# Load the data\ndf = pd.read_csv('data.csv')\n\n# Extract the relevant column\ndata = df['Women\\'s millions of dollars']\n\n# Calculate key statistics\nmedian = data.median()\nq1 = data.quantile(0.25)\nq3 = data.quantile(0.75)\nmin_val = data.min()\nmax_val = data.max()\n\n# Create a figure with two subplots\nfig, (ax1, ax2) = plt.subplots(2, 1, figsize=(10, 8), gridspec_kw={'height_ratios': [1, 2], 'hspace': 0.05})\n\n# Remove axes for the box plot\nax1.axis('off')\n\n# Create a box plot without borders\nbox = ax1.boxplot(data, vert=False, patch_artist=True, showfliers=False, widths=0.6)\nfor patch in box['boxes']:\n    patch.set_facecolor('lightblue')\n\n# Add quartile lines across both plots\nfor ax in [ax1, ax2]:\n    ax.axvline(q1, color='red', linestyle='--', linewidth=1.5)\n    ax.axvline(q3, color='red', linestyle='--', linewidth=1.5)\n\n# Annotate key statistics on the box plot\nax1.text(0.05, 0.5, f'Median: {median:.2f}', transform=ax1.transAxes, fontsize=12, verticalalignment='center')\nax1.text(0.05, 0.4, f'Q1: {q1:.2f}', transform=ax1.transAxes, fontsize=12, verticalalignment='center')\nax1.text(0.05, 0.3, f'Q3: {q3:.2f}', transform=ax1.transAxes, fontsize=12, verticalalignment='center')\nax1.text(0.05, 0.2, f'Min: {min_val:.2f}', transform=ax1.transAxes, fontsize=12, verticalalignment='center')\nax1.text(0.05, 0.1, f'Max: {max_val:.2f}', transform=ax1.transAxes, fontsize=12, verticalalignment='center')\n\n# Create histogram\nax2.hist(data, bins=20, edgecolor='black', alpha=0.7)\nax2.set_xlabel('Value')\nax2.set_ylabel('Frequency')\nax2.set_title('Frequency Distribution of Women\\'s Millions of Dollars')\n\n# Ensure the red dashed lines span both plots\nfor ax in [ax1, ax2]:\n    ax.axvline(q1, color='red', linestyle='--', linewidth=1.5)\n    ax.axvline(q3, color='red', linestyle='--', linewidth=1.5)\n\n# Remove x-axis label from the top plot\nax1.set_xticks([])\n\n# Show the plot\nplt.tight_layout()\nplt.show()\n```"
+  },
+  {
+    "task_name": "matplot",
+    "task_id": "77",
+    "scores": {
+      "exec_success": 0.0,
+      "plot_generated": 0.0,
+      "has_data": 0.0,
+      "has_title": 0.0,
+      "has_xlabel": 0.0,
+      "has_ylabel": 0.0,
+      "has_legend": 0.0,
+      "plot_completeness": 0.0
+    },
+    "metadata": {
+      "code_length": 2648,
+      "stderr": "Traceback (most recent call last):\n  File \"/tmp/tmpdtvalp09/plot_script.py\", line 3, in <module>\n    import seaborn as sns\nModuleNotFoundError: No module named 'seaborn'\n",
+      "error_type": "ModuleNotFoundError",
+      "fig_meta": {},
+      "difficulty": "L2"
+    },
+    "response": "```python\nimport pandas as pd\nimport matplotlib.pyplot as plt\nimport seaborn as sns\nfrom sklearn.cluster import KMeans\nfrom sklearn.decomposition import PCA\nfrom matplotlib.patches import Ellipse\nimport numpy as np\n\n# Load the data\ndata = pd.read_csv(\"data.csv\")\n\n# Select the relevant columns for clustering\nfeatures = data[[\"Red Meat\", \"White Meat\", \"Eggs\", \"Milk\", \"Fish\", \"Cereals\", \"Starch\", \"Nuts\", \"Fruits & Vegetables\"]]\n\n# Apply PCA for dimensionality reduction to 2D\npca = PCA(n_components=2)\nreduced_data = pca.fit_transform(features)\n\n# Apply K-Means clustering\nkmeans = KMeans(n_clusters=3, random_state=42)\nlabels = kmeans.fit_predict(reduced_data)\n\n# Get cluster centroids\ncentroids = kmeans.cluster_centers_\nreduced_centroids = pca.transform(centroids)\n\n# Plotting\nplt.figure(figsize=(12, 8))\nsns.set(style=\"white\")\n\n# Scatter plot of the data points\nscatter = plt.scatter(reduced_data[:, 0], reduced_data[:, 1], c=labels, s=100, cmap='viridis', alpha=0.6, edgecolor='k')\n\n# Draw ellipses around clusters\ndef draw_ellipse(position, covariance, ax=None, **kwargs):\n    \"\"\"Draw an ellipse with a given position and covariance.\"\"\"\n    ax = ax or plt.gca()\n    if covariance.shape == (2, 2):\n        eigenvalues, eigenvectors = np.linalg.eigh(covariance)\n        width, height = 2 * np.sqrt(eigenvalues)\n        angle = np.degrees(np.arctan2(*eigenvectors[:, 0][::-1]))\n    else:\n        width, height = 2 * np.sqrt(covariance)\n        angle = 0\n    ellipse = Ellipse(position, width, height, angle, **kwargs)\n    ax.add_patch(ellipse)\n\n# Compute covariance for each cluster\nfor i in range(3):\n    cluster_data = reduced_data[labels == i]\n    if len(cluster_data) > 0:\n        cov = np.cov(cluster_data, rowvar=False)\n        draw_ellipse(np.mean(cluster_data, axis=0), cov, alpha=0.3, color=sns.color_palette('viridis')[i])\n\n# Plot centroids\nplt.scatter(reduced_centroids[:, 0], reduced_centroids[:, 1], c='black', s=200, marker='X', label='Centroids')\n\n# Connect data points to centroids\nfor i in range(len(reduced_data)):\n    plt.plot([reduced_data[i, 0], reduced_centroids[labels[i], 0]],\n             [reduced_data[i, 1], reduced_centroids[labels[i], 1]], color='gray', alpha=0.5, linestyle='--', linewidth=0.5)\n\n# Annotate each point with the country name\nfor i in range(len(data)):\n    plt.text(reduced_data[i, 0], reduced_data[i, 1], data.iloc[i][\"Country\"], fontsize=8, ha='right')\n\n# Labels and legend\nplt.xlabel(\"Principal Component 1\")\nplt.ylabel(\"Principal Component 2\")\nplt.title(\"Protein Consumption Clusters (K-Means with PCA)\")\nplt.legend(*scatter.legend_elements(), title=\"Clusters\")\nplt.grid(True)\nplt.tight_layout()\nplt.show()\n```"
+  },
+  {
+    "task_name": "matplot",
+    "task_id": "78",
+    "scores": {
+      "exec_success": 1.0,
+      "plot_generated": 1.0,
+      "has_data": 1.0,
+      "has_title": 1.0,
+      "has_xlabel": 1.0,
+      "has_ylabel": 1.0,
+      "has_legend": 1.0,
+      "plot_completeness": 1.0
+    },
+    "metadata": {
+      "code_length": 2183,
+      "stderr": "",
+      "error_type": "",
+      "fig_meta": {
+        "num_figures": 1,
+        "num_axes": 2,
+        "num_lines": 0,
+        "num_patches": 0,
+        "num_collections": 6,
+        "num_images": 0,
+        "num_data_points": 0,
+        "has_title": true,
+        "has_xlabel": true,
+        "has_ylabel": true,
+        "has_legend": true,
+        "has_ticks": true
+      },
+      "difficulty": "L2"
+    },
+    "response": "```python\nimport pandas as pd\nimport numpy as np\nimport matplotlib.pyplot as plt\nfrom mpl_toolkits.mplot3d import Axes3D\nfrom matplotlib.cm import ScalarMappable\nfrom matplotlib.colors import Normalize\n\n# Load the data from the CSV file\ndata = pd.read_csv(\"data.csv\")\n\n# Extract the relevant columns\nacceleration = data[\"0-60 mph(sec)\"]\nmileage = data[\"Gas Mileage(mpg)\"]\npower = data[\"Power(kW)\"]\nengine_displacement = data[\"Engine Displacement(cc)\"]\n\n# Normalize engine displacement for color mapping\nnorm = Normalize(vmin=engine_displacement.min(), vmax=engine_displacement.max())\ncolors = plt.cm.viridis(norm(engine_displacement))  # Using viridis for a modern look\n\n# Create the figure and 3D axis\nfig = plt.figure(figsize=(12, 8))\nax = fig.add_subplot(111, projection='3d')\n\n# Plot 3D scatter points\nsc = ax.scatter(\n    acceleration,\n    mileage,\n    power,\n    c=colors,\n    s=engine_displacement * 0.5,  # Scale size for visibility\n    alpha=0.7,\n    edgecolor='none'\n)\n\n# Projections on XY, ZX, and YZ planes\nax.scatter(\n    acceleration,\n    mileage,\n    np.zeros_like(power),\n    c='blue',\n    s=engine_displacement * 0.5,\n    alpha=0.3,\n    label='XY Projection'\n)\nax.scatter(\n    acceleration,\n    np.zeros_like(mileage),\n    power,\n    c='red',\n    s=engine_displacement * 0.5,\n    alpha=0.3,\n    label='ZX Projection'\n)\nax.scatter(\n    np.zeros_like(acceleration),\n    mileage,\n    power,\n    c='green',\n    s=engine_displacement * 0.5,\n    alpha=0.3,\n    label='YZ Projection'\n)\n\n# Add color bar\nsm = ScalarMappable(cmap='viridis', norm=norm)\nsm.set_array([])\ncbar = plt.colorbar(sm, ax=ax, orientation='vertical', shrink=0.6)\ncbar.set_label('Engine Displacement (cc)')\n\n# Set labels\nax.set_xlabel('Acceleration (0-60 mph, sec)', fontsize=10)\nax.set_ylabel('Gas Mileage (mpg)', fontsize=10)\nax.set_zlabel('Power (kW)', fontsize=10)\n\n# Set title\nax.set_title('3D Scatter Plot of Car Attributes', fontsize=12)\n\n# Adjust view for better perspective\nax.view_init(elev=20, azim=35)\n\n# Remove the projection labels from the legend\nhandles, labels = ax.get_legend_handles_labels()\nax.legend(handles[:-3], labels[:-3], loc='upper right')\n\n# Show the plot\nplt.tight_layout()\nplt.show()\n```"
+  },
+  {
+    "task_name": "matplot",
+    "task_id": "79",
+    "scores": {
+      "exec_success": 0.0,
+      "plot_generated": 0.0,
+      "has_data": 0.0,
+      "has_title": 0.0,
+      "has_xlabel": 0.0,
+      "has_ylabel": 0.0,
+      "has_legend": 0.0,
+      "plot_completeness": 0.0
+    },
+    "metadata": {
+      "code_length": 2201,
+      "stderr": "Traceback (most recent call last):\n  File \"/tmp/tmpcnpl9kjh/plot_script.py\", line 6, in <module>\n    from sklearn.decomposition import PCA\nModuleNotFoundError: No module named 'sklearn'\n",
+      "error_type": "ModuleNotFoundError",
+      "fig_meta": {},
+      "difficulty": "L2"
+    },
+    "response": "```python\nimport pandas as pd\nimport numpy as np\nimport matplotlib.pyplot as plt\nfrom mpl_toolkits.mplot3d import Axes3D\nfrom matplotlib.patches import Ellipse\nfrom sklearn.decomposition import PCA\nfrom scipy.stats import chi2\n\n# Load the data\ndata = pd.read_csv(\"data.csv\")\n\n# Extract the relevant columns\nX = data[[\"Petal Length(cm)\", \"Petal Width(cm)\", \"Sepal Length(cm)\"]]\ny = data[\"Species\"]\n\n# Function to compute 95% confidence ellipses\ndef confidence_ellipse(x, y, ax, n_std=3.0, facecolor='none', **kwargs):\n    if x.size != y.size:\n        raise ValueError(\"x and y must be the same size\")\n    cov = np.cov(x, y)\n    pearson = cov[0, 1]/np.sqrt(cov[0, 0] * cov[1, 1])\n    ell_radius_x = np.sqrt(1 + pearson) * np.sqrt(2) * n_std\n    ell_radius_y = np.sqrt(1 - pearson) * np.sqrt(2) * n_std\n    ellipse = Ellipse((np.mean(x), np.mean(y)),\n                      width=ell_radius_x * 2, height=ell_radius_y * 2,\n                      facecolor=facecolor, **kwargs)\n    ax.add_patch(ellipse)\n    return ellipse\n\n# Create a 3D plot\nfig = plt.figure(figsize=(10, 8))\nax = fig.add_subplot(111, projection='3d')\n\n# Define a color map for species\nspecies_list = data[\"Species\"].unique()\ncolors = plt.cm.tab10(np.linspace(0, 1, len(species_list)))\n\n# Plot scatter points and confidence ellipses for each species\nfor i, species in enumerate(species_list):\n    subset = data[data[\"Species\"] == species]\n    x = subset[\"Petal Length(cm)\"]\n    y = subset[\"Petal Width(cm)\"]\n    z = subset[\"Sepal Length(cm)\"]\n    \n    # Scatter plot\n    ax.scatter(x, y, z, c=colors[i], label=species, alpha=0.7)\n    \n    # Project data onto 2D planes for confidence ellipses\n    # XY-plane (Petal Length vs Petal Width)\n    confidence_ellipse(x, y, ax, facecolor=colors[i], alpha=0.5)\n    # XZ-plane (Petal Length vs Sepal Length)\n    confidence_ellipse(x, z, ax, facecolor=colors[i], alpha=0.5)\n    # YZ-plane (Petal Width vs Sepal Length)\n    confidence_ellipse(y, z, ax, facecolor=colors[i], alpha=0.5)\n\n# Set labels\nax.set_xlabel('Petal Length (cm)')\nax.set_ylabel('Petal Width (cm)')\nax.set_zlabel('Sepal Length (cm)')\n\n# Add legend\nax.legend()\n\n# Show plot\nplt.title(\"3D Scatter Plot with 95% Confidence Ellipses\")\nplt.show()\n```"
+  },
+  {
+    "task_name": "matplot",
+    "task_id": "80",
+    "scores": {
+      "exec_success": 0.0,
+      "plot_generated": 0.0,
+      "has_data": 0.0,
+      "has_title": 0.0,
+      "has_xlabel": 0.0,
+      "has_ylabel": 0.0,
+      "has_legend": 0.0,
+      "plot_completeness": 0.0
+    },
+    "metadata": {
+      "code_length": 1701,
+      "stderr": "Traceback (most recent call last):\n  File \"/tmp/tmpf1uy8sve/plot_script.py\", line 31, in <module>\n    ax.w_xaxis.set_major_locator(plt.MaxNLocator(5))\nAttributeError: 'Axes3D' object has no attribute 'w_xaxis'. Did you mean: 'xaxis'?\n",
+      "error_type": "AttributeError",
+      "fig_meta": {},
+      "difficulty": "L2"
+    },
+    "response": "```python\nimport numpy as np\nimport pandas as pd\nimport matplotlib.pyplot as plt\nfrom mpl_toolkits.mplot3d import Axes3D\nfrom matplotlib import cm\nfrom matplotlib.colors import Normalize\n\n# Load elevation data from CSV\ndata = pd.read_csv(\"data.csv\", header=None)\nelevation = data.values\n\n# Create meshgrid for x and y coordinates\nx = np.arange(elevation.shape[1])\ny = np.arange(elevation.shape[0])\nx, y = np.meshgrid(x, y)\n\n# Create figure and 3D axis\nfig = plt.figure(figsize=(12, 8))\nax = fig.add_subplot(111, projection='3d')\n\n# Base layer: 2D terrain map (colored surface)\nsurf = ax.plot_surface(x, y, elevation, cmap=cm.terrain, shade=True, alpha=0.7)\n\n# Second layer: 3D terrain in saddlebrown color\nax.plot_surface(x, y, elevation, color='saddlebrown', alpha=0.5, rstride=4, cstride=4)\n\n# Third layer: Colored contour lines\ncontour = ax.contour(x, y, elevation, zdir='z', offset=np.min(elevation), cmap=cm.coolwarm, linewidths=2)\n\n# Top layer: 3D grid overlay\nax.w_xaxis.set_major_locator(plt.MaxNLocator(5))\nax.w_yaxis.set_major_locator(plt.MaxNLocator(5))\nax.w_zaxis.set_major_locator(plt.MaxNLocator(5))\n\n# Set labels\nax.set_xlabel('X Coordinate')\nax.set_ylabel('Y Coordinate')\nax.set_zlabel('Height (m)')\n\n# Set z-axis limits to ensure all layers are visible\nz_min = np.min(elevation)\nz_max = np.max(elevation)\nax.set_zlim(z_min - 1, z_max + 1)\n\n# Add color bar for elevation\nnorm = Normalize(vmin=np.min(elevation), vmax=np.max(elevation))\nsm = cm.ScalarMappable(cmap=cm.terrain, norm=norm)\nsm.set_array([])\ncbar = plt.colorbar(sm, ax=ax, orientation='vertical', shrink=0.5)\ncbar.set_label('Height (m)')\n\n# Adjust view angle\nax.view_init(elev=20, azim=-35)\n\n# Show plot\nplt.tight_layout()\nplt.show()\n```"
+  },
+  {
+    "task_name": "matplot",
+    "task_id": "6",
+    "scores": {
+      "exec_success": 1.0,
+      "plot_generated": 1.0,
+      "has_data": 1.0,
+      "has_title": 1.0,
+      "has_xlabel": 0.0,
+      "has_ylabel": 0.0,
+      "has_legend": 0.0,
+      "plot_completeness": 0.5
+    },
+    "metadata": {
+      "code_length": 1360,
+      "stderr": "",
+      "error_type": "",
+      "fig_meta": {
+        "num_figures": 1,
+        "num_axes": 1,
+        "num_lines": 0,
+        "num_patches": 18,
+        "num_collections": 0,
+        "num_images": 0,
+        "num_data_points": 0,
+        "has_title": true,
+        "has_xlabel": false,
+        "has_ylabel": false,
+        "has_legend": false,
+        "has_ticks": false
+      },
+      "difficulty": "L3"
+    },
+    "response": "```python\nimport numpy as np\nimport matplotlib.pyplot as plt\n\n# Data\ndata = np.array([[80., 20.], [50., 50.], [40., 60.]])\n\n# Normalize data to 2 pi\nnormalized_data = data / data.sum() * 2 * np.pi\n\n# Create a colormap with 20 colors\ncmap = plt.get_cmap('tab20')\n\n# Define color arrays\nouter_colors = cmap(np.arange(3) * 4)\ninner_colors = cmap([1, 2, 5, 6, 9, 10])\n\n# Create a polar plot\nfig = plt.figure()\nax = fig.add_subplot(111, polar=True)\nax.set_theta_offset(np.pi / 2)\nax.set_theta_direction(-1)\n\n# Outer pie plot\nwidths_outer = normalized_data.sum(axis=1)\nangles_outer = np.linspace(0, 2 * np.pi, len(widths_outer), endpoint=False).repeat(2)\nwidths_outer = np.concatenate([widths_outer, widths_outer])\ncolors_outer = np.concatenate([outer_colors, outer_colors])\n\n# Inner pie plot\nwidths_inner = normalized_data.flatten()\nangles_inner = np.linspace(0, 2 * np.pi, len(widths_inner), endpoint=False).repeat(2)\nwidths_inner = np.concatenate([widths_inner, widths_inner])\ncolors_inner = np.concatenate([inner_colors, inner_colors])\n\n# Plot bars\nax.bar(angles_outer, widths_outer, color=colors_outer, edgecolor='white', linewidth=1)\nax.bar(angles_inner, widths_inner, color=colors_inner, edgecolor='white', linewidth=1)\n\n# Turn off axis\nax.set_xticks([])\nax.set_yticks([])\n\n# Set title\nplt.title('Pie plot with bar method and polar coordinates')\n\n# Show plot\nplt.show()\n```"
+  },
+  {
+    "task_name": "matplot",
+    "task_id": "7",
+    "scores": {
+      "exec_success": 1.0,
+      "plot_generated": 1.0,
+      "has_data": 1.0,
+      "has_title": 1.0,
+      "has_xlabel": 0.0,
+      "has_ylabel": 0.0,
+      "has_legend": 0.0,
+      "plot_completeness": 0.5
+    },
+    "metadata": {
+      "code_length": 922,
+      "stderr": "",
+      "error_type": "",
+      "fig_meta": {
+        "num_figures": 1,
+        "num_axes": 1,
+        "num_lines": 0,
+        "num_patches": 30,
+        "num_collections": 0,
+        "num_images": 0,
+        "num_data_points": 0,
+        "has_title": true,
+        "has_xlabel": false,
+        "has_ylabel": false,
+        "has_legend": false,
+        "has_ticks": true
+      },
+      "difficulty": "L3"
+    },
+    "response": "```python\nimport numpy as np\nimport matplotlib.pyplot as plt\n\n# Set the random seed for reproducibility\nnp.random.seed(42)\n\n# Number of bars\nnum_bars = 30\n\n# Generate positions (angles) for the bars\nangles = np.linspace(0, 2 * np.pi, num_bars, endpoint=False)\n\n# Generate diameters (heights) for the bars\ndiameters = np.linspace(0.5, 2.0, num_bars)\n\n# Generate thicknesses (widths) for the bars\nthicknesses = np.random.rand(num_bars)\n\n# Normalize diameters for color mapping\nnorm_diameters = (diameters - diameters.min()) / (diameters.max() - diameters.min())\n\n# Create a polar plot\nfig, ax = plt.subplots(subplot_kw=dict(projection='polar'))\n\n# Create the polar bar plot\nbars = ax.bar(\n    angles,\n    diameters,\n    width=thicknesses,\n    bottom=0.0,\n    color=plt.cm.viridis(norm_diameters),\n    alpha=0.5\n)\n\n# Set the title\nax.set_title(\"Polar Bar Plot with Varying Thickness and Color\", va='bottom')\n\n# Show the plot\nplt.show()\n```"
+  },
+  {
+    "task_name": "matplot",
+    "task_id": "8",
+    "scores": {
+      "exec_success": 1.0,
+      "plot_generated": 1.0,
+      "has_data": 1.0,
+      "has_title": 1.0,
+      "has_xlabel": 0.0,
+      "has_ylabel": 1.0,
+      "has_legend": 0.0,
+      "plot_completeness": 0.75
+    },
+    "metadata": {
+      "code_length": 1213,
+      "stderr": "/tmp/tmpdy_iuh8k/plot_script.py:30: UserWarning: No data for colormapping provided via 'c'. Parameters 'cmap' will be ignored\n  sc = ax.scatter(theta, r, c=colors, s=area, cmap='hsv', alpha=0.6)\n",
+      "error_type": "",
+      "fig_meta": {
+        "num_figures": 1,
+        "num_axes": 2,
+        "num_lines": 0,
+        "num_patches": 0,
+        "num_collections": 3,
+        "num_images": 0,
+        "num_data_points": 0,
+        "has_title": true,
+        "has_xlabel": false,
+        "has_ylabel": true,
+        "has_legend": false,
+        "has_ticks": true
+      },
+      "difficulty": "L3"
+    },
+    "response": "```python\nimport numpy as np\nimport matplotlib.pyplot as plt\n\n# Set the random seed for reproducibility\nnp.random.seed(42)\n\n# Generate random values for radial distance and angle\nnum_points = 200\nr = np.random.rand(num_points) * 2  # Radial distance between 0 and 2\ntheta = np.random.rand(num_points) * 2 * np.pi  # Angle between 0 and 2π\n\n# Convert to Cartesian coordinates\nx = r * np.cos(theta)\ny = r * np.sin(theta)\n\n# Calculate the area of each point proportional to the square of the radial distance\narea = np.pi * (r ** 2) * 10  # Scale factor 10 for visibility\n\n# Calculate color in HSV space based on the angle\nh = theta / (2 * np.pi)  # Hue from 0 to 1\ns = np.ones_like(h) * 0.75  # Saturation\nv = np.ones_like(h) * 0.75  # Value\ncolors = np.stack([h, s, v], axis=-1)\n\n# Create a polar scatter plot\nfig = plt.figure(figsize=(8, 8))\nax = fig.add_subplot(111, projection='polar')\n\n# Plot the scatter\nsc = ax.scatter(theta, r, c=colors, s=area, cmap='hsv', alpha=0.6)\n\n# Add a color bar for reference (optional)\ncbar = plt.colorbar(sc, ax=ax, shrink=0.6)\ncbar.set_label('Hue (Angle)')\n\n# Set title\nax.set_title(\"Polar Scatter Plot with HSV Colors and Area Proportional to Radial Distance\")\n\n# Show the plot\nplt.show()\n```"
+  },
+  {
+    "task_name": "matplot",
+    "task_id": "13",
+    "scores": {
+      "exec_success": 1.0,
+      "plot_generated": 1.0,
+      "has_data": 1.0,
+      "has_title": 1.0,
+      "has_xlabel": 0.0,
+      "has_ylabel": 0.0,
+      "has_legend": 0.0,
+      "plot_completeness": 0.5
+    },
+    "metadata": {
+      "code_length": 1801,
+      "stderr": "",
+      "error_type": "",
+      "fig_meta": {
+        "num_figures": 1,
+        "num_axes": 5,
+        "num_lines": 0,
+        "num_patches": 18,
+        "num_collections": 1,
+        "num_images": 0,
+        "num_data_points": 0,
+        "has_title": true,
+        "has_xlabel": false,
+        "has_ylabel": false,
+        "has_legend": false,
+        "has_ticks": true
+      },
+      "difficulty": "L3"
+    },
+    "response": "```python\nimport matplotlib.pyplot as plt\nimport numpy as np\nfrom matplotlib.patches import Ellipse, Polygon\n\n# Sample data for bar plots\ncategories = ['A', 'B', 'C', 'D']\nvalues = [10, 20, 15, 25]\n\n# Create a figure and a mosaic of subplots\nfig, axs = plt.subplot_mosaic([\n    ['bar1', 'bar2'],\n    ['bar3', 'bar4'],\n    ['area_plot', 'area_plot']\n], figsize=(10, 8))\n\n# First row: two bar plots with different hatch patterns\naxs['bar1'].bar(categories, values, hatch='//', color='lightblue', edgecolor='black')\naxs['bar1'].set_title('Bar Plot 1')\n\naxs['bar2'].bar(categories, values, hatch='xx', color='lightgreen', edgecolor='black')\naxs['bar2'].set_title('Bar Plot 2')\n\n# Second row: two bar plots with different hatch patterns\naxs['bar3'].bar(categories, values, hatch='++', color='lightcoral', edgecolor='black')\naxs['bar3'].set_title('Bar Plot 3')\n\naxs['bar4'].bar(categories, values, hatch='\\\\', color='lightseagreen', edgecolor='black')\naxs['bar4'].set_title('Bar Plot 4')\n\n# Third row: filled area between x-axis and cosine curve\nx = np.linspace(0, 2 * np.pi, 100)\ny = np.cos(x)\n\naxs['area_plot'].fill_between(x, y, color='magenta', hatch='*', alpha=0.5)\naxs['area_plot'].set_title('Filled Area with Cosine Curve')\n\n# Add an Ellipse and a Polygon to the center of the area plot\nellipse = Ellipse(xy=(np.pi, 0), width=0.5, height=0.3, edgecolor='black', facecolor='none', hatch='o')\npolygon = Polygon([[np.pi - 0.2, -0.2], [np.pi + 0.2, -0.2], [np.pi, -0.4]], \n                  edgecolor='black', facecolor='none', hatch='*')\n\naxs['area_plot'].add_patch(ellipse)\naxs['area_plot'].add_patch(polygon)\n\n# Adjust aspect ratio, x and y limits\naxs['area_plot'].set_aspect('equal')\naxs['area_plot'].set_xlim(0, 2 * np.pi)\naxs['area_plot'].set_ylim(-1.5, 1.5)\n\n# Display the plot\nplt.tight_layout()\nplt.show()\n```"
+  },
+  {
+    "task_name": "matplot",
+    "task_id": "20",
+    "scores": {
+      "exec_success": 0.0,
+      "plot_generated": 0.0,
+      "has_data": 0.0,
+      "has_title": 0.0,
+      "has_xlabel": 0.0,
+      "has_ylabel": 0.0,
+      "has_legend": 0.0,
+      "plot_completeness": 0.0
+    },
+    "metadata": {
+      "code_length": 1131,
+      "stderr": "Traceback (most recent call last):\n  File \"/tmp/tmpyt5wq0ab/plot_script.py\", line 33, in <module>\n    bars[-1].set_color('black')\nTypeError: 'Poly3DCollection' object is not subscriptable\n",
+      "error_type": "TypeError",
+      "fig_meta": {},
+      "difficulty": "L3"
+    },
+    "response": "```python\nimport numpy as np\nimport matplotlib.pyplot as plt\nfrom mpl_toolkits.mplot3d import Axes3D\n\n# Set random seed for reproducibility\nnp.random.seed(42)\n\n# Generate x values from 0 to 29\nx = np.arange(30)\n\n# Generate y values as 30 random numbers\ny_values = np.random.rand(30)\n\n# Define colors for each layer\ncolors = ['purple', 'orange', 'grey', 'pink']\n\n# Create a 3D plot\nfig = plt.figure(figsize=(12, 8))\nax = fig.add_subplot(111, projection='3d')\n\n# Define the layers (k values)\nk_values = [0, 1, 2, 3]\n\n# Plot bars for each layer\nfor k, color in zip(k_values, colors):\n    # Create z values for the current layer\n    z = np.full_like(x, k)\n    \n    # Create bars with the specified color and 80% opacity\n    bars = ax.bar3d(x, z, np.zeros_like(x), 0.4, 0.4, y_values, color=color, alpha=0.8)\n    \n    # Set the last bar in the set to black\n    bars[-1].set_color('black')\n\n# Set labels for the axes\nax.set_xlabel('X Axis')\nax.set_ylabel('Layer (k)')\nax.set_zlabel('Y Axis')\n\n# Set y-axis ticks to only show the discrete k values\nax.set_yticks(k_values)\nax.set_yticklabels([f'k={k}' for k in k_values])\n\n# Show the plot\nplt.show()\n```"
+  }
+]

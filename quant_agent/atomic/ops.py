@@ -382,7 +382,9 @@ class AtomicOps:
         bits_map = qweight.bits_map
         unique_bits = bits_map.unique().tolist()
         out_features, in_features = qweight.original_shape
-        result = torch.zeros(out_features, in_features, dtype=torch.float32)
+        device = qweight.data.device
+        bits_map = bits_map.to(device)
+        result = torch.zeros(out_features, in_features, dtype=torch.float32, device=device)
 
         for bits_val in unique_bits:
             bits_val = int(bits_val)

@@ -39,6 +39,14 @@ def _extract_code(response: str) -> str:
         m = re.search(pat, response, re.DOTALL)
         if m:
             return m.group(1).strip()
+    # Fallback: 模型生成了开头的 ```python 但未闭合（常见于低比特量化模型
+    # 因 max_tokens 截断或退化导致缺少结尾 ```），提取开头之后的所有内容
+    m = re.search(r"```python\s*\n(.*)", response, re.DOTALL)
+    if m:
+        return m.group(1).strip()
+    m = re.search(r"```\s*\n(.*)", response, re.DOTALL)
+    if m:
+        return m.group(1).strip()
     return response.strip()
 
 
@@ -311,4 +319,6 @@ class MatPlotTask(BaseTask):
         messages = self.build_prompt(item)
         response = llm_client.chat(messages)
         logger.debug("[matplot #%s] Response length=%d", item["id"], len(response))
-        return self.evaluate(item, response, workspace=kwargs.get("workspace", ""))
+        result = self.evaluate(item, response, workspace=kwargs.get("workspace", ""))
+        result.response = response
+        return result

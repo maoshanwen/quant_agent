@@ -16,6 +16,7 @@ class EvalResult:
     task_id: str
     scores: dict[str, float] = field(default_factory=dict)
     metadata: dict[str, Any] = field(default_factory=dict)
+    response: str = ""
 
 
 class BaseTask(ABC):
@@ -38,4 +39,6 @@ class BaseTask(ABC):
     def run_item(self, item: dict, llm_client, **kwargs) -> EvalResult:
         messages = self.build_prompt(item)
         response = llm_client.chat(messages)
-        return self.evaluate(item, response)
+        result = self.evaluate(item, response)
+        result.response = response
+        return result

@@ -1,0 +1,4 @@
+  File "/tmp/tmph58yh36d/plot_script.py", line 1
+    ```python
+    ^
+SyntaxError: invalid syntax

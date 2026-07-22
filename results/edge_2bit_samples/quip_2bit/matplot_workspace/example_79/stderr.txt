@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "/tmp/tmpcnpl9kjh/plot_script.py", line 6, in <module>
+    from sklearn.decomposition import PCA
+ModuleNotFoundError: No module named 'sklearn'

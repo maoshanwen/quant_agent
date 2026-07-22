@@ -177,6 +177,7 @@ def save_results(all_results: dict[str, list[EvalResult]], output_dir: str):
                 "task_id": r.task_id,
                 "scores": r.scores,
                 "metadata": r.metadata,
+                "response": r.response,
             }
             for r in results
         ]

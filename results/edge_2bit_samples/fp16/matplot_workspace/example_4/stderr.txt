@@ -1,0 +1,8 @@
+/tmp/tmprexzb9qr/plot_script.py:14: RuntimeWarning: covariance is not symmetric positive-semidefinite.
+  data = np.random.multivariate_normal(mean, cov, n)
+Traceback (most recent call last):
+  File "/tmp/tmprexzb9qr/plot_script.py", line 35, in <module>
+    confidence_ellipse(mean, cov, plt.gca(), n_std=1, edgecolor='firebrick', label='$1\sigma$')
+  File "/tmp/tmprexzb9qr/plot_script.py", line 25, in confidence_ellipse
+    pearson = cov[0, 1]/np.sqrt(cov[0, 0] * cov[1, 1])
+TypeError: list indices must be integers or slices, not tuple

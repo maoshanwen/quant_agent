@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "/tmp/tmp8qigywgd/plot_script.py", line 16, in <module>
+    wedges, texts = ax1.pie(proportions, labels=fruits, autopct='%1.1f%%', startangle=90)
+ValueError: too many values to unpack (expected 2)
