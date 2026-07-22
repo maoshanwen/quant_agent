@@ -92,7 +92,10 @@ _H_CACHE: dict = {}
 
 
 def _hadamard(dim: int, seed: int, device, dtype):
-    key = (dim, seed, device.type)
+    # NOTE: device.type is "cuda" for both cuda:0 and cuda:1, which causes
+    # cross-device errors in multi-GPU training. Use index to distinguish.
+    dev_key = device.index if device.type == "cuda" else device.type
+    key = (dim, seed, dev_key)
     H = _H_CACHE.get(key)
     if H is None:
         H = random_hadamard_matrix(dim, seed=seed).to(device, dtype)
