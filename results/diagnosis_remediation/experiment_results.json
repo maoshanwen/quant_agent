@@ -1,0 +1,587 @@
+{
+  "timestamp": "2026-07-22T11:15:51.554371",
+  "model": "/home/wangsf/maosw/used/model/qwen3_14B",
+  "target_bits": 2,
+  "max_rounds": 3,
+  "quick_mode": false,
+  "per_neuron": {
+    "strategy": "per_neuron",
+    "target_bits": 2,
+    "model": "/home/wangsf/maosw/used/model/qwen3_14B",
+    "max_rounds": 3,
+    "rounds": [
+      {
+        "round": 0,
+        "plan_id": "77637d72",
+        "quant_time_s": 2692.1,
+        "ppl_time_s": 433.5,
+        "total_time_s": 3125.6,
+        "num_jump_layers": 5,
+        "jump_layers": [
+          5,
+          3,
+          4,
+          7,
+          6
+        ],
+        "jump_types": {
+          "sudden": 2,
+          "gradual": 3
+        },
+        "num_neuron_jumps": 859,
+        "overall_activation_mse": 0.0,
+        "overall_kv_drift": 0.0,
+        "ppl": 5992334.171,
+        "actions": [
+          {
+            "layer": 3,
+            "action": "protect_neurons",
+            "details": {
+              "protect_indices": [
+                7899,
+                47835,
+                12978,
+                13358,
+                3729,
+                20915,
+                14878,
+                30766,
+                20670,
+                17392,
+                13952,
+                28164,
+                18591,
+                28130,
+                15828,
+                19472,
+                15226,
+                21294,
+                28465,
+                13878
+              ],
+              "method": "outlier_split",
+              "high_bits": 4
+            },
+            "jump_type": "sudden"
+          },
+          {
+            "layer": 4,
+            "action": "protect_neurons",
+            "details": {
+              "protect_indices": [
+                47835,
+                7899,
+                10931,
+                26564,
+                10532,
+                16872,
+                9648,
+                8500,
+                9107,
+                586,
+                14080,
+                25995,
+                18803,
+                29304,
+                26976,
+                8509,
+                8664,
+                4298,
+                12464,
+                13988
+              ],
+              "method": "outlier_split",
+              "high_bits": 4
+            },
+            "jump_type": "gradual"
+          },
+          {
+            "layer": 5,
+            "action": "protect_neurons",
+            "details": {
+              "protect_indices": [
+                7899,
+                9864,
+                47835,
+                8090,
+                8500,
+                9107,
+                9343,
+                11754,
+                8097,
+                10626,
+                10417,
+                8368,
+                7797,
+                10931,
+                9648,
+                10031,
+                8664,
+                8551,
+                12169,
+                7983
+              ],
+              "method": "outlier_split",
+              "high_bits": 4
+            },
+            "jump_type": "sudden"
+          },
+          {
+            "layer": 6,
+            "action": "protect_neurons",
+            "details": {
+              "protect_indices": [
+                36668,
+                19260,
+                7899,
+                47835,
+                10417,
+                9864,
+                20080,
+                3461,
+                3973,
+                3976,
+                3464,
+                8090,
+                37488,
+                11754,
+                8368,
+                8664,
+                9107,
+                8630,
+                8774,
+                11188
+              ],
+              "method": "outlier_split",
+              "high_bits": 4
+            },
+            "jump_type": "gradual"
+          },
+          {
+            "layer": 7,
+            "action": "protect_neurons",
+            "details": {
+              "protect_indices": [
+                7899,
+                47835,
+                2434,
+                3842,
+                4996,
+                260,
+                6020,
+                258,
+                2818,
+                4738,
+                2564,
+                2820,
+                2562,
+                1008,
+                4848,
+                4740,
+                4994,
+                4080,
+                6057,
+                24365
+              ],
+              "method": "outlier_split",
+              "high_bits": 4
+            },
+            "jump_type": "gradual"
+          }
+        ],
+        "bits_summary": {
+          "2": 40,
+          "_avg_effective_bits": 2.0
+        }
+      },
+      {
+        "round": 1,
+        "plan_id": "bd07a5ff",
+        "quant_time_s": 2811.7,
+        "ppl_time_s": 467.9,
+        "total_time_s": 3279.7,
+        "num_jump_layers": 5,
+        "jump_layers": [
+          5,
+          3,
+          4,
+          7,
+          6
+        ],
+        "jump_types": {
+          "sudden": 2,
+          "gradual": 3
+        },
+        "num_neuron_jumps": 611,
+        "overall_activation_mse": 0.0,
+        "overall_kv_drift": 0.0,
+        "ppl": 4036473.522,
+        "actions": [
+          {
+            "layer": 3,
+            "action": "bump_bits",
+            "details": {
+              "new_base_bits": 4
+            },
+            "jump_type": "sudden"
+          },
+          {
+            "layer": 4,
+            "action": "bump_bits",
+            "details": {
+              "new_base_bits": 4
+            },
+            "jump_type": "gradual"
+          },
+          {
+            "layer": 5,
+            "action": "bump_bits",
+            "details": {
+              "new_base_bits": 4
+            },
+            "jump_type": "sudden"
+          },
+          {
+            "layer": 6,
+            "action": "bump_bits",
+            "details": {
+              "new_base_bits": 4
+            },
+            "jump_type": "gradual"
+          },
+          {
+            "layer": 7,
+            "action": "bump_bits",
+            "details": {
+              "new_base_bits": 4
+            },
+            "jump_type": "gradual"
+          }
+        ],
+        "bits_summary": {
+          "2": 35,
+          "2bit+20neurons@4bit": 5,
+          "_avg_effective_bits": 2.0
+        }
+      },
+      {
+        "round": 2,
+        "plan_id": "0756da35",
+        "quant_time_s": 2860.0,
+        "ppl_time_s": 491.9,
+        "total_time_s": 3351.9,
+        "num_jump_layers": 2,
+        "jump_layers": [
+          8,
+          2
+        ],
+        "jump_types": {
+          "sudden": 1,
+          "gradual": 1
+        },
+        "num_neuron_jumps": 8527,
+        "overall_activation_mse": 0.0,
+        "overall_kv_drift": 0.0,
+        "ppl": 4410105.416,
+        "actions": [
+          {
+            "layer": 2,
+            "action": "protect_neurons",
+            "details": {
+              "protect_indices": [
+                47835,
+                7899,
+                46419,
+                8500,
+                10931,
+                5663,
+                22798,
+                21894,
+                10532,
+                30107,
+                9343,
+                15211,
+                5030,
+                31977,
+                2783,
+                2071,
+                23808,
+                5656,
+                18724,
+                25890
+              ],
+              "method": "outlier_split",
+              "high_bits": 4
+            },
+            "jump_type": "gradual"
+          },
+          {
+            "layer": 8,
+            "action": "protect_neurons",
+            "details": {
+              "protect_indices": [
+                7899,
+                5032,
+                47835,
+                5019,
+                29503,
+                20045,
+                24652,
+                29533,
+                4136,
+                21761,
+                27753,
+                26144,
+                15378,
+                13749,
+                14456,
+                16453,
+                23174,
+                21921,
+                28509,
+                13167
+              ],
+              "method": "outlier_split",
+              "high_bits": 4
+            },
+            "jump_type": "sudden"
+          }
+        ],
+        "bits_summary": {
+          "2": 35,
+          "4": 5,
+          "_avg_effective_bits": 2.25
+        }
+      },
+      {
+        "round": 3,
+        "plan_id": "77d79927",
+        "quant_time_s": 3004.2,
+        "ppl_time_s": 439.9,
+        "total_time_s": 3444.1,
+        "num_jump_layers": 1,
+        "jump_layers": [
+          8
+        ],
+        "jump_types": {
+          "sudden": 1
+        },
+        "num_neuron_jumps": 8317,
+        "overall_activation_mse": 0.0,
+        "overall_kv_drift": 0.0,
+        "ppl": 3286640.44,
+        "actions": [],
+        "bits_summary": {
+          "2": 33,
+          "2bit+20neurons@4bit": 2,
+          "4": 5,
+          "_avg_effective_bits": 2.25
+        }
+      }
+    ],
+    "total_actions_by_type": {
+      "protect_neurons": 7,
+      "bump_bits": 5
+    },
+    "total_actions_by_jump_type": {
+      "sudden": {
+        "protect_neurons": 3,
+        "bump_bits": 2
+      },
+      "gradual": {
+        "protect_neurons": 4,
+        "bump_bits": 3
+      }
+    },
+    "converged": false
+  },
+  "full_layer": {
+    "strategy": "full_layer",
+    "target_bits": 2,
+    "model": "/home/wangsf/maosw/used/model/qwen3_14B",
+    "max_rounds": 3,
+    "rounds": [
+      {
+        "round": 0,
+        "plan_id": "1d36cfe3",
+        "quant_time_s": 2658.6,
+        "ppl_time_s": 434.4,
+        "total_time_s": 3093.1,
+        "num_jump_layers": 5,
+        "jump_layers": [
+          5,
+          3,
+          4,
+          7,
+          6
+        ],
+        "jump_types": {
+          "sudden": 2,
+          "gradual": 3
+        },
+        "num_neuron_jumps": 859,
+        "overall_activation_mse": 0.0,
+        "overall_kv_drift": 0.0,
+        "ppl": 5992334.171,
+        "actions": [
+          {
+            "layer": 3,
+            "action": "bump_bits",
+            "details": {
+              "new_base_bits": 4
+            }
+          },
+          {
+            "layer": 4,
+            "action": "bump_bits",
+            "details": {
+              "new_base_bits": 4
+            }
+          },
+          {
+            "layer": 5,
+            "action": "bump_bits",
+            "details": {
+              "new_base_bits": 4
+            }
+          },
+          {
+            "layer": 6,
+            "action": "bump_bits",
+            "details": {
+              "new_base_bits": 4
+            }
+          },
+          {
+            "layer": 7,
+            "action": "bump_bits",
+            "details": {
+              "new_base_bits": 4
+            }
+          }
+        ],
+        "bits_summary": {
+          "2": 40,
+          "_avg_effective_bits": 2.0
+        }
+      },
+      {
+        "round": 1,
+        "plan_id": "f48ab336",
+        "quant_time_s": 2911.0,
+        "ppl_time_s": 444.7,
+        "total_time_s": 3355.7,
+        "num_jump_layers": 2,
+        "jump_layers": [
+          8,
+          2
+        ],
+        "jump_types": {
+          "sudden": 1,
+          "gradual": 1
+        },
+        "num_neuron_jumps": 8527,
+        "overall_activation_mse": 0.0,
+        "overall_kv_drift": 0.0,
+        "ppl": 4410105.416,
+        "actions": [
+          {
+            "layer": 2,
+            "action": "bump_bits",
+            "details": {
+              "new_base_bits": 4
+            }
+          },
+          {
+            "layer": 8,
+            "action": "bump_bits",
+            "details": {
+              "new_base_bits": 4
+            }
+          }
+        ],
+        "bits_summary": {
+          "2": 35,
+          "4": 5,
+          "_avg_effective_bits": 2.25
+        }
+      },
+      {
+        "round": 2,
+        "plan_id": "9c5674a0",
+        "quant_time_s": 2907.2,
+        "ppl_time_s": 443.5,
+        "total_time_s": 3350.7,
+        "num_jump_layers": 1,
+        "jump_layers": [
+          9
+        ],
+        "jump_types": {
+          "sudden": 1
+        },
+        "num_neuron_jumps": 1865,
+        "overall_activation_mse": 0.0,
+        "overall_kv_drift": 0.0,
+        "ppl": 2794186.961,
+        "actions": [
+          {
+            "layer": 9,
+            "action": "bump_bits",
+            "details": {
+              "new_base_bits": 4
+            }
+          }
+        ],
+        "bits_summary": {
+          "2": 33,
+          "4": 7,
+          "_avg_effective_bits": 2.35
+        }
+      },
+      {
+        "round": 3,
+        "plan_id": "b03e5778",
+        "quant_time_s": 2927.9,
+        "ppl_time_s": 440.1,
+        "total_time_s": 3368.0,
+        "num_jump_layers": 1,
+        "jump_layers": [
+          10
+        ],
+        "jump_types": {
+          "sudden": 1
+        },
+        "num_neuron_jumps": 1713,
+        "overall_activation_mse": 0.0,
+        "overall_kv_drift": 0.0,
+        "ppl": 2923197.213,
+        "actions": [],
+        "bits_summary": {
+          "2": 32,
+          "4": 8,
+          "_avg_effective_bits": 2.4
+        }
+      }
+    ],
+    "total_actions_by_type": {
+      "bump_bits": 8
+    },
+    "total_actions_by_jump_type": {},
+    "converged": false
+  },
+  "bit_cost_comparison": {
+    "per_neuron_final_bits": {
+      "2": 33,
+      "2bit+20neurons@4bit": 2,
+      "4": 5,
+      "_avg_effective_bits": 2.25
+    },
+    "full_layer_final_bits": {
+      "2": 32,
+      "4": 8,
+      "_avg_effective_bits": 2.4
+    },
+    "per_neuron_total_actions": 12,
+    "full_layer_total_actions": 8
+  }
+}
