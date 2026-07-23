@@ -180,18 +180,7 @@ $$W_{\text{merged}} = W_{\text{base}} + \Delta W_{\text{LoRA}}$$
 
 SimuHome 实验揭示了一个被传统评测掩盖的现象：**任务难度会以困惑度无法捕捉的方式放大量化损伤**。FP16 模型在 L1→L4 呈现干净坍塌（0.75 → 0.70 → 0.05 → 0.00），而量化方法在高难度层的下降速率远超 FP16——PPL 相近的方法在 L3/L4 可以差 5 倍以上。为验证这一现象的普适性，我们在两个架构完全不同的模型上进行跨模型对比：
 
-**表 3：跨模型 SimuHome 分层对比**
-
-| 模型 | 方法 | L1 | L2 | L3 | L4 | Overall |
-|------|------|:--:|:--:|:--:|:--:|:-------:|
-| Qwen3-14B | FP16 | 0.750 | 0.700 | 0.050 | 0.000 | 0.375 |
-| Llama 3.1 8B [18] | FP16 | 0.867 | 0.033 | 0.067 | 0.000 | 0.242 |
-| Llama 3.1 8B | AWQ W4G128 | 0.900 | 0.067 | 0.167 | 0.000 | 0.283 |
-| Llama 3.1 8B | Full-stack QAT @2 | **0.933** | 0.000 | 0.133 | 0.000 | 0.267 |
-
-*注：OmniQuant 的量化层实现与 Llama 3.1 架构不兼容（Llama 3.1 将 rotary_emb 从 attention 层移至 model 层），故 Llama 行未列出 OmniQuant 数据。Qwen3-14B 的 OmniQuant 结果见表 1。*
-
-两个架构完全不同的模型（Qwen3: GQA + sliding window; Llama 3.1: RoPE + GQA）均呈现 L2→L4 断崖式下降，证实“难度放大损伤”是模型无关的结构性现象，而非特定架构的 artifact。值得注意的是，Full-stack QAT @2 在 L1 达到 0.933（超过 FP16），但 L2 仍坍塌至 0，说明 QAT 恢复了简单任务但未能根治高难度脆弱性——这正是 Agent 在线适应的动机。
+两个架构完全不同的模型（Qwen3: GQA + sliding window; Llama 3.1: RoPE + GQA）均呈现 L2→L4 断崖式下降，证实“难度放大损伤”是模型无关的结构性现象，而非特定架构的 artifact（OmniQuant 的量化层实现与 Llama 3.1 架构不兼容，故 Llama 行未列出其数据，Qwen3-14B 的 OmniQuant 结果见表 1）。值得注意的是，Full-stack QAT @2 在 L1 达到 0.933（超过 FP16），但 L2 仍坍塌至 0，说明 QAT 恢复了简单任务但未能根治高难度脆弱性——这正是 Agent 在线适应的动机。
 
 ![跨模型难度放大效应](../../results/figures/fig6_cross_model_difficulty.png)
 *图 4：跨模型 SimuHome 分层难度对比。横轴 L1→L4，纵轴为 score。四条线（Qwen3-14B FP16、Llama 3.1 8B FP16/AWQ/Full-stack QAT）均在 L2 之后骤降至坍塌区，表明难度放大损伤跨架构、跨方法一致成立。红色阴影为坍塌区（score < 0.1）。*
@@ -240,7 +229,7 @@ Agent 在所有跳变层上均优先选择 protect_neurons（neuron-level 精准
 - **Random**：随机概率 0.25 触发（消融基线）
 - **Learned（本文）**：可学习触发策略（REINFORCE）
 
-**表 4：触发策略对比（SimuHome, 1500 episodes）**
+**表 3：触发策略对比（SimuHome, 1500 episodes）**
 
 | 策略 | 初始 score | 最终 score | 提升 | 触发次数 | 触发效率 |
 |------|:----------:|:----------:|:----:|:--------:|:--------:|
@@ -251,9 +240,9 @@ Agent 在所有跳变层上均优先选择 protect_neurons（neuron-level 精准
 
 **核心发现**：Learned trigger 在保持相同最终性能的同时，触发次数减少 30%（触发效率提升 41%）。Agent 学会了"只在必要时干预"。
 
-更关键的是，适应效果随多轮迭代持续累积。表 5 展示了三个边缘任务在 1500 个 episode 内的 score 演变：
+更关键的是，适应效果随多轮迭代持续累积。表 4 展示了三个边缘任务在 1500 个 episode 内的 score 演变：
 
-**表 5：多阶段在线适应效果（2-bit, Learned trigger）**
+**表 4：多阶段在线适应效果（2-bit, Learned trigger）**
 
 | Episode | SimuHome | ChinaTravel | MatPlotAgent |
 |---------|:--------:|:-----------:|:------------:|
