@@ -124,7 +124,7 @@ $$W_{\text{merged}} = W_{\text{base}} + \Delta W_{\text{LoRA}}$$
 
 ### 4.2 边缘任务结果
 
-表 1 综合展示了各方法在三个边缘 Agent 任务（SimuHome、MatPlotAgent、ChinaTravel）上的分层表现。
+表 1 综合展示了各方法在三个边缘 Agent 任务上的分层表现，三个任务呈现出不同的量化损伤模式。
 
 **表 1：边缘任务综合对比**
 
@@ -144,7 +144,9 @@ $$W_{\text{merged}} = W_{\text{base}} + \Delta W_{\text{LoRA}}$$
 
 *注：SH=SimuHome（score），MP=MatPlotAgent（exec_success），CT=ChinaTravel；Ov=Overall，sch=schema_full_pass，day=days_correct，cty=cities_correct。*
 
-**核心发现**：SimuHome 呈现干净的难度单调坍塌 L1→L4。量化劣化随难度放大——L1 差异小，L2/L3 差异急剧扩大。纯 WSQ @2 全层 0 崩塌；全栈 @2 仍有 L1=0.55 残留能力。
+**SimuHome** 呈现最干净的难度单调坍塌：FP16 从 L1 的 0.75 逐级降至 L4 的 0.00，量化方法的下降速率远超 FP16——L1 各方法差异很小，L2/L3 急剧拉开。纯 WSQ @2 全层归零，而全栈 @2 仍维持 L1=0.55 的残留能力。**MatPlot** 的难度曲线则非单调：L2 反而低于 L1 和 L3，反映出其难度分层与纯推理复杂度不完全对齐；3-bit 方法中 QuIP# @3 以 0.583 反超 FP16（0.567），但 2-bit 下各方法普遍崩塌（exec_success < 0.1）。**ChinaTravel** 的结构化输出（schema）对量化较鲁棒，多数方法即使 3-bit 仍接近满分，但 2-bit 下方法间分化剧烈：OmniQuant @2 完全崩溃，QuIP# @2 的 schema 跌至 0.333，而全栈 @2 仍保持 0.80。
+
+三个任务共同指向一个结论：通用基准上 PPL 相近的方法，在边缘任务的高难度层上可以相差数倍。其中 SimuHome 的难度放大效应最为干净、可可视化，图 3 展示了这一现象。
 
 ![SimuHome 难度放大效应](../../results/fig3_simuhome_difficulty.png)
 *图 3：SimuHome 分层难度对比。横轴为难度层 L1→L4，纵轴为 score。FP16 黑色粗线从 0.75 缓降至 0.00；量化方法下降更陡。2-bit 纯 WSQ 全层 0（贴底）；全栈 @2 (d=8) 维持 L1=0.55 残留能力。灰色阴影标注坍塌区域。*
