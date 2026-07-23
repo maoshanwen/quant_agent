@@ -58,7 +58,13 @@
 
 ### 2.2 量化敏感度分析
 
-现有量化敏感度分析多为静态、单信号方法：在量化前或量化后一次性计算某一层或某一通道的敏感度指标（如 Hessian 对角元素、激活范围、重建误差），用于指导混合精度分配或层间比特分配（HAWQ, Yao et al., 2021）。这类方法将敏感度视为预计算的先验知识，无法捕捉量化过程中误差的动态传播与突变行为。
+量化敏感度分析旨在回答“哪些层/通道对量化更脆弱”，其结论广泛用于混合精度分配与层间比特预算调度。现有工作按所采用的敏感度信号可分为两类。
+
+**基于 Hessian 的敏感度。** Q-BERT (Shen et al., 2020) 首次利用二阶 Hessian 谱评估 BERT 各层对量化的敏感度并据此分配混合精度；HAWQ (Yao et al., 2021) 将其推广为以 Hessian 对角元素作为层敏感度的统一度量；HAWQ-V2 (Dong et al., 2020) 进一步用 Hessian 迹加权刻画敏感度，HAWQ-V3 (Yao et al., 2021) 则在迹敏感度基础上引入整数线性规划，实现硬件感知的逐层比特分配。这一路线将敏感度建模为二阶曲面的局部近似，但需计算或近似 Hessian，开销随模型规模增长。
+
+**基于重建误差的敏感度。** 另一类方法以量化前后的输出重建误差作为敏感度代理：AdaRound (Nagel et al., 2020) 通过逐层自适应舍入最小化输出失真，BRECQ (Li et al., 2021) 将重建范围从单层扩展到块级以捕获跨层误差耦合，QDrop (Wei et al., 2022) 在重建过程中随机丢弃部分激活量化以提升极低比特下的鲁棒性。这类方法直接优化端到端的重建目标，但敏感度评估仍是一次性的离线快照。
+
+上述方法的共性局限在于：敏感度被视为**预计算的静态先验**——在量化前或量化后一次性计算某一层或某一通道的单一指标，既不追踪压缩过程中误差的逐层动态传播，也不监测误差梯度的突变行为。因此它们能定位“哪一层更脆弱”，却无法揭示“误差何时、以何种路径级联爆发”。
 
 本文提出的全链路追踪机制在分析时机、信号维度和粒度上均显著区别于现有方法：在量化过程中逐层动态追踪多种误差信号（激活误差、参数扰动、误差放大率），从而首次观测到跳变劣变现象及其级联传播路径，为后续的理论分析和量化器设计提供了实证基础。
 
@@ -392,6 +398,18 @@ WSQ 的量化过程仅需 `searchsorted` 操作（与 RTN 同级速度），无�
 [20] ChinaTravel. (2024). Benchmark for evaluating LLM agents in travel planning tasks.
 
 [21] SimuHome. (2024). Benchmark for evaluating LLM agents in smart home control tasks.
+
+[22] Shen, S., et al. (2020). Q-BERT: Hessian based ultra low precision quantization of BERT. *AAAI 2020*.
+
+[23] Dong, Z., et al. (2020). HAWQ-V2: Hessian aware trace-weighted quantization of neural networks. *NeurIPS 2020*.
+
+[24] Yao, Z., et al. (2021). HAWQ-V3: Dyadic neural network quantization. *ICML 2021*.
+
+[25] Nagel, M., et al. (2020). Up or down? Adaptive rounding for post-training quantization. *ICLR 2020*.
+
+[26] Li, Y., et al. (2021). BRECQ: Pushing the limit of post-training quantization by block reconstruction. *ICLR 2021*.
+
+[27] Wei, X., et al. (2022). QDrop: Randomly dropping quantization for extremely low-bit post-training quantization. *ICLR 2022*.
 
 ---
 
