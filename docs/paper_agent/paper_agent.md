@@ -60,13 +60,13 @@
 
 **训练后量化（PTQ）**。PTQ 在模型训练完成后，利用一小批校准数据确定量化参数（缩放因子、零点等），无需梯度训练，部署便捷。最优标量量化的理论基础可追溯至 Lloyd [1] 和 Max [2] 的独立工作。在大模型场景下，代表性方法包括：GPTQ [3] 基于 Hessian 逆矩阵逐层求解最优量化，AWQ [4] 利用激活幅值识别并保护显著通道，QuIP# [5] 结合随机旋转与格子编码实现极低比特压缩，OmniQuant [6] 引入可学习等效变换稳定低比特训练。
 
-**量化感知训练（QAT）**。QAT 在训练过程中插入伪量化操作以模拟量化噪声，使模型在量化约束下学习补偿策略。代表性方法包括：QLoRA [7] 在 NF4 量化基座上训练 LoRA 适配器以降低微调显存，QA-LoRA [13] 设计量化感知适配器使 LoRA 权重可被吸收回基座，LoftQ [14] 通过交替优化联合初始化量化基座与适配器。这些方法在量化基座上微调适配器，但部署时适配器仍以 FP16 存储——即"量化基座 + FP16 尾巴"，引入额外存储开销。
+**量化感知训练（QAT）**。QAT 在训练过程中插入伪量化操作以模拟量化噪声，使模型在量化约束下学习补偿策略。代表性方法包括：QLoRA [7] 在 NF4 量化基座上训练 LoRA 适配器以降低微调显存，QA-LoRA [12] 设计量化感知适配器使 LoRA 权重可被吸收回基座，LoftQ [13] 通过交替优化联合初始化量化基座与适配器。这些方法在量化基座上微调适配器，但部署时适配器仍以 FP16 存储——即"量化基座 + FP16 尾巴"，引入额外存储开销。
 
 无论 PTQ 还是 QAT，确定量化参数所依赖的校准集或训练数据均在量化阶段一次性采集、此后固定不变。量化配置因此被锁定为校准集所代表的任务分布上的最优——一旦部署后实际任务分布发生漂移，固定校准集导出的配置便无法自适应。本文将量化作为起点而非终点：Agent 在部署中持续观测任务表现并触发针对性适应，使量化模型能够随任务分布的演化而持续改进。
 
 ### 2.2 边缘任务评测
 
-现有量化评测主要集中在 WikiText-2 [17] 困惑度、MMLU [18] 等通用基准上，这些指标衡量的是模型在标准语言建模与知识问答上的整体质量，但难以反映模型在真实边缘部署场景中的任务完成能力。近年来，面向 Agent 能力的任务基准逐渐涌现：MatPlotAgent [9] 评估代码生成与科学可视化能力，ChinaTravel [10] 评估多步行程规划的约束满足能力，SimuHome [11] 评估智能家居场景下的工具调用能力。然而，这些基准主要用于评测 FP16 模型的 Agent 能力，鲜有工作系统性地评估量化方法在它们上的表现，尤其缺乏对任务难度与量化损伤之间关系的分析。
+现有量化评测主要集中在 WikiText-2 [16] 困惑度、MMLU [17] 等通用基准上，这些指标衡量的是模型在标准语言建模与知识问答上的整体质量，但难以反映模型在真实边缘部署场景中的任务完成能力。近年来，面向 Agent 能力的任务基准逐渐涌现：MatPlotAgent [9] 评估代码生成与科学可视化能力，ChinaTravel [10] 评估多步行程规划的约束满足能力，SimuHome [11] 评估智能家居场景下的工具调用能力。然而，这些基准主要用于评测 FP16 模型的 Agent 能力，鲜有工作系统性地评估量化方法在它们上的表现，尤其缺乏对任务难度与量化损伤之间关系的分析。
 
 本文首次在上述分层难度（L1–L4）的边缘 Agent 基准上系统评估量化方法，揭示"难度放大损伤"现象——PPL 相近的量化方法在高难度任务上可差数倍，这是通用基准无法捕捉的能力维度。
 
@@ -81,11 +81,11 @@
 
 ### 3.1 诊断驱动量化
 
-现有量化方法在精度分配上是**静态**的：用固定校准集分析一次，决定哪些通道或层需要保护，然后一成不变地应用于所有输入。AWQ [4] 用校准集统计激活幅值，HAWQ [16] 用 Hessian 迹衡量层敏感度——它们都在回答"哪些通道重要"，但隐含一个假设：重要性是固定的。
+现有量化方法在精度分配上是**静态**的：用固定校准集分析一次，决定哪些通道或层需要保护，然后一成不变地应用于所有输入。AWQ [4] 用校准集统计激活幅值，HAWQ [15] 用 Hessian 迹衡量层敏感度——它们都在回答"哪些通道重要"，但隐含一个假设：重要性是固定的。
 
-这一假设并不完全成立。同一个神经元，对输入 A 可能是异常值（激活幅值远超均值），对输入 B 可能完全正常。我们对 Llama-3.1-8B [19] 的实验验证了这一点：使用三个不同领域的数据集（wikitext2 [17] 维基百科、SimuHome [11] 智能家居指令、混合文学文本），跨数据集的异常神经元 top-50 重合度因层而异——浅层（L6）完全稳定（100%），而尾部跳变层（L30）骤降至 50.8%，即约 49% 的异常神经元会随输入变化。这表明异常神经元具有显著的**输入依赖**性，而非通道固有属性：浅层异常由结构主导，跳变层则随输入动态变化。静态方法用一次分析覆盖所有输入，只能捕捉浅层稳定的异常，对跳变层输入依赖的变化异常则无法感知。
+这一假设并不完全成立。同一个神经元，对输入 A 可能是异常值（激活幅值远超均值），对输入 B 可能完全正常。我们对 Llama-3.1-8B [18] 的实验验证了这一点：使用三个不同领域的数据集（wikitext2 [16] 维基百科、SimuHome [11] 智能家居指令、混合文学文本），跨数据集的异常神经元 top-50 重合度因层而异——浅层（L6）完全稳定（100%），而尾部跳变层（L30）骤降至 50.8%，即约 49% 的异常神经元会随输入变化。这表明异常神经元具有显著的**输入依赖**性，而非通道固有属性：浅层异常由结构主导，跳变层则随输入动态变化。静态方法用一次分析覆盖所有输入，只能捕捉浅层稳定的异常，对跳变层输入依赖的变化异常则无法感知。
 
-我们提出**动态诊断**的思路：不依赖固定校准集的离线统计，而是在量化过程中实时观测误差传播，根据实际运行时的误差分布做决策。具体地，我们逐层追踪激活误差的传播曲线，当某层的误差梯度显著偏离主体分布时（用 IQR 准则检测 [15]），将其标记为跳变层，并进一步做 per-neuron 归因，定位当前输入下贡献最大的关键神经元。这一思路受 HAWQ [16] 启发——HAWQ 用 Hessian 迹在训练前评估层敏感度，我们则在量化过程中动态观测误差累积——但关键区别在于：HAWQ 是静态先验，我们是过程诊断。动态方法的优势在于：原本稳定的异常神经元在动态监测中仍然是异常（不会漏掉），而输入依赖的变化异常也能被捕捉到——覆盖比静态分析更全面。
+我们提出**动态诊断**的思路：不依赖固定校准集的离线统计，而是在量化过程中实时观测误差传播，根据实际运行时的误差分布做决策。具体地，我们逐层追踪激活误差的传播曲线，当某层的误差梯度显著偏离主体分布时（用 IQR 准则检测 [14]），将其标记为跳变层，并进一步做 per-neuron 归因，定位当前输入下贡献最大的关键神经元。这一思路受 HAWQ [15] 启发——HAWQ 用 Hessian 迹在训练前评估层敏感度，我们则在量化过程中动态观测误差累积——但关键区别在于：HAWQ 是静态先验，我们是过程诊断。动态方法的优势在于：原本稳定的异常神经元在动态监测中仍然是异常（不会漏掉），而输入依赖的变化异常也能被捕捉到——覆盖比静态分析更全面。
 
 诊断完成后，修复策略自然浮现：仅将当前诊断出的跳变神经元提升至高精度，其余保持低比特。这实现了输入自适应的神经元级混合精度，而非静态的层级混合精度。§5.2 实验 3 验证了这一思路的有效性：相比全层提精度，神经元级修复在相同 PPL 恢复下比特开销降低 40%（0.25 vs 0.40 bit/层），比特效率提升 40%。
 
@@ -93,7 +93,7 @@
 
 部署后的量化模型面临一个实际问题：何时触发适应？传统方法要么用固定阈值（错误率超过某个 $\theta$ 就干预），要么按固定周期触发。但这两种策略都忽略了任务分布的动态变化——触发太频繁浪费算力，触发太晚任务已经失败。更本庋地说，这是一个"何时干预"的决策问题，而最优时机本身是随任务分布漂移的。
 
-关键在于：最优触发时机取决于运行时的任务分布，而部署后分布会漂移，因此触发策略必须从在线经验中学习，而非离线预设。我们将触发决策建模为上下文赌臂机（contextual bandit）——以运行状态（近期成功率及其变化趋势、失败模式分布、距上次触发的间隔）为上下文，触发与否为动作，适应带来的 score 增益减去触发成本 $c_{\text{trigger}}$ 为奖励。一个轻量策略网络（2 层 MLP，参数 < 1K）输出触发概率，并用 REINFORCE [21] 在线更新：触发后观测适应前后的 score 变化作为奖励信号，无需标注数据。选择 bandit 建模的依据在于，触发恰恰满足“只有执行后才知道增益”的部分反馈结构。
+关键在于：最优触发时机取决于运行时的任务分布，而部署后分布会漂移，因此触发策略必须从在线经验中学习，而非离线预设。我们将触发决策建模为上下文赌臂机（contextual bandit）——以运行状态（近期成功率及其变化趋势、失败模式分布、距上次触发的间隔）为上下文，触发与否为动作，适应带来的 score 增益减去触发成本 $c_{\text{trigger}}$ 为奖励。一个轻量策略网络（2 层 MLP，参数 < 1K）输出触发概率，并用 REINFORCE [20] 在线更新：触发后观测适应前后的 score 变化作为奖励信号，无需标注数据。选择 bandit 建模的依据在于，触发恰恰满足“只有执行后才知道增益”的部分反馈结构。
 
 这一设计的关键优势在于：（1）**边缘可行**——参数极少，不依赖梯度回传，适合边缘设备在线学习；（2）**只需 bandit feedback**——不需要标注数据，只需触发后的 score delta 作为 reward 信号；（3）**自进化**——触发策略本身随经验进化，Agent 不只适应任务，还学会了何时适应。相比固定阈值或固定周期，这种可学习的触发策略能够自适应任务分布的变化，在"触发太早浪费算力"和"触发太晚任务失败"之间找到动态平衡。
 
@@ -120,7 +120,7 @@ $$W_{\text{merged}} = W_{\text{base}} + \Delta W_{\text{LoRA}}$$
 
 ### 4.1 实验设置
 
-**模型**：Qwen3-14B [8]、Llama 3.1 8B [19]、Gemma 2 9B [20]，量化配置为 group_size=128、全层。评测涵盖两个维度：**通用基准** 包括 WikiText-2 [17] 困惑度、MMLU [18]、MNLI、QNLI、adv_glue 和 TruthfulQA，用于衡量量化对整体语言能力的影响；**边缘 Agent 任务** 则覆盖三个分层难度（L1–L4）的基准——MatPlotAgent [9]（绘图代码生成，exec_success）、ChinaTravel [10]（多步行程规划，schema_full_pass / days_correct / cities_correct）和 SimuHome [11]（智能家居工具调用，score / action_match / goal_coverage），用于揭示量化在真实部署任务上的能力变化。**对比方法** 包括 FP16 基线，AWQ [4] @4、PAROQUANT @4、OmniQuant [6] @4/@3/@2、QuIP# [5] @4/@3/@2 等主流 PTQ 方法，WSQ @4/@3/@2（纯量化，无 QAT）作为消融参照，以及本文全栈方法 WSQ+Rot+VQ+QAT @3 (d=5) 和 @2 (d=8)。
+**模型**：Qwen3-14B [8]、Llama 3.1 8B [18]、Gemma 2 9B [19]，量化配置为 group_size=128、全层。评测涵盖两个维度：**通用基准** 包括 WikiText-2 [16] 困惑度、MMLU [17]、MNLI、QNLI、adv_glue 和 TruthfulQA，用于衡量量化对整体语言能力的影响；**边缘 Agent 任务** 则覆盖三个分层难度（L1–L4）的基准——MatPlotAgent [9]（绘图代码生成，exec_success）、ChinaTravel [10]（多步行程规划，schema_full_pass / days_correct / cities_correct）和 SimuHome [11]（智能家居工具调用，score / action_match / goal_coverage），用于揭示量化在真实部署任务上的能力变化。**对比方法** 包括 FP16 基线，AWQ [4] @4、PAROQUANT @4、OmniQuant [6] @4/@3/@2、QuIP# [5] @4/@3/@2 等主流 PTQ 方法，WSQ @4/@3/@2（纯量化，无 QAT）作为消融参照，以及本文全栈方法 WSQ+Rot+VQ+QAT @3 (d=5) 和 @2 (d=8)。
 
 ### 4.2 边缘任务结果
 
@@ -189,7 +189,7 @@ FP16 模型在 L1→L4 呈现干净坍塌：0.75 → 0.70 → 0.05 → 0.00。�
 | 模型 | 方法 | L1 | L2 | L3 | L4 | Overall |
 |------|------|:--:|:--:|:--:|:--:|:-------:|
 | Qwen3-14B | FP16 | 0.750 | 0.700 | 0.050 | 0.000 | 0.375 |
-| Llama 3.1 8B [19] | FP16 | 0.867 | 0.033 | 0.067 | 0.000 | 0.242 |
+| Llama 3.1 8B [18] | FP16 | 0.867 | 0.033 | 0.067 | 0.000 | 0.242 |
 | Llama 3.1 8B | AWQ W4G128 | 0.900 | 0.067 | 0.167 | 0.000 | 0.283 |
 | Llama 3.1 8B | Full-stack QAT @2 | **0.933** | 0.000 | 0.133 | 0.000 | 0.267 |
 
@@ -204,7 +204,7 @@ Full-stack QAT @2 在 L1 达到 0.933（超过 FP16），但 L2 仍坍塌至 0�
 
 ### 5.2 诊断驱动量化的闭环行为分析
 
-为验证 §3.1 诊断驱动量化的有效性，我们在 Qwen3-14B 上设计三个分析实验，聚焦 Agent 的诊断-修复决策行为，而非量化现象本身（后者详见配套论文 [Paper B]）。实验以 2-bit WSQ 量化为起点，运行 4 轮“诊断→修复→重新量化”闭环。
+为验证 §3.1 诊断驱动量化的有效性，我们在 Qwen3-14B 上设计三个分析实验，聚焦 Agent 的诊断-修复决策行为，而非量化现象本身。实验以 2-bit WSQ 量化为起点，运行 4 轮“诊断→修复→重新量化”闭环。
 
 **实验 1：诊断-修复闭环的收敛性**。Agent 从初始 2-bit 量化出发，经过多轮“诊断→修复→重新量化”循环，观测 PPL 的逐步改善。我们记录每轮修复的层数、修复动作类型、以及修复前后的质量变化，展示 Agent 的闭环探索过程。
 
@@ -328,25 +328,23 @@ Agent 在所有跳变层上均优先选择 protect_neurons（neuron-level 精准
 
 [11] SimuHome authors. (2024). SimuHome: A benchmark for evaluating LLMs in smart home automation.
 
-[12] [Paper B] — WSQ 理论推导（配套论文）
+[12] Xu, Y., et al. (2024). QA-LoRA: Quantization-aware low-rank adaptation of large language models. *ICLR 2024*.
 
-[13] Xu, Y., et al. (2024). QA-LoRA: Quantization-aware low-rank adaptation of large language models. *ICLR 2024*.
+[13] Li, Y., et al. (2024). LoftQ: LoRA-fine-tuning-aware quantization for large language models. *ICLR 2024*.
 
-[14] Li, Y., et al. (2024). LoftQ: LoRA-fine-tuning-aware quantization for large language models. *ICLR 2024*.
+[14] Tukey, J. W. (1977). *Exploratory Data Analysis*. Addison-Wesley, Reading, MA.
 
-[15] Tukey, J. W. (1977). *Exploratory Data Analysis*. Addison-Wesley, Reading, MA.
+[15] Dong, Z., Yao, Z., Gholami, A., Mahoney, M. W., & Keutzer, K. (2020). HAWQ-V2: Hessian aware trace-weighted quantization of neural networks. *NeurIPS 2020*.
 
-[16] Dong, Z., Yao, Z., Gholami, A., Mahoney, M. W., & Keutzer, K. (2020). HAWQ-V2: Hessian aware trace-weighted quantization of neural networks. *NeurIPS 2020*.
+[16] Merity, S., Xiong, C., Bradbury, J., & Socher, R. (2016). Pointer sentinel mixture models. *ICLR 2017*.
 
-[17] Merity, S., Xiong, C., Bradbury, J., & Socher, R. (2016). Pointer sentinel mixture models. *ICLR 2017*.
+[17] Hendrycks, D., Burns, C., Basart, S., Zou, A., Mazeika, M., Song, D., & Steinhardt, J. (2020). Measuring massive multitask language understanding. *ICLR 2021*.
 
-[18] Hendrycks, D., Burns, C., Basart, S., Zou, A., Mazeika, M., Song, D., & Steinhardt, J. (2020). Measuring massive multitask language understanding. *ICLR 2021*.
+[18] Grattafiori, A., et al. (2024). The Llama 3 herd of models. *arXiv:2407.21783*.
 
-[19] Grattafiori, A., et al. (2024). The Llama 3 herd of models. *arXiv:2407.21783*.
+[19] Gemma Team. (2024). Gemma 2: Improving open language models at a practical size. *arXiv:2408.00118*.
 
-[20] Gemma Team. (2024). Gemma 2: Improving open language models at a practical size. *arXiv:2408.00118*.
-
-[21] Williams, R. J. (1992). Simple statistical gradient-following algorithms for connectionist reinforcement learning. *Machine Learning*, 8(3-4), 229-256.
+[20] Williams, R. J. (1992). Simple statistical gradient-following algorithms for connectionist reinforcement learning. *Machine Learning*, 8(3-4), 229-256.
 
 ---
 
@@ -363,12 +361,12 @@ Agent 在所有跳变层上均优先选择 protect_neurons（neuron-level 精准
 | | WSQ | 4 | 8.291 |
 | | **Ours (full-stack)** | **3 (d=5)** | **7.230** |
 | | **Ours (full-stack)** | **2 (d=8)** | **8.970** |
-| **Llama 3.1 8B [19]** | FP16 | 16 | 7.244 |
+| **Llama 3.1 8B [18]** | FP16 | 16 | 7.244 |
 | | AWQ [4] | 4 | 7.513 |
 | | WSQ | 4 | 7.757 |
 | | **Ours (full-stack)** | **3 (d=5)** | **7.303** |
 | | **Ours (full-stack)** | **2 (d=8)** | **9.263** |
-| **Gemma 2 9B [20]** | FP16 | 16 | 19.912 |
+| **Gemma 2 9B [19]** | FP16 | 16 | 19.912 |
 | | AWQ [4] | 4 | 20.332 |
 | | WSQ | 4 | 21.889 |
 | | **Ours (full-stack)** | **3 (d=5)** | **9.358** |
