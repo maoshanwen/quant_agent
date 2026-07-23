@@ -194,7 +194,7 @@ SimuHome 实验揭示了一个被传统评测掩盖的现象：**任务难度会
 两个架构完全不同的模型（Qwen3: GQA + sliding window; Llama 3.1: RoPE + GQA）均呈现 L2→L4 断崖式下降，证实“难度放大损伤”是模型无关的结构性现象，而非特定架构的 artifact。值得注意的是，Full-stack QAT @2 在 L1 达到 0.933（超过 FP16），但 L2 仍坍塌至 0，说明 QAT 恢复了简单任务但未能根治高难度脆弱性——这正是 Agent 在线适应的动机。
 
 ![跨模型难度放大效应](../../results/figures/fig6_cross_model_difficulty.png)
-*图 4：跨模型难度放大对比。左：折线图，横轴 L1→L4，纵轴 score，Qwen3-14B 和 Llama 3.1 8B 两条线均呈现 L2→L4 断崖式下降。右：柱状图，两个模型各难度 score 并列对比。红色阴影标注坍塌区域。*
+*图 4：跨模型 SimuHome 分层难度对比。横轴 L1→L4，纵轴为 score。四条线（Qwen3-14B FP16、Llama 3.1 8B FP16/AWQ/Full-stack QAT）均在 L2 之后骤降至坍塌区，表明难度放大损伤跨架构、跨方法一致成立。红色阴影为坍塌区（score < 0.1）。*
 
 ### 5.2 诊断驱动量化的闭环行为分析
 
