@@ -374,11 +374,10 @@ def plot_combined_figure(data: dict, output_dir: str) -> None:
         
         # 在柱子上标注数值
         for bar, eff in zip(bars, efficiencies):
-            if strategy == "learned":
-                ax.text(
-                    bar.get_x() + bar.get_width() / 2, bar.get_height() + 0.002,
-                    f"{eff:.3f}", ha="center", va="bottom", fontsize=8, fontweight="bold"
-                )
+            ax.text(
+                bar.get_x() + bar.get_width() / 2, bar.get_height() + 0.002,
+                f"{eff:.3f}", ha="center", va="bottom", fontsize=7
+            )
     
     ax.set_xlabel("Task", fontsize=10)
     ax.set_ylabel("Trigger Efficiency\n(Score improvement per trigger)", fontsize=10)
