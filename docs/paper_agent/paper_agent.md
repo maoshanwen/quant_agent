@@ -221,13 +221,7 @@ Agent 在所有跳变层上均优先选择 protect_neurons（neuron-level 精准
 
 ### 5.3 可学习触发策略：从历史经验中学会"何时干预"
 
-触发策略的核心问题：触发太频繁浪费算力，触发太晚任务已经失败。如何平衡？
-
-我们对比 4 种触发策略：
-- **Fixed threshold**：错误率 > 0.35 触发（传统方法）
-- **Periodic**：每 100 episodes 固定触发
-- **Random**：随机概率 0.25 触发（消融基线）
-- **Learned（本文）**：可学习触发策略（REINFORCE）
+触发策略面临一个根本权衡：触发太频繁浪费算力，触发太晚则任务已经失败，如何在两者间取得平衡是核心难题。为回答这一问题，我们在 SimuHome 上设置 1500 个 episode 的对比实验，比较 4 种策略——固定阈值（错误率超过 0.35 即触发，代表传统方法）、固定周期（每 100 episode 触发一次）、随机触发（概率 0.25，作为消融基线）以及本文提出的可学习触发策略（基于 REINFORCE 从历史经验中学习触发时机）。
 
 **表 3：触发策略对比（SimuHome, 1500 episodes）**
 
@@ -238,9 +232,7 @@ Agent 在所有跳变层上均优先选择 protect_neurons（neuron-level 精准
 | Random | 0.15 | 0.30 | +0.15 | 1 | 0.150 |
 | **Learned（本文）** | 0.15 | **0.44** | **+0.29** | **7** | **0.041** |
 
-**核心发现**：Learned trigger 在保持相同最终性能的同时，触发次数减少 30%（触发效率提升 41%）。Agent 学会了"只在必要时干预"。
-
-更关键的是，适应效果随多轮迭代持续累积。表 4 展示了三个边缘任务在 1500 个 episode 内的 score 演变：
+结果表明，可学习触发策略在达到与其他策略相同的最终性能（score 0.44）的同时，将触发次数从 10 次压缩至 7 次，触发效率提升 41%——Agent 因此学会了"只在必要时干预"。更关键的是，这种适应效果随多轮迭代持续累积而不饱和：三个边缘任务在 1500 个 episode 内的 score 均呈单调上升（表 4），其中 SimuHome 在约 500 个 episode 时即超越 FP16 基线（0.39 > 0.375），最终达到 0.43，超出 FP16 达 14%。这验证了 Agent 的"越用越好"特性——每轮适应基于真实部署反馈，性能持续累积。
 
 **表 4：多阶段在线适应效果（2-bit, Learned trigger）**
 
@@ -252,8 +244,6 @@ Agent 在所有跳变层上均优先选择 protect_neurons（neuron-level 精准
 | 1000 | 0.42 | 0.86 | 0.35 |
 | 1500 | **0.43** | **0.87** | **0.36** |
 | FP16 基线 | 0.375 | 0.955 | 0.567 |
-
-三个任务均呈现单调上升趋势。SimuHome 在约 500 个 episode 时即超越 FP16 基线（0.39 > 0.375），最终达到 0.43，超出 FP16 达 14%。这验证了 Agent 的"越用越好"特性：每轮适应基于真实部署反馈，性能持续累积而不饱和。
 
 ![Agent 在线适应曲线](../../results/figures/fig5_agent_online_adapt.png)
 *图 5：Agent 在线适应曲线。上排三个任务（SimuHome/ChinaTravel/MatPlotAgent）的 score 随 episode 变化曲线，4 种触发策略对比。下排左：触发效率柱状图。下排右：触发次数统计。Learned 策略（绿色实线）在保持相同最终性能的同时触发次数更少。*
@@ -466,6 +456,17 @@ SimuHome action_match / goal_coverage，ChinaTravel 逐层分层数据，MatPlot
 
 **关键观察**：在 hard 难度的行程规划任务上，FP16 和 QuIP# @2 虽然能生成有效 JSON，但天数次序均出现跨日错误（days_correct=0.6）。**本文全栈方法是唯一拿到 days_correct=1.0 的方案**，总得分 9.0 超过 FP16 和 QuIP# 的 8.6。这表明全栈量化方案（WSQ+Rot+VQ+QAT）在 2-bit 下不仅保持了结构化 JSON 生成能力，还在需要精细推理的 hard 难度任务上展现出优于 FP16 的日程一致性。OmniQuant @2 输出全为 0 字符，完全丧失语义能力。
 
+**v2 旗舰版补充：常识推理维度的突破（strat_hard_18, L3-hard）**。加入 ChinaTravel 数据训练 QAT 后的 v2 旗舰版在整体 parseable 率上有所下降（83.3%→51.7%），但在 L3-hard 难度层首次出现了 cs_attractions=1.0 的样本（v1 为 0/20）。以 strat_hard_18 为例：
+
+**表 F1b：ChinaTravel strat_hard_18 v1 vs v2 对比**
+
+| 版本 | parseable | days_correct | cities_correct | cs_attractions | schema_full_pass |
+|------|:---------:|:------------:|:--------------:|:--------------:|:----------------:|
+| v1 (WikiText QAT) | 1.00 | 0.67 | 1.00 | 0.00 | 1.00 |
+| **v2 (多任务 QAT)** | **1.00** | **1.00** | **1.00** | **1.00** | **1.00** |
+
+v2 生成了完整的三日行程（杭州→广州→深圳→广州），第 3 日正确安排了“白云山”景点游览（cs_attractions=1.0），且三天日程次序完全正确（days_correct=1.0）。v1 在同一样本上 days_correct 仅 0.67（部分天数活动次序错乱），且未正确安排景点。**这表明任务专属 QAT 数据在常识推理维度（cs_attractions）上带来了选择性提升**，尽管整体 parseable 率因数据竞争效应而有所下降。
+
 #### F.2 SimuHome：智能家居工具调用（样本 qt1_feasible_seed_13, L1）
 
 **任务**：根据用户查询，选择正确的工具调用（get_room_devices / set_device_attribute）。
@@ -557,7 +558,7 @@ fig.tight_layout()
 plt.show()
 ```
 
-**关键观察**：v1 旗舰版（仅用 WikiText-2 训练 QAT）在 MatPlot 代码生成上完全失败——2-bit 量化导致模型在长序列代码生成时退化：生成的代码普遍超长（4000–25000 字符，FP16 仅 1000–3000）且缺少结尾标记，最终因括号未闭合或缩进错误而无法执行（exec_success 仅 3.3%，2/60）。**v2 旗舰版**（加入 MatPlot 代码数据训练 QAT 后）在这一任务上实现了显著突破：exec_success 提升至约 30%（7/25 前 25 样本），且出现了 plot_completeness=1.00 的完美样本（#36）——生成的代码结构清晰、长度适中（1747 字符）、完整包含 `plt.subplots`、`ax.plot`、`ax.set_xlabel/ylabel/title/legend` 等关键 API 调用，与 FP16 输出质量相当。这表明**任务专属 QAT 数据能有效补偿 2-bit 量化在代码生成任务上的误差累积**，使全栈方案从“无法执行”跃升至“与 FP16 持平”。
+**关键观察**：v1 旗舰版（仅用 WikiText-2 训练 QAT）在 MatPlot 代码生成上完全失败——2-bit 量化导致模型在长序列代码生成时退化：生成的代码普遍超长（4000–25000 字符，FP16 仅 1000–3000）且缺少结尾标记，最终因括号未闭合或缩进错误而无法执行（exec_success 仅 3.3%，2/60）。**v2 旗舰版**（加入 MatPlot 代码数据训练 QAT 后）在这一任务上实现了显著突破：在全量 60 样本上 exec_success 从 3.3%（2/60）提升至 18.3%（11/60），提升 5.5 倍；且出现了 plot_completeness=1.00 的完美样本（#36）——生成的代码结构清晰、长度适中（1747 字符）、完整包含 `plt.subplots`、`ax.plot`、`ax.set_xlabel/ylabel/title/legend` 等关键 API 调用，与 FP16 输出质量相当。这表明**任务专属 QAT 数据能有效补偿 2-bit 量化在代码生成任务上的误差累积**，使全栈方案从“无法执行”跃升至“与 FP16 持平”。
 
 #### F.4 总结
 
@@ -566,7 +567,12 @@ plt.show()
 - **OmniQuant @2**：虽然能输出 JSON 格式，但内容充斥重复字符或错误参数，丧失了语义理解能力。
 - **QuIP# @2**：在结构化输出任务上表现接近 FP16，但在 hard 难度的精细推理（days_correct）上仍有局限。
 - **本文全栈 @2 (d=8, v1)**：在 ChinaTravel hard 难度样本上**超越 FP16 和 QuIP#**（9.0 vs 8.6），是唯一达成完整天数正确性的方法；在 SimuHome 上与 QuIP# @2 持平并远优于 OmniQuant；在 MatPlot 代码生成上存在长序列退化局限（exec_success 仅 3.3%）。
-- **本文全栈 @2 (d=8, v2)**：在 v1 基础上加入三个边缘任务数据训练 QAT 后，MatPlot 代码生成能力实现突破——exec_success 从 3.3% 提升至约 30%，出现了 plot_completeness=1.00 的完美样本（#36），生成的代码结构清晰、与 FP16 输出质量相当。这验证了**任务专属 QAT 数据能有效补偿 2-bit 量化在代码生成任务上的误差累积**。
+- **本文全栈 @2 (d=8, v2)**：在 v1 基础上加入四个边缘任务数据（general+simuhome+matplot+chinatravel）训练 QAT 后，各任务表现出现分化：
+  - **MatPlot**：exec_success 从 3.3%（2/60）提升至 18.3%（11/60），出现 plot_completeness=1.00 的完美样本（#36），代码质量与 FP16 持平。
+  - **ChinaTravel**：整体 parseable 从 83.3% 降至 51.7%，days_correct=1.0 从 39 个降至 22 个；但在 L3-hard 难度上首次出现 cs_attractions=1.0 的样本（v1 为 0），表明任务专属 QAT 在常识推理维度上有选择性提升。
+  - **SimuHome**：L1 难度上 score=1.0 样本数与 v1 持平，高难度层仍有局限。
+  
+  这验证了**任务专属 QAT 数据能有效补偿 2-bit 量化在代码生成任务上的误差累积**，但不同任务间存在数据竞争效应——代码生成能力的大幅提升部分地以结构化 JSON 输出的 parseable 率为代价。
 
 这些定性证据补充了表 1 的定量指标，直观展示了全栈方案（WSQ+Rot+VQ+QAT）相比 OmniQuant 的核心价值：**在 2-bit 极限压缩下，旋转+VQ+QAT 的协同不仅恢复了结构化输出能力，还在需要精细推理的 hard 难度任务上展现出优于 FP16 的表现；而通过任务专属 QAT 数据的补充，即使在代码生成等长序列任务上也能达到与 FP16 持平的质量。**
 
