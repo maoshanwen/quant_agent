@@ -16,11 +16,11 @@ from matplotlib.patches import FancyArrowPatch
 # ============================================================
 # 颜色与全局样式
 # ============================================================
-# 学术配色：低饱和冷暖克制，白底，serif 字体（参考 Nature/Science 期刊风格）
-C_UNIFORM = "#1F4E79"   # 深靛蓝（Uniform）
-C_WSQ     = "#2A6F6F"   # 深青墨（WSQ）
-C_RED     = "#8B2E2E"   # 暗砖红（标注）
-C_ORANGE  = "#B8860B"   # 琥珀（标注）
+# 学术配色：蓝-橙双色主调（Uniform=蓝，WSQ=橙），白底，serif 字体
+C_UNIFORM = "#1F77B4"   # 学术蓝（Uniform）
+C_WSQ     = "#E6862E"   # 学术橙（WSQ）
+C_RED     = "#9E3B33"   # 暗红（跳变标注）
+C_ORANGE  = "#6B7280"   # 中性灰（次要标注）
 C_GRAY    = "#6B7280"   # 中性灰
 BG_GRAY   = "#FFFFFF"   # 纯白底
 
