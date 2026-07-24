@@ -17,7 +17,7 @@ from matplotlib.patches import FancyArrowPatch
 # 颜色与全局样式
 # ============================================================
 # 学术配色：蓝-橙双色主调（Uniform=蓝，WSQ=橙），白底，serif 字体
-C_UNIFORM = "#1F77B4"   # 学术蓝（Uniform）
+C_UNIFORM = "#5B9BD5"   # 学术蓝（Uniform，浅蓝）
 C_WSQ     = "#E6862E"   # 学术橙（WSQ）
 C_RED     = "#9E3B33"   # 暗红（跳变标注）
 C_ORANGE  = "#6B7280"   # 中性灰（次要标注）
@@ -148,16 +148,22 @@ fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14, 5.0))
 plot_distribution_panel(ax1)
 plot_layer_mse_panel(ax2)
 
-# 中间因果箭头（弱化为细箭头，避免抢镜双面板并列关系）
-fig.text(0.50, 0.52, r"$\Rightarrow$", fontsize=20, ha="center", va="center",
-         color=C_GRAY, fontweight="bold")
-fig.text(0.50, 0.44, "causes", fontsize=10, ha="center", va="center",
-         color=C_GRAY, style="italic")
-
 fig.suptitle("Uniform quantization levels mismatch LLM weight distributions,\ncausing jump degradation",
              fontsize=13, fontweight="bold", y=0.98)
 
 plt.tight_layout(rect=[0, 0, 1, 0.93])
+# 加大两面板间距，避免中间箭头遮挡右图 y 轴
+fig.subplots_adjust(wspace=0.30)
+
+# 中间因果箭头：按两面板实际间隙中点定位
+pos1 = ax1.get_position()
+pos2 = ax2.get_position()
+x_mid = (pos1.x1 + pos2.x0) / 2
+fig.text(x_mid, 0.52, r"$\Rightarrow$", fontsize=18, ha="center", va="center",
+         color=C_GRAY, fontweight="bold")
+fig.text(x_mid, 0.45, "causes", fontsize=9, ha="center", va="center",
+         color=C_GRAY, style="italic")
+
 fig.savefig("docs/paper_wsq/figures/fig_intro_motivation.png", dpi=200, bbox_inches="tight",
             facecolor="white", edgecolor="none")
 fig.savefig("docs/paper_wsq/figures/fig_intro_motivation.pdf", bbox_inches="tight",
