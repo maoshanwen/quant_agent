@@ -16,12 +16,13 @@ from matplotlib.patches import FancyArrowPatch
 # ============================================================
 # 颜色与全局样式
 # ============================================================
-C_UNIFORM = "#2196F3"   # 蓝色
-C_WSQ     = "#4CAF50"   # 绿色
-C_RED     = "#E53935"   # 红色标注
-C_ORANGE  = "#FF9800"   # 橙色标注
-C_GRAY    = "#9E9E9E"
-BG_GRAY   = "#F5F5F5"
+# 学术配色：低饱和冷暖克制，白底，serif 字体（参考 Nature/Science 期刊风格）
+C_UNIFORM = "#1F4E79"   # 深靛蓝（Uniform）
+C_WSQ     = "#2A6F6F"   # 深青墨（WSQ）
+C_RED     = "#8B2E2E"   # 暗砖红（标注）
+C_ORANGE  = "#B8860B"   # 琥珀（标注）
+C_GRAY    = "#6B7280"   # 中性灰
+BG_GRAY   = "#FFFFFF"   # 纯白底
 
 plt.rcParams.update({
     "font.family": "serif",
@@ -61,15 +62,15 @@ def plot_distribution_panel(ax):
         ax.axvline(lv, color=C_WSQ, alpha=0.35, linewidth=0.8, linestyle="--", zorder=1)
         ax.plot(lv, pdf[idx], "^", color=C_WSQ, markersize=5, zorder=6)
 
-    # 标注区域
+    # 标注区域（降低阴影透明度，保持克制）
     # 中心精度不足
-    ax.axvspan(-0.8, 0.8, alpha=0.08, color=C_RED, zorder=0)
+    ax.axvspan(-0.8, 0.8, alpha=0.06, color=C_RED, zorder=0)
     ax.annotate("Precision\ninsufficient", xy=(0, pdf[250] * 0.5),
                 fontsize=8, color=C_RED, ha="center", va="center", style="italic")
 
     # 尾部码字浪费
-    ax.axvspan(2.0, 3.2, alpha=0.08, color=C_ORANGE, zorder=0)
-    ax.axvspan(-3.2, -2.0, alpha=0.08, color=C_ORANGE, zorder=0)
+    ax.axvspan(2.0, 3.2, alpha=0.06, color=C_ORANGE, zorder=0)
+    ax.axvspan(-3.2, -2.0, alpha=0.06, color=C_ORANGE, zorder=0)
     ax.annotate("Wasted\ncodes", xy=(2.6, pdf[100] * 0.4),
                 fontsize=8, color=C_ORANGE, ha="center", va="center", style="italic")
 
@@ -147,19 +148,19 @@ fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14, 5.0))
 plot_distribution_panel(ax1)
 plot_layer_mse_panel(ax2)
 
-# 中间因果箭头
-fig.text(0.50, 0.52, "→", fontsize=28, ha="center", va="center",
-         color=C_RED, fontweight="bold")
-fig.text(0.50, 0.44, "Why?", fontsize=11, ha="center", va="center",
-         color=C_RED, fontweight="bold", style="italic")
+# 中间因果箭头（弱化为细箭头，避免抢镜双面板并列关系）
+fig.text(0.50, 0.52, r"$\Rightarrow$", fontsize=20, ha="center", va="center",
+         color=C_GRAY, fontweight="bold")
+fig.text(0.50, 0.44, "causes", fontsize=10, ha="center", va="center",
+         color=C_GRAY, style="italic")
 
 fig.suptitle("Uniform quantization levels mismatch LLM weight distributions,\ncausing jump degradation",
              fontsize=13, fontweight="bold", y=0.98)
 
 plt.tight_layout(rect=[0, 0, 1, 0.93])
-fig.savefig("results/fig_intro_motivation.png", dpi=200, bbox_inches="tight",
+fig.savefig("docs/paper_wsq/figures/fig_intro_motivation.png", dpi=200, bbox_inches="tight",
             facecolor="white", edgecolor="none")
-fig.savefig("results/fig_intro_motivation.pdf", bbox_inches="tight",
+fig.savefig("docs/paper_wsq/figures/fig_intro_motivation.pdf", bbox_inches="tight",
             facecolor="white", edgecolor="none")
 print("Saved: results/fig_intro_motivation.png")
 print("Saved: results/fig_intro_motivation.pdf")
