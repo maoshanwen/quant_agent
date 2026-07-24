@@ -27,12 +27,12 @@ BG_GRAY   = "#FFFFFF"   # 纯白底
 plt.rcParams.update({
     "font.family": "serif",
     "font.serif": ["Times New Roman", "DejaVu Serif"],
-    "font.size": 13,
+    "font.size": 16,
     "axes.linewidth": 1.2,
     "xtick.major.width": 1.0,
     "ytick.major.width": 1.0,
-    "xtick.labelsize": 12,
-    "ytick.labelsize": 12,
+    "xtick.labelsize": 15,
+    "ytick.labelsize": 15,
 })
 
 # ============================================================
@@ -68,22 +68,22 @@ def plot_distribution_panel(ax):
     # 中心精度不足
     ax.axvspan(-0.8, 0.8, alpha=0.06, color=C_RED, zorder=0)
     ax.annotate("Precision\ninsufficient", xy=(0, pdf[250] * 0.5),
-                fontsize=10, color=C_RED, ha="center", va="center", style="italic")
+                fontsize=13, color=C_RED, ha="center", va="center", style="italic")
 
     # 尾部码字浪费
     ax.axvspan(2.0, 3.2, alpha=0.06, color=C_ORANGE, zorder=0)
     ax.axvspan(-3.2, -2.0, alpha=0.06, color=C_ORANGE, zorder=0)
     ax.annotate("Wasted\ncodes", xy=(2.6, pdf[100] * 0.4),
-                fontsize=10, color=C_ORANGE, ha="center", va="center", style="italic")
+                fontsize=13, color=C_ORANGE, ha="center", va="center", style="italic")
 
     # 图例
     ax.plot([], [], "v", color=C_UNIFORM, markersize=6, label="Uniform levels (16)")
     ax.plot([], [], "^", color=C_WSQ, markersize=6, label="WSQ levels (Lloyd-Max)")
-    ax.legend(loc="upper right", fontsize=10, framealpha=0.9)
+    ax.legend(loc="upper right", fontsize=13, framealpha=0.9)
 
-    ax.set_xlabel("Weight value $w$", fontsize=13)
-    ax.set_ylabel("Density $p(w)$", fontsize=13)
-    ax.set_title("(a) Level–distribution mismatch", fontsize=14, fontweight="bold")
+    ax.set_xlabel("Weight value $w$", fontsize=16)
+    ax.set_ylabel("Density $p(w)$", fontsize=16)
+    ax.set_title("(a) Level–distribution mismatch", fontsize=17, fontweight="bold")
     ax.set_xlim(-3.5, 3.5)
     ax.set_ylim(-0.02, 0.45)
     ax.spines["top"].set_visible(False)
@@ -113,13 +113,13 @@ def plot_layer_mse_panel(ax):
     # 标注跳变点
     # L6 突发跳变
     ax.annotate("Sudden jump\n(L6)", xy=(6, uniform_mse[6]), xytext=(10, uniform_mse[6] * 3),
-                fontsize=11, color=C_RED, fontweight="bold",
+                fontsize=14, color=C_RED, fontweight="bold",
                 arrowprops=dict(arrowstyle="->", color=C_RED, lw=1.5),
                 ha="center")
 
     # L33-39 级联跳变
     ax.annotate("Cascading\n(L33-39)", xy=(36, uniform_mse[36]), xytext=(28, uniform_mse[36] * 0.3),
-                fontsize=11, color=C_RED, fontweight="bold",
+                fontsize=14, color=C_RED, fontweight="bold",
                 arrowprops=dict(arrowstyle="->", color=C_RED, lw=1.5),
                 ha="center")
 
@@ -128,14 +128,14 @@ def plot_layer_mse_panel(ax):
     ax.annotate("WSQ reduces\nfinal MSE by 40.6%",
                 xy=(39, (uniform_mse[39] * wsq_mse[39])**0.5),
                 xytext=(22, 5e-01),
-                fontsize=11, color=C_WSQ, fontweight="bold",
+                fontsize=14, color=C_WSQ, fontweight="bold",
                 arrowprops=dict(arrowstyle="->", color=C_WSQ, lw=1.2),
                 ha="center")
 
-    ax.legend(loc="upper left", fontsize=11, framealpha=0.9)
-    ax.set_xlabel("Transformer layer", fontsize=13)
-    ax.set_ylabel("Activation MSE (log scale)", fontsize=13)
-    ax.set_title("(b) Jump degradation across layers", fontsize=14, fontweight="bold")
+    ax.legend(loc="upper left", fontsize=13, framealpha=0.9)
+    ax.set_xlabel("Transformer layer", fontsize=16)
+    ax.set_ylabel("Activation MSE (log scale)", fontsize=16)
+    ax.set_title("(b) Jump degradation across layers", fontsize=17, fontweight="bold")
     ax.set_xlim(-1, 41)
     ax.set_ylim(1e-5, 1e2)
     ax.spines["top"].set_visible(False)
@@ -159,9 +159,9 @@ fig.subplots_adjust(wspace=0.30)
 pos1 = ax1.get_position()
 pos2 = ax2.get_position()
 x_mid = pos1.x1 + (pos2.x0 - pos1.x1) * 0.30
-fig.text(x_mid, 0.55, r"$\Rightarrow$", fontsize=20, ha="center", va="center",
+fig.text(x_mid, 0.55, r"$\Rightarrow$", fontsize=24, ha="center", va="center",
          color=C_GRAY, fontweight="bold")
-fig.text(x_mid, 0.47, "causes", fontsize=11, ha="center", va="center",
+fig.text(x_mid, 0.47, "causes", fontsize=13, ha="center", va="center",
          color=C_GRAY, style="italic")
 
 fig.savefig("docs/paper_wsq/figures/fig_intro_motivation.png", dpi=200, bbox_inches="tight",
