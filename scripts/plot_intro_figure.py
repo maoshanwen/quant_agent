@@ -155,10 +155,10 @@ plt.tight_layout(rect=[0, 0, 1, 0.93])
 # 加大两面板间距，避免中间箭头遮挡右图 y 轴
 fig.subplots_adjust(wspace=0.30)
 
-# 中间因果箭头：按两面板实际间隙中点定位
+# 中间因果箭头：靠近左图一侧（间隙偏左 30% 处）
 pos1 = ax1.get_position()
 pos2 = ax2.get_position()
-x_mid = (pos1.x1 + pos2.x0) / 2
+x_mid = pos1.x1 + (pos2.x0 - pos1.x1) * 0.30
 fig.text(x_mid, 0.52, r"$\Rightarrow$", fontsize=18, ha="center", va="center",
          color=C_GRAY, fontweight="bold")
 fig.text(x_mid, 0.45, "causes", fontsize=9, ha="center", va="center",
