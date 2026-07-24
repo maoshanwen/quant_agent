@@ -15,16 +15,15 @@ from matplotlib.lines import Line2D
 # ============================================================
 # 颜色与全局样式
 # ============================================================
-# 学术克制配色: 低饱和、冷暖对比、白底
-C_FP16    = "#455A64"   # 蓝灰 - FP16
-C_QUANT   = "#8B3A3A"   # 暗砖红 - 量化/损伤 (传统侧强调)
-C_DEPLOY  = "#546E7A"   # 石板灰 - 部署
-C_MONITOR = "#B26A00"   # 琥珀 - 监控
-C_ADAPT   = "#1A3A6B"   # 深靛蓝 - 适应 (Agent侧强调)
-C_REQUANT = "#2C5F5D"   # 青墨 - 重新量化
-C_GRAY    = "#78909C"
-C_BG_LEFT = "#FFFFFF"   # 纯白底 (传统侧)
-C_BG_RIGHT = "#FFFFFF"  # 纯白底 (Agent侧)
+C_FP16    = "#1565C0"   # 深蓝 - FP16
+C_QUANT   = "#E53935"   # 红色 - 量化/损伤
+C_DEPLOY  = "#43A047"   # 绿色 - 部署
+C_MONITOR = "#FF9800"   # 橙色 - 监控
+C_ADAPT   = "#7B1FA2"   # 紫色 - 适应
+C_REQUANT = "#00897B"   # 青色 - 重新量化
+C_GRAY    = "#757575"
+C_BG_LEFT = "#FFF3F3"   # 左面板淡红底
+C_BG_RIGHT = "#F3FFF5"  # 右面板淡绿底
 
 plt.rcParams.update({
     "font.family": "serif",
