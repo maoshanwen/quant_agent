@@ -79,7 +79,7 @@ def plot_distribution_panel(ax):
     # 图例
     ax.plot([], [], "v", color=C_UNIFORM, markersize=6, label="Uniform levels (16)")
     ax.plot([], [], "^", color=C_WSQ, markersize=6, label="WSQ levels (Lloyd-Max)")
-    ax.legend(loc="upper right", fontsize=15, framealpha=0.9)
+    ax.legend(loc="upper left", fontsize=15, framealpha=0.9)
 
     ax.set_xlabel("Weight value $w$", fontsize=19)
     ax.set_ylabel("Density $p(w)$", fontsize=19)
