@@ -475,7 +475,10 @@ class ChinaTravelTask(BaseTask):
                 logger.error("No ChinaTravel data loaded for level=%s", level)
                 continue
 
-            per_level = num_samples // len(levels) if len(levels) > 1 else num_samples
+            if num_samples > 0:
+                per_level = num_samples // len(levels) if len(levels) > 1 else num_samples
+            else:
+                per_level = len(qids)
             for qid in qids[:per_level]:
                 if qid in qdata:
                     entry = qdata[qid]

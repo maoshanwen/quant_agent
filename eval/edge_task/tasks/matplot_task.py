@@ -212,7 +212,10 @@ class MatPlotTask(BaseTask):
             with open(json_path, "r", encoding="utf-8") as f:
                 data = json.load(f)
 
-            per_level = num_samples // len(levels) if len(levels) > 1 else num_samples
+            if num_samples > 0:
+                per_level = num_samples // len(levels) if len(levels) > 1 else num_samples
+            else:
+                per_level = len(data)
             for entry in data[:per_level]:
                 data_dir = os.path.join(data_path, "data", str(entry["id"]))
                 csv_files = []
