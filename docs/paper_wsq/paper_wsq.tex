@@ -468,12 +468,12 @@ Model & Method & Bits & PPL$\downarrow$ \\
 \end{tabular}
 \end{table}
 
-[Placeholder: Full-stack (WSQ+Rot+VQ+QAT) is effective across architectures: Qwen3 (QK-Norm), Gemma 2 (sliding window attention), Llama 3.1 (GQA) all show consistent patterns. The unified operator $\hat{W} = T^{-1}(Q_\Lambda(T(W)))$ exhibits different theoretical depth at different bit widths: 4-bit needs only scalar Lloyd-Max levels; 3-bit requires rotation as geometric warp; 2-bit extends to high-dimensional lattice ($E_8$ VQ) and end-to-end mapping (QAT). 3-bit full-stack approaches or exceeds FP16; 2-bit full-stack recovers to usable range.]
+Full-stack (WSQ+Rot+VQ+QAT) is effective across architectures: Qwen3 (QK-Norm), Gemma 2 (sliding window attention), Llama 3.1 (GQA) all show consistent patterns. The unified operator $\hat{W} = T^{-1}(Q_\Lambda(T(W)))$ exhibits different theoretical depth at different bit widths: 4-bit needs only scalar Lloyd-Max levels; 3-bit requires rotation as geometric warp; 2-bit extends to high-dimensional lattice ($E_8$ VQ) and end-to-end mapping (QAT). 3-bit full-stack approaches or exceeds FP16; 2-bit full-stack recovers to usable range.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{figures/fig6_cross_model_difficulty.png}
-\caption{[Placeholder: Difficulty-stratified performance on edge tasks across three architectures (Qwen3-14B, Gemma 2 9B, Llama 3.1 8B). WSQ full-stack is effective on all architectures---at lower bits, the unified operator naturally unfolds richer mathematical structure (rotation $\to$ high-dim lattice $\to$ end-to-end optimization), validating cross-architecture universality of warped-space theory.]}
+\caption{Difficulty-stratified performance on edge tasks across three architectures (Qwen3-14B, Gemma 2 9B, Llama 3.1 8B). WSQ full-stack is effective on all architectures---at lower bits, the unified operator naturally unfolds richer mathematical structure (rotation $\to$ high-dim lattice $\to$ end-to-end optimization), validating cross-architecture universality of warped-space theory.}
 \end{figure}
 
 \section{Element-Level Compensation Strategy Analysis}
@@ -527,7 +527,7 @@ At $p=0.1$\%, MSE is reduced by 11.1\% at a cost of only +0.049 bits---the only 
 
 \section{Jump Detection Hyperparameter Sensitivity}
 
-\textbf{Experimental setup}. [Placeholder: For Qwen3-14B L20 and L25 q\_proj, 2-bit quantization then per-neuron cosine similarity drop scanning. Gradient distribution is highly non-normal (L20 kurtosis 117, L25 kurtosis 124). Compare three robust threshold methods: IQR ($k \in \{1.0, 1.5, 2.0, 2.5, 3.0\}$), 3$\sigma$ ($k \in \{2,3,4\}$), MAD ($k \in \{2,3,4\}$).]
+\textbf{Experimental setup}. For Qwen3-14B L20 and L25 q\_proj, 2-bit quantization then per-neuron cosine similarity drop scanning. Gradient distribution is highly non-normal (L20 kurtosis 117, L25 kurtosis 124). Compare three robust threshold methods: IQR ($k \in \{1.0, 1.5, 2.0, 2.5, 3.0\}$), 3$\sigma$ ($k \in \{2,3,4\}$), MAD ($k \in \{2,3,4\}$).
 
 \textbf{Detection results}.
 
@@ -567,7 +567,7 @@ MAD(4) & 26 & 5.2\% & 17 & 3.4\% & 5.40 \\
 
 \section{Full-Stack Ablation (2-bit)}
 
-[Placeholder: Appendix A shows full-stack (WSQ+Rot+VQ+QAT) recovers Qwen3-14B 2-bit PPL from 676159 to 8.970. To isolate component contributions, we design incremental ablation: starting from pure WSQ2, adding rotation ($T_{\text{geometric}}=H$), vector quantization ($E_8$ lattice, dim $d$), and QAT (end-to-end compensation).]
+Appendix A shows full-stack (WSQ+Rot+VQ+QAT) recovers Qwen3-14B 2-bit PPL to 8.970. To isolate component contributions, we design incremental ablation: starting from pure WSQ2, adding rotation ($T_{\text{geometric}}=H$), vector quantization ($E_8$ lattice, dim $d$), and QAT (end-to-end compensation).
 
 \begin{table}[h]
 \caption{Full-stack incremental ablation (2-bit)}
@@ -588,12 +588,12 @@ Pure WSQ2 & 0 & 676159 & 0.229 & 0.346 & 0.494 & 0.424 & 0.230 \\
 }
 \end{table}
 
-[Placeholder: Ablation shows clear four-level ladder: pure WSQ2 unusable (PPL 676159) $\to$ rotation necessary but insufficient (39049) $\to$ codebook introduces decisive transition (52.16) $\to$ QAT pushes into usable range (8.970, near FP16 baseline 8.128). Consistent with unified framework: scalar levels suffice at 4-bit, but 2-bit extreme compression requires sequential unfolding of geometric warping, high-dimensional lattice, and end-to-end mapping. Notably, rotation and VQ deploy-time extra params $\approx 0$; QAT increments absorbed back into quantized weights via weight absorption---deployed model remains true 2-bit.]
+Ablation shows clear four-level ladder: pure WSQ2 unusable (PPL 676159) $\to$ rotation necessary but insufficient (39049) $\to$ codebook introduces decisive transition (52.16) $\to$ QAT pushes into usable range (8.970, near FP16 baseline 8.128). Consistent with unified framework: scalar levels suffice at 4-bit, but 2-bit extreme compression requires sequential unfolding of geometric warping, high-dimensional lattice, and end-to-end mapping. Notably, rotation and VQ deploy-time extra params $\approx 0$; QAT increments absorbed back into quantized weights via weight absorption---deployed model remains true 2-bit.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{figures/fig4_ablation_ladder.png}
-\caption{[Placeholder: Full-stack ablation ladder. X-axis: component accumulation stage; Y-axis: PPL (log scale). Pure WSQ2 PPL extremely high (labeled ``collapse''); +Rot drops significantly but still unusable; +VQ enters usable degradation zone; +QAT(d=8) approaches FP16 baseline.]}
+\caption{Full-stack ablation ladder. X-axis: component accumulation stage; Y-axis: PPL (log scale). Pure WSQ2 PPL extremely high (labeled ``collapse''); +Rot drops significantly but still unusable; +VQ enters usable degradation zone; +QAT(d=8) approaches FP16 baseline.}
 \end{figure}
 
 \end{document}
