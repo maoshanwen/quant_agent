@@ -127,7 +127,7 @@
 
 [Placeholder: Key insight: optimal trigger timing depends on runtime task distribution, which drifts after deployment, so trigger strategy must learn from online experience. We model the trigger decision as a contextual bandit---runtime state (recent success rate, failure mode distribution, interval since last trigger) as context, trigger/not as action, adaptation score gain minus trigger cost $c_{\text{trigger}}$ as reward. A lightweight policy network (2-layer MLP, $<$1K params) outputs trigger probability, updated online via REINFORCE \citep{williams1992reinforce}.]
 
-[Placeholder: Key advantages: (1) \textbf{edge-feasible}---minimal parameters, no gradient backprop needed; (2) \textbf{bandit feedback only}---no labeled data needed, just score delta as reward; (3) \textbf{self-evolving}---trigger policy itself evolves with experience. In simulated distribution drift (Appendix G): learnable trigger cumulative reward 9\% higher than fixed threshold (163.84 vs 150.60), 14\% higher than fixed period (163.84 vs 143.25). Hyperparameter $c_{\text{trigger}}$ sweet spot at 0.01--0.05.]
+[Placeholder: Key advantages: (1) \textbf{edge-feasible}---minimal parameters, no gradient backprop needed; (2) \textbf{bandit feedback only}---no labeled data needed, just score delta as reward; (3) \textbf{self-evolving}---trigger policy itself evolves with experience. In simulated distribution drift (Appendix F): learnable trigger cumulative reward 9\% higher than fixed threshold (163.84 vs 150.60), 14\% higher than fixed period (163.84 vs 143.25). Hyperparameter $c_{\text{trigger}}$ sweet spot at 0.01--0.05.]
 
 \subsection{Quantization-Aware Adaptation and Zero-Overhead Deployment}
 
@@ -343,56 +343,9 @@ Model & Method & Bits & PPL$\downarrow$ \\
 
 [Placeholder: Full-stack approach is effective across three different architectures, confirming architecture independence.]
 
-\section{Edge Task Detailed Metrics}
+\section{Edge Task Detailed Results and Response Comparison}
 
-[Placeholder: SimuHome action\_match / goal\_coverage, ChinaTravel per-level stratified data, MatPlot plot\_completeness, and other complete data.]
-
-\section{QAT Training Details}
-
-[Placeholder: Adaptation parameter scale, learning rate, data ratio, training time, convergence curves.]
-
-\section{Data Volume Sensitivity Analysis}
-
-\begin{table}[h]
-\caption{Data volume sensitivity}
-\centering
-\small
-\begin{tabular}{ccc}
-\toprule
-Data volume & 2-bit PPL & 3-bit PPL \\
-\midrule
-500 & (TBD) & (TBD) \\
-1000 & (TBD) & (TBD) \\
-2000 & (TBD) & (TBD) \\
-4000 & (TBD) & (TBD) \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-[Placeholder: Conclusion: small data (500--1000 samples) can significantly improve quantized model quality, validating Agent online adaptation data efficiency.]
-
-\section{Weight Absorption vs.\ Parameter-Attached Deployment}
-
-\begin{table}[h]
-\caption{Weight absorption vs.\ parameter attachment}
-\centering
-\footnotesize
-\begin{tabular}{lclp{2cm}}
-\toprule
-Method & PPL & Weight & Notes \\
-\midrule
-A. Absorb & (TBD) & N-bit & Fused into quant. weights \\
-B. Quant+FP16 & (TBD) & N+FP16 & Extra FP16 storage \\
-C. FP16 & (TBD) & FP16 & Upper bound \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-[Placeholder: Conclusion: Option A maintains true N-bit deployment advantage while fusing adaptation results via re-quantization, supporting multi-round adaptation without model bloat.]
-
-\section{2-bit Quantization Method Response Comparison}
-
-[Placeholder: To intuitively show the impact of 2-bit quantization on different edge task types, we select samples where our full-stack method (WSQ+Rot+VQ+QAT, d=8) performs best or shows discrimination vs.\ other 2-bit methods. Four methods compared: FP16, OmniQuant @2, QuIP\# @2, ours full-stack @2 (d=8). All outputs generated on Qwen3-14B with temperature=0.]
+To intuitively show the impact of 2-bit quantization on different edge task types, we select samples where our full-stack method (WSQ+Rot+VQ+QAT, d=8) performs best or shows discrimination vs.\ other 2-bit methods. Four methods compared: FP16, OmniQuant @2, QuIP\# @2, ours full-stack @2 (d=8). All outputs generated on Qwen3-14B with temperature=0.
 
 \subsection{ChinaTravel: Multi-Step Travel Planning (Sample strat\_hard\_05, L4-hard)}
 
@@ -578,7 +531,50 @@ plt.show()
 \end{verbatim}
 }
 
-Key observation: v1 (WikiText-2 only QAT) completely fails on MatPlot code generation---2-bit quantization degrades long-sequence code generation. \textbf{v2} (adding MatPlot code data for QAT) achieves breakthrough: exec\_success from 3.3\% (2/60) to 18.3\% (11/60), 5.5x improvement. On representative samples (Figure~F3), v2 matches FP16 quality on \#9/\#11, \textbf{surpasses FP16 on \#36} (FP16 fails with OverflowError while v2 achieves completeness=1.00), and matches FP16/QuIP\# on \#78 (3D scatter plot)---making v2 the only method succeeding on all four samples. This shows task-specific QAT data can effectively compensate 2-bit quantization error accumulation in code generation.
+Key observation: v1 (WikiText-2 only QAT) completely fails on MatPlot code generation---2-bit quantization degrades long-sequence code generation. \textbf{v2} (adding MatPlot code data for QAT) achieves breakthrough: exec\_success from 3.3\% (2/60) to 18.3\% (11/60), 5.5x improvement. On representative samples (Figure~B3), v2 matches FP16 quality on \#9/\#11, \textbf{surpasses FP16 on \#36} (FP16 fails with OverflowError while v2 achieves completeness=1.00), and matches FP16/QuIP\# on \#78 (3D scatter plot)---making v2 the only method succeeding on all four samples. This shows task-specific QAT data can effectively compensate 2-bit quantization error accumulation in code generation.
+
+\section{QAT Training Details and Baseline Comparison}
+
+[Placeholder: Adaptation parameter scale, learning rate, data ratio, training time, convergence curves. Comparison with static QAT baseline (EfficientQAT) to be added.]
+
+\section{Data Volume Sensitivity Analysis}
+
+\begin{table}[h]
+\caption{Data volume sensitivity}
+\centering
+\small
+\begin{tabular}{ccc}
+\toprule
+Data volume & 2-bit PPL & 3-bit PPL \\
+\midrule
+500 & (TBD) & (TBD) \\
+1000 & (TBD) & (TBD) \\
+2000 & (TBD) & (TBD) \\
+4000 & (TBD) & (TBD) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+[Placeholder: Conclusion: small data (500--1000 samples) can significantly improve quantized model quality, validating Agent online adaptation data efficiency.]
+
+\section{Weight Absorption vs.\ Parameter-Attached Deployment}
+
+\begin{table}[h]
+\caption{Weight absorption vs.\ parameter attachment}
+\centering
+\footnotesize
+\begin{tabular}{lclp{2cm}}
+\toprule
+Method & PPL & Weight & Notes \\
+\midrule
+A. Absorb & (TBD) & N-bit & Fused into quant. weights \\
+B. Quant+FP16 & (TBD) & N+FP16 & Extra FP16 storage \\
+C. FP16 & (TBD) & FP16 & Upper bound \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+[Placeholder: Conclusion: Option A maintains true N-bit deployment advantage while fusing adaptation results via re-quantization, supporting multi-round adaptation without model bloat.]
 
 \section{Learnable Trigger Strategy Hyperparameter Sensitivity}
 
