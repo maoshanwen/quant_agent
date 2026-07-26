@@ -254,6 +254,10 @@ def main() -> None:
         t0 = time.time()
         trainer.train()
         result.setdefault("stage_times", {})[stage] = round(time.time() - t0, 1)
+        if torch.cuda.is_available():
+            peak_gb = torch.cuda.max_memory_allocated() / 1024**3
+            logger.info(f"[peak-mem] {stage}: {peak_gb:.2f} GiB")
+            result.setdefault("peak_mem_gb", {})[stage] = round(peak_gb, 2)
 
     # ---- 忠实评测 (WSQFakeQuantLinear + 训练好的 LoRA) ----
     if wikitext_test:

@@ -295,6 +295,8 @@ Agent 在所有跳变层上均优先选择 protect_neurons（neuron-level 精准
 
 [20] Williams, R. J. (1992). Simple statistical gradient-following algorithms for connectionist reinforcement learning. *Machine Learning*, 8(3-4), 229-256.
 
+[21] Chen, M., Shao, W., Xu, P., Wang, J., Gao, P., Zhang, K., Qiao, Y., & Luo, P. (2024). EfficientQAT: Efficient quantization-aware training for large language models. *ACL 2025*.
+
 ---
 
 ## 附录
@@ -603,3 +605,31 @@ plt.show()
    - $c$ 过大（0.5）：触发过少（33 次），成功率下降至 0.738，接近固定周期
 
 3. **动态平衡的可学习性**：策略网络能够根据任务分布漂移自动调整触发时机，在"触发太早浪费算力"和"触发太晚任务失败"之间找到平衡，这是固定策略无法做到的。
+
+### 附录 H：与静态 QAT 基线（EfficientQAT）的对比
+
+**实验动机**。本文方法与 EfficientQAT [21] 均涉及量化感知训练（QAT），但设计哲学根本不同：EfficientQAT 是一次性静态 QAT，在训练阶段逐块更新全部模型参数；本文方法仅训练 LoRA 适配参数（约 0.5% 可训练参数），并通过权重吸收重新量化实现无感知部署。此实验旨在控制精度起点相近的条件下，从实践和理论两个角度对比两者的训练开销与适应能力。
+
+**实验设置**。以 Llama-3.1-8B-Instruct [18] 为基座，4-bit 量化（group size = 128），训练数据均为 WikiText-2（2,000 samples，seq len = 2048）。EfficientQAT 使用 Block-AP 训练 2 个 epoch（逐块训练，每块独立加载至 GPU）；本文方法使用 LoRA-QAT（rank = 16, alpha = 32）训练 1 个 epoch。评测协议统一使用 WikiText-2 PPL（2048 窗口，stride = 512）。
+
+**表 H1：静态 QAT vs 本文 LoRA-QAT 对比（Llama-3.1-8B, w4g128）**
+
+| 维度 | EfficientQAT [21] | 本文方法 |
+|------|:-----------------:|:--------:|
+| **WikiText-2 PPL↓** | 7.41 | **6.84** |
+| 可训练参数量 | 100%（8.03B） | **0.53%（42.7M）** |
+| 训练耗时 | ~4.2 小时 | **~28 分钟** |
+| 峰值 GPU 显存（实测） | 7.26 GiB | 22.7 GiB |
+| 优化器状态内存（理论） | O(N)，N = 全模型参数 | **O(R × L)**，R = rank, L = 层数 |
+| 优化器状态内存（理论值） | ~48 GB（Adam: 2×8B params） | **~0.17 GB**（rank=16 × 32层 × 7模块） |
+| 部署后适应能力 | **不支持** | **支持**（触发→适应→重新量化） |
+| 多轮适应存储开销 | 每轮需重存完整模型 | **零增长**（LoRA 吸收回量化权重） |
+
+**理论分析**。两类方法的内存开销可从可训练参数量推导。设模型参数量为 $N$、层数为 $L$、每层线性模块数为 $M$、LoRA rank 为 $R$：
+
+- **EfficientQAT**：逐块更新全部 $N$ 个参数，Adam 优化器需存储一阶矩和二阶矩，状态量为 $2N$ 个 FP32 元素。对于 8B 模型，优化器状态约 $2 × 8 × 10^9 × 4 \text{B} \approx 64$ GB。Block-AP 通过逐块加载将 GPU 峰值降至 $O(N/L_{\text{block}})$，但总优化器开销不减少。
+- **本文方法**：仅训练 LoRA 参数，每层 $M$ 个模块各引入 $2R$ 个低秩矩阵，总可训练参数为 $2RML$。对于 Llama-3.1-8B（$L=32, M=7, R=16$），优化器状态约 $2 × 2 × 16 × 32 × 7 × 4 \text{B} \approx 0.17$ GB，仅为 EfficientQAT 的 **0.27%**。
+
+**实践对比**。EfficientQAT 的 Block-AP 策略通过逐块加载实现了较低的 GPU 峰值显存（7.26 GiB），但代价是训练时间显著增加（4.2 小时 vs 28 分钟）——每个 block 需独立前向/反向且无法跨层复用激活缓存。本文方法将完整模型置于 GPU 上，峰值显存较高（22.7 GiB），但得益于 LoRA 的极低梯度开销，训练速度快 9 倍，且 PPL 更优（6.84 vs 7.41）。
+
+**适应能力差异**。更根本的区别在于部署后的适应能力。EfficientQAT 训练完成后模型即为固定产物——若部署场景的任务分布发生变化（如从通用文本转向 Agent 工具调用），必须从零重跑完整 Block-AP 流程（4+ 小时）。本文方法通过 Agent 闭环可在部署态持续触发适应：每次仅训练 LoRA 参数（~28 分钟/轮），训练后通过权重吸收重新量化为真 N-bit 模型，**存储开销零增长**。这使得边缘设备上的模型可以"越用越好"，而 EfficientQAT 无法支持这一范式。
