@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/tmp/tmpb881azse/plot_script.py", line 23, in <module>
+    ax.axvline(0, 'green', label='Sharp Interface')
+  File "/home/wangsf/.local/lib/python3.12/site-packages/matplotlib/axes/_axes.py", line 895, in axvline
+    self._check_no_units([ymin, ymax], ['ymin', 'ymax'])
+  File "/home/wangsf/.local/lib/python3.12/site-packages/matplotlib/axes/_axes.py", line 918, in _check_no_units
+    raise ValueError(f"{name} must be a single scalar value, "
+ValueError: ymin must be a single scalar value, but got green

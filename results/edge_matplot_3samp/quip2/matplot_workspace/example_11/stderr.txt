@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/tmp/tmpsu9422lg/plot_script.py", line 31, in <module>
+    ax.annotate('Intersection', xy=(0.5, 0.5), xytext=(-1.5, 0.8), arrowprops={'arrowhead_width': 0.3, 'arrowhead_length': 0.3})
+  File "/home/wangsf/.conda/envs/bl_quip/lib/python3.10/site-packages/matplotlib/axes/_axes.py", line 754, in annotate
+    a = mtext.Annotation(text, xy, xytext=xytext, xycoords=xycoords,
+  File "/home/wangsf/.conda/envs/bl_quip/lib/python3.10/site-packages/matplotlib/text.py", line 1844, in __init__
+    self.arrow_patch = FancyArrowPatch((0, 0), (1, 1), **arrowprops)
+  File "/home/wangsf/.conda/envs/bl_quip/lib/python3.10/site-packages/matplotlib/patches.py", line 4214, in __init__
+    super().__init__(**kwargs)
+  File "/home/wangsf/.conda/envs/bl_quip/lib/python3.10/site-packages/matplotlib/patches.py", line 98, in __init__
+    self._internal_update(kwargs)
+  File "/home/wangsf/.conda/envs/bl_quip/lib/python3.10/site-packages/matplotlib/artist.py", line 1216, in _internal_update
+    return self._update_props(
+  File "/home/wangsf/.conda/envs/bl_quip/lib/python3.10/site-packages/matplotlib/artist.py", line 1190, in _update_props
+    raise AttributeError(
+AttributeError: FancyArrowPatch.set() got an unexpected keyword argument 'arrowhead_width'

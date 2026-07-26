@@ -1,0 +1,43 @@
+/home/wangsf/.local/lib/python3.12/site-packages/matplotlib/ticker.py:2948: RuntimeWarning: divide by zero encountered in log10
+  else -np.floor(np.log10(1 - vmax))
+Traceback (most recent call last):
+  File "/tmp/tmpdc8m9u31/plot_script.py", line 52, in <module>
+    plt.tight_layout()
+  File "/home/wangsf/.local/lib/python3.12/site-packages/matplotlib/pyplot.py", line 2992, in tight_layout
+    gcf().tight_layout(pad=pad, h_pad=h_pad, w_pad=w_pad, rect=rect)
+  File "/home/wangsf/.local/lib/python3.12/site-packages/matplotlib/figure.py", line 3665, in tight_layout
+    engine.execute(self)
+  File "/home/wangsf/.local/lib/python3.12/site-packages/matplotlib/layout_engine.py", line 188, in execute
+    kwargs = get_tight_layout_figure(
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/wangsf/.local/lib/python3.12/site-packages/matplotlib/_tight_layout.py", line 266, in get_tight_layout_figure
+    kwargs = _auto_adjust_subplotpars(fig, renderer,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/wangsf/.local/lib/python3.12/site-packages/matplotlib/_tight_layout.py", line 82, in _auto_adjust_subplotpars
+    bb += [martist._get_tightbbox_for_layout_only(ax, renderer)]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/wangsf/.local/lib/python3.12/site-packages/matplotlib/artist.py", line 1485, in _get_tightbbox_for_layout_only
+    return obj.get_tightbbox(*args, **{**kwargs, "for_layout_only": True})
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/wangsf/.local/lib/python3.12/site-packages/matplotlib/axes/_base.py", line 4740, in get_tightbbox
+    ba = martist._get_tightbbox_for_layout_only(axis, renderer)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/wangsf/.local/lib/python3.12/site-packages/matplotlib/artist.py", line 1485, in _get_tightbbox_for_layout_only
+    return obj.get_tightbbox(*args, **{**kwargs, "for_layout_only": True})
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/wangsf/.local/lib/python3.12/site-packages/matplotlib/axis.py", line 1425, in get_tightbbox
+    ticks_to_draw = self._update_ticks()
+                    ^^^^^^^^^^^^^^^^^^^^
+  File "/home/wangsf/.local/lib/python3.12/site-packages/matplotlib/axis.py", line 1344, in _update_ticks
+    major_locs = self.get_majorticklocs()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/wangsf/.local/lib/python3.12/site-packages/matplotlib/axis.py", line 1673, in get_majorticklocs
+    return self.major.locator()
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/home/wangsf/.local/lib/python3.12/site-packages/matplotlib/ticker.py", line 2299, in __call__
+    return self.tick_values(vmin, vmax)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/wangsf/.local/lib/python3.12/site-packages/matplotlib/ticker.py", line 2943, in tick_values
+    bsup = int(
+           ^^^^
+OverflowError: cannot convert float infinity to integer

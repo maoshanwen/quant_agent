@@ -1,0 +1,4 @@
+  File "/tmp/tmpox8qe5mi/plot_script.py", line 2
+    import numpy as
+                   ^
+SyntaxError: invalid syntax

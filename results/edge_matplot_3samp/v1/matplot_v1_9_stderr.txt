@@ -1,0 +1,4 @@
+  File "/tmp/tmpu3psdfky/plot_script.py", line 136
+    ax.annotate('Peak', xy=(5, 1), xytext=(5, 0. \n
+                                                  ^
+SyntaxError: unexpected character after line continuation character

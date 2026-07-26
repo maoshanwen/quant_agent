@@ -1,0 +1,94 @@
+[
+  {
+    "task_name": "matplot",
+    "task_id": "9",
+    "scores": {
+      "exec_success": 1.0,
+      "plot_generated": 1.0,
+      "has_data": 1.0,
+      "has_title": 0.0,
+      "has_xlabel": 0.0,
+      "has_ylabel": 0.0,
+      "has_legend": 0.0,
+      "plot_completeness": 0.25
+    },
+    "metadata": {
+      "code_length": 1416,
+      "stderr": "",
+      "error_type": "",
+      "fig_meta": {
+        "num_figures": 1,
+        "num_axes": 1,
+        "num_lines": 1,
+        "num_patches": 0,
+        "num_collections": 0,
+        "num_images": 0,
+        "num_data_points": 500,
+        "has_title": false,
+        "has_xlabel": false,
+        "has_ylabel": false,
+        "has_legend": false,
+        "has_ticks": true
+      },
+      "difficulty": "L1"
+    },
+    "response": "```python\nimport numpy as np\nimport matplotlib.pyplot as plt\n\n# Generate data\nx = np.arange(0.0, 10.0, 0.02)\ny = np.sin(3 * np.pi * x)\n\n# Create figure and axis\nfig, ax = plt.subplots(figsize=(4, 4))\n\n# Plot the line\nax.plot(x, y, label='Sine Curve')\n\n# Annotate midpoint at x=5\nmidpoint_x = 5\nmidpoint_y = np.sin(3 * np.pi * midpoint_x)\nax.annotate('Midpoint', xy=(midpoint_x, midpoint_y), xytext=(midpoint_x + 0.5, midpoint_y + 0.5),\n            arrowprops=dict(facecolor='black', shrink=0.05), fontsize=9)\n\n# Find peak of the sine curve\npeak_index = np.argmax(y)\npeak_x = x[peak_index]\npeak_y = y[peak_index]\nax.annotate('Peak', xy=(peak_x, peak_y), xytext=(peak_x - 1, peak_y - 1),\n            arrowprops=dict(facecolor='black', shrink=0.05), fontsize=9)\n\n# Annotate specific data point (4, sin(12pi))\ndata_point_x = 4\ndata_point_y = np.sin(3 * np.pi * data_point_x)\nax.annotate('data point (4, sin(12π))', xy=(data_point_x, data_point_y), xytext=(data_point_x + 0.5, data_point_y + 0.5),\n            arrowprops=dict(facecolor='black', shrink=0.05), fontsize=9)\n\n# Add text in top-left using axis coordinates\nax.text(0.05, 0.95, 'Sine Curve', transform=ax.transAxes, fontsize=12, verticalalignment='top')\n\n# Add text in bottom-right using figure coordinates\nfig.text(0.95, 0.05, 'Created by PlotAgent', fontsize=10, ha='right', va='bottom')\n\n# Set axis limits\nax.set_xlim(-2, 10)\nax.set_ylim(-6, 6)\n\n# Show plot\nplt.show()\n```"
+  },
+  {
+    "task_name": "matplot",
+    "task_id": "11",
+    "scores": {
+      "exec_success": 1.0,
+      "plot_generated": 1.0,
+      "has_data": 1.0,
+      "has_title": 0.0,
+      "has_xlabel": 1.0,
+      "has_ylabel": 1.0,
+      "has_legend": 1.0,
+      "plot_completeness": 0.75
+    },
+    "metadata": {
+      "code_length": 1458,
+      "stderr": "",
+      "error_type": "",
+      "fig_meta": {
+        "num_figures": 1,
+        "num_axes": 1,
+        "num_lines": 5,
+        "num_patches": 0,
+        "num_collections": 0,
+        "num_images": 0,
+        "num_data_points": 2006,
+        "has_title": false,
+        "has_xlabel": true,
+        "has_ylabel": true,
+        "has_legend": true,
+        "has_ticks": true
+      },
+      "difficulty": "L1"
+    },
+    "response": "```python\nimport numpy as np\nimport matplotlib.pyplot as plt\n\n# Generate x values\nx = np.linspace(-2, 2, 1000)\n\n# Define the curves\ngamma = 1.0\nomega = 2.0\n\nphase_field = 0.5 * (1 + np.tanh(gamma * x))\ncomposition = 0.5 * (1 + np.tanh(omega * x))\n\n# Create the plot\nfig, ax = plt.subplots(figsize=(8, 6))\n\n# Plot the curves\nax.plot(x, phase_field, color='blue', label='Phase Field')\nax.plot(x, composition, color='orange', label='Composition')\n\n# Plot the sharp interface\nax.axvline(x=0, color='green', linestyle='--', label='Sharp Interface')\nax.axhline(y=0, color='green', linestyle='--', xmin=0, xmax=0.5)\nax.axhline(y=1, color='green', linestyle='--', xmin=0.5, xmax=1)\n\n# Annotate the equations\nax.text(-1.8, 0.9, 'Phase Field: 1/2 * (1 + tanh(γ * x))', color='blue', fontsize=10)\nax.text(-1.8, 0.85, 'Composition: 1/2 * (1 + tanh(Ω * x))', color='orange', fontsize=10)\nax.text(-1.8, 0.8, 'γ = 1.0\\nΩ = 2.0', fontsize=10)\n\n# Add an arrow pointing to the intersection\nintersection_x = 0\nintersection_y = 0.5 * (1 + np.tanh(gamma * intersection_x))\nax.annotate('',\n            xy=(intersection_x, intersection_y), xycoords='data',\n            xytext=(intersection_x - 0.5, intersection_y + 0.1), textcoords='data',\n            arrowprops=dict(arrowstyle=\"->\", color='black'))\n\n# Labels and legend\nax.set_xlabel('x')\nax.set_ylabel('y')\nax.legend(loc='upper left')\n\n# Set axis limits\nax.set_xlim(-2, 2)\nax.set_ylim(0, 1)\n\n# Show the plot\nplt.tight_layout()\nplt.show()\n```"
+  },
+  {
+    "task_name": "matplot",
+    "task_id": "36",
+    "scores": {
+      "exec_success": 0.0,
+      "plot_generated": 0.0,
+      "has_data": 0.0,
+      "has_title": 0.0,
+      "has_xlabel": 0.0,
+      "has_ylabel": 0.0,
+      "has_legend": 0.0,
+      "plot_completeness": 0.0
+    },
+    "metadata": {
+      "code_length": 1365,
+      "stderr": "/home/wangsf/.local/lib/python3.12/site-packages/matplotlib/ticker.py:2948: RuntimeWarning: divide by zero encountered in log10\n  else -np.floor(np.log10(1 - vmax))\nTraceback (most recent call last):\n  File \"/tmp/tmpdc8m9u31/plot_script.py\", line 52, in <module>\n    plt.tight_layout()\n  File \"/home/wangsf/.local/lib/python3.12/site-packages/matplotlib/pyplot.py\", line 2992, in tight_layout\n    gcf().tight_layout(pad=pad, h_pad=h_pad, w_pad=w_pad, rect=rect)\n  File \"/home/wangsf/.local/lib/python",
+      "error_type": "OverflowError",
+      "fig_meta": {},
+      "difficulty": "L1"
+    },
+    "response": "```python\nimport numpy as np\nimport matplotlib.pyplot as plt\nfrom scipy.stats import norm, laplace, cauchy\n\n# Generate a high-resolution range of values\nx = np.linspace(-20, 20, 10000)\n\n# Calculate CDFs for each distribution\ncdf_norm = norm.cdf(x)\ncdf_laplace = laplace.cdf(x)\ncdf_cauchy = cauchy.cdf(x)\n\n# Create a figure with a 3x2 grid of subplots\nfig, axes = plt.subplots(3, 2, figsize=(12, 15))\naxes = axes.flatten()\n\n# Define subplot titles and y-axis scaling\nsubplot_titles = [\n    ('Normal', 'logit'),\n    ('Laplacian', 'logit'),\n    ('Cauchy', 'logit'),\n    ('Normal', 'linear'),\n    ('Laplacian', 'linear'),\n    ('Cauchy', 'linear')\n]\n\n# Plot each distribution in the subplots\nfor i, (dist_name, scale_type) in enumerate(subplot_titles):\n    ax = axes[i]\n    ax.plot(x, cdf_norm, label='Normal')\n    ax.plot(x, cdf_laplace, label='Laplacian')\n    ax.plot(x, cdf_cauchy, label='Cauchy')\n    ax.set_title(dist_name + ' CDF')\n    ax.grid(True)\n    ax.legend()\n\n    if scale_type == 'logit':\n        # Apply logit scaling to y-axis\n        ax.set_yscale('logit')\n        ax.set_ylim(1e-6, 1.0)\n    else:\n        # Linear scaling\n        ax.set_ylim(0, 1)\n\n    # Adjust x and y limits for specific focus\n    if i == 0 or i == 1 or i == 2:\n        ax.set_xlim(-5, 5)\n    else:\n        ax.set_xlim(-20, 20)\n\n# Adjust layout to prevent overlap\nplt.tight_layout()\nplt.show()\n```"
+  }
+]

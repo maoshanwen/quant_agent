@@ -1,0 +1,4 @@
+  File "/tmp/tmpff3rk7hy/plot_script.py", line 20
+    ax.annotate('Midpoint', xy=(5, y[np.where(x == 5)[0]), xytext=(5.5, 0.5), arrowprops={'arrowhead_width': 0.3, 'color': 'red'})
+                                                        ^
+SyntaxError: closing parenthesis ')' does not match opening parenthesis '['
