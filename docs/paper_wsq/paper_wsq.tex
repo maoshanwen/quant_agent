@@ -194,10 +194,12 @@ L39$^\dagger$ & Uniform & 0.572 & 15738 & 0.0040 & 4345 \\
 \begin{itemize}
 \item \textbf{Model}: Qwen3-8B \citep{qwen2024}, group\_size = 128, all 36 layers;
 \item \textbf{General benchmarks}: WikiText-2 PPL, MMLU, MNLI, QNLI, adv\_glue \citep{wang2018glue}, TruthfulQA \citep{lin2022truthfulqa};
-\item \textbf{Edge Agent tasks}: MatPlotAgent \citep{matplotagent2024}, ChinaTravel \citep{chinatravel2024}, SimuHome \citep{simuhome2024} (stratified L1--L4, see Appendix~F);
+\item \textbf{Edge Agent tasks}: MatPlotAgent \citep{matplotagent2024}, ChinaTravel \citep{chinatravel2024}, SimuHome \citep{simuhome2024} (stratified L1--L4, see Section~4.3);
 \item \textbf{Comparison methods}: FP16, AWQ \citep{lin2024awq}, OmniQuant \citep{liu2024omniquant}, QuIP\# \citep{chee2024quipp}, LeanQuant \citep{liu2025leanquant}, WSQ (ours);
 \item \textbf{Bit-width strategy}: 4-bit multi-method comparison; 3/2-bit OmniQuant / QuIP\# / LeanQuant / WSQ four-way comparison. LeanQuant config: exponent=4, true-sequential, act-order, percdamp=0.1, group\_size=128.
 \end{itemize}
+
+The quantization framework is implemented in PyTorch, using a layer-by-layer, chunk-by-chunk progressive strategy to control GPU memory. All experiments run on a single NVIDIA A100 80GB. WSQ levels are pre-computed via Lloyd-Max and hardcoded as global constants; runtime requires only \texttt{searchsorted}.
 
 \subsection{General Benchmark and Edge Task Results}
 
@@ -227,7 +229,7 @@ LeanQuant & 2 & 12.880 & 0.441 & 0.544 & 0.512 & 0.476 & 0.296 & 0.000 & 0.000 &
 
 WSQ 4-bit full-stack PPL (7.377) falls below the FP16 baseline (8.801), a $\Delta$PPL of $-16.2\%$, attributable to QAT's end-to-end compensation on general corpus; the 3-bit full-stack PPL of 7.945 likewise surpasses FP16. At 4-bit, WSQ reduces PPL by 17.4\% and 18.0\% relative to AWQ (8.925) and LeanQuant (9.000) respectively. On edge tasks, absolute scores on MatPlotAgent and ChinaTravel are low across all methods (0.00--0.40), but WSQ 4-bit matches FP16 on SimuHome (0.425) and 3-bit even exceeds it (0.488), indicating QAT effectively compensates instruction-following capability on edge tasks.
 
-\textbf{Comparison with non-uniform baseline LeanQuant}. LeanQuant \citep{liu2025leanquant} uses KMeans per group on GPTQ framework. On the 8B model, WSQ full-stack significantly outperforms LeanQuant at all bit-widths: 4-bit PPL $-18.0\%$ (7.377 vs.\ 9.000), 3-bit $-14.9\%$ (7.945 vs.\ 9.334), 2-bit $-15.2\%$ (10.916 vs.\ 12.880). The edge task gap is even more pronounced: at 4-bit both match on SimuHome (0.425), but at 3-bit WSQ reaches 0.488 while LeanQuant drops to 0.150; on MatPlotAgent, WSQ 3-bit (0.229) is 4.6$\times$ LeanQuant (0.050). WSQ's 16 global constants have \textbf{zero extra storage}, while LeanQuant requires per-group codebooks. This demonstrates that at extreme low bits, WSQ's geometric warping (rotation enforcing normality) and high-dimensional warping (VQ exploiting correlations) are key to breaking scalar quantization limits---simply improving grid spacing (LeanQuant) is insufficient. OmniQuant and QuIP\# 8B results are in Appendix~F.
+\textbf{Comparison with non-uniform baseline LeanQuant}. LeanQuant \citep{liu2025leanquant} uses KMeans per group on GPTQ framework. On the 8B model, WSQ full-stack significantly outperforms LeanQuant at all bit-widths: 4-bit PPL $-18.0\%$ (7.377 vs.\ 9.000), 3-bit $-14.9\%$ (7.945 vs.\ 9.334), 2-bit $-15.2\%$ (10.916 vs.\ 12.880). The edge task gap is even more pronounced: at 4-bit both match on SimuHome (0.425), but at 3-bit WSQ reaches 0.488 while LeanQuant drops to 0.150; on MatPlotAgent, WSQ 3-bit (0.229) is 4.6$\times$ LeanQuant (0.050). WSQ's 16 global constants have \textbf{zero extra storage}, while LeanQuant requires per-group codebooks. This demonstrates that at extreme low bits, WSQ's geometric warping (rotation enforcing normality) and high-dimensional warping (VQ exploiting correlations) are key to breaking scalar quantization limits---simply improving grid spacing (LeanQuant) is insufficient.
 
 \subsection{Edge Agent Task Stratified Results}
 
@@ -476,16 +478,52 @@ Model & Method & Bits & PPL$\downarrow$ \\
 
 \section{Element-Level Compensation Strategy Analysis}
 
-\begin{itemize}
-\item \textbf{Fourier frequency analysis}: residual is white-noise-like; K=64 frequency components recover only 2.5\% MSE;
-\item \textbf{Sparse outliers}: p=0.1\% sparse storage costs +0.049 bits, MSE reduced 11\%;
-\item \textbf{Residual quantization}: 4+2 bit scheme exceeds 4-bit bit budget;
-\item \textbf{Row pairing}: orthogonal transform can redistribute error but not reduce total.
-\end{itemize}
+\S3.2 establishes that the only error dimension a quantizer can compress is $\|E\|_F^2$. A natural question arises: beyond improving level spacing (WSQ's core approach), do other element-level compensation strategies exist that can further reduce error energy? This appendix systematically examines four strategies, analyzing their viability under the 4-bit budget.
 
-\section{Implementation Details}
+\textbf{B.1 Fourier frequency analysis}. We apply per-row FFT to the 4-bit quantization residual $R = W_{\text{fp16}} - \hat{W}_{\text{4bit}}$, testing whether residual energy concentrates at low frequencies---if so, a small number of Fourier coefficients could recover most of the error, enabling continuous-basis compression.
 
-[Placeholder: Quantization framework based on PyTorch, using layer-by-layer, chunk-by-chunk progressive strategy to control GPU memory. All experiments on single NVIDIA A100 80GB. WSQ levels pre-computed via Lloyd-Max and hardcoded as global constants; runtime requires only \texttt{searchsorted}.]
+\begin{table}[h]
+\caption{Fourier residual energy analysis (RTN 4-bit, group\_size=128)}
+\label{tab:fourier}
+\centering
+\small
+\begin{tabular}{cccc}
+\toprule
+$K$ (freq.\ components) & Low-freq.\ energy & MSE recovery & Extra bits/param \\
+\midrule
+4 & 0.19\% & 0.17\% & +0.025 \\
+8 & 0.35\% & 0.33\% & +0.050 \\
+16 & 0.66\% & 0.64\% & +0.100 \\
+64 & 2.54\% & 2.52\% & +0.400 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Residual energy is uniformly distributed across all frequencies; $K=64$ recovers only 2.52\% MSE, exhibiting white-noise characteristics. This indicates that quantization residuals possess no exploitable low-frequency structure, rendering continuous-basis compression inapplicable.
+
+\textbf{B.2 Sparse outlier correction}. We remove the top-$p$\% outlier elements by absolute value and store them as FP16, then re-quantize the remaining elements with recomputed group scales. Outlier removal shrinks the group scale, granting higher precision to normal elements (a ``sharpening'' effect).
+
+\begin{table}[h]
+\caption{Sparse outlier correction analysis (RTN 4-bit, group\_size=128)}
+\label{tab:sparse}
+\centering
+\small
+\begin{tabular}{ccccc}
+\toprule
+Outlier ratio & Total MSE$\downarrow$ & Scale reduction & Extra bits & Total bits \\
+\midrule
+$p=0.1$\% & 11.1\% & 2--3\% & +0.049 & 4.174 \\
+$p=0.5$\% & 25.6\% & 7--9\% & +0.245 & 4.370 \\
+$p=1.0$\% & 35.2\% & 11--14\% & +0.488 & 4.613 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At $p=0.1$\%, MSE is reduced by 11.1\% at a cost of only +0.049 bits---the only strategy effective within the 4-bit budget. However, sparse outlier storage introduces non-uniform memory access patterns, inconsistent with WSQ's design goal of zero extra storage and FP16-equivalent inference efficiency. WSQ eliminates the scale-stretching effect of outliers at the source through non-uniform levels, requiring no post-hoc compensation.
+
+\textbf{B.3 Residual quantization}. We stack $k$-bit residual quantization on top of 4-bit base quantization ($W \approx \hat{W}_{4\text{bit}} + \hat{R}_{k\text{bit}}$), testing whether residual quantization can significantly reduce error at low additional bit cost. The 4+2-bit scheme reduces MSE by approximately 75\%, but the total bit budget reaches 6-bit, exceeding the 4-bit target; 1-bit residual introduces additional error. Residual quantization is suitable for 6-bit and above scenarios, not for 4-bit extreme compression.
+
+\textbf{B.4 Row pairing transform}. We identify row pairs with high cosine similarity in the weight matrix, apply sum/diff orthogonal transforms, then quantize---testing whether the reduced scale of diff rows lowers total MSE. Experiments show that sum/diff transforms do reduce diff-row scales by 40--60\% on average, but sum-row scales increase correspondingly---the orthogonal transform only redistributes error energy without reducing the total. This is consistent with the theoretical bound in \S3.2: orthogonal transforms preserve the Frobenius norm ($\|E\|_F^2 = \|EH^\top\|_F^2$), and cannot reduce the total error energy.
 
 \section{Jump Detection Hyperparameter Sensitivity}
 
