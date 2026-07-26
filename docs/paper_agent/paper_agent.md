@@ -434,7 +434,7 @@ SimuHome action_match / goal_coverage，ChinaTravel 逐层分层数据，MatPlot
 
 **关键观察**：在 hard 难度的行程规划任务上，FP16 和 QuIP# @2 虽然能生成有效 JSON，但天数次序均出现跨日错误（days_correct=0.6）。**本文全栈方法是唯一拿到 days_correct=1.0 的方案**，总得分 9.0 超过 FP16 和 QuIP# 的 8.6。这表明全栈量化方案（WSQ+Rot+VQ+QAT）在 2-bit 下不仅保持了结构化 JSON 生成能力，还在需要精细推理的 hard 难度任务上展现出优于 FP16 的日程一致性。OmniQuant @2 输出全为 0 字符，完全丧失语义能力。
 
-**v2 旗舰版补充：常识推理维度的突破（strat_hard_18, L3-hard）**。加入 ChinaTravel 数据训练 QAT 后的 v2 旗舰版在整体 parseable 率上有所下降（83.3%→51.7%），但在 L3-hard 难度层首次出现了 cs_attractions=1.0 的样本（v1 为 0/20）。以 strat_hard_18 为例：
+**v2 补充：常识推理维度的突破（strat_hard_18, L3-hard）**。加入 ChinaTravel 数据训练 QAT 后的 v2 在整体 parseable 率上有所下降（83.3%→51.7%），但在 L3-hard 难度层首次出现了 cs_attractions=1.0 的样本（v1 为 0/20）。以 strat_hard_18 为例：
 
 **表 F1b：ChinaTravel strat_hard_18 v1 vs v2 对比**
 
@@ -479,14 +479,14 @@ v2 生成了完整的三日行程（杭州→广州→深圳→广州），第 3
 
 **关键观察**：FP16、QuIP# @2 和本文全栈 @2 均正确选择了工具（get_room_devices）和目标房间（living_room），达成任务目标。OmniQuant @2 输出了 JSON 格式但工具名错误（"get_room devices" 带空格）、参数值错误（room_id 为 "1001" 而非 "living_room"）。全栈 @2 虽然只调用了正确的查询工具而未进一步设置设备属性，但已精准匹配了核心目标动作。**这表明 VQ+旋转+QAT 的协同使得 WSQ 在 2-bit 下恢复了 Agent 工具调用所需的结构化决策能力。**
 
-**v2 旗舰版补充**：该样本在 v2 旗舰版中同样达成 score=1.0、action_match=1.0。在全量 80 个 SimuHome 样本上，v2 的 score>0 从 15.0%（12/80）提升至 17.5%（14/80），action_match=1.0 从 18 个提升至 23 个，其中 L1 难度的 score=1.0 从 11 个提升至 13 个。这表明 SimuHome 工具调用能力在多任务 QAT 训练后获得了小幅但一致的提升。
+**v2 补充**：该样本在 v2 中同样达成 score=1.0、action_match=1.0。在全量 80 个 SimuHome 样本上，v2 的 score>0 从 15.0%（12/80）提升至 17.5%（14/80），action_match=1.0 从 18 个提升至 23 个，其中 L1 难度的 score=1.0 从 11 个提升至 13 个。这表明 SimuHome 工具调用能力在多任务 QAT 训练后获得了小幅但一致的提升。
 
 #### F.3 MatPlotAgent：绘图代码生成可视化对比
 
 **任务**：MatPlotAgent 基准要求模型根据自然语言指令生成 Python 绘图代码并执行。我们选取四个代表性样本：#9（正弦曲线，L1）、#11（相场图，L2）、#36（CDF 对比图，L2）和 #78（3D 汽车散点图，L2），覆盖不同难度与可视化类型。
 
 ![MatPlotAgent量化方式×样本对比](figures/matplot_method_x_sample.png)
-*图 F3（总览）：MatPlotAgent 量化方式×样本对比。行为量化方法，列为样本（#9、#11、#36、#78）。每个单元格标注 plot_completeness (c)，失败样本以红色 ✕ 标识。FP16 在 #9 (c=0.25)、#11 (c=0.75) 和 #78 (c=1.00) 上成功，但在 #36 上执行失败（OverflowError）。QuIP# @2 仅在 #78 上成功 (c=1.00)。OmniQuant @2 和本文全栈 v1 在四个样本上全部失败。**v2 旗舰版（多任务 QAT）在四个样本上均成功**，其中 #36 达到 completeness=1.00 的完美样本（唯一在 #36 上成功的方法），#78 上生成 3D 散点图与 FP16/QuIP# 质量相当（v2 #78 仅需修复一处 2-bit 量化噪声导致的 import 重复，标注为 c=1.00*）。*
+*图 F3（总览）：MatPlotAgent 量化方式×样本对比。行为量化方法，列为样本（#9、#11、#36、#78）。每个单元格标注 plot_completeness (c)，失败样本以红色 ✕ 标识。FP16 在 #9 (c=0.25)、#11 (c=0.75) 和 #78 (c=1.00) 上成功，但在 #36 上执行失败（OverflowError）。QuIP# @2 仅在 #78 上成功 (c=1.00)。OmniQuant @2 和本文全栈 v1 在四个样本上全部失败。**v2（多任务 QAT）在四个样本上均成功**，其中 #36 达到 completeness=1.00 的完美样本（唯一在 #36 上成功的方法），#78 上生成 3D 散点图与 FP16/QuIP# 质量相当（v2 #78 仅需修复一处 2-bit 量化噪声导致的 import 重复，标注为 c=1.00*）。*
 
 **表 F3：MatPlot #36 各方法执行结果**
 
@@ -498,25 +498,9 @@ v2 生成了完整的三日行程（杭州→广州→深圳→广州），第 3
 | 本文全栈 @2 (v1) | 0.00 | 0.00 | 0.00 | 代码超长截断，语法错误 |
 | **本文全栈 @2 (v2)** | **1.00** | **1.00** | **1.00** | **完美生成 3×2 CDF 对比图** |
 
-![FP16 生成图](figures/edge_samples/matplot_fp16_78.png)
-*图 F3（上）：FP16 基线生成的 3D 散点图。代码正确执行，生成了包含数据点与坐标轴标签的完整可视化。*
+上述各方法输出已包含在图 F3（总览）组合图中，此处不再单独展示。以下为 v2 在 #36 上生成的完整代码：
 
-![QuIP# @2 生成图](figures/edge_samples/matplot_quip_78.png)
-*图 F3（中）：QuIP# @2 生成的 3D 散点图。与 FP16 输出质量几乎一致，2-bit 下仍保持完整的代码生成与绘图能力。*
-
-![参考图](figures/edge_samples/matplot_gt_78.png)
-*图 F3（参考）：#78 Ground Truth 参考图。*
-
-![v2 #78 生成图](figures/edge_samples/v2/matplot_v2_78_output.png)
-*图 F3（v2 #78）：本文全栈 @2 v2 旗舰版生成的 3D 汽车散点图。与 FP16/QuIP# 输出质量相当（v2 仅需修复一处 2-bit 量化噪声导致的 `mpl_toolkits` import 重复）。*
-
-![v2 #36 生成图](figures/edge_samples/v2/matplot_v2_36_output.png)
-*图 F3（v2）：本文全栈 @2 v2 旗舰版生成的 3×2 CDF 对比图。代码正确执行，生成了包含 Normal/Laplace/Cauchy 三种分布 CDF 曲线、坐标轴标签、图例与网格的完整可视化，plot_completeness=1.00。*
-
-![v2 参考图](figures/edge_samples/v2/matplot_v2_36_gt.png)
-*图 F3（v2 参考）：样本 #36 的 Ground Truth 参考图。v2 输出与参考图在布局、曲线形态与标签上高度一致。*
-
-**v2 旗舰版生成的代码**（完整可执行，62 行）：
+**v2 生成的代码**（完整可执行，62 行）：
 ```python
 import numpy as np
 import matplotlib.pyplot as plt
