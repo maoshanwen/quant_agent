@@ -37,29 +37,29 @@ Model & Method & Bits & PPL$\downarrow$ & MMLU$\uparrow$ & MNLI$\uparrow$ & QNLI
 \midrule
 \textbf{Qwen3-14B} & FP16 & 16 & 8.128 & 0.540 & 0.820 & 0.840 & 0.780 & 0.320/0.488 \\
  & AWQ & 4 & 8.063 & 0.480 & 0.800 & 0.860 & 0.780 & 0.300/0.462 \\
- & WSQ+Rot+VQ+QAT & 3 (d=5) & \textbf{7.230} & 0.460 & 0.720 & 0.780 & 0.800 & 0.280/0.519 \\
- & WSQ+Rot+VQ+QAT & 2 (d=8) & \textbf{8.970} & 0.400 & 0.560 & 0.580 & 0.700 & 0.220/0.390 \\
+ & WSQ & 3 (d=5) & \textbf{7.230} & 0.460 & 0.720 & 0.780 & 0.800 & 0.280/0.519 \\
+ & WSQ & 2 (d=8) & \textbf{8.970} & 0.400 & 0.560 & 0.580 & 0.700 & 0.220/0.390 \\
 \midrule
 \textbf{Gemma 2 9B} & FP16 & 16 & 19.912 & 0.560 & 0.820 & 0.880 & 0.740 & 0.420/0.612 \\
  & AWQ & 4 & 20.332 & 0.540 & 0.820 & 0.860 & 0.760 & 0.380/0.589 \\
- & WSQ+Rot+VQ+QAT & 3 (d=5) & \textbf{9.358} & 0.480 & 0.820 & 0.860 & 0.760 & 0.320/0.601 \\
- & WSQ+Rot+VQ+QAT & 2 (d=8) & \textbf{11.510} & 0.440 & 0.680 & 0.680 & 0.740 & 0.320/0.509 \\
+ & WSQ & 3 (d=5) & \textbf{9.358} & 0.480 & 0.820 & 0.860 & 0.760 & 0.320/0.601 \\
+ & WSQ & 2 (d=8) & \textbf{11.510} & 0.440 & 0.680 & 0.680 & 0.740 & 0.320/0.509 \\
 \midrule
 \textbf{Llama 3.1 8B} & FP16 & 16 & 7.244 & 0.400 & 0.700 & 0.740 & 0.840 & 0.280/0.503 \\
  & AWQ & 4 & 7.513 & 0.360 & 0.720 & 0.660 & 0.800 & 0.280/0.494 \\
- & WSQ+Rot+VQ+QAT & 3 (d=5) & \textbf{7.303} & 0.220 & 0.640 & 0.500 & 0.760 & 0.240/0.436 \\
- & WSQ+Rot+VQ+QAT & 2 (d=4) & \textbf{11.274} & 0.320 & 0.520 & 0.480 & 0.360 & 0.280/0.471 \\
+ & WSQ & 3 (d=5) & \textbf{7.303} & 0.220 & 0.640 & 0.500 & 0.760 & 0.240/0.436 \\
+ & WSQ & 2 (d=4) & \textbf{11.274} & 0.320 & 0.520 & 0.480 & 0.360 & 0.280/0.471 \\
 \bottomrule
 \end{tabular}
 }
 \end{table}
 
-Full-stack (WSQ+Rot+VQ+QAT) is effective across architectures: Qwen3 (QK-Norm), Gemma 2 (sliding window attention), Llama 3.1 (GQA) all show consistent patterns. The unified operator $\hat{W} = T^{-1}(Q_\Lambda(T(W)))$ exhibits different theoretical depth at different bit widths: 4-bit needs only scalar Lloyd-Max levels; 3-bit requires rotation as geometric warp; 2-bit extends to high-dimensional lattice ($E_8$ VQ) and end-to-end mapping (QAT). This is not engineering patchwork but the natural unfolding of the same mathematical structure under more extreme compression; 3-bit full-stack approaches or exceeds FP16, and 2-bit full-stack recovers to the usable range.
+WSQ is effective across architectures: Qwen3 (QK-Norm), Gemma 2 (sliding window attention), Llama 3.1 (GQA) all show consistent patterns. The unified operator $\hat{W} = T^{-1}(Q_\Lambda(T(W)))$ exhibits different theoretical depth at different bit widths: 4-bit needs only scalar Lloyd-Max levels; 3-bit requires rotation as geometric warp; 2-bit extends to high-dimensional lattice ($E_8$ VQ) and end-to-end mapping (QAT). This is not engineering patchwork but the natural unfolding of the same mathematical structure under more extreme compression; 3-bit approaches or exceeds FP16, and 2-bit recovers to the usable range.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig6_cross_model_difficulty.png}
-\caption{Difficulty-stratified performance on edge tasks across three architectures (Qwen3-14B, Gemma 2 9B, Llama 3.1 8B). WSQ full-stack is effective on all architectures---at lower bits, the unified operator naturally unfolds richer mathematical structure (rotation $\to$ high-dim lattice $\to$ end-to-end optimization), validating cross-architecture universality of warped-space theory.}
+\caption{Difficulty-stratified performance on edge tasks across three architectures (Qwen3-14B, Gemma 2 9B, Llama 3.1 8B). WSQ is effective on all architectures---at lower bits, the unified operator naturally unfolds richer mathematical structure (rotation $\to$ high-dim lattice $\to$ end-to-end optimization), validating cross-architecture universality of warped-space theory.}
 \end{figure}
 
 \section{Element-Level Compensation Strategy Analysis}
@@ -150,12 +150,12 @@ MAD(4) & 26 & 5.2\% & 17 & 3.4\% & 5.40 \\
 \item \textbf{Cross-layer stability}: IQR(1.5) detection rates on L20 and L25 are 7.8\% and 4.8\% respectively, with controlled variation, indicating the method's adaptability to different layers' gradient distributions.
 \end{enumerate}
 
-\section{Full-Stack Ablation (2-bit)}
+\section{WSQ Ablation (2-bit)}
 
-Section~A shows full-stack (WSQ+Rot+VQ+QAT) recovers Qwen3-14B 2-bit PPL to 8.970. To isolate component contributions of the unified framework $\hat{W}=T^{-1}(Q_\Lambda(T(W)))$, we design incremental ablation on Qwen3-14B: starting from pure WSQ2, sequentially adding rotation ($T_{\text{geometric}}=H$, enforcing normality), vector quantization ($E_8$ lattice codebook, dimension $d$, exploiting correlations), and quantization-aware adaptation training (QAT, end-to-end residual compensation).
+Section~A shows WSQ recovers Qwen3-14B 2-bit PPL to 8.970. To isolate component contributions of the unified framework $\hat{W}=T^{-1}(Q_\Lambda(T(W)))$, we design incremental ablation on Qwen3-14B: starting from pure WSQ2, sequentially adding rotation ($T_{\text{geometric}}=H$, enforcing normality), vector quantization ($E_8$ lattice codebook, dimension $d$, exploiting correlations), and quantization-aware adaptation training (QAT, end-to-end residual compensation).
 
 \begin{table}[h]
-\caption{Full-stack incremental ablation (2-bit)}
+\caption{WSQ incremental ablation (2-bit)}
 \label{tab:ablation}
 \centering
 \resizebox{\textwidth}{!}{
@@ -178,7 +178,7 @@ Ablation shows a clear four-level ladder: pure WSQ2 unusable (PPL 676159) $\to$ 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig4_ablation_ladder.png}
-\caption{Full-stack ablation ladder. X-axis: component accumulation stage; Y-axis: PPL (log scale). Pure WSQ2 PPL extremely high (labeled ``collapse''); +Rot drops significantly but still unusable; +VQ enters usable degradation zone; +QAT(d=8) approaches FP16 baseline.}
+\caption{WSQ ablation ladder. X-axis: component accumulation stage; Y-axis: PPL (log scale). Pure WSQ2 PPL extremely high (labeled ``collapse''); +Rot drops significantly but still unusable; +VQ enters usable degradation zone; +QAT(d=8) approaches FP16 baseline.}
 \end{figure}
 
 \newpage

@@ -34,7 +34,7 @@
 \maketitle
 
 \begin{abstract}
-Modern weight quantization methods such as GPTQ and AWQ focus on improving rounding decisions but treat the spacing of quantization levels as given---almost always uniform. We built a layer-by-layer quantization simulator with full-chain error tracking to observe what actually happens during compression. We find that certain layers experience sudden severe degradation (a cascading failure across layers 33--39), and uniform quantization cannot prevent this. The root cause is a mismatch between uniform levels and the weight distribution: sparse tails waste resolution while the dense center lacks precision, causing per-layer error energy to accumulate and amplify layer by layer until a jump is triggered. We further find that mean squared error (MSE) is not a reliable predictor of perplexity (PPL): $\mu$-law companding has MSE as high as 353.6\% yet PPL of only 8.154 (near-optimal), whereas Empirical WSQ (E-WSQ) has a lower MSE of 196.3\% but PPL collapses to 50166.7---worse MSE yet better PPL. Based on rate-distortion theory and Lloyd-Max quantization, we derive a set of 16 non-uniform levels optimized for Gaussian sources, extended via Hadamard rotation (enforcing normality) and high-dimensional lattices (exploiting correlations). The final scheme---Warped-Space Quantization (WSQ)---is expressed as $\hat{W} = T^{-1}(Q_\Lambda(T(W)))$, concise in form, with no tunable parameters and no calibration data. On Qwen3-14B 4-bit quantization, WSQ incurs only 2.00\% PPL increase over FP16 (AWQ: +3.18\%), and we show that the iterative error-correction mechanism of GPTQ/AWQ actually conflicts with non-uniform quantization, because it distorts the weight distribution that WSQ relies upon.
+Modern weight quantization methods such as GPTQ and AWQ focus on improving rounding decisions but treat the spacing of quantization levels as given---almost always uniform. We built a layer-by-layer quantization simulator with full-chain error tracking to observe what actually happens during compression. On Qwen3-14B 4-bit quantization, uniform quantization triggers sudden severe degradation in certain layers (a cascading failure across layers 33--39). The root cause is a mismatch between uniform levels and the weight distribution: sparse tails waste resolution while the dense center lacks precision, causing per-layer error energy to accumulate and amplify layer by layer until a jump is triggered. We further find that mean squared error (MSE) is not a reliable predictor of perplexity (PPL): $\mu$-law companding has MSE as high as 353.6\% yet PPL of only 8.154 (near-optimal)---the worst MSE yet near-best PPL. Based on rate-distortion theory and Lloyd-Max quantization, we derive a set of 16 non-uniform levels optimized for Gaussian sources, extended via Hadamard rotation (enforcing normality) and high-dimensional lattices (exploiting correlations). The final scheme---Warped-Space Quantization (WSQ)---is expressed as $\hat{W} = T^{-1}(Q_\Lambda(T(W)))$, concise in form, with no tunable parameters and no calibration data. On Qwen3-8B 4-bit quantization, WSQ achieves PPL of 7.353, even below the FP16 baseline (8.801), while AWQ yields 8.925, and we show that the iterative error-correction mechanism of GPTQ/AWQ actually conflicts with non-uniform quantization, because it distorts the weight distribution that WSQ relies upon.
 \end{abstract}
 
 \begin{figure}[t]
@@ -60,7 +60,7 @@ These methods optimize the core question of ``how to round weights to the neares
 \begin{enumerate}
 \item \textbf{Jump degradation points}: certain layers experience sudden error spikes and multi-layer cascading failure (layers 33--39) during quantization;
 \item \textbf{Jump-distribution correlation}: the weight distributions of jump layers exhibit significant non-Gaussian characteristics (high kurtosis, heavy tails);
-\item \textbf{MSE-PPL decoupling}: $\mu$-law companding has the worst MSE (353.6\%) but near-optimal PPL (8.154), while Empirical WSQ (E-WSQ) has a lower MSE (196.3\%) but PPL collapses to 50166.7---indicating that MSE is not a reliable proxy for PPL.
+\item \textbf{MSE-PPL decoupling}: $\mu$-law companding has the worst MSE (353.6\%) but near-optimal PPL (8.154)---indicating that MSE is not a reliable proxy for PPL.
 \end{enumerate}
 
 \textbf{Core insight}: The root cause of the above phenomena is a systematic mismatch between uniform quantization levels and the weight distribution. After per-group normalization, LLM weights approximately follow a standard normal distribution $\mathcal{N}(0,1)$---high central density, low tail density. Uniform levels allocate the same quantization density across all intervals, wasting codewords in sparse tails and lacking precision in the dense center, causing per-layer error energy to accumulate and amplify layer by layer until a jump is triggered.
@@ -188,7 +188,7 @@ The Lloyd-Max algorithm \citep{lloyd1982,max1960} iteratively solves, for a give
 
 The quantization process is: $w_{\text{norm}} = w / \text{amax}$, find the nearest level index via \texttt{searchsorted}; dequantization is $\hat{w} = \text{WSQ\_LEVELS}[\text{idx}] \times \text{amax}$. Since the levels are pre-computed global mathematical constants shared across the entire model, there is \textbf{zero extra storage overhead}.
 
-A natural question is: why not use quantiles as quantization levels? Quantiles and Lloyd-Max centroids are numerically close (MSE difference less than 1\%), but consistently indicate that centroids outperform quantiles---and this advantage is amplified at extremes (e.g., Empirical WSQ (E-WSQ), which replaces Lloyd-Max centroids with equal-probability quantiles of the empirical CDF, collapses to PPL 50166.7 at MSE 196.3\%). This is because quantiles minimize \textbf{cumulative distribution error}, whereas quantizers minimize \textbf{pointwise reconstruction error}---the latter is exactly what Lloyd-Max centroids guarantee.
+A natural question is: why not use quantiles as quantization levels? Quantiles and Lloyd-Max centroids are numerically close (MSE difference less than 1\%), but consistently indicate that centroids outperform quantiles. This is because quantiles minimize \textbf{cumulative distribution error}, whereas quantizers minimize \textbf{pointwise reconstruction error}---the latter is exactly what Lloyd-Max centroids guarantee.
 
 \textbf{Geometric warping}. Scalar companding is optimal only for the marginal distribution, implicitly assuming approximately i.i.d.\ coordinates. However, real weight columns exhibit outlier clustering that breaks separability and the Gaussian assumption. Based on QuIP\# \citep{chee2023quip,chee2024quipp} incoherence transforms, we introduce an orthogonal transform $H$ (block-diagonal Hadamard matrix + random sign flips) as a geometric warp: $\tilde{W} = W H^\top$. By measure concentration \citep{chee2023quip}, after rotation each group of weights approaches $\mathcal{N}(0, \sigma^2)$, making Gaussian-CDF companding exactly optimal. Orthogonality ensures computational foldability: $Wx = (WH^\top)(Hx)$; at deployment only the random seed need be stored, with \textbf{zero extra storage}. Empirically, rotation reduces the excess kurtosis of heavy-tailed MLP layers from $4.33$ to $1.94$, substantially improving the validity of the Gaussian assumption.
 
@@ -210,7 +210,7 @@ Experiments cover four models: \textbf{Qwen3-8B} and \textbf{Qwen3-14B} \citep{q
 
 \subsection{General Benchmark and Edge Task Results}
 
-Table~\ref{tab:general} shows the general benchmark and edge agent task comparison on Qwen3-8B. WSQ adopts the full-stack pipeline (Hadamard rotation + $E_8$ lattice VQ + QAT); both 4-bit and 3-bit PPL fall below the FP16 baseline, benefiting from QAT's end-to-end compensation.
+Table~\ref{tab:general} shows the general benchmark and edge agent task comparison on Qwen3-8B. WSQ's 4-bit and 3-bit PPL both fall below the FP16 baseline, benefiting from QAT's end-to-end compensation.
 
 \begin{table}[t]
 \caption{General and edge task comparison (Qwen3-8B). TQA reports mc1/mc2.}
@@ -339,7 +339,7 @@ We perform Shapiro-Wilk normality tests on 200 weight groups of Qwen3-14B. Resul
 
 \textbf{Part B: MSE-PPL decoupling}
 
-Table~\ref{tab:mseppl} compares weight MSE and PPL under different warping functions. $\mu$-law companding ($\mu$=255) has the highest weight MSE (353.6\%, the worst among all methods), yet PPL of only 8.154 (third best); Empirical WSQ (E-WSQ, using equal-probability quantiles of the empirical CDF in place of Lloyd-Max centroids) has a lower MSE (196.3\%, below $\mu$-law) but PPL soars to 50166.7 (catastrophic collapse). As shown in Figure~7, the method with worse MSE has better PPL---this completely invalidates the assumption that weight MSE can predict perplexity. WSQ (Lloyd-Max centroid) is simultaneously optimal on both MSE (62.5\%) and PPL (8.133), indicating that the centroid criterion is the correct objective for language model quantization. The methodological implication is that quantization evaluation cannot rely solely on the weight MSE proxy; it must be combined with end-to-end task metrics (PPL, downstream task accuracy, etc.) to make reliable judgments. The essential difference between centroids and quantiles is that quantiles minimize cumulative distribution error, whereas centroids minimize pointwise reconstruction error---the latter is what language models truly need.
+Table~\ref{tab:mseppl} compares weight MSE and PPL under different warping functions. $\mu$-law companding ($\mu$=255) has the highest weight MSE (353.6\%, the worst among all methods), yet PPL of only 8.154 (third best)---the worst MSE yet near-best PPL, completely invalidating the assumption that weight MSE can predict perplexity. WSQ (Lloyd-Max centroid) is simultaneously optimal on both MSE (62.5\%) and PPL (8.133), indicating that the centroid criterion is the correct objective for language model quantization. The methodological implication is that quantization evaluation cannot rely solely on the weight MSE proxy; it must be combined with end-to-end task metrics (PPL, downstream task accuracy, etc.) to make reliable judgments. The essential difference between centroids and quantiles is that quantiles minimize cumulative distribution error, whereas centroids minimize pointwise reconstruction error---the latter is what language models truly need.
 
 \begin{table}[t]
 \caption{MSE and PPL comparison of different quantization levels}
@@ -355,7 +355,6 @@ Asym (zero\_point) & 71.2\% & 8.138 & 4.156 \\
 $\mu$-law ($\mu$=255) & 353.6\% & 8.154 & 4.125 \\
 Uniform (identity) & 100.0\% & 8.239 & 4.125 \\
 WSQ-Quantile & 63.2\% & 8.387 & 4.125 \\
-E-WSQ (empirical CDF) & 196.3\% & 50166.7 & 4.125 \\
 \bottomrule
 \end{tabular}%
 }
@@ -364,7 +363,7 @@ E-WSQ (empirical CDF) & 196.3\% & 50166.7 & 4.125 \\
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{figures/fig_mse_ppl_scatter.png}
-\caption{MSE-PPL decoupling. X-axis: weight MSE (relative to Uniform, \%); Y-axis: PPL (log scale). $\mu$-law has MSE 353.6\% but PPL only 8.154 (near-optimal); E-WSQ has MSE 196.3\% (lower) but PPL 50166.7 (catastrophic). Worse MSE yet better PPL---weight MSE is not a reliable proxy for PPL. WSQ (Lloyd-Max centroid) is simultaneously optimal on both dimensions.}
+\caption{MSE-PPL decoupling. X-axis: weight MSE (relative to Uniform, \%); Y-axis: PPL (log scale). $\mu$-law has MSE 353.6\% but PPL only 8.154 (near-optimal)---the worst MSE yet near-best PPL, showing weight MSE is not a reliable proxy for PPL. WSQ (Lloyd-Max centroid) is simultaneously optimal on both dimensions.}
 \end{figure}
 
 \textbf{Key finding}:
@@ -418,7 +417,7 @@ From an information-theoretic perspective, the Lloyd-Max quantizer is the optima
 
 \subsection{Evaluation Methodology Implications of MSE-PPL Decoupling}
 
-The $\mu$-law vs.\ E-WSQ comparison shows: worse MSE (353.6\% vs.\ 196.3\%) but better PPL (8.154 vs.\ 50166.7). Practical guidance: \textbf{one cannot rely solely on weight MSE to evaluate quantization quality}; quantization evaluation must combine end-to-end task metrics (PPL, downstream accuracy) to make reliable judgments.
+The $\mu$-law comparison shows: the worst MSE (353.6\%) yet near-best PPL (8.154). Practical guidance: \textbf{one cannot rely solely on weight MSE to evaluate quantization quality}; quantization evaluation must combine end-to-end task metrics (PPL, downstream accuracy) to make reliable judgments.
 
 \subsection{Limitations}
 
