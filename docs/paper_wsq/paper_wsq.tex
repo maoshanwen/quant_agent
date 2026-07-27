@@ -69,11 +69,14 @@ Based on these findings and insights, we propose \textbf{Warped-Space Quantizati
 \item \textbf{Experimental validation}: On general benchmarks and edge agent tasks, WSQ significantly outperforms AWQ ($\Delta$PPL reduction of 37\%) with zero extra overhead, and demonstrates a fundamental negative interaction between GPTQ/AWQ core mechanisms and non-uniform quantization.
 \end{enumerate}
 
-\begin{figure}[t]
+\begin{figure*}[t]
+\raggedleft
+\begin{minipage}{0.45\textwidth}
 \centering
-\includegraphics[width=\columnwidth]{figures/fig_intro_motivation.png}
+\includegraphics[width=\textwidth]{figures/fig_intro_motivation.png}
 \caption{Left---mismatch between uniform quantization levels and the LLM weight normal distribution: insufficient precision in the center (red shading), wasted codewords in the tails (orange shading); WSQ's non-uniform levels (green dashed) match the distribution. Right---per-layer activation MSE (log scale): uniform quantization (blue) shows sudden jumps with cascading escalation across layers 33--39; WSQ (green) has lower jump magnitude, with final MSE only 59.4\% of uniform.}
-\end{figure}
+\end{minipage}
+\end{figure*}
 
 \section{Related Work}
 

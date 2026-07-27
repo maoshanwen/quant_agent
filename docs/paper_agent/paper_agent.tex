@@ -61,11 +61,14 @@ However, when the bit rate is further reduced to 2-bit, all existing methods suf
 
 To address these limitations, this paper proposes a fundamentally different quantization paradigm: \textbf{quantization is not the end, but the beginning}. The core idea is to design a self-evolving quantization adaptation system rather than a one-time compression tool. Concretely, the system comprises three components. \textbf{Quantization-aware adaptation training} builds a pipeline aligned with deployment-time quantization noise, enabling the model to directly learn task-specific compensation strategies under real quantization constraints. \textbf{Agent autonomous orchestration} continuously monitors task performance, autonomously deciding when to trigger adaptation, which data to select for training, and how to configure the adaptation strategy---forming a ``deploy $\to$ observe $\to$ decide $\to$ adapt $\to$ redeploy'' self-evolution loop where the trigger strategy itself is learnable. \textbf{Weight absorption and re-quantization} fuses the learned compensation back into quantized weights after adaptation, preserving the compact storage and inference efficiency required for edge deployment.
 
-\begin{figure}[t]
+\begin{figure*}[t]
+\raggedleft
+\begin{minipage}{0.45\textwidth}
 \centering
-\includegraphics[width=\columnwidth]{figures/agent_intro.pdf}
+\includegraphics[width=\textwidth]{figures/agent_intro.pdf}
 \caption{Traditional quantization paradigm (left) treats quantization as one-time compression with irreversible quality loss. Our paradigm (right) treats quantization as a starting point, improving models through a continuous observe-adapt-re-quantize loop.}
-\end{figure}
+\end{minipage}
+\end{figure*}
 
 The main contributions of this paper are threefold:
 
