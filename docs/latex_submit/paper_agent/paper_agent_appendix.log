@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.6.7)  27 JUL 2026 16:21
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.6.7)  27 JUL 2026 16:36
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -455,8 +455,7 @@ Package: iftex 2024/12/12 v1.0g TeX engine tests
 ) (/Users/sharon/Library/TinyTeX/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def
 File: l3backend-pdftex.def 2026-02-18 L3 backend support: PDF output (pdfTeX)
 \l__color_backend_stack_int=\count345
-)
-No file paper_agent_appendix.aux.
+) (./paper_agent_appendix.aux)
 \openout1 = `paper_agent_appendix.aux'.
 
 LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 63.
@@ -473,7 +472,7 @@ LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 63.
 LaTeX Font Info:    ... okay on input line 63.
 LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 63.
 LaTeX Font Info:    ... okay on input line 63.
-(/Users/sharon/Library/TinyTeX/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+ (/Users/sharon/Library/TinyTeX/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
 \scratchcounter=\count346
 \scratchdimen=\dimen302
@@ -641,10 +640,10 @@ L3 programming layer <2026-05-26>
  ***********
  ) 
 Here is how much of TeX's memory you used:
- 20572 strings out of 469157
- 410351 string characters out of 5459492
- 898378 words of memory out of 5000000
- 49256 multiletter control sequences out of 15000+600000
+ 20576 strings out of 469157
+ 410455 string characters out of 5459492
+ 898369 words of memory out of 5000000
+ 49258 multiletter control sequences out of 15000+600000
  635390 words of font info for 70 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
  98i,10n,108p,1299b,1510s stack positions out of 10000i,1000n,20000p,200000b,200000s

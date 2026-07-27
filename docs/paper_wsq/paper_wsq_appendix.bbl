@@ -1,0 +1,24 @@
+\begin{thebibliography}{4}
+\providecommand{\natexlab}[1]{#1}
+
+\bibitem[{{Gemma Team}(2024)}]{gemma2024}
+{Gemma Team}. 2024.
+\newblock Gemma 2: Improving Open Language Models at a Practical Size.
+\newblock ArXiv:2408.00118.
+
+\bibitem[{Grattafiori et~al.(2024)}]{grattafiori2024llama3}
+Grattafiori, A.; et~al. 2024.
+\newblock The {Llama 3} Herd of Models.
+\newblock ArXiv:2407.21783.
+
+\bibitem[{Merity et~al.(2017)Merity, Xiong, Bradbury, and Socher}]{merity2016wikitext}
+Merity, S.; Xiong, C.; Bradbury, J.; and Socher, R. 2017.
+\newblock Pointer Sentinel Mixture Models.
+\newblock In \emph{International Conference on Learning Representations (ICLR)}.
+
+\bibitem[{Yang et~al.(2025)Yang, Yang, Zhang, Hui, Zheng, Yu, Li, Liu, Huang, Wei, Lin, Yang, Tu, Zhang, Yang, Yang, Zhou, Lin, Dang, Lu, Xu, Yu, Lv, Zhao, Wu, Song, Zhao, Li, Du, You, and Dong}]{qwen2024}
+Yang, A.; Yang, B.; Zhang, B.; Hui, B.; Zheng, B.; Yu, B.; Li, C.; Liu, D.; Huang, F.; Wei, H.; Lin, H.; Yang, J.; Tu, J.; Zhang, J.; Yang, J.; Yang, J.; Zhou, J.; Lin, J.; Dang, K.; Lu, K.; Xu, L.; Yu, M.; Lv, Q.; Zhao, R.; Wu, W.; Song, X.; Zhao, X.; Li, Y.; Du, Z.; You, Z.; and Dong, J. 2025.
+\newblock {Qwen3} Technical Report.
+\newblock ArXiv:2505.09388.
+
+\end{thebibliography}
