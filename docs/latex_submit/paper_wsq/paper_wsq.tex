@@ -223,9 +223,9 @@ Method & bits & PPL$\downarrow$ & MMLU$\uparrow$ & MNLI$\uparrow$ & QNLI$\uparro
 \midrule
 \textbf{FP16} & 16 & 7.801 & \textbf{0.748} & \textbf{0.805} & \textbf{0.913} & \textbf{0.716} & 0.351/0.552 & 0.363 & 0.425 & 0.011 \\
 AWQ & 4 & 8.925 & 0.735 & 0.786 & 0.839 & 0.698 & 0.351/0.553 & 0.404 & 0.388 & 0.006 \\
-OmniQuant & 4 & 9.358 & 0.725 & 0.811 & 0.556 & 0.695 & 0.342/0.548 & --- & 0.343 & --- \\
-OmniQuant & 3 & 11.394 & 0.639 & 0.644 & 0.540 & 0.589 & 0.322/0.524 & --- & 0.317 & --- \\
-OmniQuant & 2 & 124.47 & 0.231 & 0.358 & 0.506 & 0.432 & 0.301/0.533 & --- & 0.000 & --- \\
+OmniQuant & 4 & 9.358 & 0.725 & 0.811 & 0.556 & 0.695 & 0.342/0.548 & 0.390 & 0.343 & 0.233 \\
+OmniQuant & 3 & 11.394 & 0.639 & 0.644 & 0.540 & 0.589 & 0.322/0.524 & 0.200 & 0.317 & 0.200 \\
+OmniQuant & 2 & 124.47 & 0.231 & 0.358 & 0.506 & 0.432 & 0.301/0.533 & 0.110 & 0.000 & 0.000 \\
 LeanQuant & 4 & 9.000 & 0.736 & 0.776 & 0.896 & 0.706 & 0.338/0.538 & 0.367 & 0.425 & 0.000 \\
 LeanQuant & 3 & 9.334 & 0.696 & 0.711 & 0.840 & 0.686 & 0.361/0.554 & 0.050 & 0.150 & 0.000 \\
 LeanQuant & 2 & 12.880 & 0.441 & 0.544 & 0.512 & 0.476 & 0.296/0.481 & 0.000 & 0.000 & 0.000 \\
@@ -239,7 +239,7 @@ LeanQuant & 2 & 12.880 & 0.441 & 0.544 & 0.512 & 0.476 & 0.296/0.481 & 0.000 & 0
 
 WSQ 4-bit PPL (8.353) closely approaches the FP16 baseline (7.801), a $\Delta$PPL of only $+7.1\%$, attributable to QAT's end-to-end compensation on general corpus; the 3-bit PPL of 8.945 even approaches AWQ's 4-bit PPL (8.925), achieving 4-bit competitor performance at 3 bits. At 4-bit, WSQ reduces PPL by 6.4\% and 7.2\% relative to AWQ (8.925) and LeanQuant (9.000) respectively. On edge tasks, absolute scores on MatPlotAgent and ChinaTravel are low across all methods (0.00--0.40), but WSQ 4-bit matches FP16 on SimuHome (0.425) and 3-bit even exceeds it (0.488), indicating QAT effectively compensates instruction-following capability on edge tasks.
 
-\textbf{Comparison with non-uniform baseline LeanQuant}. LeanQuant \citep{liu2025leanquant} uses KMeans per group on the GPTQ framework. On the 8B model, WSQ full-stack significantly outperforms LeanQuant at all bit-widths: 4-bit PPL $-7.2\%$ (8.353 vs.\ 9.000), 3-bit $-4.2\%$ (8.945 vs.\ 9.334), 2-bit $-15.2\%$ (10.916 vs.\ 12.880). The edge task gap is even more pronounced: at 4-bit both match on SimuHome (0.425), but at 3-bit WSQ reaches 0.488 while LeanQuant drops to 0.150; on MatPlotAgent, WSQ 3-bit (0.229) is 4.6$\times$ LeanQuant (0.050). WSQ's 16 global constants have \textbf{zero extra storage}, while LeanQuant requires per-group codebooks. This demonstrates that at extreme low bits, WSQ's geometric warping (rotation enforcing normality) and high-dimensional warping (VQ exploiting correlations) are key to breaking scalar quantization limits---simply improving grid spacing (LeanQuant) is insufficient. OmniQuant's 8B general benchmark results are included in Table~\ref{tab:general} (edge tasks were not evaluated due to compatibility issues between OmniQuant's quantization-layer implementation and the Qwen3 architecture). QuIP\#'s 8B results are pending.
+\textbf{Comparison with non-uniform baseline LeanQuant}. LeanQuant \citep{liu2025leanquant} uses KMeans per group on the GPTQ framework. On the 8B model, WSQ full-stack significantly outperforms LeanQuant at all bit-widths: 4-bit PPL $-7.2\%$ (8.353 vs.\ 9.000), 3-bit $-4.2\%$ (8.945 vs.\ 9.334), 2-bit $-15.2\%$ (10.916 vs.\ 12.880). The edge task gap is even more pronounced: at 4-bit both match on SimuHome (0.425), but at 3-bit WSQ reaches 0.488 while LeanQuant drops to 0.150; on MatPlotAgent, WSQ 3-bit (0.229) is 4.6$\times$ LeanQuant (0.050). WSQ's 16 global constants have \textbf{zero extra storage}, while LeanQuant requires per-group codebooks. This demonstrates that at extreme low bits, WSQ's geometric warping (rotation enforcing normality) and high-dimensional warping (VQ exploiting correlations) are key to breaking scalar quantization limits---simply improving grid spacing (LeanQuant) is insufficient. OmniQuant's 8B general benchmark and edge task results are included in Table~\ref{tab:general}. QuIP\#'s 8B results are pending.
 
 \subsection{Edge Agent Task Stratified Results}
 
@@ -266,7 +266,7 @@ WSQ & 2 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 \\
 \end{tabular}
 \end{table}
 
-The stratified results exhibit a clean monotonic difficulty collapse: L1--L2 differences are small across methods, L3 begins to expose quantization quality gaps, and L4 falls to zero for all. LeanQuant 4-bit approaches FP16 at L1 (0.850), but at 3-bit L1 drops sharply to 0.550 with L2+ fully collapsed. In contrast, WSQ 3-bit reaches 0.950 at L1 (exceeding FP16's 0.900) and maintains 0.750 at L2, indicating QAT effectively compensates low-difficulty instruction-following, while high-difficulty reasoning remains limited. OmniQuant's 8B general benchmark and SimuHome edge task are included in Table~\ref{tab:general}; MatPlotAgent and ChinaTravel are pending due to evaluation script adaptation issues. QuIP\#'s 8B results are pending.
+The stratified results exhibit a clean monotonic difficulty collapse: L1--L2 differences are small across methods, L3 begins to expose quantization quality gaps, and L4 falls to zero for all. LeanQuant 4-bit approaches FP16 at L1 (0.850), but at 3-bit L1 drops sharply to 0.550 with L2+ fully collapsed. In contrast, WSQ 3-bit reaches 0.950 at L1 (exceeding FP16's 0.900) and maintains 0.750 at L2, indicating QAT effectively compensates low-difficulty instruction-following, while high-difficulty reasoning remains limited. OmniQuant's 8B general benchmark and edge task results are included in Table~\ref{tab:general}. QuIP\#'s 8B results are pending.
 
 \begin{figure}[t]
 \centering
