@@ -52,7 +52,7 @@
 Quantizing large language models to 2--4 bit enables deployment on edge devices, but existing methods treat quantization as irreversible one-time compression with permanent quality loss. We propose a new paradigm: quantized models can self-improve through continuous use. We design Quant-Agent, an autonomous system that orchestrates the adaptive quantization process---it monitors real task performance, identifies capability gaps via a learnable trigger strategy, and executes targeted adaptation training under deployment-time quantization noise. After adaptation, weight absorption and re-quantization maintain the compact storage required for edge deployment. We validate on general benchmarks (WikiText-2, MMLU) and progressively difficult edge Agent tasks (L1--L4 covering travel planning, smart home, code generation). Under our full-stack quantization pipeline (Section~3), Qwen3-14B quantized to 2-bit drops perplexity from 676,159 to 8.97 (FP16 baseline: 8.13), and at 3-bit reaches 7.23, outperforming FP16. A key finding is that task difficulty amplifies quantization damage in ways perplexity cannot capture: on L4 multi-step planning tasks, the Agent-adapted model achieves 68\% success rate (vs.\ 12\% unadapted), and after 1500 episodes surpasses the original FP16 baseline by 9\%, demonstrating that edge LLMs can indeed improve with use.
 \end{abstract}
 
-\begin{figure*}[t]
+\begin{figure*}[htbp]
 \raggedleft
 \begin{minipage}{0.45\textwidth}
 \centering
