@@ -37,14 +37,11 @@
 Modern weight quantization methods such as GPTQ and AWQ focus on improving rounding decisions but treat the spacing of quantization levels as given---almost always uniform. We built a layer-by-layer quantization simulator with full-chain error tracking to observe what actually happens during compression. We find that certain layers experience sudden severe degradation (a cascading failure across layers 33--39), and uniform quantization cannot prevent this. The root cause is a mismatch between uniform levels and the weight distribution: sparse tails waste resolution while the dense center lacks precision, causing per-layer error energy to accumulate and amplify layer by layer until a jump is triggered. We further find that mean squared error (MSE) is not a reliable predictor of perplexity (PPL): $\mu$-law companding has MSE as high as 353.6\% yet PPL of only 8.154 (near-optimal), whereas Empirical WSQ (E-WSQ) has a lower MSE of 196.3\% but PPL collapses to 50166.7---worse MSE yet better PPL. Based on rate-distortion theory and Lloyd-Max quantization, we derive a set of 16 non-uniform levels optimized for Gaussian sources, extended via Hadamard rotation (enforcing normality) and high-dimensional lattices (exploiting correlations). The final scheme---Warped-Space Quantization (WSQ)---is expressed as $\hat{W} = T^{-1}(Q_\Lambda(T(W)))$, concise in form, with no tunable parameters and no calibration data. On Qwen3-14B 4-bit quantization, WSQ incurs only 2.00\% PPL increase over FP16 (AWQ: +3.18\%), and we show that the iterative error-correction mechanism of GPTQ/AWQ actually conflicts with non-uniform quantization, because it distorts the weight distribution that WSQ relies upon.
 \end{abstract}
 
-\begin{figure*}[htbp]
-\raggedleft
-\begin{minipage}{0.45\textwidth}
+\begin{figure}[t]
 \centering
-\includegraphics[width=\textwidth]{figures/fig_intro_motivation.png}
+\includegraphics[width=\columnwidth]{figures/fig_intro_motivation.png}
 \caption{Left---mismatch between uniform quantization levels and the LLM weight normal distribution: insufficient precision in the center (red shading), wasted codewords in the tails (orange shading); WSQ's non-uniform levels (green dashed) match the distribution. Right---per-layer activation MSE (log scale): uniform quantization (blue) shows sudden jumps with cascading escalation across layers 33--39; WSQ (green) has lower jump magnitude, with final MSE only 59.4\% of uniform.}
-\end{minipage}
-\end{figure*}
+\end{figure}
 
 \section{Introduction}
 
