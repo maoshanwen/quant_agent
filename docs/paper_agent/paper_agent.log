@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.6.7)  27 JUL 2026 16:42
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.6.7)  27 JUL 2026 16:44
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -383,22 +383,12 @@ LaTeX Font Info:    Font shape `T1/ntxtlf/m/n' will be
 (Font)              scaled to size 10.95pt on input line 85.
 LaTeX Font Info:    Font shape `T1/ntxtlf/b/n' will be
 (Font)              scaled to size 10.95pt on input line 85.
-
-
-Package natbib Warning: Citation `quarot' on page 2 undefined on input line 87.
-
-
-Package natbib Warning: Citation `spinquant' on page 2 undefined on input line 87.
-
-
-Package natbib Warning: Citation `rotationtrick' on page 2 undefined on input line 87.
-
 <figures/agent_method.pdf, id=66, 956.57375pt x 540.0175pt>
 File: figures/agent_method.pdf Graphic file (type pdf)
 <use figures/agent_method.pdf>
 Package pdftex.def Info: figures/agent_method.pdf  used on input line 103.
 (pdftex.def)             Requested size: 455.2979pt x 257.03009pt.
-[2]
+ [2]
 LaTeX Font Info:    Font shape `T1/ntxtlf/m/n' will be
 (Font)              scaled to size 7.0pt on input line 113.
 LaTeX Font Info:    Font shape `T1/ntxtlf/m/n' will be
@@ -447,34 +437,32 @@ Underfull \hbox (badness 10000) in paragraph at lines 302--302
 [7] [8 <./figures/fig5_agent_online_adapt.png>] (./paper_agent.bbl
 LaTeX Font Info:    Font shape `T1/ntxtlf/m/it' will be
 (Font)              scaled to size 10.0pt on input line 7.
-
-Underfull \hbox (badness 2261) in paragraph at lines 130--133
+ [9]
+Underfull \hbox (badness 2261) in paragraph at lines 155--158
 []\T1/ntxtlf/m/n/10 Yang, A.; et al. 2025.  Qwen3 Tech-ni-cal Re-port.
  []
 
-)
+) [10
 
-Package natbib Warning: There were undefined citations.
-
-[9] (./paper_agent.aux)
+] (./paper_agent.aux)
  ***********
 LaTeX2e <2026-06-01>
 L3 programming layer <2020/03/25>
  ***********
  ) 
 Here is how much of TeX's memory you used:
- 8979 strings out of 469157
- 142568 string characters out of 5459492
- 584310 words of memory out of 5000000
- 37860 multiletter control sequences out of 15000+600000
+ 8994 strings out of 469157
+ 142883 string characters out of 5459492
+ 582747 words of memory out of 5000000
+ 37875 multiletter control sequences out of 15000+600000
  670574 words of font info for 74 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
- 89i,9n,117p,1572b,346s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 89i,9n,117p,1567b,346s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi5.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/newtx/ztmb.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/newtx/ztmr.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/newtx/ztmri.pfb>
-Output written on paper_agent.pdf (9 pages, 1587844 bytes).
+Output written on paper_agent.pdf (10 pages, 1590838 bytes).
 PDF statistics:
- 359 PDF objects out of 1000 (max. 8388607)
- 139 compressed objects within 2 object streams
+ 362 PDF objects out of 1000 (max. 8388607)
+ 141 compressed objects within 2 object streams
  0 named destinations out of 1000 (max. 500000)
  26 words of extra memory for PDF output out of 10000 (max. 10000000)
 

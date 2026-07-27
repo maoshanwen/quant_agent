@@ -1,5 +1,10 @@
-\begin{thebibliography}{25}
+\begin{thebibliography}{31}
 \providecommand{\natexlab}[1]{#1}
+
+\bibitem[{Ashkboos et~al.(2024)Ashkboos, Mohtashami, Croci, Li, Jaggi, Alistarh, Hoefler, and Hensman}]{quarot}
+Ashkboos, S.; Mohtashami, A.; Croci, M.~L.; Li, B.; Jaggi, M.; Alistarh, D.; Hoefler, T.; and Hensman, J. 2024.
+\newblock {QuaRot}: Outlier-free 4-bit Inference in Rotated {LLMs}.
+\newblock \emph{Advances in Neural Information Processing Systems (NeurIPS)}, 37: 100213--100240.
 
 \bibitem[{Chee et~al.(2024)Chee, Kulesza, Ghosh, Cai, Dgh~Fouhey, Song, and Kautz}]{chee2024quipp}
 Chee, J.; Kulesza, A.; Ghosh, A.; Cai, Y.; Dgh~Fouhey, D.; Song, H.~J.; and Kautz, J. 2024.
@@ -16,10 +21,20 @@ Dettmers, T.; Pagnoni, A.; Holtzman, A.; and Zettlemoyer, L. 2023.
 \newblock {QLoRA}: Efficient Finetuning of Quantized Language Models.
 \newblock In \emph{Advances in Neural Information Processing Systems (NeurIPS)}.
 
+\bibitem[{Dettmers et~al.(2024)Dettmers, Svirschevski, Egiazarian, Kuznedelev, Frantar, Ashkboos, Borzunov, Hoefler, and Alistarh}]{dettmers2023spqr}
+Dettmers, T.; Svirschevski, R.; Egiazarian, V.; Kuznedelev, D.; Frantar, E.; Ashkboos, S.; Borzunov, A.; Hoefler, T.; and Alistarh, D. 2024.
+\newblock {SpQR}: A Sparse-Quantized Representation for Near-Lossless {LLM} Weight Compression.
+\newblock In \emph{International Conference on Learning Representations (ICLR)}.
+
 \bibitem[{Dong et~al.(2020)Dong, Yao, Gholami, Mahoney, and Keutzer}]{dong2020hawqv2}
 Dong, Z.; Yao, Z.; Gholami, A.; Mahoney, M.~W.; and Keutzer, K. 2020.
 \newblock {HAWQ-V2}: Hessian Aware Trace-Weighted Quantization of Neural Networks.
 \newblock In \emph{Advances in Neural Information Processing Systems (NeurIPS)}.
+
+\bibitem[{Fifty et~al.(2025)Fifty, Junkins, Duan, Iyengar, Liu, Amid, Thrun, and R{\'e}}]{rotationtrick}
+Fifty, C.; Junkins, R.~G.; Duan, D.; Iyengar, A.; Liu, J.~W.; Amid, E.; Thrun, S.; and R{\'e}, C. 2025.
+\newblock Restructuring Vector Quantization with the Rotation Trick.
+\newblock In \emph{International Conference on Learning Representations (ICLR)}.
 
 \bibitem[{Frantar et~al.(2023)Frantar, Ashkboos, Hoefler, and Alistarh}]{frantar2023gptq}
 Frantar, E.; Ashkboos, S.; Hoefler, T.; and Alistarh, D. 2023.
@@ -46,6 +61,11 @@ Hu, E.~J.; Shen, Y.; Wallis, P.; Allen-Zhu, Z.; Li, Y.; Wang, S.; Wang, L.; and 
 \newblock {LoRA}: Low-Rank Adaptation of Large Language Models.
 \newblock ArXiv:2106.09685.
 
+\bibitem[{Kim et~al.(2024)Kim, Hooper, Gholami, Dong, Li, Shen, Mahoney, and Keutzer}]{kim2024squeezellm}
+Kim, S.; Hooper, C.; Gholami, A.; Dong, Z.; Li, X.; Shen, S.; Mahoney, M.~W.; and Keutzer, K. 2024.
+\newblock {SqueezeLLM}: Dense-and-Sparse Quantization for Efficient {LLM} Inference.
+\newblock In \emph{International Conference on Machine Learning (ICML)}.
+
 \bibitem[{Li et~al.(2024{\natexlab{a}})}]{simuhome2024}
 Li, X.; et~al. 2024{\natexlab{a}}.
 \newblock {SimuHome}: A Benchmark for Evaluating {LLM} Agents in Smart Home Automation.
@@ -71,20 +91,20 @@ Liu, X.; Xu, Y.; Dong, J.; Li, Z.; Zhang, W.; Liang, Y.; Feng, R.; Cao, P.; Qiao
 \newblock {OmniQuant}: Omnidirectionally Accurate and Efficient Model Quantization.
 \newblock In \emph{International Conference on Learning Representations (ICLR)}.
 
-\bibitem[{Lloyd(1982)}]{lloyd1982}
-Lloyd, S.~P. 1982.
-\newblock Least Squares Quantization in {PCM}.
-\newblock \emph{IEEE Transactions on Information Theory}, 28(2): 129--137.
-
-\bibitem[{Max(1960)}]{max1960}
-Max, J. 1960.
-\newblock Quantizing for Minimum Distortion.
-\newblock \emph{IRE Transactions on Information Theory}, 6(1): 7--12.
+\bibitem[{Liu et~al.(2025)Liu, Zhao, Fedorov, Soran, Choudhary, Krishnamoorthi, Chandra, Tian, and Blankevoort}]{spinquant}
+Liu, Z.; Zhao, C.; Fedorov, I.; Soran, B.; Choudhary, D.; Krishnamoorthi, R.; Chandra, V.; Tian, Y.; and Blankevoort, T. 2025.
+\newblock {SpinQuant}: {LLM} Quantization with Learned Rotations.
+\newblock In \emph{International Conference on Learning Representations (ICLR)}.
 
 \bibitem[{Merity et~al.(2017)Merity, Xiong, Bradbury, and Socher}]{merity2016wikitext}
 Merity, S.; Xiong, C.; Bradbury, J.; and Socher, R. 2017.
 \newblock Pointer Sentinel Mixture Models.
 \newblock In \emph{International Conference on Learning Representations (ICLR)}.
+
+\bibitem[{Rajpurkar et~al.(2016)Rajpurkar, Zhang, Lopyrev, and Liang}]{rajpurkar2016squad}
+Rajpurkar, P.; Zhang, J.; Lopyrev, K.; and Liang, P. 2016.
+\newblock {SQuAD}: 100,000+ Questions for Machine Comprehension of Text.
+\newblock In \emph{Proceedings of the 2016 Conference on Empirical Methods in Natural Language Processing (EMNLP)}, 2383--2392.
 
 \bibitem[{Song et~al.(2024)}]{song2024paroquant}
 Song, Y.; et~al. 2024.
@@ -96,15 +116,25 @@ Tukey, J.~W. 1977.
 \newblock \emph{Exploratory Data Analysis}.
 \newblock Reading, MA: Addison-Wesley.
 
-\bibitem[{Wang et~al.(2018)Wang, Singh, Michael, Hill, Levy, and Bowman}]{wang2018glue}
-Wang, A.; Singh, A.; Michael, J.; Hill, F.; Levy, O.; and Bowman, S.~R. 2018.
-\newblock {GLUE}: A Multi-Task Benchmark and Analysis Platform for Natural Language Understanding.
-\newblock In \emph{Empirical Methods in Natural Language Processing (EMNLP)}.
+\bibitem[{Wang et~al.(2021)Wang, Xu, Wang, Gan, Cheng, Gao, Awadallah, and Li}]{wang2021advglue}
+Wang, B.; Xu, C.; Wang, S.; Gan, Z.; Cheng, Y.; Gao, J.; Awadallah, A.~H.; and Li, B. 2021.
+\newblock {Adversarial GLUE}: A Multi-Task Benchmark for Robustness Evaluation of Language Models.
+\newblock In \emph{NeurIPS Datasets and Benchmarks Track}.
+
+\bibitem[{Williams, Nangia, and Bowman(2018)}]{williams2018mnli}
+Williams, A.; Nangia, N.; and Bowman, S.~R. 2018.
+\newblock A Broad-Coverage Challenge Corpus for Sentence Understanding through Inference.
+\newblock In \emph{Proceedings of the 2018 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies (NAACL-HLT)}, 1112--1122.
 
 \bibitem[{Williams(1992)}]{williams1992reinforce}
 Williams, R.~J. 1992.
 \newblock Simple Statistical Gradient-Following Algorithms for Connectionist Reinforcement Learning.
 \newblock \emph{Machine Learning}, 8(3-4): 229--256.
+
+\bibitem[{Xiao et~al.(2023)Xiao, Lin, Seznec, Wu, Demouth, and Han}]{xiao2023smoothquant}
+Xiao, G.; Lin, J.; Seznec, M.; Wu, H.; Demouth, J.; and Han, S. 2023.
+\newblock {SmoothQuant}: Accurate and Efficient Post-Training Quantization for Large Language Models.
+\newblock In \emph{International Conference on Machine Learning (ICML)}.
 
 \bibitem[{Xie et~al.(2024)}]{chinatravel2024}
 Xie, Z.; et~al. 2024.

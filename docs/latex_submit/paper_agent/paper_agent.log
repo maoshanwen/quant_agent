@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.6.7)  27 JUL 2026 16:42
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.6.7)  27 JUL 2026 16:44
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -419,6 +419,15 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
 Underfull \vbox (badness 3514) has occurred while \output is active []
 
  [3 <./figures/agent_method.pdf>] [4]
+
+Package natbib Warning: Citation `williams2018mnli' on page 5 undefined on input line 153.
+
+
+Package natbib Warning: Citation `rajpurkar2016squad' on page 5 undefined on input line 153.
+
+
+Package natbib Warning: Citation `wang2021advglue' on page 5 undefined on input line 153.
+
 LaTeX Font Info:    Font shape `T1/ntxtlf/b/n' will be
 (Font)              scaled to size 9.0pt on input line 168.
 
@@ -456,8 +465,8 @@ Underfull \hbox (badness 10000) in paragraph at lines 302--302
 [7] [8 <./figures/fig5_agent_online_adapt.png>] (./paper_agent.bbl
 LaTeX Font Info:    Font shape `T1/ntxtlf/m/it' will be
 (Font)              scaled to size 10.0pt on input line 7.
-
-Underfull \hbox (badness 2261) in paragraph at lines 125--128
+ [9]
+Underfull \hbox (badness 2261) in paragraph at lines 155--158
 []\T1/ntxtlf/m/n/10 Yang, A.; et al. 2025.  Qwen3 Tech-ni-cal Re-port.
  []
 
@@ -465,25 +474,32 @@ Underfull \hbox (badness 2261) in paragraph at lines 125--128
 
 Package natbib Warning: There were undefined citations.
 
-[9] (./paper_agent.aux)
+[10
+
+] (./paper_agent.aux
+
+Package natbib Warning: Citation(s) may have changed.
+(natbib)                Rerun to get citations correct.
+
+)
  ***********
 LaTeX2e <2026-06-01>
 L3 programming layer <2020/03/25>
  ***********
  ) 
 Here is how much of TeX's memory you used:
- 8976 strings out of 469157
- 142436 string characters out of 5459492
+ 8997 strings out of 469157
+ 142917 string characters out of 5459492
  584067 words of memory out of 5000000
- 37857 multiletter control sequences out of 15000+600000
+ 37878 multiletter control sequences out of 15000+600000
  670574 words of font info for 74 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
  89i,9n,117p,1572b,346s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi5.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/newtx/ztmb.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/newtx/ztmr.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/newtx/ztmri.pfb>
-Output written on paper_agent.pdf (9 pages, 1587660 bytes).
+Output written on paper_agent.pdf (10 pages, 1590897 bytes).
 PDF statistics:
- 359 PDF objects out of 1000 (max. 8388607)
- 139 compressed objects within 2 object streams
+ 362 PDF objects out of 1000 (max. 8388607)
+ 141 compressed objects within 2 object streams
  0 named destinations out of 1000 (max. 500000)
  26 words of extra memory for PDF output out of 10000 (max. 10000000)
 

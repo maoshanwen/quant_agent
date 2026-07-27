@@ -3,44 +3,44 @@ Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
 The top-level auxiliary file: paper_agent.aux
 The style file: aaai2027.bst
 Database file #1: paper_agent.bib
-You've used 26 entries,
+You've used 31 entries,
             2840 wiz_defined-function locations,
-            689 strings with 8773 characters,
-and the built_in function-call counts, 17418 in all, are:
-= -- 1250
-> -- 1220
+            711 strings with 9911 characters,
+and the built_in function-call counts, 22009 in all, are:
+= -- 1588
+> -- 1542
 < -- 0
-+ -- 455
-- -- 426
-* -- 1252
-:= -- 3044
-add.period$ -- 104
-call.type$ -- 26
-change.case$ -- 269
-chr.to.int$ -- 27
-cite$ -- 26
-duplicate$ -- 1145
-empty$ -- 1038
-format.name$ -- 494
-if$ -- 3244
++ -- 575
+- -- 539
+* -- 1608
+:= -- 3777
+add.period$ -- 124
+call.type$ -- 31
+change.case$ -- 331
+chr.to.int$ -- 32
+cite$ -- 31
+duplicate$ -- 1427
+empty$ -- 1312
+format.name$ -- 622
+if$ -- 4132
 int.to.chr$ -- 3
 int.to.str$ -- 1
-missing$ -- 267
-newline$ -- 134
-num.names$ -- 104
-pop$ -- 649
+missing$ -- 334
+newline$ -- 159
+num.names$ -- 124
+pop$ -- 808
 preamble$ -- 1
-purify$ -- 229
+purify$ -- 283
 quote$ -- 0
-skip$ -- 499
+skip$ -- 641
 stack$ -- 0
-substring$ -- 329
-swap$ -- 529
+substring$ -- 509
+swap$ -- 686
 text.length$ -- 0
 text.prefix$ -- 0
 top$ -- 0
-type$ -- 231
+type$ -- 276
 warning$ -- 0
-while$ -- 106
+while$ -- 134
 width$ -- 0
-write$ -- 316
+write$ -- 379
