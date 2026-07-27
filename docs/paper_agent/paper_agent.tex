@@ -342,8 +342,10 @@ This paper focuses on text-only language models and has not yet extended to mult
 
 This paper proposes a fundamentally different quantization paradigm: quantized models are not static products but dynamic systems that can improve through use. We design Quant-Agent to autonomously orchestrate the complete ``quantize $\to$ track $\to$ adapt $\to$ re-quantize'' loop, and introduce a learnable trigger strategy enabling the Agent to learn ``when to intervene'' from historical experience. Experimental results show that on Qwen3-14B, the full-stack 2-bit approach reduces PPL from 676,159 to 8.97 and MMLU from 0.23 to 0.65; the 3-bit approach achieves PPL 7.23, outperforming the FP16 baseline. Edge tasks reveal the ``difficulty amplifies damage'' phenomenon---a capability dimension PPL cannot capture, with two different-architecture models both showing consistent L1$\to$L4 collapse patterns. Agent online adaptation improves the model on high-difficulty tasks from 12\% to 68\%, surpassing the FP16 baseline by 9\% after 1500 episodes. The learnable trigger strategy reduces trigger count by 30\% while maintaining performance, demonstrating the Agent can learn to ``intervene only when necessary.''
 
+\newpage
 \bibliography{paper_agent}
 
+\newpage
 \appendix
 
 \section{Cross-Model Generalization (WikiText-2 PPL)}
