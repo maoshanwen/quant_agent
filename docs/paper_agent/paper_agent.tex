@@ -188,10 +188,10 @@ The three tasks collectively point to one conclusion: methods with similar PPL o
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{figures/fig3_simuhome_difficulty.png}
-\caption{SimuHome stratified difficulty comparison. X-axis: difficulty level L1$\to$L4; Y-axis: score. FP16 (black bold line) gradually decreases 0.75$\to$0.00; quantization methods drop steeper. 2-bit pure WSQ is zero across all layers (at bottom); full-stack @2 (d=8) maintains L1=0.55 residual capability. Gray shading marks the collapse region.}
+\caption{SimuHome stratified difficulty comparison. X-axis: difficulty level (low$\to$high); Y-axis: score. FP16 (black bold line) gradually decreases 0.75$\to$0.00; quantization methods drop steeper. 2-bit pure WSQ is zero across all layers (at bottom); full-stack @2 (d=8) maintains L1=0.55 residual capability. Gray shading marks the collapse region.}
 \end{figure}
 
-To validate the universality of this phenomenon, we perform cross-model comparison on two models with fundamentally different architectures. Qwen3 (GQA + sliding window) and Llama 3.1 (RoPE + GQA) differ essentially in attention mechanism and positional encoding, yet both exhibit cliff-like L2$\to$L4 drops on SimuHome, confirming that ``difficulty amplifies damage'' is a model-agnostic structural phenomenon rather than an artifact of a specific architecture. Notably, full-stack QAT @2 reaches 0.933 at L1 (exceeding FP16), but L2 still collapses to 0, indicating that QAT recovered simple-task capability but could not fundamentally cure the fragility on high-difficulty tasks---this is precisely the motivation for Agent online adaptation.
+To validate the universality of this phenomenon, we perform cross-model comparison on two models with fundamentally different architectures. Qwen3 (GQA + sliding window) and Llama 3.1 (RoPE + GQA) differ essentially in attention mechanism and positional encoding, yet both exhibit cliff-like drops from intermediate to high difficulty on SimuHome, confirming that ``difficulty amplifies damage'' is a model-agnostic structural phenomenon rather than an artifact of a specific architecture. Notably, full-stack QAT @2 reaches 0.933 at L1 (exceeding FP16), but L2 still collapses to 0, indicating that QAT recovered simple-task capability but could not fundamentally cure the fragility on high-difficulty tasks---this is precisely the motivation for Agent online adaptation.
 
 \begin{figure}[t]
 \centering

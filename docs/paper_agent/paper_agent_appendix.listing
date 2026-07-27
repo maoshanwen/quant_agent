@@ -1,0 +1,26 @@
+import numpy as np
+import matplotlib.pyplot as plt
+from scipy.stats import norm, laplace, cauchy
+
+x = np.linspace(-20, 20, 1000)
+cdf_normal = norm.cdf(x)
+cdf_laplace = laplace.cdf(x)
+cdf_cauchy = cauchy.cdf(x)
+
+fig, axs = plt.subplots(3, 2, figsize=(12, 8))
+axs = np.array(axs).flatten()
+
+for ax in axs:
+    ax.plot(x, cdf_normal,
+            label='Normal', color='blue')
+    ax.plot(x, cdf_laplace,
+            label='Laplace', color='green')
+    ax.plot(x, cdf_cauchy,
+            label='Cauchy', color='red')
+    ax.set_xlabel('x')
+    ax.set_ylabel('CDF')
+    ax.legend()
+    ax.grid(True)
+
+fig.tight_layout()
+plt.show()
