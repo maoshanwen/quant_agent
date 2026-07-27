@@ -58,18 +58,11 @@ Large language models (LLMs) have made significant progress in natural language 
 
 However, when the bit rate is further reduced to 2-bit, all existing methods suffer catastrophic quality collapse. More fundamentally, \textbf{these methods all treat quantization as a one-time irreversible process}: after quantization, the model becomes a static product with quality loss permanently locked. This paradigm ignores two key realities:
 
-\begin{enumerate}
-\item \textbf{Edge task distributions are dynamic}: the actual task types that users employ change over time, and fixed quantization configurations cannot optimize for specific task domains.
-\item \textbf{Quantization damage is task-selective}: the same quantization method may perform well on simple tasks but degrade sharply on complex tasks---this ``difficulty amplification effect'' cannot be mitigated in one-time quantization.
-\end{enumerate}
+\textbf{Edge task distributions are dynamic}: the actual task types that users employ change over time, and fixed quantization configurations cannot optimize for specific task domains. \textbf{Quantization damage is task-selective}: the same quantization method may perform well on simple tasks but degrade sharply on complex tasks---this ``difficulty amplification effect'' cannot be mitigated in one-time quantization.
 
 To address these limitations, this paper proposes a fundamentally different quantization paradigm: \textbf{quantization is not the end, but the beginning}. The core idea is to design a self-evolving quantization adaptation system rather than a one-time compression tool.
 
-\begin{itemize}
-\item \textbf{Quantization-aware adaptation training framework}: building a training pipeline aligned with deployment-time quantization noise, enabling the model to directly learn task-specific compensation strategies under real quantization constraints. The training process perceives the distributional characteristics of quantization damage and targetedly recovers the capability dimensions weakened by quantization.
-\item \textbf{Agent autonomous orchestration loop}: Quant-Agent continuously monitors task performance, autonomously deciding when to trigger adaptation, which data to select for training, and how to configure the adaptation strategy, forming a ``deploy $\to$ observe $\to$ decide $\to$ adapt $\to$ redeploy'' self-evolution loop. The Agent does not merely execute a fixed pipeline but learns from historical experience ``when to intervene and what to intervene on''---the trigger strategy itself is learnable.
-\item \textbf{Weight absorption and re-quantization}: after adaptation, the learned compensation is absorbed back into the quantized weights; after re-quantization, deployment remains a true N-bit model, preserving the storage and inference efficiency required for edge deployment.
-\end{itemize}
+Concretely, the system comprises three components. \textbf{Quantization-aware adaptation training} builds a pipeline aligned with deployment-time quantization noise, enabling the model to directly learn task-specific compensation strategies under real quantization constraints. \textbf{Agent autonomous orchestration} continuously monitors task performance, autonomously deciding when to trigger adaptation, which data to select for training, and how to configure the adaptation strategy---forming a ``deploy $\to$ observe $\to$ decide $\to$ adapt $\to$ redeploy'' self-evolution loop where the trigger strategy itself is learnable. \textbf{Weight absorption and re-quantization} fuses the learned compensation back into quantized weights after adaptation, preserving the compact storage and inference efficiency required for edge deployment.
 
 \begin{figure}[t]
 \centering
