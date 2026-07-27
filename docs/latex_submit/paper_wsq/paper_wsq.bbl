@@ -1,0 +1,146 @@
+\begin{thebibliography}{29}
+\providecommand{\natexlab}[1]{#1}
+
+\bibitem[{Bennett(1948)}]{bennett1948}
+Bennett, W.~R. 1948.
+\newblock Spectra of Quantized Signals.
+\newblock \emph{Bell System Technical Journal}, 27(3): 446--472.
+
+\bibitem[{Chee et~al.(2023)Chee, Cai, Kulesza, Ghosh, Song, Xia, Kautz, and Dgh~Fouhey}]{chee2023quip}
+Chee, J.; Cai, Y.; Kulesza, A.; Ghosh, A.; Song, H.~J.; Xia, R.; Kautz, J.; and Dgh~Fouhey, D. 2023.
+\newblock {QuIP}: 2-Bit Quantization of Large Language Models with Guarantees.
+\newblock In \emph{Advances in Neural Information Processing Systems (NeurIPS)}.
+
+\bibitem[{Chee et~al.(2024)Chee, Kulesza, Ghosh, Cai, Dgh~Fouhey, Song, and Kautz}]{chee2024quipp}
+Chee, J.; Kulesza, A.; Ghosh, A.; Cai, Y.; Dgh~Fouhey, D.; Song, H.~J.; and Kautz, J. 2024.
+\newblock {QuIP\#}: Even Better {LLM} Quantization with {Hadamard} Incoherence and Lattice Codebooks.
+\newblock In \emph{International Conference on Machine Learning (ICML)}.
+
+\bibitem[{{ChinaTravel}(2024)}]{chinatravel2024}
+{ChinaTravel}. 2024.
+\newblock Benchmark for Evaluating {LLM} Agents in Travel Planning Tasks.
+
+\bibitem[{Dettmers et~al.(2023{\natexlab{a}})Dettmers, Pagnoni, Holtzman, and Zettlemoyer}]{dettmers2023qlora}
+Dettmers, T.; Pagnoni, A.; Holtzman, A.; and Zettlemoyer, L. 2023{\natexlab{a}}.
+\newblock {QLoRA}: Efficient Finetuning of Quantized {LLMs}.
+\newblock In \emph{Advances in Neural Information Processing Systems (NeurIPS)}.
+
+\bibitem[{Dettmers et~al.(2023{\natexlab{b}})Dettmers, Svirschevski, Egiazarian, Kuznedelev, Frantar, Ashkboos, Borzunov, Hoefler, and Alistarh}]{dettmers2023spqr}
+Dettmers, T.; Svirschevski, R.; Egiazarian, V.; Kuznedelev, D.; Frantar, E.; Ashkboos, S.; Borzunov, A.; Hoefler, T.; and Alistarh, D. 2023{\natexlab{b}}.
+\newblock {SpQR}: A Sparse-Quantized Representation for Near-Lossless {LLM} Weight Compression.
+\newblock In \emph{Advances in Neural Information Processing Systems (NeurIPS)}.
+
+\bibitem[{Dong et~al.(2020)Dong, Yao, Gholami, Mahoney, and Keutzer}]{dong2020hawqv2}
+Dong, Z.; Yao, Z.; Gholami, A.; Mahoney, M.~W.; and Keutzer, K. 2020.
+\newblock {HAWQ-V2}: Hessian Aware Trace-Weighted Quantization of Neural Networks.
+\newblock In \emph{Advances in Neural Information Processing Systems (NeurIPS)}.
+
+\bibitem[{Egiazarian et~al.(2024)Egiazarian, Panferov, Kuznedelev, Frantar, Babenko, and Alistarh}]{egiazarian2024aqlm}
+Egiazarian, V.; Panferov, A.; Kuznedelev, D.; Frantar, E.; Babenko, A.; and Alistarh, D. 2024.
+\newblock Extreme Compression of Large Language Models via Additive Quantization.
+\newblock In \emph{International Conference on Machine Learning (ICML)}.
+
+\bibitem[{Frantar and Alistarh(2023)}]{frantar2023obq}
+Frantar, E.; and Alistarh, D. 2023.
+\newblock Optimal Brain Quantization.
+\newblock \emph{IEEE Transactions on Pattern Analysis and Machine Intelligence}.
+
+\bibitem[{Frantar et~al.(2023)Frantar, Ashkboos, Hoefler, and Alistarh}]{frantar2023gptq}
+Frantar, E.; Ashkboos, S.; Hoefler, T.; and Alistarh, D. 2023.
+\newblock {GPTQ}: Accurate Post-Training Quantization for Generative Pre-trained Transformers.
+\newblock In \emph{International Conference on Learning Representations (ICLR)}.
+
+\bibitem[{Li et~al.(2021)Li, Gong, Tan, Yang, Hu, Zhang, Yu, Wang, and Gu}]{li2021brecq}
+Li, Y.; Gong, R.; Tan, X.; Yang, Y.; Hu, P.; Zhang, Q.; Yu, F.; Wang, W.; and Gu, S. 2021.
+\newblock {BRECQ}: Pushing the Limit of Post-Training Quantization by Block Reconstruction.
+\newblock In \emph{International Conference on Learning Representations (ICLR)}.
+
+\bibitem[{Lin et~al.(2024)Lin, Tang, Tang, Yang, Chen, Wang, Xiao, Dang, Gan, and Han}]{lin2024awq}
+Lin, J.; Tang, J.; Tang, H.; Yang, S.; Chen, W.-M.; Wang, W.-C.; Xiao, G.; Dang, X.; Gan, C.; and Han, S. 2024.
+\newblock {AWQ}: Activation-Aware Weight Quantization for {LLM} Compression and Acceleration.
+\newblock In \emph{MLSys}.
+
+\bibitem[{Lin, Hilton, and Evans(2022)}]{lin2022truthfulqa}
+Lin, S.; Hilton, J.; and Evans, O. 2022.
+\newblock {TruthfulQA}: Measuring How Models Mimic Human Falsehoods.
+\newblock In \emph{Annual Meeting of the Association for Computational Linguistics (ACL)}.
+
+\bibitem[{Liu et~al.(2024)Liu, Xu, Dong, Li, Zhang, Liang, Feng, Qiao et~al.}]{liu2024omniquant}
+Liu, X.; Xu, Y.; Dong, J.; Li, Z.; Zhang, W.; Liang, Y.; Feng, P., R.~Cao; Qiao, Y.; et~al. 2024.
+\newblock {OmniQuant}: Omnidirectional Accurate Post-Training Quantization for Large Language Models.
+\newblock In \emph{European Conference on Computer Vision (ECCV)}.
+
+\bibitem[{Liu et~al.(2025)}]{liu2025leanquant}
+Liu, X.; et~al. 2025.
+\newblock {LeanQuant}: Accurate and Efficient {LLM} Quantization with Loss-Error-Aware K-Means.
+\newblock In \emph{International Conference on Learning Representations (ICLR)}.
+
+\bibitem[{Lloyd(1982)}]{lloyd1982}
+Lloyd, S.~P. 1982.
+\newblock Least Squares Quantization in {PCM}.
+\newblock \emph{IEEE Transactions on Information Theory}, 28(2): 129--137.
+
+\bibitem[{{MatPlotAgent}(2024)}]{matplotagent2024}
+{MatPlotAgent}. 2024.
+\newblock Benchmark for Evaluating {LLM} Agents in Data Visualization Tasks.
+
+\bibitem[{Max(1960)}]{max1960}
+Max, J. 1960.
+\newblock Quantizing for Minimum Distortion.
+\newblock \emph{IRE Transactions on Information Theory}, 6(1): 7--12.
+
+\bibitem[{Nagel et~al.(2020)Nagel, Amjad, Van~Baalen, Louizos, and Blankevoort}]{nagel2020adaround}
+Nagel, M.; Amjad, R.~A.; Van~Baalen, M.; Louizos, C.; and Blankevoort, T. 2020.
+\newblock Up or Down? Adaptive Rounding for Post-Training Quantization.
+\newblock In \emph{International Conference on Learning Representations (ICLR)}.
+
+\bibitem[{Shen et~al.(2020)Shen, Dong, Ye, Ma, Yao, Gholami, Mahoney, and Keutzer}]{shen2020qbert}
+Shen, S.; Dong, Z.; Ye, J.; Ma, L.; Yao, Z.; Gholami, A.; Mahoney, M.~W.; and Keutzer, K. 2020.
+\newblock {Q-BERT}: Hessian Based Ultra Low Precision Quantization of {BERT}.
+\newblock In \emph{AAAI Conference on Artificial Intelligence}.
+
+\bibitem[{{SimuHome}(2024)}]{simuhome2024}
+{SimuHome}. 2024.
+\newblock Benchmark for Evaluating {LLM} Agents in Smart Home Control Tasks.
+
+\bibitem[{Song et~al.(2024)}]{song2024paroquant}
+Song, Y.; et~al. 2024.
+\newblock {PAROQUANT}: Parameterized Rotation Optimized Quantization for Large Language Models.
+\newblock ArXiv preprint.
+
+\bibitem[{Wang et~al.(2018)Wang, Singh, Michael, Hill, Levy, and Bowman}]{wang2018glue}
+Wang, A.; Singh, A.; Michael, J.; Hill, F.; Levy, O.; and Bowman, S.~R. 2018.
+\newblock {GLUE}: A Multi-Task Benchmark and Analysis Platform for Natural Language Understanding.
+\newblock In \emph{Empirical Methods in Natural Language Processing (EMNLP)}.
+
+\bibitem[{Wei et~al.(2022)Wei, Gong, Li, Liu, Yu, Wang, and Gu}]{wei2022qdrop}
+Wei, X.; Gong, R.; Li, Y.; Liu, X.; Yu, F.; Wang, W.; and Gu, S. 2022.
+\newblock {QDrop}: Randomly Dropping Quantization for Extremely Low-Bit Post-Training Quantization.
+\newblock In \emph{International Conference on Learning Representations (ICLR)}.
+
+\bibitem[{Xiao et~al.(2023)Xiao, Lin, Seznec, Wu, Demouth, and Han}]{xiao2023smoothquant}
+Xiao, G.; Lin, J.; Seznec, M.; Wu, H.; Demouth, J.; and Han, S. 2023.
+\newblock {SmoothQuant}: Accurate and Efficient Post-Training Quantization for Large Language Models.
+\newblock In \emph{International Conference on Machine Learning (ICML)}.
+
+\bibitem[{Yang et~al.(2024)}]{qwen2024}
+Yang, A.; et~al. 2024.
+\newblock Qwen3 Technical Report.
+\newblock ArXiv:2505.09388.
+
+\bibitem[{Yao et~al.(2021{\natexlab{a}})Yao, Cai, Zheng, Liu, Ke, Zhang, Wang, Han, and Demouth}]{yao2021hawq}
+Yao, Z.; Cai, Y.; Zheng, Z.; Liu, B.; Ke, G.; Zhang, X.; Wang, L.; Han, S.; and Demouth, J. 2021{\natexlab{a}}.
+\newblock {HAWQ}: Hessian Aware Quantization of Neural Networks with Mixed-Precision.
+\newblock \emph{IEEE Transactions on Pattern Analysis and Machine Intelligence}.
+
+\bibitem[{Yao et~al.(2021{\natexlab{b}})Yao, Yazdani~Aminabadi, Zhang, Keutzer, and Mahoney}]{yao2021hawqv3}
+Yao, Z.; Yazdani~Aminabadi, R.; Zhang, M.; Keutzer, K.; and Mahoney, M.~W. 2021{\natexlab{b}}.
+\newblock {HAWQ-V3}: Dyadic Neural Network Quantization.
+\newblock In \emph{International Conference on Machine Learning (ICML)}.
+
+\bibitem[{Zador(1966)}]{zador1966}
+Zador, P.~L. 1966.
+\newblock Asymptotic Quantization Error of Continuous Signals and the Quantization Dimension.
+\newblock \emph{IEEE Transactions on Information Theory}.
+
+\end{thebibliography}

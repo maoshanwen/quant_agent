@@ -1,0 +1,129 @@
+\begin{thebibliography}{25}
+\providecommand{\natexlab}[1]{#1}
+
+\bibitem[{Chee et~al.(2024)Chee, Kulesza, Ghosh, Cai, Dgh~Fouhey, Song, and Kautz}]{chee2024quipp}
+Chee, J.; Kulesza, A.; Ghosh, A.; Cai, Y.; Dgh~Fouhey, D.; Song, H.~J.; and Kautz, J. 2024.
+\newblock {QuIP\#}: Even Better {LLM} Quantization with {Hadamard} Incoherence and Lattice Codebooks.
+\newblock In \emph{International Conference on Machine Learning (ICML)}.
+
+\bibitem[{Chen et~al.(2025)Chen, Shao, Xu, Wang, Gao, Zhang, Qiao, and Luo}]{chen2024efficientqat}
+Chen, M.; Shao, W.; Xu, P.; Wang, J.; Gao, P.; Zhang, K.; Qiao, Y.; and Luo, P. 2025.
+\newblock {EfficientQAT}: Efficient Quantization-Aware Training for Large Language Models.
+\newblock In \emph{Annual Meeting of the Association for Computational Linguistics (ACL)}.
+
+\bibitem[{Dettmers et~al.(2023)Dettmers, Pagnoni, Holtzman, and Zettlemoyer}]{dettmers2023qlora}
+Dettmers, T.; Pagnoni, A.; Holtzman, A.; and Zettlemoyer, L. 2023.
+\newblock {QLoRA}: Efficient Finetuning of Quantized Language Models.
+\newblock In \emph{Advances in Neural Information Processing Systems (NeurIPS)}.
+
+\bibitem[{Dong et~al.(2020)Dong, Yao, Gholami, Mahoney, and Keutzer}]{dong2020hawqv2}
+Dong, Z.; Yao, Z.; Gholami, A.; Mahoney, M.~W.; and Keutzer, K. 2020.
+\newblock {HAWQ-V2}: Hessian Aware Trace-Weighted Quantization of Neural Networks.
+\newblock In \emph{Advances in Neural Information Processing Systems (NeurIPS)}.
+
+\bibitem[{Frantar et~al.(2023)Frantar, Ashkboos, Hoefler, and Alistarh}]{frantar2023gptq}
+Frantar, E.; Ashkboos, S.; Hoefler, T.; and Alistarh, D. 2023.
+\newblock {GPTQ}: Accurate Post-Training Quantization for Generative Pre-trained Transformers.
+\newblock In \emph{International Conference on Learning Representations (ICLR)}.
+
+\bibitem[{{Gemma Team}(2024)}]{gemma2024}
+{Gemma Team}. 2024.
+\newblock Gemma 2: Improving Open Language Models at a Practical Size.
+\newblock ArXiv:2408.00118.
+
+\bibitem[{Grattafiori et~al.(2024)}]{grattafiori2024llama3}
+Grattafiori, A.; et~al. 2024.
+\newblock The {Llama 3} Herd of Models.
+\newblock ArXiv:2407.21783.
+
+\bibitem[{Hendrycks et~al.(2021)Hendrycks, Burns, Basart, Zou, Mazeika, Song, and Steinhardt}]{hendrycks2020mmlu}
+Hendrycks, D.; Burns, C.; Basart, S.; Zou, A.; Mazeika, M.; Song, D.; and Steinhardt, J. 2021.
+\newblock Measuring Massive Multitask Language Understanding.
+\newblock In \emph{International Conference on Learning Representations (ICLR)}.
+
+\bibitem[{Hu et~al.(2021)Hu, Shen, Wallis, Allen-Zhu, Li, Wang, Wang, and Chen}]{hu2021lora}
+Hu, E.~J.; Shen, Y.; Wallis, P.; Allen-Zhu, Z.; Li, Y.; Wang, S.; Wang, L.; and Chen, W. 2021.
+\newblock {LoRA}: Low-Rank Adaptation of Large Language Models.
+\newblock ArXiv:2106.09685.
+
+\bibitem[{Li et~al.(2024{\natexlab{a}})}]{simuhome2024}
+Li, X.; et~al. 2024{\natexlab{a}}.
+\newblock {SimuHome}: A Benchmark for Evaluating {LLM} Agents in Smart Home Automation.
+\newblock ArXiv preprint.
+
+\bibitem[{Li et~al.(2024{\natexlab{b}})Li, Yu, Liang, He, Karampatziakis, Chen, and Zhou}]{li2024loftq}
+Li, Y.; Yu, Y.; Liang, C.; He, P.; Karampatziakis, N.; Chen, W.; and Zhou, T. 2024{\natexlab{b}}.
+\newblock {LoftQ}: {LoRA}-Fine-Tuning-Aware Quantization for Large Language Models.
+\newblock In \emph{International Conference on Learning Representations (ICLR)}.
+
+\bibitem[{Lin et~al.(2024)Lin, Tang, Tang, Yang, Chen, Wang, Xiao, Dang, Gan, and Han}]{lin2024awq}
+Lin, J.; Tang, J.; Tang, H.; Yang, S.; Chen, W.-M.; Wang, W.-C.; Xiao, G.; Dang, X.; Gan, C.; and Han, S. 2024.
+\newblock {AWQ}: Activation-Aware Weight Quantization for {LLM} Compression and Acceleration.
+\newblock In \emph{MLSys}.
+
+\bibitem[{Lin, Hilton, and Evans(2022)}]{lin2022truthfulqa}
+Lin, S.; Hilton, J.; and Evans, O. 2022.
+\newblock {TruthfulQA}: Measuring How Models Mimic Human Falsehoods.
+\newblock In \emph{Annual Meeting of the Association for Computational Linguistics (ACL)}.
+
+\bibitem[{Liu et~al.(2024)Liu, Xu, Dong, Li, Zhang, Liang, Feng, Cao, Qiao et~al.}]{liu2024omniquant}
+Liu, X.; Xu, Y.; Dong, J.; Li, Z.; Zhang, W.; Liang, Y.; Feng, R.; Cao, P.; Qiao, Y.; et~al. 2024.
+\newblock {OmniQuant}: Omnidirectionally Accurate and Efficient Model Quantization.
+\newblock In \emph{International Conference on Learning Representations (ICLR)}.
+
+\bibitem[{Lloyd(1982)}]{lloyd1982}
+Lloyd, S.~P. 1982.
+\newblock Least Squares Quantization in {PCM}.
+\newblock \emph{IEEE Transactions on Information Theory}, 28(2): 129--137.
+
+\bibitem[{Max(1960)}]{max1960}
+Max, J. 1960.
+\newblock Quantizing for Minimum Distortion.
+\newblock \emph{IRE Transactions on Information Theory}, 6(1): 7--12.
+
+\bibitem[{Merity et~al.(2017)Merity, Xiong, Bradbury, and Socher}]{merity2016wikitext}
+Merity, S.; Xiong, C.; Bradbury, J.; and Socher, R. 2017.
+\newblock Pointer Sentinel Mixture Models.
+\newblock In \emph{International Conference on Learning Representations (ICLR)}.
+
+\bibitem[{Song et~al.(2024)}]{song2024paroquant}
+Song, Y.; et~al. 2024.
+\newblock {PAROQUANT}: Parameterized Rotation Optimized Quantization for Large Language Models.
+\newblock ArXiv preprint.
+
+\bibitem[{Tukey(1977)}]{tukey1977}
+Tukey, J.~W. 1977.
+\newblock \emph{Exploratory Data Analysis}.
+\newblock Reading, MA: Addison-Wesley.
+
+\bibitem[{Wang et~al.(2018)Wang, Singh, Michael, Hill, Levy, and Bowman}]{wang2018glue}
+Wang, A.; Singh, A.; Michael, J.; Hill, F.; Levy, O.; and Bowman, S.~R. 2018.
+\newblock {GLUE}: A Multi-Task Benchmark and Analysis Platform for Natural Language Understanding.
+\newblock In \emph{Empirical Methods in Natural Language Processing (EMNLP)}.
+
+\bibitem[{Williams(1992)}]{williams1992reinforce}
+Williams, R.~J. 1992.
+\newblock Simple Statistical Gradient-Following Algorithms for Connectionist Reinforcement Learning.
+\newblock \emph{Machine Learning}, 8(3-4): 229--256.
+
+\bibitem[{Xie et~al.(2024)}]{chinatravel2024}
+Xie, Z.; et~al. 2024.
+\newblock {TravelPlanner}: A Benchmark for Real-World Planning with Language Agents.
+\newblock ArXiv:2402.01622.
+
+\bibitem[{Xu et~al.(2024{\natexlab{a}})}]{matplotagent2024}
+Xu, K.; et~al. 2024{\natexlab{a}}.
+\newblock {MatPlotAgent}: A Benchmark for Evaluating {LLM} Agents in Scientific Plotting.
+\newblock ArXiv:2402.11463.
+
+\bibitem[{Xu et~al.(2024{\natexlab{b}})Xu, Lee, Shang et~al.}]{xu2024qalora}
+Xu, Y.; Lee, L.; Shang, D.; et~al. 2024{\natexlab{b}}.
+\newblock {QA-LoRA}: Quantization-Aware Low-Rank Adaptation of Large Language Models.
+\newblock In \emph{International Conference on Learning Representations (ICLR)}.
+
+\bibitem[{Yang et~al.(2025)}]{qwen2025}
+Yang, A.; et~al. 2025.
+\newblock Qwen3 Technical Report.
+\newblock ArXiv:2505.09388.
+
+\end{thebibliography}
