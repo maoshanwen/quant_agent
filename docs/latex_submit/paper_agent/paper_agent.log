@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.6.7)  27 JUL 2026 00:01
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.6.7)  27 JUL 2026 16:21
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -259,243 +259,232 @@ Package: amsfonts 2013/01/14 v3.01 Basic AMSFonts support
 LaTeX Font Info:    Redeclaring math symbol \hbar on input line 98.
 LaTeX Font Info:    Overwriting math alphabet `\mathfrak' in version `bold'
 (Font)                  U/euf/m/n --> U/euf/b/n on input line 106.
+)) (/Users/sharon/Library/TinyTeX/texmf-dist/tex/latex/listings/listings.sty
+\lst@mode=\count310
+\lst@gtempboxa=\box55
+\lst@token=\toks25
+\lst@length=\count311
+\lst@currlwidth=\dimen197
+\lst@column=\count312
+\lst@pos=\count313
+\lst@lostspace=\dimen198
+\lst@width=\dimen199
+\lst@newlines=\count314
+\lst@lineno=\count315
+\lst@maxwidth=\dimen256
+ (/Users/sharon/Library/TinyTeX/texmf-dist/tex/latex/listings/lstpatch.sty
+File: lstpatch.sty 2025/11/14 1.11b (Carsten Heinz)
+) (/Users/sharon/Library/TinyTeX/texmf-dist/tex/latex/listings/lstmisc.sty
+File: lstmisc.sty 2025/11/14 1.11b (Carsten Heinz)
+\c@lstnumber=\count316
+\lst@skipnumbers=\count317
+\lst@framebox=\box56
+) (/Users/sharon/Library/TinyTeX/texmf-dist/tex/latex/listings/listings.cfg
+File: listings.cfg 2025/11/14 1.11b listings configuration
 ))
-LaTeX Font Info:    Trying to load font information for T1+ntxtlf on input line 32.
+Package: listings 2025/11/14 1.11b (Carsten Heinz)
+ (/Users/sharon/Library/TinyTeX/texmf-dist/tex/latex/fancyvrb/fancyvrb.sty
+Package: fancyvrb 2026/04/16 4.6a verbatim text (tvz,hv)
+\FV@CodeLineNo=\count318
+\FV@InFile=\read2
+\FV@TabBox=\box57
+\c@FancyVerbLine=\count319
+\FV@StepNumber=\count320
+\FV@OutFile=\write3
+)
+LaTeX Font Info:    Trying to load font information for T1+ntxtlf on input line 47.
  (/Users/sharon/Library/TinyTeX/texmf-dist/tex/latex/newtx/t1ntxtlf.fd
 File: t1ntxtlf.fd 2021/05/24 v1.1 font definition file for T1/ntx/tlf
 )
 LaTeX Font Info:    Font shape `T1/ntxtlf/m/n' will be
-(Font)              scaled to size 10.0pt on input line 32.
+(Font)              scaled to size 10.0pt on input line 47.
  (./paper_agent.aux)
 \openout1 = `paper_agent.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 32.
-LaTeX Font Info:    ... okay on input line 32.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 32.
-LaTeX Font Info:    ... okay on input line 32.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 32.
-LaTeX Font Info:    ... okay on input line 32.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 32.
-LaTeX Font Info:    ... okay on input line 32.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 32.
-LaTeX Font Info:    ... okay on input line 32.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 32.
-LaTeX Font Info:    ... okay on input line 32.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 32.
-LaTeX Font Info:    ... okay on input line 32.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 47.
+LaTeX Font Info:    ... okay on input line 47.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 47.
+LaTeX Font Info:    ... okay on input line 47.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 47.
+LaTeX Font Info:    ... okay on input line 47.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 47.
+LaTeX Font Info:    ... okay on input line 47.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 47.
+LaTeX Font Info:    ... okay on input line 47.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 47.
+LaTeX Font Info:    ... okay on input line 47.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 47.
+LaTeX Font Info:    ... okay on input line 47.
  (/Users/sharon/Library/TinyTeX/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
-\scratchcounter=\count310
-\scratchdimen=\dimen197
-\scratchbox=\box55
-\nofMPsegments=\count311
-\nofMParguments=\count312
-\everyMPshowfont=\toks25
-\MPscratchCnt=\count313
-\MPscratchDim=\dimen198
-\MPnumerator=\count314
-\makeMPintoPDFobject=\count315
-\everyMPtoPDFconversion=\toks26
+\scratchcounter=\count321
+\scratchdimen=\dimen257
+\scratchbox=\box58
+\nofMPsegments=\count322
+\nofMParguments=\count323
+\everyMPshowfont=\toks26
+\MPscratchCnt=\count324
+\MPscratchDim=\dimen258
+\MPnumerator=\count325
+\makeMPintoPDFobject=\count326
+\everyMPtoPDFconversion=\toks27
 ) (/Users/sharon/Library/TinyTeX/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
 Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
 Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 485.
  (/Users/sharon/Library/TinyTeX/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg
 File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Live
 ))
-\c@mv@tabular=\count316
-\c@mv@boldtabular=\count317
+\c@mv@tabular=\count327
+\c@mv@boldtabular=\count328
 Package caption Info: Begin \AtBeginDocument code.
+Package caption Info: listings package is loaded.
 Package caption Info: End \AtBeginDocument code.
-\c@aaai@eqfn=\count318
-\c@aaai@corrfn=\count319
-\titlearea=\box56
+\c@lstlisting=\count329
+\c@aaai@eqfn=\count330
+\c@aaai@corrfn=\count331
+\titlearea=\box59
 LaTeX Font Info:    Font shape `T1/ntxtlf/m/n' will be
-(Font)              scaled to size 14.4pt on input line 34.
+(Font)              scaled to size 14.4pt on input line 49.
 LaTeX Font Info:    Font shape `T1/ntxtlf/b/n' will be
-(Font)              scaled to size 14.4pt on input line 34.
+(Font)              scaled to size 14.4pt on input line 49.
 LaTeX Font Info:    Font shape `T1/ntxtlf/m/n' will be
-(Font)              scaled to size 12.0pt on input line 34.
+(Font)              scaled to size 12.0pt on input line 49.
 LaTeX Font Info:    Font shape `T1/ntxtlf/b/n' will be
-(Font)              scaled to size 12.0pt on input line 34.
+(Font)              scaled to size 12.0pt on input line 49.
 \actualheight=\skip57
 LaTeX Font Info:    Font shape `T1/ntxtlf/m/n' will be
-(Font)              scaled to size 9.0pt on input line 34.
+(Font)              scaled to size 9.0pt on input line 49.
 LaTeX Font Info:    Font shape `T1/ntxtlf/b/n' will be
-(Font)              scaled to size 10.0pt on input line 36.
-LaTeX Font Info:    Font shape `T1/ntxtlf/m/n' will be
-(Font)              scaled to size 10.95pt on input line 48.
-LaTeX Font Info:    Font shape `T1/ntxtlf/b/n' will be
-(Font)              scaled to size 10.95pt on input line 48.
-LaTeX Font Info:    Trying to load font information for TS1+ntxtlf on input line 64.
- (/Users/sharon/Library/TinyTeX/texmf-dist/tex/latex/newtx/ts1ntxtlf.fd
-File: ts1ntxtlf.fd 2015/01/18 v1.0 fd file for TS1/ntxtlf
-)
-LaTeX Font Info:    Font shape `TS1/ntxtlf/m/n' will be
-(Font)              scaled to size 10.0pt on input line 64.
-LaTeX Font Info:    Trying to load font information for U+msa on input line 65.
+(Font)              scaled to size 10.0pt on input line 51.
+<figures/agent_intro.pdf, id=1, 943.525pt x 454.69875pt>
+File: figures/agent_intro.pdf Graphic file (type pdf)
+<use figures/agent_intro.pdf>
+Package pdftex.def Info: figures/agent_intro.pdf  used on input line 63.
+(pdftex.def)             Requested size: 239.39438pt x 115.36731pt.
+
+Overfull \vbox (39.77646pt too high) has occurred while \output is active []
+
+LaTeX Font Info:    Trying to load font information for U+msa on input line 70.
  (/Users/sharon/Library/TinyTeX/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 65.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 70.
  (/Users/sharon/Library/TinyTeX/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
-) [1{/Users/sharon/Library/TinyTeX/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{/Users/sharon/Library/TinyTeX/texmf-dist/fonts/enc/dvips/newtx/ntx-ec-tlf.enc}
+)
+Underfull \vbox (badness 3803) has occurred while \output is active []
+
+ [1{/Users/sharon/Library/TinyTeX/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{/Users/sharon/Library/TinyTeX/texmf-dist/fonts/enc/dvips/newtx/ntx-ec-tlf.enc}
 
 
 
-{/Users/sharon/Library/TinyTeX/texmf-dist/fonts/enc/dvips/tex-gyre/q-ts1.enc}]
-<figures/fig_agent_intro.png, id=9, 1413.28pt x 770.88pt>
-File: figures/fig_agent_intro.png Graphic file (type png)
-<use figures/fig_agent_intro.png>
-Package pdftex.def Info: figures/fig_agent_intro.png  used on input line 71.
-(pdftex.def)             Requested size: 239.39438pt x 130.57736pt.
- [2 <./figures/fig_agent_intro.png (PNG copy)>]
-<figures/fig_agent_methods.png, id=14, 759.83875pt x 419.5675pt>
-File: figures/fig_agent_methods.png Graphic file (type png)
-<use figures/fig_agent_methods.png>
-Package pdftex.def Info: figures/fig_agent_methods.png  used on input line 111.
-(pdftex.def)             Requested size: 239.39438pt x 132.19006pt.
+ <./figures/agent_intro.pdf>]
 LaTeX Font Info:    Font shape `T1/ntxtlf/m/n' will be
-(Font)              scaled to size 7.0pt on input line 121.
-LaTeX Font Info:    Font shape `T1/ntxtlf/m/n' will be
-(Font)              scaled to size 5.0pt on input line 121.
- [3 <./figures/fig_agent_methods.png>] [4]
+(Font)              scaled to size 10.95pt on input line 85.
 LaTeX Font Info:    Font shape `T1/ntxtlf/b/n' will be
-(Font)              scaled to size 9.0pt on input line 176.
+(Font)              scaled to size 10.95pt on input line 85.
 
-Overfull \hbox (22.9529pt too wide) in paragraph at lines 172--190
+
+Package natbib Warning: Citation `xiao2023smoothquant' on page 2 undefined on input line 87.
+
+
+Package natbib Warning: Citation `dettmers2023spqr' on page 2 undefined on input line 87.
+
+
+Package natbib Warning: Citation `kim2024squeezellm' on page 2 undefined on input line 87.
+
+<figures/agent_method.pdf, id=66, 956.57375pt x 540.0175pt>
+File: figures/agent_method.pdf Graphic file (type pdf)
+<use figures/agent_method.pdf>
+Package pdftex.def Info: figures/agent_method.pdf  used on input line 103.
+(pdftex.def)             Requested size: 455.2979pt x 257.03009pt.
+[2]
+LaTeX Font Info:    Font shape `T1/ntxtlf/m/n' will be
+(Font)              scaled to size 7.0pt on input line 113.
+LaTeX Font Info:    Font shape `T1/ntxtlf/m/n' will be
+(Font)              scaled to size 5.0pt on input line 113.
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [3 <./figures/agent_method.pdf>] [4]
+LaTeX Font Info:    Font shape `T1/ntxtlf/b/n' will be
+(Font)              scaled to size 9.0pt on input line 168.
+
+Overfull \hbox (22.9529pt too wide) in paragraph at lines 164--182
  [][] 
  []
 
-<figures/fig3_simuhome_difficulty.png, id=30, 568.7649pt x 387.72855pt>
+<figures/fig3_simuhome_difficulty.png, id=281, 568.7649pt x 387.72855pt>
 File: figures/fig3_simuhome_difficulty.png Graphic file (type png)
 <use figures/fig3_simuhome_difficulty.png>
-Package pdftex.def Info: figures/fig3_simuhome_difficulty.png  used on input line 198.
+Package pdftex.def Info: figures/fig3_simuhome_difficulty.png  used on input line 190.
 (pdftex.def)             Requested size: 239.39438pt x 163.19392pt.
-[5]
-<figures/fig6_cross_model_difficulty.png, id=34, 463.0098pt x 317.988pt>
+[5 <./figures/fig3_simuhome_difficulty.png>]
+<figures/fig6_cross_model_difficulty.png, id=287, 463.0098pt x 317.988pt>
 File: figures/fig6_cross_model_difficulty.png Graphic file (type png)
 <use figures/fig6_cross_model_difficulty.png>
-Package pdftex.def Info: figures/fig6_cross_model_difficulty.png  used on input line 242.
+Package pdftex.def Info: figures/fig6_cross_model_difficulty.png  used on input line 198.
 (pdftex.def)             Requested size: 239.39438pt x 164.41339pt.
 
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-[6 <./figures/fig3_simuhome_difficulty.png>]
-<figures/fig5_agent_online_adapt.png, id=40, 741.7311pt x 503.2401pt>
+[6 <./figures/fig6_cross_model_difficulty.png>]
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+<figures/fig5_agent_online_adapt.png, id=293, 741.7311pt x 503.2401pt>
 File: figures/fig5_agent_online_adapt.png Graphic file (type png)
 <use figures/fig5_agent_online_adapt.png>
-Package pdftex.def Info: figures/fig5_agent_online_adapt.png  used on input line 312.
+Package pdftex.def Info: figures/fig5_agent_online_adapt.png  used on input line 301.
 (pdftex.def)             Requested size: 239.39438pt x 162.4223pt.
 
-Underfull \hbox (badness 10000) in paragraph at lines 313--313
+Underfull \hbox (badness 10000) in paragraph at lines 302--302
 []\T1/ntxtlf/m/n/10 Figure 5: |Agent on-line adap-ta-tion curves.
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 313--313
+Underfull \hbox (badness 10000) in paragraph at lines 302--302
 \T1/ntxtlf/m/n/10 Top row: score vs. episode for three tasks
  []
 
-[7 <./figures/fig6_cross_model_difficulty.png>] (./paper_agent.bbl
+[7 <./figures/fig5_agent_online_adapt.png>] [8] (./paper_agent.bbl
 LaTeX Font Info:    Font shape `T1/ntxtlf/m/it' will be
 (Font)              scaled to size 10.0pt on input line 7.
- [8 <./figures/fig5_agent_online_adapt.png>]
+
 Underfull \hbox (badness 2261) in paragraph at lines 125--128
 []\T1/ntxtlf/m/n/10 Yang, A.; et al. 2025.  Qwen3 Tech-ni-cal Re-port.
  []
 
 )
 
-LaTeX Warning: `h' float specifier changed to `ht'.
+Package natbib Warning: There were undefined citations.
 
-LaTeX Font Info:    Trying to load font information for T1+pcr on input line 392.
-(/Users/sharon/Library/TinyTeX/texmf-dist/tex/latex/psnfss/t1pcr.fd
-File: t1pcr.fd 2001/06/04 font definitions for T1/pcr.
-) [9{/Users/sharon/Library/TinyTeX/texmf-dist/fonts/enc/dvips/base/8r.enc}]
-Overfull \hbox (15.49458pt too wide) in paragraph at lines 457--465
- [][] 
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 467--468
-[]\T1/ntxtlf/m/n/10 v2 gen-er-ates a com-plete three-day itinerary
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 467--468
-\T1/ntxtlf/m/n/10 (Hangzhou$\OMS/cmsy/m/n/10 !$\T1/ntxtlf/m/n/10 Guangzhou$\OMS/cmsy/m/n/10 !$\T1/ntxtlf/m/n/10 Shenzhen$\OMS/cmsy/m/n/10 !$\T1/ntxtlf/m/n/10 Guangzhou),
- []
-
-<figures/matplot_method_x_sample.png, id=55, 1033.461pt x 1297.648pt>
-File: figures/matplot_method_x_sample.png Graphic file (type png)
-<use figures/matplot_method_x_sample.png>
-Package pdftex.def Info: figures/matplot_method_x_sample.png  used on input line 518.
-(pdftex.def)             Requested size: 239.39438pt x 300.59122pt.
-[10]
-Underfull \hbox (badness 2478) in paragraph at lines 575--576
-\T1/pcr/m/n/10 ax.set_xlabel/ylabel/title/legend\T1/ntxtlf/m/n/10 . On #9
- []
-
-
-Overfull \hbox (71.12958pt too wide) in paragraph at lines 592--605
- [][] 
- []
-
-
-LaTeX Warning: `h' float specifier changed to `ht'.
-
-[11 <./figures/matplot_method_x_sample.png>]
-Underfull \hbox (badness 6461) in paragraph at lines 617--618
-[]\T1/ntxtlf/b/n/10 Experimental setup\T1/ntxtlf/m/n/10 . Us-ing Llama-3.1-8B-Instruct
- []
-
-
-LaTeX Warning: `h' float specifier changed to `ht'.
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 681--682
-[]\T1/ntxtlf/m/n/9 Fused into
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 682--683
-[]\T1/ntxtlf/m/n/9 Extra FP16
- []
-
-
-LaTeX Warning: `h' float specifier changed to `ht'.
-
-[12]
-Underfull \hbox (badness 1142) in paragraph at lines 694--695
-[]\T1/ntxtlf/b/n/10 State fea-tures \T1/ntxtlf/m/n/10 (8-dimensional): re-cent suc-cess rate,
- []
-
-
-Overfull \hbox (23.96605pt too wide) in paragraph at lines 702--715
- [][] 
- []
-
-[13] (./paper_agent.aux)
+[9] (./paper_agent.aux)
  ***********
 LaTeX2e <2026-06-01>
 L3 programming layer <2020/03/25>
  ***********
  ) 
 Here is how much of TeX's memory you used:
- 7308 strings out of 469157
- 117865 string characters out of 5459492
- 557453 words of memory out of 5000000
- 36193 multiletter control sequences out of 15000+600000
- 672192 words of font info for 79 fonts, out of 8000000 for 9000
+ 8976 strings out of 469157
+ 142436 string characters out of 5459492
+ 585069 words of memory out of 5000000
+ 37857 multiletter control sequences out of 15000+600000
+ 670574 words of font info for 74 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
- 89i,9n,117p,1491b,372s stack positions out of 10000i,1000n,20000p,200000b,200000s
-</Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi5.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/tex-gyre/qtmr.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/urw/courier/ucrr8a.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/newtx/ztmb.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/newtx/ztmr.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/newtx/ztmri.pfb>
-Output written on paper_agent.pdf (13 pages, 5274950 bytes).
+ 89i,9n,117p,1491b,346s stack positions out of 10000i,1000n,20000p,200000b,200000s
+</Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi5.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/newtx/ztmb.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/newtx/ztmr.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/newtx/ztmri.pfb>
+Output written on paper_agent.pdf (9 pages, 1587364 bytes).
 PDF statistics:
- 137 PDF objects out of 1000 (max. 8388607)
- 80 compressed objects within 1 object stream
+ 359 PDF objects out of 1000 (max. 8388607)
+ 139 compressed objects within 2 object streams
  0 named destinations out of 1000 (max. 500000)
- 31 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 26 words of extra memory for PDF output out of 10000 (max. 10000000)
 
