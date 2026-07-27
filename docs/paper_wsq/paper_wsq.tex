@@ -196,11 +196,11 @@ A natural question is: why not use quantiles as quantization levels? Quantiles a
 
 The operator has two tunable dimensions: the geometric transform $T_{\text{geometric}}$ determines whether rotation correction is introduced (identity $I$ for the pure scalar case, Hadamard $H$ for direction-structure correction), and the dimensionality of lattice $\Lambda$ determines sampling precision (1D scalar levels or the $d=8$ $E_8$ high-dimensional lattice). From pure scalar to rotation-corrected to high-dimensional lattice is progressive refinement along these two dimensions---not stacking of independent modules; regardless of configuration, the essence is always the same theorem of ``transform $\to$ lattice sampling $\to$ inverse transform,'' constituting the unified framework of warped-space quantization.
 
-\begin{figure}[t]
+\begin{figure*}[t]
 \centering
-\includegraphics[width=\columnwidth]{figures/wsq_method.pdf}
+\includegraphics[width=\textwidth]{figures/wsq_method.pdf}
 \caption{WSQ three-stage progressive pipeline. Top (What happens?): atomic progressive quantization tracking discovers jump degradation points (sudden jumps and the L33--39 cascade). Middle (Why?): root cause diagnosis---mismatch between uniform levels and the normal weight distribution. Bottom (How to fix?): the ``warp $\to$ uniform lattice quantization $\to$ unwarp'' sandwich structure automatically produces distribution-matched non-uniform levels. The bottom formula is the unified expression; the three special cases correspond to scalar WSQ, rotation WSQ, and lattice WSQ.}
-\end{figure}
+\end{figure*}
 
 \section{Experiments: Baseline Comparison}
 
