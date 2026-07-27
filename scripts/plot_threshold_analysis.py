@@ -73,16 +73,16 @@ def plot_1_kurtosis_vs_depth(data_dict, output_dir):
         kurtoses.append(stats_dict['kurtosis'])
 
     ax.bar(layers, kurtoses, color='steelblue', alpha=0.7, edgecolor='black')
-    ax.axhline(y=0, color='red', linestyle='--', label='正态分布 (Kurtosis=0)')
-    ax.set_xlabel('Layer Index', fontsize=12)
-    ax.set_ylabel('Kurtosis', fontsize=12)
-    ax.set_title('Distribution Kurtosis vs Layer Depth\n(High kurtosis = peaked distribution = jump detection needed)', fontsize=14)
-    ax.legend()
+    ax.axhline(y=0, color='red', linestyle='--', label='Normal Distribution (Kurtosis=0)')
+    ax.set_xlabel('Layer Index', fontsize=14)
+    ax.set_ylabel('Kurtosis', fontsize=14)
+    ax.set_title('Distribution Kurtosis vs Layer Depth\n(High kurtosis = peaked distribution = jump detection needed)', fontsize=16)
+    ax.legend(fontsize=12)
     ax.grid(axis='y', alpha=0.3)
 
     # 标注值
     for l, k in zip(layers, kurtoses):
-        ax.text(l, k + 5, f'{k:.1f}', ha='center', fontsize=10)
+        ax.text(l, k + 5, f'{k:.1f}', ha='center', fontsize=12)
 
     plt.tight_layout()
     plt.savefig(output_dir / 'fig1_kurtosis_vs_depth.png', dpi=300)
