@@ -31,6 +31,11 @@ Dong, Z.; Yao, Z.; Gholami, A.; Mahoney, M.~W.; and Keutzer, K. 2020.
 \newblock {HAWQ-V2}: Hessian Aware Trace-Weighted Quantization of Neural Networks.
 \newblock In \emph{Advances in Neural Information Processing Systems (NeurIPS)}.
 
+\bibitem[{Dubey et~al.(2024)Dubey, Jauhri, Pandey et~al.}]{grattafiori2024llama3}
+Dubey, A.; Jauhri, A.; Pandey, A.; et~al. 2024.
+\newblock The {Llama 3} Herd of Models.
+\newblock \emph{CoRR}, abs/2407.21783.
+
 \bibitem[{Fifty et~al.(2025)Fifty, Junkins, Duan, Iyengar, Liu, Amid, Thrun, and R{\'e}}]{rotationtrick}
 Fifty, C.; Junkins, R.~G.; Duan, D.; Iyengar, A.; Liu, J.~W.; Amid, E.; Thrun, S.; and R{\'e}, C. 2025.
 \newblock Restructuring Vector Quantization with the Rotation Trick.
@@ -41,15 +46,10 @@ Frantar, E.; Ashkboos, S.; Hoefler, T.; and Alistarh, D. 2023.
 \newblock {GPTQ}: Accurate Post-Training Quantization for Generative Pre-trained Transformers.
 \newblock In \emph{International Conference on Learning Representations (ICLR)}.
 
-\bibitem[{{Gemma Team}(2024)}]{gemma2024}
-{Gemma Team}. 2024.
+\bibitem[{{Gemma Team} et~al.(2024){Gemma Team}, Riviere, Pathak, Sessa, Hardin, Bhupatiraju, Hussenot, Mesnard, Shahriari, Ram{\'e}, Ferret, Liu, Tafti, Casbon, Ramos, Kumar, Le~Lan, Jerome, Tsitsulin, Vieillard, Stanczyk, Girgin, Momchev, Hoffman, Thakoor, Grill, Neyshabur, Bachem, Walton, Severyn, Parrish, Ahmad, Hutchison, Abdagic, Carl, Shen, Brock, Coenen, Laforge, Paterson, Bastian, Piot, Wu, Royal, Chen, Kumar, Perry, Welty, Choquette-Choo, Sinopalnikov, Weinberger, Vijaykumar, Rogozi{\'n}ska, Herbison, Bandy, Wang, Noland, Senter, Eltyshev, Visin, Rasskin, Wei, Cameron, Martins, Dharmadhikari, Hashemi, Klimczak-Pluci{\'n}ska, Batra, Dhand, Nardini, Mein, Zhou, Svensson, Stanway, Chan, Iljazi, Becker, Fernandez, van Amersfoort, Gordon, Lipschultz, Newlan, Ji, Mohamed, Badola, Black, Millican, McDonell, Nguyen, Sodhia, Greene, Sj{\oe}sund, Usui, Sifre, Heuermann, Lago, McNealus, Soares, Dixon, Martins, Rahtz, Davidow, Miller, Watson, Risdal, Kazemi, Moynihan, Zhang, Kahng, Park, Rahman, Khatwani, Dao, Bardoliwalla, Devanathan, Dumai, Chauhan, Wahltinez, Botarda, Barnes, Barham, Michel, Jin, Georgiev, Culliton, Kuppala, Comanescu, Merhej, Jana, Rokni, Agarwal, Mullins, Saadat, Mc~Carthy, Cogan, Perrin, Arnold, Krause, Dai, Garg, Sheth, Ronstrom, Chan, Jordan, Yu, Eccles, Hennigan, Kocisky, Doshi, Jain, Yadav, Meshram, Dharmadhikari, Barkley, Wei, Ye, Han, Kwon, Xu, Shen, Gong, Wei, Cotruta, Kirk, Rao, Giang, Peran, Warkentin, Collins, Barral, Ghahramani, Hadsell, Sculley, Banks, Dragan, Petrov, Vinyals, Dean, Hassabis, Kavukcuoglu, Farabet, Buchatskaya, Borgeaud, Fiedel, Joulin, Kenealy, Dadashi, and Andreev}]{gemma2024}
+{Gemma Team}; Riviere, M.; Pathak, S.; Sessa, P.~G.; Hardin, C.; Bhupatiraju, S.; Hussenot, L.; Mesnard, T.; Shahriari, B.; Ram{\'e}, A.; Ferret, J.; Liu, P.; Tafti, P.; Casbon, M.; Ramos, S.; Kumar, R.; Le~Lan, C.; Jerome, S.; Tsitsulin, N.; Vieillard, N.; Stanczyk, P.; Girgin, S.; Momchev, N.; Hoffman, M.; Thakoor, S.; Grill, J.-B.; Neyshabur, B.; Bachem, O.; Walton, A.; Severyn, A.; Parrish, A.; Ahmad, A.; Hutchison, A.; Abdagic, A.; Carl, A.; Shen, A.; Brock, A.; Coenen, A.; Laforge, A.; Paterson, A.; Bastian, B.; Piot, B.; Wu, B.; Royal, B.; Chen, C.; Kumar, C.; Perry, C.; Welty, C.; Choquette-Choo, C.~A.; Sinopalnikov, D.; Weinberger, D.; Vijaykumar, D.; Rogozi{\'n}ska, D.; Herbison, D.; Bandy, E.; Wang, E.; Noland, E.; Senter, E.; Eltyshev, E.; Visin, F.; Rasskin, G.; Wei, G.; Cameron, G.; Martins, G.; Dharmadhikari, H.; Hashemi, H.; Klimczak-Pluci{\'n}ska, H.; Batra, H.; Dhand, H.; Nardini, I.; Mein, J.; Zhou, J.~P.; Svensson, J.; Stanway, J.; Chan, J.; Iljazi, J.; Becker, J.; Fernandez, J.; van Amersfoort, J.; Gordon, J.; Lipschultz, J.; Newlan, J.; Ji, J.-y.; Mohamed, K.; Badola, K.; Black, K.; Millican, K.; McDonell, K.; Nguyen, K.; Sodhia, K.; Greene, K.; Sj{\oe}sund, L.~L.; Usui, L.; Sifre, L.; Heuermann, L.; Lago, L.; McNealus, L.; Soares, L.~B.; Dixon, L.; Martins, L.; Rahtz, M.; Davidow, M.; Miller, M.; Watson, M.; Risdal, M.; Kazemi, M.; Moynihan, M.; Zhang, M.; Kahng, M.; Park, M.; Rahman, M.; Khatwani, N.; Dao, N.; Bardoliwalla, N.; Devanathan, N.; Dumai, N.; Chauhan, N.; Wahltinez, O.; Botarda, P.; Barnes, P.; Barham, P.; Michel, P.; Jin, P.; Georgiev, P.; Culliton, P.; Kuppala, P.; Comanescu, R.; Merhej, R.; Jana, R.; Rokni, R.~A.; Agarwal, R.; Mullins, R.; Saadat, S.; Mc~Carthy, S.; Cogan, S.; Perrin, S.; Arnold, S. M.~R.; Krause, S.; Dai, S.; Garg, S.; Sheth, S.; Ronstrom, S.; Chan, S.; Jordan, T.; Yu, T.; Eccles, T.; Hennigan, T.; Kocisky, T.; Doshi, T.; Jain, V.; Yadav, V.; Meshram, V.; Dharmadhikari, V.; Barkley, W.; Wei, W.; Ye, W.; Han, W.; Kwon, W.; Xu, X.; Shen, Z.; Gong, Z.; Wei, Z.; Cotruta, V.; Kirk, P.; Rao, A.; Giang, M.; Peran, L.; Warkentin, T.; Collins, E.; Barral, J.; Ghahramani, Z.; Hadsell, R.; Sculley, D.; Banks, J.; Dragan, A.; Petrov, S.; Vinyals, O.; Dean, J.; Hassabis, D.; Kavukcuoglu, K.; Farabet, C.; Buchatskaya, E.; Borgeaud, S.; Fiedel, N.; Joulin, A.; Kenealy, K.; Dadashi, R.; and Andreev, A. 2024.
 \newblock Gemma 2: Improving Open Language Models at a Practical Size.
-\newblock ArXiv:2408.00118.
-
-\bibitem[{Grattafiori et~al.(2024)}]{grattafiori2024llama3}
-Grattafiori, A.; et~al. 2024.
-\newblock The {Llama 3} Herd of Models.
-\newblock ArXiv:2407.21783.
+\newblock arXiv:2408.00118.
 
 \bibitem[{Hendrycks et~al.(2021)Hendrycks, Burns, Basart, Zou, Mazeika, Song, and Steinhardt}]{hendrycks2020mmlu}
 Hendrycks, D.; Burns, C.; Basart, S.; Zou, A.; Mazeika, M.; Song, D.; and Steinhardt, J. 2021.
@@ -151,9 +151,9 @@ Xu, Y.; Lee, L.; Shang, D.; et~al. 2024{\natexlab{b}}.
 \newblock {QA-LoRA}: Quantization-Aware Low-Rank Adaptation of Large Language Models.
 \newblock In \emph{International Conference on Learning Representations (ICLR)}.
 
-\bibitem[{Yang et~al.(2025)}]{qwen2025}
-Yang, A.; et~al. 2025.
+\bibitem[{Yang et~al.(2025)Yang, Li, Yang, Zhang, Hui, Zheng, Yu, Gao, Huang, Lv, Zheng, Liu, Zhou, Huang, Hu, Ge, Wei, Lin, Tang, Yang, Tu, Zhang, Yang, Zhou, Zhou, Lin, Dang, Bao, Yang, Yu, Deng, Li, Xue, Li, Zhang, Wang, Zhu, Men, Gao, Liu, Luo, Li, Tang, Yin, Ren, Wang, Zhang, Ren, Fan, Su, Zhang, Zhang, Wan, Liu, Wang, Cui, Zhang, Zhou, and Qiu}]{qwen2025}
+Yang, A.; Li, A.; Yang, B.; Zhang, B.; Hui, B.; Zheng, B.; Yu, B.; Gao, C.; Huang, C.; Lv, C.; Zheng, C.; Liu, D.; Zhou, F.; Huang, F.; Hu, F.; Ge, H.; Wei, H.; Lin, H.; Tang, J.; Yang, J.; Tu, J.; Zhang, J.; Yang, J.; Zhou, J.; Zhou, J.; Lin, J.; Dang, K.; Bao, K.; Yang, K.; Yu, L.; Deng, L.; Li, M.; Xue, M.; Li, M.; Zhang, P.; Wang, P.; Zhu, Q.; Men, R.; Gao, R.; Liu, S.; Luo, S.; Li, T.; Tang, T.; Yin, W.; Ren, X.; Wang, X.; Zhang, X.; Ren, X.; Fan, Y.; Su, Y.; Zhang, Y.; Zhang, Y.; Wan, Y.; Liu, Y.; Wang, Z.; Cui, Z.; Zhang, Z.; Zhou, Z.; and Qiu, Z. 2025.
 \newblock Qwen3 Technical Report.
-\newblock ArXiv:2505.09388.
+\newblock arXiv:2505.09388.
 
 \end{thebibliography}

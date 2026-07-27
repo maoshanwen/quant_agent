@@ -5,37 +5,37 @@ The style file: aaai2027.bst
 Database file #1: paper_agent.bib
 You've used 31 entries,
             2840 wiz_defined-function locations,
-            711 strings with 9911 characters,
-and the built_in function-call counts, 22009 in all, are:
-= -- 1588
-> -- 1542
+            714 strings with 13580 characters,
+and the built_in function-call counts, 35360 in all, are:
+= -- 2082
+> -- 3516
 < -- 0
-+ -- 575
-- -- 539
-* -- 1608
-:= -- 3777
++ -- 1314
+- -- 1278
+* -- 3107
+:= -- 5999
 add.period$ -- 124
 call.type$ -- 31
-change.case$ -- 331
+change.case$ -- 574
 chr.to.int$ -- 32
 cite$ -- 31
-duplicate$ -- 1427
-empty$ -- 1312
-format.name$ -- 622
-if$ -- 4132
+duplicate$ -- 1923
+empty$ -- 1564
+format.name$ -- 1364
+if$ -- 6359
 int.to.chr$ -- 3
 int.to.str$ -- 1
-missing$ -- 334
+missing$ -- 580
 newline$ -- 159
 num.names$ -- 124
-pop$ -- 808
+pop$ -- 1302
 preamble$ -- 1
-purify$ -- 283
+purify$ -- 529
 quote$ -- 0
-skip$ -- 641
+skip$ -- 887
 stack$ -- 0
-substring$ -- 509
-swap$ -- 686
+substring$ -- 503
+swap$ -- 1183
 text.length$ -- 0
 text.prefix$ -- 0
 top$ -- 0
@@ -43,4 +43,4 @@ type$ -- 276
 warning$ -- 0
 while$ -- 134
 width$ -- 0
-write$ -- 379
+write$ -- 380
