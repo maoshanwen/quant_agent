@@ -31,11 +31,11 @@
 
 ## 2 相关工作
 
-### 2.1 异常值与分布特性
+### 2.1 Outliers 与分布特性
 
-大语言模型中存在两类"异常"现象：激活异常值——少数通道出现数百倍于均值的极端值，SmoothQuant (Xiao et al., 2023) 等通道缩放方法应对此问题；权重异常值——部分权重通道幅值显著偏离分布主体，SpQR (Dettmers et al., 2023) 将异常值保留为 FP16，QLoRA (Dettmers et al., 2023) 的 NF4 数据类型为捕获此类非均匀性而设计。针对这些问题，主流方法从不同角度改善量化条件：GPTQ (Frantar et al., 2023) 利用 Hessian 逆对角指导逐层贪心舍入，OBQ (Frantar & Alistarh, 2023) 是其理论前身；AWQ (Lin et al., 2024) 提出通道缩放保护显著权重，PAROQUANT (Song et al., 2024) 引入参数化旋转；QuIP# (Chee et al., 2024) 结合 Hadamard 非相干变换与 $E_8$ 格点码本，AQLM (Egiazarian et al., 2024) 使用加法码本实现 2-bit 压缩；LeanQuant (Liu et al., 2025) 在 GPTQ 框架上引入 KMeans 聚类，为每个权重分组学习非均匀码本。
+大语言模型中存在两类"异常"现象：激活 outliers——少数通道出现数百倍于均值的极端值，SmoothQuant (Xiao et al., 2023) 等通道缩放方法应对此问题；权重 outliers——部分权重通道幅值显著偏离分布主体，SpQR (Dettmers et al., 2023) 将 outliers 保留为 FP16，QLoRA (Dettmers et al., 2023) 的 NF4 数据类型为捕获此类非均匀性而设计。针对这些问题，主流方法从不同角度改善量化条件：GPTQ (Frantar et al., 2023) 利用 Hessian 逆对角指导逐层贪心舍入，OBQ (Frantar & Alistarh, 2023) 是其理论前身；AWQ (Lin et al., 2024) 提出通道缩放保护显著权重，PAROQUANT (Song et al., 2024) 引入参数化旋转；QuIP# (Chee et al., 2024) 结合 Hadamard 非相干变换与 $E_8$ 格点码本，AQLM (Egiazarian et al., 2024) 使用加法码本实现 2-bit 压缩；LeanQuant (Liu et al., 2025) 在 GPTQ 框架上引入 KMeans 聚类，为每个权重分组学习非均匀码本。
 
-上述方法将异常值视为静态通道属性，优化"如何将权重舍入到给定级别"，而本文发现的跳变劣变点是量化过程中动态出现的误差突变现象——某些层突然产生 10 倍以上的误差放大且具级联传播特性。GPTQ/AWQ/QuIP# 改善量化条件但级别仍为均匀；LeanQuant 虽采用非均匀网格，但需为每个分组存储独立码本引入额外开销，且 KMeans 搜索在极端低位下表达能力有限。WSQ 从源头调整级别间距以匹配权重分布，无需校准数据、零额外存储，从根本上解决导致跳变劣变的级别-分布失配问题。
+上述方法将 outliers 视为静态通道属性，优化"如何将权重舍入到给定级别"，而本文发现的跳变劣变点是量化过程中动态出现的误差突变现象——某些层突然产生 10 倍以上的误差放大且具级联传播特性。GPTQ/AWQ/QuIP# 改善量化条件但级别仍为均匀；LeanQuant 虽采用非均匀网格，但需为每个分组存储独立码本引入额外开销，且 KMeans 搜索在极端低位下表达能力有限。WSQ 从源头调整级别间距以匹配权重分布，无需校准数据、零额外存储，从根本上解决导致跳变劣变的级别-分布失配问题。
 
 ### 2.2 量化敏感度分析
 
