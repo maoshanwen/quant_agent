@@ -284,7 +284,7 @@ We design a $2\times2$ factorial experiment \{RTN, GPTQ\} $\times$ \{Uniform, WS
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\columnwidth]{figures/fig_gptq_interaction.png}
+\includegraphics[width=0.8\columnwidth]{figures/fig_gptq_interaction.png}
 \caption{GPTQ $\times$ quantization level $2\times2$ factorial. Heatmap shows PPL for \{RTN, GPTQ\} $\times$ \{Uniform, WSQ\}. Under RTN, WSQ brings significant gain ($\Delta$=-0.106, green arrow); under GPTQ, WSQ gain nearly vanishes ($\Delta$=-0.016, gray dashed arrow). GPTQ's error-correction mechanism modifies the weight distribution, breaking WSQ's optimality premise.}
 \label{fig:gptq}
 \end{figure}

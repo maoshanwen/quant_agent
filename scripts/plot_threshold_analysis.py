@@ -270,7 +270,7 @@ def plot_5_layered_threshold(data_dict, output_dir):
 
 def plot_6_qq_plot(data_dict, output_dir):
     """图6: Q-Q图验证非正态分布."""
-    fig, axes = plt.subplots(1, 3, figsize=(15, 4))
+    fig, axes = plt.subplots(1, 3, figsize=(18, 5))
 
     for i, layer in enumerate(sorted(data_dict.keys(), key=lambda x: int(x[1:]))):
         stats_dict = compute_statistics(data_dict[layer])
@@ -278,7 +278,10 @@ def plot_6_qq_plot(data_dict, output_dir):
 
         ax = axes[i]
         stats.probplot(grads, dist='norm', plot=ax)
-        ax.set_title(f'Layer {layer[1:]}: Q-Q Plot\n(Deviation from line = non-normal)', fontsize=11)
+        ax.set_title(f'Layer {layer[1:]}: Q-Q Plot\n(Deviation from line = non-normal)', fontsize=14)
+        ax.set_xlabel('Theoretical Quantiles', fontsize=13)
+        ax.set_ylabel('Ordered Values', fontsize=13)
+        ax.tick_params(axis='both', labelsize=11)
         ax.grid(True, alpha=0.3)
 
     plt.tight_layout()

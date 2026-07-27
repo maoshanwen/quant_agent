@@ -204,37 +204,37 @@ ppl_data = np.array([
 im = ax.imshow(ppl_data, cmap='RdYlGn_r', aspect='auto', vmin=8.10, vmax=8.28)
 
 ax.set_xticks([0, 1])
-ax.set_xticklabels(['Uniform', 'WSQ'], fontsize=11, fontweight='bold')
+ax.set_xticklabels(['Uniform', 'WSQ'], fontsize=14, fontweight='bold')
 ax.set_yticks([0, 1])
-ax.set_yticklabels(['RTN', 'GPTQ'], fontsize=11, fontweight='bold')
+ax.set_yticklabels(['RTN', 'GPTQ'], fontsize=14, fontweight='bold')
 
 # Cell annotations
 for i in range(2):
     for j in range(2):
         val = ppl_data[i, j]
         text_color = 'white' if val > 8.20 or val < 8.14 else 'black'
-        ax.text(j, i, f'{val:.4f}', ha='center', va='center', fontsize=12,
+        ax.text(j, i, f'{val:.4f}', ha='center', va='center', fontsize=15,
                 fontweight='bold', color=text_color)
 
 # Colorbar
 cbar = plt.colorbar(im, ax=ax, shrink=0.8)
-cbar.set_label('Perplexity ↓', fontsize=10)
+cbar.set_label('Perplexity ↓', fontsize=12)
 
 # Arrows showing gains
 ax.annotate('', xy=(1, 0), xytext=(0, 0),
             arrowprops=dict(arrowstyle='->', color='#27ae60', lw=2.5))
-ax.text(0.5, -0.35, 'Δ = -0.106\n(big gain)', ha='center', fontsize=8, color='#27ae60', fontweight='bold')
+ax.text(0.5, -0.35, 'Δ = -0.106\n(big gain)', ha='center', fontsize=11, color='#27ae60', fontweight='bold')
 
 ax.annotate('', xy=(1, 1), xytext=(0, 1),
             arrowprops=dict(arrowstyle='->', color='#95a5a6', lw=1.5, linestyle='dashed'))
-ax.text(0.5, 1.35, 'Δ = -0.016\n(almost no gain)', ha='center', fontsize=8, color='#95a5a6', fontweight='bold')
+ax.text(0.5, 1.35, 'Δ = -0.016\n(almost no gain)', ha='center', fontsize=11, color='#95a5a6', fontweight='bold')
 
 # Conclusion box
 ax.text(0.5, 1.7, 'Optimal levels > Optimal rounding',
-        ha='center', fontsize=11, fontweight='bold', color='#2c3e50',
+        ha='center', fontsize=13, fontweight='bold', color='#2c3e50',
         bbox=dict(boxstyle='round,pad=0.4', facecolor='#dfe6e9', edgecolor='#2c3e50', linewidth=1.5))
 
-ax.set_title('GPTQ × Quantization Level Interaction', fontsize=12, fontweight='bold', pad=15)
+ax.set_title('GPTQ × Quantization Level Interaction', fontsize=14, fontweight='bold', pad=15)
 
 plt.tight_layout()
 plt.savefig('docs/paper_wsq/figures/fig_gptq_interaction.png', dpi=200, bbox_inches='tight')
