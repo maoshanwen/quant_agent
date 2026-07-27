@@ -96,12 +96,18 @@ This paper is the first to systematically evaluate quantization methods on the a
 
 \section{Method}
 
-The core difficulty of quantization lies in the highly uneven distribution of errors; uniform precision allocation inevitably over-damages sensitive regions and wastes budget on insensitive ones. Therefore, every decision in the system should have a diagnostic basis. As shown in Figure~2, this paper unfolds this idea into three connected components: \S3.1 tracks errors layer-by-layer during compression to locate the few neurons that actually cause degradation and directionally elevates their precision; after deployment, task distributions drift and static configurations cannot remain optimal indefinitely, so \S3.2 lets the Agent learn from online experience when to re-engage; once engaged, \S3.3 learns compensation under real quantization noise and then absorbs it back into the weights via re-quantization, ensuring the deployment state is always a true N-bit model. The three components form a ``quantize $\to$ observe $\to$ trigger $\to$ adapt $\to$ redeploy'' closed loop, enabling the system to self-improve through continuous use.
+Quant-Agent is a closed-loop system that enables quantized models to self-improve through continuous use. As illustrated in Figure~2, the system consists of three core components operating in a ``quantize $\to$ observe $\to$ trigger $\to$ adapt $\to$ redeploy'' cycle.
+
+\textbf{Diagnosis-driven quantization} (\S3.1) locates the few neurons that actually cause quality degradation during compression. Instead of relying on offline calibration statistics, it tracks error propagation layer-by-layer in real time, detects anomaly jump layers, and performs targeted per-neuron precision elevation---repairing only where needed rather than across entire layers.
+
+\textbf{Learnable trigger strategy} (\S3.2) decides when to activate adaptation. After deployment, task distributions drift and static quantization configurations cannot remain optimal indefinitely. Rather than using fixed thresholds or periods, the trigger policy learns from online experience: it observes runtime performance signals and predicts whether intervention at this moment would yield net benefit, balancing adaptation gain against compute cost.
+
+\textbf{Quantization-aware adaptation with weight absorption} (\S3.3) executes the actual compensation. Training is performed under real quantization noise via fake-quant operations and Straight-Through Estimation, ensuring the learned strategy precisely targets the deployment-time error distribution. After training, the LoRA compensation increment is absorbed back into the base weights and re-quantized, so the deployed model remains a true N-bit artifact with zero additional storage---supporting unlimited rounds of adaptation without model bloat.
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/agent_method.pdf}
-\caption{Quant-Agent system framework. \S3.1 diagnosis-driven quantization locates jump layers via layer-by-layer lifetime tracking and anomaly detection, then performs targeted repair; \S3.2 learnable trigger strategy learns ``when to intervene'' from historical experience; \S3.3 quantization-aware adaptation learns compensation under real quantization noise, returning to true N-bit deployment via weight absorption and re-quantization. The three form a ``quantize $\to$ observe $\to$ trigger $\to$ adapt $\to$ redeploy'' causal loop.}
+\caption{Quant-Agent system architecture. The pipeline flows left to right: initial quantization and diagnosis (left), runtime trigger monitoring (center), and adaptation with weight absorption (right). Solid arrows denote data flow, dashed arrows denote control and trigger signals. The feedback loop from right back to left captures the \mbox{``redeploy''} path after each adaptation round.}
 \end{figure*}
 
 \subsection{Diagnosis-Driven Quantization}

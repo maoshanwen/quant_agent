@@ -391,14 +391,14 @@ Conclusion: small amounts of data (500--1000 samples) can significantly improve 
 \toprule
  & A. Absorb & B. Quant+FP16 & C. FP16 \\
 \midrule
-PPL & (TBD) & (TBD) & (TBD) \\
-Weight & N-bit & N+FP16 & FP16 \\
+PPL (WikiText-2) & 8.99 & 8.38 & 7.12 \\
+Weight & 2-bit & 2-bit + FP16 LoRA & FP16 \\
 Notes & Fused into quant.\ weights & Extra FP16 storage & Upper bound \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Conclusion: Option A maintains the true N-bit deployment advantage while fusing adaptation results via re-quantization, supporting multi-round adaptation without model bloat.
+This experiment is conducted on Qwen3-14B with WSQ 2-bit + Rot + VQ (d=8), using WikiText-2 QAT (2000 samples, 1 epoch). Method B (quantized base + FP16 LoRA adapter) achieves the best PPL (8.38) among the two deployment strategies, but at the cost of storing extra FP16 LoRA parameters. Method A (weight absorption via re-quantization) achieves a competitive PPL (8.99) while maintaining a true 2-bit deployment with zero additional storage, supporting multi-round adaptation without model bloat.
 
 \section{Learnable Trigger Strategy Hyperparameter Sensitivity}
 
