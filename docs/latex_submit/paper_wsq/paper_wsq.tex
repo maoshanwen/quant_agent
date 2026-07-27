@@ -39,7 +39,7 @@ Modern weight quantization methods such as GPTQ and AWQ focus on improving round
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\columnwidth]{figures/fig_intro_motivation.png}
+\includegraphics[width=0.85\columnwidth]{figures/fig_intro_motivation.png}
 \caption{Left---mismatch between uniform quantization levels and the LLM weight normal distribution: insufficient precision in the center (red shading), wasted codewords in the tails (orange shading); WSQ's non-uniform levels (green dashed) match the distribution. Right---per-layer activation MSE (log scale): uniform quantization (blue) shows sudden jumps with cascading escalation across layers 33--39; WSQ (green) has lower jump magnitude, with final MSE only 59.4\% of uniform.}
 \label{fig:intro}
 \end{figure}
@@ -211,14 +211,14 @@ Avg.\ weight MSE & 8.90e-06 & 5.57e-06 & 62.7\% \\
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\columnwidth]{figures/fig1_kurtosis_vs_depth.png}
+\includegraphics[width=0.85\columnwidth]{figures/fig1_kurtosis_vs_depth.png}
 \caption{Excess kurtosis distribution across layers of Qwen3-14B. MLP layers (especially down\_proj) show significant heavy-tail characteristics (excess kurtosis 3--5), while attention layers are near-Gaussian (excess kurtosis $<$1). High-kurtosis layers are more prone to jump degradation under uniform quantization.}
 \label{fig:kurtosis}
 \end{figure}
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\columnwidth]{figures/fig3_distribution_comparison.png}
+\includegraphics[width=0.85\columnwidth]{figures/fig3_distribution_comparison.png}
 \caption{Weight distribution comparison by module type. Attention layer weights approximate a Gaussian distribution; MLP down\_proj shows clear heavy tails---uniform levels (equal spacing) lack precision in the dense center.}
 \label{fig:distcmp}
 \end{figure}
@@ -229,7 +229,7 @@ We perform Shapiro-Wilk normality tests on 200 weight groups of Qwen3-14B. Resul
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\columnwidth]{figures/fig6_qq_plot.png}
+\includegraphics[width=0.85\columnwidth]{figures/fig6_qq_plot.png}
 \caption{Normal QQ plots of weight distributions. Attention layers (blue) tightly follow the diagonal, confirming near-normality; MLP down\_proj (red) deviates significantly in the tails, exhibiting heavy-tail characteristics---consistent with WSQ's Gaussian assumption holding precisely for attention and requiring rotation correction for MLP.}
 \label{fig:qq}
 \end{figure}
@@ -257,7 +257,7 @@ WSQ-Quantile & 63.2\% & 8.387 & 4.125 \\
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\columnwidth]{figures/fig_mse_ppl_scatter.png}
+\includegraphics[width=0.85\columnwidth]{figures/fig_mse_ppl_scatter.png}
 \caption{MSE-PPL decoupling. X-axis: weight MSE (relative to Uniform, \%); Y-axis: PPL (log scale). $\mu$-law has MSE 353.6\% but PPL only 8.154 (near-optimal)---the worst MSE yet near-best PPL, showing weight MSE is not a reliable proxy for PPL. WSQ (Lloyd-Max centroid) is simultaneously optimal on both dimensions.}
 \label{fig:mseppl}
 \end{figure}
@@ -295,11 +295,11 @@ The root cause is that GPTQ's error-correction mechanism compensates quantizatio
 
 Table~\ref{tab:general} shows the general benchmark and edge agent task comparison on Qwen3-8B. WSQ's 4-bit PPL (8.353) closely approaches the FP16 baseline (7.801), and 3-bit PPL (8.945) still outperforms all baseline methods, benefiting from QAT's end-to-end compensation.
 
-\begin{table}[t]
+\begin{table*}[t]
 \caption{General and edge task comparison (Qwen3-8B). TQA reports mc1/mc2.}
 \label{tab:general}
 \centering
-\resizebox{\columnwidth}{!}{
+\resizebox{\textwidth}{!}{
 \begin{tabular}{cccccccccccc}
 \toprule
 Method & bits & PPL$\downarrow$ & MMLU$\uparrow$ & MNLI$\uparrow$ & QNLI$\uparrow$ & adv\_glue$\uparrow$ & TQA$\uparrow$ & MatPlot$\uparrow$ & SimuHome$\uparrow$ & ChinaTr.$\uparrow$ \\
@@ -318,7 +318,7 @@ LeanQuant & 2 & 12.880 & 0.441 & 0.544 & 0.512 & 0.476 & 0.296/0.481 & 0.000 & 0
 \bottomrule
 \end{tabular}
 }
-\end{table}
+\end{table*}
 
 WSQ 4-bit PPL (8.353) closely approaches the FP16 baseline (7.801), a $\Delta$PPL of only $+7.1\%$, attributable to QAT's end-to-end compensation on general corpus; the 3-bit PPL of 8.945 even approaches AWQ's 4-bit PPL (8.925), achieving 4-bit competitor performance at 3 bits. At 4-bit, WSQ reduces PPL by 6.4\% and 7.2\% relative to AWQ (8.925) and LeanQuant (9.000) respectively. On edge tasks, absolute scores on MatPlotAgent and ChinaTravel are low across all methods (0.00--0.40), but WSQ 4-bit matches FP16 on SimuHome (0.425) and 3-bit even exceeds it (0.488), indicating QAT effectively compensates instruction-following capability on edge tasks.
 

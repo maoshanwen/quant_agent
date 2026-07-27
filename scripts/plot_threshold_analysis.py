@@ -153,10 +153,11 @@ def plot_3_distribution_comparison(data_dict, output_dir):
         ax.plot(x_range, y, color=colors[i], linewidth=2, label=f'Layer {layer[1:]}')
         ax.fill_between(x_range, y, alpha=0.3, color=colors[i])
 
-    ax.set_xlabel('1 - Cosine Similarity', fontsize=12)
-    ax.set_ylabel('Density', fontsize=12)
-    ax.set_title('Similarity Drop Distribution Across Layers\n(Shows non-normal, peaked distribution)', fontsize=14)
-    ax.legend()
+    ax.set_xlabel('1 - Cosine Similarity', fontsize=14)
+    ax.set_ylabel('Density', fontsize=14)
+    ax.set_title('Similarity Drop Distribution Across Layers\n(Shows non-normal, peaked distribution)', fontsize=16)
+    ax.legend(fontsize=12)
+    ax.tick_params(axis='both', labelsize=12)
     ax.grid(alpha=0.3)
 
     plt.tight_layout()

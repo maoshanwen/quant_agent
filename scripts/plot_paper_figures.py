@@ -134,23 +134,23 @@ for label, mse, ppl, color, marker, size in data:
     }
     ox, oy = offsets.get(label, (10, 5))
     ax_bot.annotate(label, (mse, ppl), textcoords="offset points", xytext=(ox, oy),
-                    fontsize=8, color=color, fontweight='bold')
+                    fontsize=11, color=color, fontweight='bold')
 
 # Highlight WSQ vs WSQ-Quantile (close MSE, different PPL)
 ax_bot.plot([62.5, 63.2], [8.133, 8.387], 'r--', alpha=0.6, lw=1.5)
 ax_bot.annotate('', xy=(63.2, 8.387), xytext=(62.5, 8.133),
                 arrowprops=dict(arrowstyle='->', color='red', lw=1.5))
-ax_bot.text(75, 8.26, '<1% MSE diff\nbut PPL differs', fontsize=7, color='red', ha='left',
+ax_bot.text(75, 8.26, '<1% MSE diff\nbut PPL differs', fontsize=10, color='red', ha='left',
             bbox=dict(boxstyle='round,pad=0.2', facecolor='#ffeaa7', edgecolor='red', alpha=0.8))
 
 # μ-law annotation: highest MSE but good PPL
 ax_bot.annotate('', xy=(353.6, 8.154), xytext=(100, 8.239),
                 arrowprops=dict(arrowstyle='->', color='#9b59b6', lw=1.5, linestyle='dashed'))
-ax_bot.text(220, 8.28, 'μ-law: MSE worst (353.6%)\nbut PPL good (8.154)', fontsize=7,
+ax_bot.text(220, 8.28, 'μ-law: MSE worst (353.6%)\nbut PPL good (8.154)', fontsize=10,
             color='#9b59b6', ha='center', style='italic')
 
-ax_bot.set_ylabel('Perplexity', fontsize=11)
-ax_bot.set_xlabel('Weight MSE (% of Uniform)', fontsize=11)
+ax_bot.set_ylabel('Perplexity', fontsize=14)
+ax_bot.set_xlabel('Weight MSE (% of Uniform)', fontsize=14)
 ax_bot.set_xlim(40, 400)
 ax_bot.set_ylim(8.08, 8.50)
 ax_bot.grid(True, alpha=0.3)
@@ -159,7 +159,7 @@ ax_bot.grid(True, alpha=0.3)
 ax_top.scatter(ewsq_mse, ewsq_ppl, c='#e74c3c', marker='*', s=200, zorder=5, edgecolors='k', linewidth=0.5)
 ax_top.annotate('E-WSQ (empirical CDF)\nPPL = 50,166.7!', (ewsq_mse, ewsq_ppl),
                 textcoords="offset points", xytext=(-80, -25),
-                fontsize=8, color='#e74c3c', fontweight='bold',
+                fontsize=11, color='#e74c3c', fontweight='bold',
                 arrowprops=dict(arrowstyle='->', color='#e74c3c', lw=1))
 
 ax_top.set_xlim(40, 400)
@@ -175,7 +175,7 @@ kwargs.update(transform=ax_bot.transAxes)
 ax_bot.plot((-d, +d), (1 - d, 1 + d), **kwargs)
 ax_bot.plot((1 - d, 1 + d), (1 - d, 1 + d), **kwargs)
 
-ax_top.tick_params(bottom=False, labelbottom=False)
+ax_top.tick_params(bottom=False, labelbottom=False, labelsize=12)
 ax_top.spines['bottom'].set_visible(False)
 ax_bot.spines['top'].set_visible(False)
 
@@ -183,7 +183,7 @@ ax_bot.spines['top'].set_visible(False)
 fig.text(0.72, 0.52, 'MSE ≠ PPL', fontsize=16, fontweight='bold', color='red',
          ha='center', rotation=0, alpha=0.5)
 
-ax_top.set_title('MSE-PPL Decoupling: Weight MSE Does Not Predict Perplexity', fontsize=12, fontweight='bold')
+ax_top.set_title('MSE-PPL Decoupling: Weight MSE Does Not Predict Perplexity', fontsize=14, fontweight='bold')
 
 plt.savefig('docs/paper_wsq/figures/fig_mse_ppl_scatter.png', dpi=200, bbox_inches='tight')
 plt.close()
