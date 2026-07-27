@@ -75,9 +75,9 @@
 
 **跳变点的发现**。为系统性地发现跳变点，我们设计原子渐进量化框架。该框架从初始精度（8-bit）逐步压缩至目标精度，每轮将比特数减半。在每一轮中，框架逐层、逐 chunk 地对权重施加量化，并在量化后立即追踪三种误差信号：激活误差 $e_{\text{act}}^{(l)} = \text{MSE}(h_{\text{fp}}^{(l)}, h_{q}^{(l)})$、误差放大率 $\alpha^{(l)} = e_{\text{act}}^{(l)} / e_{\text{act}}^{(l-1)}$、以及误差梯度 $\Delta e^{(l)}$。框架的核心约束是：任意时刻 GPU 上仅存在一层加一个 chunk 的副本，实现内存高效的逐层分析。每轮将比特数减半推向目标精度 $b_{\text{target}}$，但若某层出现跳变则冻结其精度、不再继续施压，待跳变缓解后再压。
 
-在 Qwen3-14B [16] 的 2-bit 量化中，框架发现了典型的级联跳变模式：L34–L39 连续六层的误差梯度呈指数增长——从 1.31（L34）到 16.69（L39），增幅达 12.7 倍。在神经元粒度上，对 L20 层 q\_proj 模块的 500 个神经元做逐个量化扫描，IQR(1.5) 检测出 39 个跳变神经元（占 7.8%），其平均误差梯度是正常神经元的 11.7 倍。
+在 Qwen3-14B [33] 的 2-bit 量化中，框架发现了典型的级联跳变模式：L34–L39 连续六层的误差梯度呈指数增长——从 1.31（L34）到 16.69（L39），增幅达 12.7 倍。在神经元粒度上，对 L20 层 q\_proj 模块的 500 个神经元做逐个量化扫描，IQR(1.5) 检测出 39 个跳变神经元（占 7.8%），其平均误差梯度是正常神经元的 11.7 倍。
 
-**跳变点的效果**。跳变点对量化质量的影响是决定性的。在上述级联跳变中，L34–L39 的激活 MSE 从 5.21 飙升至 35.61（6.8 倍），这六层（占总层数 15%）贡献了模型整体量化误差的绝大部分。更重要的是，跳变点是**动态的**而非固定的：我们对 Qwen3-14B 的三个代表性层（L6/L33/L39）分别用 WikiText-2 [29]、SimuHome [21]、混合文学文本三个不同领域的数据集进行前向推理，检测每层的 top-50 异常神经元，计算跨数据集的 Jaccard 重合度。结果显示：L6 重合度 71.4%、L33 重合度 44.3%、L39 重合度 50.9%——即约 30%–56% 的异常神经元会随输入变化而消失或转移。这意味着跳变点的位置和强度是输入依赖的，而非通道固有属性。静态校准方法用一次离线快照覆盖所有输入，对这种动态波动天然失明。WSQ 扭曲空间量化将 L39 的跳变梯度从 16.69 降至 7.24（↓57%），激活 MSE 从 35.61 降至 21.16（↓40%），显著缓解了级联跳变的冲击。
+**跳变点的效果**。跳变点对量化质量的影响是决定性的。在上述级联跳变中，L34–L39 的激活 MSE 从 5.21 飙升至 35.61（6.8 倍），这六层（占总层数 15%）贡献了模型整体量化误差的绝大部分。更重要的是，跳变点是**动态的**而非固定的：我们对 Qwen3-14B 的三个代表性层（L6/L33/L39）分别用 WikiText-2 [22]、SimuHome [27]、混合文学文本三个不同领域的数据集进行前向推理，检测每层的 top-50 异常神经元，计算跨数据集的 Jaccard 重合度。结果显示：L6 重合度 71.4%、L33 重合度 44.3%、L39 重合度 50.9%——即约 30%–56% 的异常神经元会随输入变化而消失或转移。这意味着跳变点的位置和强度是输入依赖的，而非通道固有属性。静态校准方法用一次离线快照覆盖所有输入，对这种动态波动天然失明。WSQ 扭曲空间量化将 L39 的跳变梯度从 16.69 降至 7.24（↓57%），激活 MSE 从 35.61 降至 21.16（↓40%），显著缓解了级联跳变的冲击。
 
 ### 3.2 跳变的成因：误差能量的逐层放大
 
@@ -91,9 +91,9 @@ $$
 \delta h^{(l)} \approx E^{(l)}\, h^{(l-1)}, \qquad \big\|\delta h^{(l)}\big\|_2^2 = \big(h^{(l-1)}\big)^{\!\top} G^{(l)}\, h^{(l-1)}, \quad G^{(l)} \triangleq \big(E^{(l)}\big)^{\!\top} E^{(l)}
 $$
 
-（对线性投影层该式精确成立 $\delta h=(W-\hat W)x=Ex$，含非线性组件如 LayerNorm、激活函数时为一阶泰勒近似，亦是 GPTQ [6]、OBQ [7] 等量化误差分析的线性化框架。）这里 $G=E^\top E$ 是关键：它的特征值按方向排出了误差的强弱——大特征值方向就是高误差方向。若方向集中成立，$G$ 应只有少数几个大特征值，即高度各向异性。
+（对线性投影层该式精确成立 $\delta h=(W-\hat W)x=Ex$，含非线性组件如 LayerNorm、激活函数时为一阶泰勒近似，亦是 GPTQ [11]、OBQ [10] 等量化误差分析的线性化框架。）这里 $G=E^\top E$ 是关键：它的特征值按方向排出了误差的强弱——大特征值方向就是高误差方向。若方向集中成立，$G$ 应只有少数几个大特征值，即高度各向异性。
 
-我们直接测 $G$ 的谱（表 6）。对 Qwen3-14B 的 L6/L33/L39 的 down_proj，设三组对照以分离机制贡献：(i) 均匀 RTN（分布失配基线）、(ii) Hadamard 旋转 + 均匀 RTN（仅旋转）、(iii) WSQ（旋转 + 分布自适应非均匀格点）。结果三组的 $G$ 都近似各向同性：单一方向最多只占 0.1%–1% 的能量（top-1 占比 $\sigma_1^2/\sum_i \sigma_i^2$ 为 0.001–0.010），有效秩 $\exp(-\sum_i p_i \log p_i)$（$p_i=\sigma_i^2/\sum_j \sigma_j^2$，由 Roy & Vetterli [28] 基于谱熵定义，越接近满秩说明能量越分散）达 4199–4379 / 5120。误差在方向上是均匀散开的，不存在被输入“对齐”的高误差子空间。**方向集中假设被排除。**
+我们直接测 $G$ 的谱（表 6）。对 Qwen3-14B 的 L6/L33/L39 的 down_proj，设三组对照以分离机制贡献：(i) 均匀 RTN（分布失配基线）、(ii) Hadamard 旋转 + 均匀 RTN（仅旋转）、(iii) WSQ（旋转 + 分布自适应非均匀格点）。结果三组的 $G$ 都近似各向同性：单一方向最多只占 0.1%–1% 的能量（top-1 占比 $\sigma_1^2/\sum_i \sigma_i^2$ 为 0.001–0.010），有效秩 $\exp(-\sum_i p_i \log p_i)$（$p_i=\sigma_i^2/\sum_j \sigma_j^2$，由 Roy & Vetterli [25] 基于谱熵定义，越接近满秩说明能量越分散）达 4199–4379 / 5120。误差在方向上是均匀散开的，不存在被输入“对齐”的高误差子空间。**方向集中假设被排除。**
 
 方向集中被排除后，注意力转向误差的总能量。关键在一个上界：
 
@@ -127,9 +127,9 @@ $$
 
 ### 3.3 扭曲空间量化
 
-§3.2 把问题收敛到一个明确目标：把每层误差能量 $\|E\|_F^2$ 压到最低。而 $\|E\|_F^2 = \sum_i (w_i - Q(w_i))^2$ 正是所有权重量化误差的平方和——要压低它，就得让每个权重的量化误差 $(w_i - Q(w_i))$ 尽量小。量化误差的大小取决于权重到最近量化级别的距离：级别排得越密的地方，落在其中的权重误差越小。可均匀量化的级别等间距排布，在权重密集的中心区域间距偏大、精度不足，大量权重都带着偏大的误差；在稀疏的尾部却又浪费级别。所以要让 $\|E\|_F^2$ 最小，级别间距应当与权重密度匹配——密度高处排得密、密度低处排得疏。扭曲空间量化（Warped-Space Quantization, WSQ）正是按这一思路设计：它通过压缩-扩展（companding）将原始权重映射到“扭曲空间”，在该空间执行均匀量化后再反映射回原始空间，反推出的级别自然呈现“中心密、尾部疏”。Bennett [3] 证明，在高率近似下，最优压缩函数满足 $c'(w) \propto p(w)^{1/3}$，其中 $p(w)$ 为权重的概率密度函数。对高斯源，该压缩函数将更多量化资源分配给高密度区域，使每个权重的量化误差最小化，从而把每层 $\|E\|_F^2$ 压至均匀量化的约三分之一——从能量基线层面抑制级联放大与跳变。
+§3.2 把问题收敛到一个明确目标：把每层误差能量 $\|E\|_F^2$ 压到最低。而 $\|E\|_F^2 = \sum_i (w_i - Q(w_i))^2$ 正是所有权重量化误差的平方和——要压低它，就得让每个权重的量化误差 $(w_i - Q(w_i))$ 尽量小。量化误差的大小取决于权重到最近量化级别的距离：级别排得越密的地方，落在其中的权重误差越小。可均匀量化的级别等间距排布，在权重密集的中心区域间距偏大、精度不足，大量权重都带着偏大的误差；在稀疏的尾部却又浪费级别。所以要让 $\|E\|_F^2$ 最小，级别间距应当与权重密度匹配——密度高处排得密、密度低处排得疏。扭曲空间量化（Warped-Space Quantization, WSQ）正是按这一思路设计：它通过压缩-扩展（companding）将原始权重映射到“扭曲空间”，在该空间执行均匀量化后再反映射回原始空间，反推出的级别自然呈现“中心密、尾部疏”。Bennett [1] 证明，在高率近似下，最优压缩函数满足 $c'(w) \propto p(w)^{1/3}$，其中 $p(w)$ 为权重的概率密度函数。对高斯源，该压缩函数将更多量化资源分配给高密度区域，使每个权重的量化误差最小化，从而把每层 $\|E\|_F^2$ 压至均匀量化的约三分之一——从能量基线层面抑制级联放大与跳变。
 
-Lloyd-Max 算法 [1, 2] 在给定级别数 $K$ 下，迭代求解使均方失真 $\mathbb{E}[(w-Q(w))^2]$ 最小的量化器参数，步骤为：（1）最优边界 $b_k = (r_k + r_{k+1}) / 2$；（2）最优级别 $r_k = \mathbb{E}[w \mid b_{k-1} \leq w < b_k]$。对 $\mathcal{N}(0,1)$ 分布，该迭代收敛到 16 个最优级别（归一化到 $[-1, 1]$）：
+Lloyd-Max 算法 [19, 21] 在给定级别数 $K$ 下，迭代求解使均方失真 $\mathbb{E}[(w-Q(w))^2]$ 最小的量化器参数，步骤为：（1）最优边界 $b_k = (r_k + r_{k+1}) / 2$；（2）最优级别 $r_k = \mathbb{E}[w \mid b_{k-1} \leq w < b_k]$。对 $\mathcal{N}(0,1)$ 分布，该迭代收敛到 16 个最优级别（归一化到 $[-1, 1]$）：
 
 $$
 \{-1.0,\ -0.6962,\ -0.5251,\ -0.3949,\ -0.2844,\ -0.1848,\ -0.0911,\ 0.0,\ 0.0796,\ 0.1609,\ 0.2461,\ 0.3379,\ 0.4407,\ 0.5626,\ 0.7230,\ 1.0\}
@@ -139,9 +139,9 @@ $$
 
 一个自然的问题是：为何不使用分位数作为量化级别？分位数与 Lloyd-Max 质心在数值上接近（MSE 差异不到 1%），但方向一致地表明质心优于分位数。这是因为分位数最小化的是**累积分布误差**，而量化器最小化的是**逐点重建误差**——后者正是 Lloyd-Max 质心所保证的。
 
-**几何扭曲**。标量 companding 仅对权重的边缘分布最优，隐含各坐标近似独立同分布的假设。然而实际权重列存在离群集中现象，破坏可分离性与高斯假设。基于 QuIP# [9, 10] 的非相干变换，引入正交变换 $H$（块对角 Hadamard 矩阵 + 随机符号翻转）作为几何扭曲：$\tilde{W} = W H^\top$。由测度集中现象 [9]，旋转后每组权重趋近 $\mathcal{N}(0, \sigma^2)$，使高斯-CDF companding 恰好最优。正交性保证计算可折叠：$Wx = (WH^\top)(Hx)$，部署时只需存储随机种子，**零额外存储**。实证表明，旋转将重尾 MLP 层的超额峰度从 $4.33$ 降至 $1.94$，显著改善高斯假设的合理性。
+**几何扭曲**。标量 companding 仅对权重的边缘分布最优，隐含各坐标近似独立同分布的假设。然而实际权重列存在离群集中现象，破坏可分离性与高斯假设。基于 QuIP# [2, 3] 的非相干变换，引入正交变换 $H$（块对角 Hadamard 矩阵 + 随机符号翻转）作为几何扭曲：$\tilde{W} = W H^\top$。由测度集中现象 [2]，旋转后每组权重趋近 $\mathcal{N}(0, \sigma^2)$，使高斯-CDF companding 恰好最优。正交性保证计算可折叠：$Wx = (WH^\top)(Hx)$，部署时只需存储随机种子，**零额外存储**。实证表明，旋转将重尾 MLP 层的超额峰度从 $4.33$ 降至 $1.94$，显著改善高斯假设的合理性。
 
-**高维推广**。标量 WSQ 在扭曲空间中以一维格点（一组非均匀标量级别）逐点采样权重。当相邻权重以 $d$ 维为一组共同进入扭曲空间时，采样所用的格点自然由一维升至 $d$ 维——这是同一“扭曲变换 + 格点量化 + 反变换”原理在高维的直接实例化，而非另起炉灶。Zador [4] 证明，$d$ 维源的最优量化由匹配其扭曲空间的最优 $d$ 维格点给出：高维格点能利用维度间的统计结构，在相同比特预算下逼近比逐维标量量化更紧的失真下界。这些 $d$ 维最优格点（如 $d=8$ 的 $E_8$ 格点）同为预计算的数学常数、全模型共享，存储开销 $\approx 0$；每参数成本为 $\log_2 |\Lambda| / d$，即比特预算本身，无额外开销。
+**高维推广**。标量 WSQ 在扭曲空间中以一维格点（一组非均匀标量级别）逐点采样权重。当相邻权重以 $d$ 维为一组共同进入扭曲空间时，采样所用的格点自然由一维升至 $d$ 维——这是同一“扭曲变换 + 格点量化 + 反变换”原理在高维的直接实例化，而非另起炉灶。Zador [36] 证明，$d$ 维源的最优量化由匹配其扭曲空间的最优 $d$ 维格点给出：高维格点能利用维度间的统计结构，在相同比特预算下逼近比逐维标量量化更紧的失真下界。这些 $d$ 维最优格点（如 $d=8$ 的 $E_8$ 格点）同为预计算的数学常数、全模型共享，存储开销 $\approx 0$；每参数成本为 $\log_2 |\Lambda| / d$，即比特预算本身，无额外开销。
 
 **统一框架**。前述讨论可归约为同一个扭曲空间算子：先以幅值变换 $T_{\text{幅值}}$（companding）把权重压入扭曲空间，再以几何变换 $T_{\text{几何}}$ 校正其方向结构，在该空间以格点 $\Lambda$ 采样后反变换回原始空间：
 
@@ -160,11 +160,11 @@ $$
 
 ### 4.1 实验设置
 
-实验涵盖四个模型：**Qwen3-8B** 与 **Qwen3-14B** [16]（QK-Norm 架构）、**Gemma 2 9B**（sliding window attention）与 **Llama 3.1 8B**（GQA），覆盖三种注意力机制以验证跨架构普适性。所有实验均采用 group_size = 128 的 per-group 量化。通用基准涵盖 **WikiText-2** [29] 困惑度（PPL）、**MMLU**、**MNLI**、**QNLI**、**adv_glue** 与 **TruthfulQA**，用于衡量量化对语言建模与常识推理的影响；边缘 Agent 任务包括 **MatPlotAgent** [19]、**ChinaTravel** [20] 与 **SimuHome** [21]（分层 L1–L4，详见附录 E），用于揭示低比特压缩对指令跟随与多步推理的冲击。对比方法按技术层次排列：以 **FP16** 为精度上界，**AWQ** [8]、**OmniQuant** [15] 与 **QuIP#** [10] 代表主流训练后量化基线，**LeanQuant** 作为非均匀网格量化的直接竞品，**WSQ**（本文）涵盖 4/3/2-bit 全位宽。4-bit 下多方法齐全对比，3/2-bit 为 OmniQuant、QuIP#、LeanQuant 与 WSQ 四方对比；LeanQuant 配置为 exponent=4、true-sequential、act-order、percdamp=0.1、group_size=128。量化框架基于 PyTorch 实现，采用逐层逐 chunk 的渐进策略以控制 GPU 内存占用。所有实验在单卡 NVIDIA A100 80GB 上完成。WSQ 级别通过 Lloyd-Max 算法离线预计算并硬编码为全局常数，运行时仅需 `searchsorted` 操作完成量化映射。
+实验涵盖四个模型：**Qwen3-8B** 与 **Qwen3-14B** [33]（QK-Norm 架构）、**Gemma 2 9B** [12]（sliding window attention）与 **Llama 3.1 8B** [8]（GQA），覆盖三种注意力机制以验证跨架构普适性。所有实验均采用 group_size = 128 的 per-group 量化。通用基准涵盖 **WikiText-2** [22] 困惑度（PPL）、**MMLU** [13]、**MNLI** [31]、**QNLI** [24]、**adv_glue** [29] 与 **TruthfulQA** [16]，用于衡量量化对语言建模与常识推理的影响；边缘 Agent 任务包括 **MatPlotAgent** [20]、**ChinaTravel** [4] 与 **SimuHome** [27]（分层 L1–L4，详见附录 E），用于揭示低比特压缩对指令跟随与多步推理的冲击。对比方法按技术层次排列：以 **FP16** 为精度上界，**AWQ** [15]、**OmniQuant** [17] 与 **QuIP#** [3] 代表主流训练后量化基线，**LeanQuant** 作为非均匀网格量化的直接竞品，**WSQ**（本文）涵盖 4/3/2-bit 全位宽。4-bit 下多方法齐全对比，3/2-bit 为 OmniQuant、QuIP#、LeanQuant 与 WSQ 四方对比；LeanQuant 配置为 exponent=4、true-sequential、act-order、percdamp=0.1、group_size=128。量化框架基于 PyTorch 实现，采用逐层逐 chunk 的渐进策略以控制 GPU 内存占用。所有实验在单卡 NVIDIA A100 80GB 上完成。WSQ 级别通过 Lloyd-Max 算法离线预计算并硬编码为全局常数，运行时仅需 `searchsorted` 操作完成量化映射。
 
 ### 4.2 跳变劣变点的发现
 
-我们对 **Qwen3-14B** [16] 全部 40 层分别施加均匀量化与 WSQ 的 4-bit 量化，逐层追踪激活 MSE、余弦相似度与误差放大率，以检验跳变劣变现象在不同量化器下的表现。实验揭示了两种跳变模式：**突发跳变**表现为单层 MSE 陡增，两种方法均观测到该现象；**级联跳变**则表现为误差逐层加速（1.3–1.9 倍放大），均匀量化在第 33 层触发 IQR 阈值，而 WSQ 推迟至第 34 层。如表 3 所示，WSQ 将最终层激活 MSE 压至均匀量化的 59.4%，平均 MSE 降至 69.4%，跳变层数也减少一层。两类跳变的区分表明不同层具有不同的误差传播机制，但共同特征是均匀量化的累积误差始终高于 WSQ。
+我们对 **Qwen3-14B** [33] 全部 40 层分别施加均匀量化与 WSQ 的 4-bit 量化，逐层追踪激活 MSE、余弦相似度与误差放大率，以检验跳变劣变现象在不同量化器下的表现。实验揭示了两种跳变模式：**突发跳变**表现为单层 MSE 陡增，两种方法均观测到该现象；**级联跳变**则表现为误差逐层加速（1.3–1.9 倍放大），均匀量化在第 33 层触发 IQR 阈值，而 WSQ 推迟至第 34 层。如表 3 所示，WSQ 将最终层激活 MSE 压至均匀量化的 59.4%，平均 MSE 降至 69.4%，跳变层数也减少一层。两类跳变的区分表明不同层具有不同的误差传播机制，但共同特征是均匀量化的累积误差始终高于 WSQ。
 
 跳变层的分布与权重分布的非高斯性密切相关。如图 3 所示，MLP 层（尤其是 down_proj）呈现显著重尾（超额峰度 3–5），而 Attention 层接近高斯分布（超额峰度 <1）。图 4 进一步直观展示：均匀量化级别在重尾分布的中心密集区域精度不足，正是这些高峰度层最易触发跳变劣变。
 
@@ -261,63 +261,77 @@ WSQ 的量化过程仅需 `searchsorted` 操作（与 RTN 同级速度），无�
 
 ## 参考文献
 
-[1] Lloyd, S. (1982). Least squares quantization in PCM. *IEEE Transactions on Information Theory*, 28(2), 129-137.
+[1] Bennett, W. R. (1948). Spectra of quantized signals. *Bell System Technical Journal*, 27(3), 446-472.
 
-[2] Max, J. (1960). Quantizing for minimum distortion. *IRE Transactions on Information Theory*, 6(1), 7-12.
+[2] Chee, J., et al. (2023). QuIP: 2-bit quantization of large language models with guarantees. *NeurIPS 2023*.
 
-[3] Bennett, W. R. (1948). Spectra of quantized signals. *Bell System Technical Journal*, 27(3), 446-472.
+[3] Chee, J., et al. (2024). QuIP#: Even better LLM quantization with hadamard incoherence and lattice codebooks. *ICML 2024*.
 
-[4] Zador, P. L. (1966). Asymptotic quantization error of continuous signals and the quantization dimension. *IEEE Transactions on Information Theory*.
+[4] ChinaTravel. (2024). Benchmark for evaluating LLM agents in travel planning tasks.
 
 [5] Dettmers, T., et al. (2023). QLoRA: Efficient finetuning of quantized LLMs. *NeurIPS 2023*.
 
-[6] Frantar, E., et al. (2023). GPTQ: Accurate post-training quantization for generative pre-trained transformers. *ICLR 2023*.
+[6] Dettmers, T., et al. (2023). SpQR: A sparse-quantized representation for near-lossless LLM weight compression. *NeurIPS 2023*.
 
-[7] Frantar, E. & Alistarh, D. (2023). Optimal brain quantization. *IEEE Transactions on Pattern Analysis and Machine Intelligence*.
+[7] Dong, Z., et al. (2020). HAWQ-V2: Hessian aware trace-weighted quantization of neural networks. *NeurIPS 2020*.
 
-[8] Lin, J., et al. (2024). AWQ: Activation-aware weight quantization for LLM compression and acceleration. *MLSys 2024*.
+[8] Dubey, A., et al. (2024). The Llama 3 herd of models. *arXiv:2407.21783*.
 
-[9] Chee, J., et al. (2023). QuIP: 2-bit quantization of large language models with guarantees. *NeurIPS 2023*.
+[9] Egiazarian, V., et al. (2024). Extreme compression of large language models via additive quantization. *ICML 2024*.
 
-[10] Chee, J., et al. (2024). QuIP#: Even better LLM quantization with hadamard incoherence and lattice codebooks. *ICML 2024*.
+[10] Frantar, E. & Alistarh, D. (2023). Optimal brain quantization. *IEEE Transactions on Pattern Analysis and Machine Intelligence*.
 
-[11] Xiao, G., et al. (2023). SmoothQuant: Accurate and efficient post-training quantization for large language models. *ICML 2023*.
+[11] Frantar, E., et al. (2023). GPTQ: Accurate post-training quantization for generative pre-trained transformers. *ICLR 2023*.
 
-[12] Song, Y., et al. (2024). PAROQUANT: Parameterized rotation optimized quantization for large language models. *arXiv preprint*.
+[12] Gemma Team, et al. (2024). Gemma 2: Improving open language models at a practical size. *arXiv:2408.00118*.
 
-[13] Egiazarian, V., et al. (2024). Extreme compression of large language models via additive quantization. *ICML 2024*.
+[13] Hendrycks, D., et al. (2021). Measuring massive multitask language understanding. *ICLR 2021*.
 
-[14] Dettmers, T., et al. (2023). SpQR: A sparse-quantized representation for near-lossless LLM weight compression. *NeurIPS 2023*.
+[14] Li, Y., et al. (2021). BRECQ: Pushing the limit of post-training quantization by block reconstruction. *ICLR 2021*.
 
-[15] Liu, X., et al. (2024). OmniQuant: Omnidimensional accurate post-training quantization for LLMs. *ECCV 2024*.
+[15] Lin, J., et al. (2024). AWQ: Activation-aware weight quantization for LLM compression and acceleration. *MLSys 2024*.
 
-[16] Qwen Team. (2024). Qwen3 technical report.
+[16] Lin, S., Hilton, J. & Evans, O. (2022). TruthfulQA: Measuring how models mimic human falsehoods. *ACL 2022*.
 
-[17] Yao, Z., et al. (2021). HAWQ: Hessian aware quantization of neural networks with mixed-precision. *IEEE Transactions on Pattern Analysis and Machine Intelligence*.
+[17] Liu, X., et al. (2024). OmniQuant: Omnidirectional accurate post-training quantization for LLMs. *ECCV 2024*.
 
-[18] Dettmers, T., et al. (2022). LLM.int8(): 8-bit matrix multiplication for transformers at scale. *NeurIPS 2022*.
+[18] Liu, X., et al. (2025). LeanQuant: Accurate and efficient LLM quantization with loss-error-aware K-means. *ICLR 2025*.
 
-[19] MatPlotAgent. (2024). Benchmark for evaluating LLM agents in data visualization tasks.
+[19] Lloyd, S. (1982). Least squares quantization in PCM. *IEEE Transactions on Information Theory*, 28(2), 129-137.
 
-[20] ChinaTravel. (2024). Benchmark for evaluating LLM agents in travel planning tasks.
+[20] MatPlotAgent. (2024). Benchmark for evaluating LLM agents in data visualization tasks.
 
-[21] SimuHome. (2024). Benchmark for evaluating LLM agents in smart home control tasks.
+[21] Max, J. (1960). Quantizing for minimum distortion. *IRE Transactions on Information Theory*, 6(1), 7-12.
 
-[22] Shen, S., et al. (2020). Q-BERT: Hessian based ultra low precision quantization of BERT. *AAAI 2020*.
+[22] Merity, S., Xiong, C., Bradbury, J. & Socher, R. (2017). Pointer sentinel mixture models. *ICLR 2017*.
 
-[23] Dong, Z., et al. (2020). HAWQ-V2: Hessian aware trace-weighted quantization of neural networks. *NeurIPS 2020*.
+[23] Nagel, M., et al. (2020). Up or down? Adaptive rounding for post-training quantization. *ICLR 2020*.
 
-[24] Yao, Z., et al. (2021). HAWQ-V3: Dyadic neural network quantization. *ICML 2021*.
+[24] Rajpurkar, P., Zhang, J., Lopyrev, K. & Liang, P. (2016). SQuAD: 100,000+ questions for machine comprehension of text. *EMNLP 2016*.
 
-[25] Nagel, M., et al. (2020). Up or down? Adaptive rounding for post-training quantization. *ICLR 2020*.
+[25] Roy, O. & Vetterli, M. (2007). The effective rank: A measure of effective dimensionality. *European Signal Processing Conference (EUSIPCO 2007)*.
 
-[26] Li, Y., et al. (2021). BRECQ: Pushing the limit of post-training quantization by block reconstruction. *ICLR 2021*.
+[26] Shen, S., et al. (2020). Q-BERT: Hessian based ultra low precision quantization of BERT. *AAAI 2020*.
 
-[27] Wei, X., et al. (2022). QDrop: Randomly dropping quantization for extremely low-bit post-training quantization. *ICLR 2022*.
+[27] SimuHome. (2024). Benchmark for evaluating LLM agents in smart home control tasks.
 
-[28] Roy, O. & Vetterli, M. (2007). The effective rank: A measure of effective dimensionality. *European Signal Processing Conference (EUSIPCO 2007)*.
+[28] Song, Y., et al. (2024). PAROQUANT: Parameterized rotation optimized quantization for large language models. *arXiv preprint*.
 
-[29] Merity, S., Xiong, C., Bradbury, J., & Socher, R. (2017). Pointer sentinel mixture models. *ICLR 2017*.
+[29] Wang, A., et al. (2018). GLUE: A multi-task benchmark and analysis platform for natural language understanding. *EMNLP 2018*.
+
+[30] Wei, X., et al. (2022). QDrop: Randomly dropping quantization for extremely low-bit post-training quantization. *ICLR 2022*.
+
+[31] Williams, A., Nangia, N. & Bowman, S. R. (2018). A broad-coverage challenge corpus for sentence understanding through inference. *NAACL-HLT 2018*.
+
+[32] Xiao, G., et al. (2023). SmoothQuant: Accurate and efficient post-training quantization for large language models. *ICML 2023*.
+
+[33] Yang, A., et al. (2024). Qwen3 technical report. *arXiv:2505.09388*.
+
+[34] Yao, Z., et al. (2021). HAWQ: Hessian aware quantization of neural networks with mixed-precision. *IEEE Transactions on Pattern Analysis and Machine Intelligence*.
+
+[35] Yao, Z., et al. (2021). HAWQ-V3: Dyadic neural network quantization. *ICML 2021*.
+
+[36] Zador, P. L. (1966). Asymptotic quantization error of continuous signals and the quantization dimension. *IEEE Transactions on Information Theory*.
 
 ---
 
