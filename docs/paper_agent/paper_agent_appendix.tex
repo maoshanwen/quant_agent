@@ -366,15 +366,15 @@ Multi-round storage & full model re-stored & \textbf{zero growth} \\
 \section{Data Volume Sensitivity Analysis}
 
 \begin{table}[h]
-\caption{Data volume sensitivity}
+\caption{Data volume sensitivity (WSQ+Rot+VQ+QAT, WikiText-2 PPL$\downarrow$)}
 \centering
 \small
 \begin{tabular}{@{}lcccc@{}}
 \toprule
- & 500 & 1000 & 2000 & 4000 \\
+ & pre-QAT & 500 & 1000 & 2000 & 4000 \\
 \midrule
-2-bit PPL & (TBD) & (TBD) & (TBD) & (TBD) \\
-3-bit PPL & (TBD) & (TBD) & (TBD) & (TBD) \\
+2-bit & 15.57 & 14.92 & 9.17 & 8.17 & 7.87 \\
+3-bit & 9.48 & 9.23 & 7.52 & 7.05 & 6.90 \\
 \bottomrule
 \end{tabular}
 \end{table}
