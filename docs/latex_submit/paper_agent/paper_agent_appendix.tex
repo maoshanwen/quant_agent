@@ -69,7 +69,7 @@
 \caption{Cross-model PPL comparison}
 \centering
 \small
-\begin{tabular}{cccc}
+\begin{tabular}{@{}l@{\extracolsep{\fill}}c@{\extracolsep{\fill}}c@{\extracolsep{\fill}}c@{}}
 \toprule
 Model & Method & Bits & PPL$\downarrow$ \\
 \midrule
@@ -106,7 +106,7 @@ To intuitively show the impact of 2-bit quantization on different edge task type
 \caption{ChinaTravel strat\_hard\_05 method scores}
 \centering
 \small
-\begin{tabular}{cccccc}
+\begin{tabular}{@{}l@{\extracolsep{\fill}}c@{\extracolsep{\fill}}c@{\extracolsep{\fill}}c@{\extracolsep{\fill}}c@{\extracolsep{\fill}}c@{}}
 \toprule
 Method & parse & schema & days & total & status \\
 \midrule
@@ -180,7 +180,7 @@ QuIP\# @2 & 1.00 & 1.00 & \textbf{0.6} & 8.6 & day err \\
 \caption{ChinaTravel strat\_hard\_18 v1 vs v2 comparison}
 \centering
 \small
-\begin{tabular}{cccccc}
+\begin{tabular}{@{}l@{\extracolsep{\fill}}c@{\extracolsep{\fill}}c@{\extracolsep{\fill}}c@{\extracolsep{\fill}}c@{\extracolsep{\fill}}c@{}}
 \toprule
 Version & parse & days & cities & cs\_attr & schema \\
 \midrule
@@ -197,7 +197,7 @@ v2 generates a complete three-day itinerary (Hangzhou$\to$Guangzhou$\to$Shenzhen
 \begin{table}[h]
 \caption{SimuHome qt1\_feasible\_seed\_13 method scores}
 \centering
-\begin{tabular}{cccc}
+\begin{tabular}{@{}l@{\extracolsep{\fill}}c@{\extracolsep{\fill}}c@{\extracolsep{\fill}}l@{}}
 \toprule
 Method & score & action\_match & output status \\
 \midrule
@@ -305,7 +305,7 @@ The above response comparisons reveal a phenomenon masked by the PPL metric: \te
 \caption{v1 vs.\ v2 full evaluation comparison}
 \centering
 \small
-\begin{tabular}{cccccc}
+\begin{tabular}{@{}l@{\extracolsep{\fill}}l@{\extracolsep{\fill}}c@{\extracolsep{\fill}}c@{\extracolsep{\fill}}c@{}}
 \toprule
 Task & Metric & v1 & v2 & Change \\
 \midrule
@@ -335,7 +335,8 @@ This validates that \textbf{task-specific QAT data can effectively compensate 2-
 \begin{table}[h]
 \caption{Static QAT vs.\ our LoRA-QAT (Llama-3.1-8B, w4g128)}
 \centering
-\begin{tabular}{lcc}
+\small
+\begin{tabular}{@{}p{4.5cm}@{\extracolsep{\fill}}c@{\extracolsep{\fill}}c@{}}
 \toprule
 Dimension & EfficientQAT & Ours \\
 \midrule
@@ -411,7 +412,7 @@ Conclusion: Option A maintains the true N-bit deployment advantage while fusing 
 \caption{Trigger strategy hyperparameter sensitivity}
 \centering
 \small
-\begin{tabular}{cccc}
+\begin{tabular}{@{}l@{\extracolsep{\fill}}c@{\extracolsep{\fill}}c@{\extracolsep{\fill}}c@{}}
 \toprule
 Strategy & Trig.\ count & Avg.\ succ.\ rate & Cumul.\ reward \\
 \midrule
