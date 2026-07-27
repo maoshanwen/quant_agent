@@ -69,7 +69,7 @@
 \caption{Cross-model PPL comparison}
 \centering
 \small
-\begin{tabular}{@{}l@{\extracolsep{\fill}}c@{\extracolsep{\fill}}c@{\extracolsep{\fill}}c@{}}
+\begin{tabular*}{\textwidth}{@{}l@{\extracolsep{\fill}}c@{\extracolsep{\fill}}c@{\extracolsep{\fill}}c@{}}
 \toprule
 Model & Method & Bits & PPL$\downarrow$ \\
 \midrule
@@ -91,7 +91,7 @@ Model & Method & Bits & PPL$\downarrow$ \\
  & \textbf{Ours (full-stack)} & \textbf{3 (d=5)} & \textbf{9.358} \\
  & \textbf{Ours (full-stack)} & \textbf{2 (d=8)} & \textbf{11.510} \\
 \bottomrule
-\end{tabular}
+\end{tabular*}
 \end{table}
 
 The full-stack approach is effective across three different architectures, confirming architecture independence.
@@ -106,7 +106,7 @@ To intuitively show the impact of 2-bit quantization on different edge task type
 \caption{ChinaTravel strat\_hard\_05 method scores}
 \centering
 \small
-\begin{tabular}{@{}l@{\extracolsep{\fill}}c@{\extracolsep{\fill}}c@{\extracolsep{\fill}}c@{\extracolsep{\fill}}c@{\extracolsep{\fill}}c@{}}
+\begin{tabular*}{\textwidth}{@{}l@{\extracolsep{\fill}}c@{\extracolsep{\fill}}c@{\extracolsep{\fill}}c@{\extracolsep{\fill}}c@{\extracolsep{\fill}}c@{}}
 \toprule
 Method & parse & schema & days & total & status \\
 \midrule
@@ -115,7 +115,7 @@ Omni @2 & 0.00 & 0.00 & 0.0 & 0.0 & zeros \\
 QuIP\# @2 & 1.00 & 1.00 & \textbf{0.6} & 8.6 & day err \\
 \textbf{Ours @2} & \textbf{1.00} & \textbf{1.00} & \textbf{1.0} & \textbf{9.0} & \textbf{days ok} \\
 \bottomrule
-\end{tabular}
+\end{tabular*}
 \end{table}
 
 \textbf{FP16 output excerpt} (days\_correct=0.6, day 3 activity order error):
@@ -180,14 +180,14 @@ QuIP\# @2 & 1.00 & 1.00 & \textbf{0.6} & 8.6 & day err \\
 \caption{ChinaTravel strat\_hard\_18 v1 vs v2 comparison}
 \centering
 \small
-\begin{tabular}{@{}l@{\extracolsep{\fill}}c@{\extracolsep{\fill}}c@{\extracolsep{\fill}}c@{\extracolsep{\fill}}c@{\extracolsep{\fill}}c@{}}
+\begin{tabular*}{\textwidth}{@{}l@{\extracolsep{\fill}}c@{\extracolsep{\fill}}c@{\extracolsep{\fill}}c@{\extracolsep{\fill}}c@{\extracolsep{\fill}}c@{}}
 \toprule
 Version & parse & days & cities & cs\_attr & schema \\
 \midrule
 v1 (WikiText QAT) & 1.00 & 0.67 & 1.00 & 0.00 & 1.00 \\
 \textbf{v2 (multi-task QAT)} & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} \\
 \bottomrule
-\end{tabular}
+\end{tabular*}
 \end{table}
 
 v2 generates a complete three-day itinerary (Hangzhou$\to$Guangzhou$\to$Shenzhen$\to$Guangzhou), correctly arranging a ``Baiyun Mountain'' attraction visit on day 3 (cs\_attractions=1.0), with all three days' schedule order completely correct (days\_correct=1.0). v1 on the same sample achieves only days\_correct=0.67 (partial day activity order errors) and does not correctly arrange attractions. \textbf{This indicates that task-specific QAT data brings selective improvement in the commonsense reasoning dimension (cs\_attractions)}, despite the overall parseable rate decreasing due to data competition effects.
@@ -197,7 +197,7 @@ v2 generates a complete three-day itinerary (Hangzhou$\to$Guangzhou$\to$Shenzhen
 \begin{table}[h]
 \caption{SimuHome qt1\_feasible\_seed\_13 method scores}
 \centering
-\begin{tabular}{@{}l@{\extracolsep{\fill}}c@{\extracolsep{\fill}}c@{\extracolsep{\fill}}l@{}}
+\begin{tabular*}{\textwidth}{@{}l@{\extracolsep{\fill}}c@{\extracolsep{\fill}}c@{\extracolsep{\fill}}l@{}}
 \toprule
 Method & score & action\_match & output status \\
 \midrule
@@ -206,7 +206,7 @@ OmniQuant @2 & 0.00 & 0.00 & Wrong tool name/params \\
 QuIP\# @2 & 1.00 & 1.00 & Correct tool call \\
 \textbf{Ours @2} & \textbf{1.00} & \textbf{1.00} & \textbf{Correct tool call} \\
 \bottomrule
-\end{tabular}
+\end{tabular*}
 \end{table}
 
 \textbf{OmniQuant @2 output} (wrong tool name, wrong param value):
@@ -305,7 +305,7 @@ The above response comparisons reveal a phenomenon masked by the PPL metric: \te
 \caption{v1 vs.\ v2 full evaluation comparison}
 \centering
 \small
-\begin{tabular}{@{}l@{\extracolsep{\fill}}l@{\extracolsep{\fill}}c@{\extracolsep{\fill}}c@{\extracolsep{\fill}}c@{}}
+\begin{tabular*}{\textwidth}{@{}l@{\extracolsep{\fill}}l@{\extracolsep{\fill}}c@{\extracolsep{\fill}}c@{\extracolsep{\fill}}c@{}}
 \toprule
 Task & Metric & v1 & v2 & Change \\
 \midrule
@@ -317,7 +317,7 @@ ChinaTravel L3 (20) & cs\_attractions=1.0 & 0 & \textbf{2} & $\uparrow$ \\
 SimuHome (80) & score$>$0 & 12 (15.0\%) & \textbf{14 (17.5\%)} & $\uparrow$ \\
 SimuHome (80) & action\_match=1.0 & 18 & \textbf{23} & $\uparrow$ \\
 \bottomrule
-\end{tabular}
+\end{tabular*}
 \end{table}
 
 This validates that \textbf{task-specific QAT data can effectively compensate 2-bit quantization error accumulation in code generation tasks}, but data competition effects exist across tasks---the large improvement in code generation capability partially comes at the cost of structured JSON output parseable rate; meanwhile, SimuHome tool calling and ChinaTravel L3 commonsense reasoning both improve due to the addition of QAT data. These qualitative evidence supplement the quantitative metrics in Table~2 (main text), intuitively demonstrating the core value of the full-stack approach (WSQ+Rot+VQ+QAT) compared to OmniQuant: \textbf{at 2-bit extreme compression, the rotation+VQ+QAT synergy not only restores structured output capability but also outperforms FP16 on fine-grained reasoning tasks; and through task-specific QAT data supplementation, achieves quality comparable to or surpassing FP16 on long-sequence tasks such as code generation (e.g., \#36 where FP16 fails while v2 succeeds).}
@@ -336,7 +336,7 @@ This validates that \textbf{task-specific QAT data can effectively compensate 2-
 \caption{Static QAT vs.\ our LoRA-QAT (Llama-3.1-8B, w4g128)}
 \centering
 \small
-\begin{tabular}{@{}p{4.5cm}@{\extracolsep{\fill}}c@{\extracolsep{\fill}}c@{}}
+\begin{tabular*}{\textwidth}{@{}p{4.5cm}@{\extracolsep{\fill}}c@{\extracolsep{\fill}}c@{}}
 \toprule
 Dimension & EfficientQAT & Ours \\
 \midrule
@@ -349,7 +349,7 @@ Optimizer state (value) & $\sim$48 GB & \textbf{$\sim$0.17 GB} \\
 Post-deploy adaptation & not supported & \textbf{supported} \\
 Multi-round storage & full model re-stored & \textbf{zero growth} \\
 \bottomrule
-\end{tabular}
+\end{tabular*}
 \end{table}
 
 \textbf{Theoretical analysis}. The memory overhead of both methods can be derived from the trainable parameter count. Let the model have $N$ parameters, $L$ layers, $M$ linear modules per layer, and LoRA rank $R$:
@@ -412,7 +412,7 @@ Conclusion: Option A maintains the true N-bit deployment advantage while fusing 
 \caption{Trigger strategy hyperparameter sensitivity}
 \centering
 \small
-\begin{tabular}{@{}l@{\extracolsep{\fill}}c@{\extracolsep{\fill}}c@{\extracolsep{\fill}}c@{}}
+\begin{tabular*}{\textwidth}{@{}l@{\extracolsep{\fill}}c@{\extracolsep{\fill}}c@{\extracolsep{\fill}}c@{}}
 \toprule
 Strategy & Trig.\ count & Avg.\ succ.\ rate & Cumul.\ reward \\
 \midrule
@@ -424,7 +424,7 @@ Learnable ($c$=0.1) & 108.6 & 0.808 & 150.70 \\
 Learnable ($c$=0.2) & 85.5 & 0.788 & 140.43 \\
 Learnable ($c$=0.5) & 33.0 & 0.738 & 131.11 \\
 \bottomrule
-\end{tabular}
+\end{tabular*}
 \end{table}
 
 \textbf{Analysis}:
