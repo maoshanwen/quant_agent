@@ -51,6 +51,12 @@ These methods optimize the core question of ``how to round weights to the neares
 
 Based on these findings and insights, we propose \textbf{Warped-Space Quantization (WSQ)}: mapping weights to a warped space via a companding function for uniform quantization, then reflecting back to the original space, automatically producing non-uniform levels that are dense in the center and sparse in the tails. Combined with the Lloyd-Max iterative algorithm to solve for the optimal levels under $\mathcal{N}(0,1)$, we obtain 16 fixed global constants with zero extra storage. We further introduce Hadamard rotation (geometric warping, enforcing normality) and $E_8$ high-dimensional lattices (high-dimensional warping, exploiting correlations), forming the unified framework $\hat{W} = T^{-1}(Q_\Lambda(T(W)))$.
 
+\begin{itemize}
+\item \textbf{Phenomenon discovery}: First to define and empirically demonstrate ``quantization jump degradation points,'' revealing the correlation between jumps and weight distribution non-uniformity; discovering the MSE-PPL decoupling phenomenon;
+\item \textbf{Theoretical solution}: Based on warped-space theory (companding + Lloyd-Max), deriving the optimal 4-bit weight quantization levels from information theory, and unifying scalar levels, rotation transforms, and high-dimensional lattices;
+\item \textbf{Experimental validation}: On general benchmarks and edge agent tasks, WSQ significantly outperforms AWQ ($\Delta$PPL reduction of 37\%) with zero extra overhead, and demonstrates a fundamental negative interaction between GPTQ/AWQ core mechanisms and non-uniform quantization.
+\end{itemize}
+
 \section{Related Work}
 
 \subsection{Outliers and Distribution Properties}
