@@ -16,6 +16,9 @@
 \usepackage{listings}
 \usepackage{xcolor}
 \usepackage{fancyvrb}
+\usepackage{tcolorbox}
+\tcbuselibrary{listings}
+\usepackage{zi4}
 \usepackage[top=1in, bottom=1in, left=1in, right=1in]{geometry}
 
 \lstset{
@@ -29,6 +32,29 @@
     aboveskip=4pt,
     belowskip=4pt,
 }
+
+\newtcblisting{codeblock}{
+  colback=black!4,
+  colframe=black!25,
+  arc=3mm,
+  boxrule=0.5pt,
+  left=3mm, right=3mm, top=2mm, bottom=2mm,
+  before skip=6pt, after skip=6pt,
+  listing only,
+  listing options={
+    basicstyle=\ttfamily\scriptsize,
+    breaklines=true,
+    breakatwhitespace=false,
+    showstringspaces=false,
+    columns=flexible,
+    aboveskip=0pt,
+    belowskip=0pt,
+    frame=none,
+    language={},
+  },
+}
+
+\renewcommand{\ttdefault}{zi4}
 
 \title{Appendix: Quant-Agent — Task-Adaptive Quantization for Edge LLMs}
 \author{}
@@ -94,7 +120,7 @@ QuIP\# @2 & 1.00 & 1.00 & \textbf{0.6} & 8.6 & day err \\
 
 \textbf{FP16 output excerpt} (days\_correct=0.6, day 3 activity order error):
 
-\begin{BVerbatim}[frame=single,fontsize=\scriptsize]
+\begin{codeblock}
 {"people_number":1,"start_city":"Shenzhen",
  "target_city":"Shenzhen","itinerary":[
   {"day":1,"activities":[
@@ -108,18 +134,18 @@ QuIP\# @2 & 1.00 & 1.00 & \textbf{0.6} & 8.6 & day err \\
     // cross-day causes penalty
   ]}
  ]}
-\end{BVerbatim}
+\end{codeblock}
 
 \textbf{OmniQuant @2 output excerpt} (complete collapse):
 
-\begin{BVerbatim}[frame=single,fontsize=\scriptsize]
+\begin{codeblock}
 {"travel":{"start":"100000000000000
  00000000000000000000000000..."}}
-\end{BVerbatim}
+\end{codeblock}
 
 \textbf{Ours @2 output excerpt} (days\_correct=1.0, only fully correct day arrangement):
 
-\begin{BVerbatim}[frame=single,fontsize=\scriptsize]
+\begin{codeblock}
 {"people_number":1,"start_city":"Shenzhen",
  "target_city":"Shenzhen","itinerary":[
   {"day":1,"activities":[
@@ -144,7 +170,7 @@ QuIP\# @2 & 1.00 & 1.00 & \textbf{0.6} & 8.6 & day err \\
     // same-day return
   ]}
  ]}
-\end{BVerbatim}
+\end{codeblock}
 
 \textbf{Key observation}: On hard-difficulty travel planning, FP16 and QuIP\# @2 both produce valid JSON but with cross-day ordering errors (days\_correct=0.6). \textbf{Our full-stack method is the only one achieving days\_correct=1.0}, with total score 9.0 exceeding FP16 and QuIP\# at 8.6. This shows the full-stack quantization (WSQ+Rot+VQ+QAT) at 2-bit not only maintains structured JSON generation capability but also outperforms FP16 on fine-grained reasoning tasks. OmniQuant @2 outputs all-zero characters, completely losing semantic capability.
 
@@ -187,21 +213,21 @@ QuIP\# @2 & 1.00 & 1.00 & Correct tool call \\
 
 \textbf{OmniQuant @2 output} (wrong tool name, wrong param value):
 
-\begin{BVerbatim}[frame=single,fontsize=\scriptsize]
+\begin{codeblock}
 {"actions":[{"tool":"get_room devices",
   "params":{"room_id":"1001"}}],
  "response":"The current state of the
  room 1000 is: the light is on..."}
-\end{BVerbatim}
+\end{codeblock}
 
 \textbf{Ours @2 output} (correct tool and target room):
 
-\begin{BVerbatim}[frame=single,fontsize=\scriptsize]
+\begin{codeblock}
 {"actions":[{"tool":"get_room_devices",
   "params":{"room_id":"living_room"}}],
  "response":"I'm sorry, but I don't
  have the capability to determine..."}
-\end{BVerbatim}
+\end{codeblock}
 
 \textbf{Key observation}: FP16, QuIP\# @2, and ours @2 all correctly select the tool (get\_room\_devices) and target room (living\_room), achieving the task goal. OmniQuant @2 produces JSON but with a wrong tool name (``get\_room devices'' with a space) and wrong param value (room\_id as ``1001'' instead of ``living\_room''). \textbf{This shows the VQ+rotation+QAT synergy restores the structured decision-making capability required for Agent tool calling at 2-bit.}
 
@@ -237,7 +263,7 @@ The outputs of all methods are included in the combined grid (Figure above). Bel
 
 \textbf{v2 generated code} (fully executable):
 
-\begin{BVerbatim}[frame=single,fontsize=\scriptsize]
+\begin{codeblock}
 import numpy as np
 import matplotlib.pyplot as plt
 from scipy.stats import norm, laplace, cauchy
@@ -264,7 +290,7 @@ for ax in axs:
 
 fig.tight_layout()
 plt.show()
-\end{BVerbatim}
+\end{codeblock}
 
 \textbf{Key observation}: v1 (WikiText-2 only QAT) completely fails on MatPlot code generation---2-bit quantization degrades long-sequence code generation: generated code is generally excessively long (4000--25000 characters vs.\ FP16's 1000--3000) and lacks end markers, ultimately failing to execute due to unclosed brackets or indentation errors (exec\_success only 3.3\%, 2/60). \textbf{v2} (after adding MatPlot code data for QAT) achieves a significant breakthrough: on the full 60 samples, exec\_success improves from 3.3\% (2/60) to 18.3\% (11/60), a 5.5$\times$ improvement; and plot\_completeness=1.00 perfect samples appear (\#36)---the generated code is well-structured, moderate in length (1747 characters), and completely includes key API calls such as \texttt{plt.subplots}, \texttt{ax.plot}, \texttt{ax.set\_xlabel/ylabel/title/legend}. On \#9 and \#11 it matches FP16 output quality, and on \#36 it even surpasses FP16 (FP16 fails with OverflowError while v2 achieves completeness=1.0). This shows that \textbf{task-specific QAT data can effectively compensate 2-bit quantization error accumulation in code generation tasks}, elevating the full-stack approach from ``unable to execute'' to ``comparable to or surpassing FP16.''
 
