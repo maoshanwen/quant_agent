@@ -65,7 +65,6 @@ for group_name, methods in groups.items():
 ax.set_xticks(x)
 ax.set_xticklabels(levels, fontsize=11)
 ax.set_ylabel("SimuHome Score", fontsize=13)
-ax.set_title("Difficulty Amplification: SimuHome Score by Complexity Level", fontsize=13)
 ax.set_ylim(-0.05, 1.0)
 ax.set_xlim(-0.3, 3.5)
 
