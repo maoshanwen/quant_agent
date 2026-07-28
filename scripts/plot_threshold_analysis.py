@@ -80,9 +80,11 @@ def plot_1_kurtosis_vs_depth(data_dict, output_dir):
     ax.tick_params(axis='both', labelsize=14)
     ax.grid(axis='y', alpha=0.3)
 
-    # 标注值
+    # 标注值（置于柱子右侧，避免大数值标注超出 y 轴上限）
     for l, k in zip(layers, kurtoses):
-        ax.text(l, k + 5, f'{k:.1f}', ha='center', fontsize=14)
+        ax.text(l + 0.4, k / 2, f'{k:.1f}', ha='left', va='center',
+                fontsize=14, fontweight='bold')
+    ax.set_xlim(min(layers) - 2, max(layers) + 3)
 
     plt.tight_layout()
     plt.savefig(output_dir / 'fig1_kurtosis_vs_depth.png', dpi=300)
@@ -276,7 +278,7 @@ def plot_5_layered_threshold(data_dict, output_dir):
 
 def plot_6_qq_plot(data_dict, output_dir):
     """图6: Q-Q图验证非正态分布."""
-    fig, axes = plt.subplots(1, 3, figsize=(18, 5))
+    fig, axes = plt.subplots(1, 3, figsize=(20, 4))
 
     for i, layer in enumerate(sorted(data_dict.keys(), key=lambda x: int(x[1:]))):
         stats_dict = compute_statistics(data_dict[layer])
@@ -284,16 +286,27 @@ def plot_6_qq_plot(data_dict, output_dir):
 
         ax = axes[i]
         stats.probplot(grads, dist='norm', plot=ax)
-        ax.set_xlabel('Theoretical Quantiles', fontsize=13)
-        ax.set_ylabel('Ordered Values', fontsize=13)
-        ax.tick_params(axis='both', labelsize=11)
+
+        # 裁剪横纵轴到数据实际范围，去掉空白区域
+        lines = ax.get_lines()
+        if lines:
+            xs = np.array(lines[0].get_xdata())
+            ys = np.array(lines[0].get_ydata())
+            x_margin = (xs.max() - xs.min()) * 0.08
+            y_margin = (ys.max() - ys.min()) * 0.08
+            ax.set_xlim(xs.min() - x_margin, xs.max() + x_margin)
+            ax.set_ylim(ys.min() - y_margin, ys.max() + y_margin)
+
+        ax.set_xlabel('Theoretical Quantiles', fontsize=20)
+        ax.set_ylabel('Ordered Values', fontsize=20)
+        ax.tick_params(axis='both', labelsize=16)
         ax.grid(True, alpha=0.3)
-        ax.text(0.97, 0.03, f'Layer {layer[1:]}', transform=ax.transAxes,
-                fontsize=13, fontweight='bold', va='bottom', ha='right',
+        ax.text(0.02, 0.98, f'Layer {layer[1:]}', transform=ax.transAxes,
+                fontsize=20, fontweight='bold', va='top', ha='left',
                 bbox=dict(boxstyle='round,pad=0.3', facecolor='wheat', alpha=0.8))
 
     plt.tight_layout()
-    plt.savefig(output_dir / 'fig6_qq_plot.png', dpi=300)
+    plt.savefig(output_dir / 'fig6_qq_plot.png', dpi=300, bbox_inches='tight')
     plt.close()
     print(f'✓ 生成 fig6_qq_plot.png')
 
