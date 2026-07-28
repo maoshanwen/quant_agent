@@ -271,7 +271,7 @@ $$W_{\text{merged}} = W_{\text{base}} + B A$$
 
 ### 附录 A：跨模型泛化（WikiText-2 PPL）
 
-**表 A1：跨模型 PPL 对比**
+**表 A1：跨模型 WikiText-2 PPL 对比。每个模型分组列出 FP16 基线、AWQ@4、WSQ@4 及本文全栈方法 3-bit (d=5) 和 2-bit (d=8)。**
 
 | 模型 | 方法 | Bits | PPL↓ |
 |------|------|:----:|:----:|
@@ -329,7 +329,7 @@ $$W_{\text{merged}} = W_{\text{base}} + B A$$
 
 **任务**：根据用户需求生成符合 JSON Schema 的多日旅行计划。该样本属于 hard 难度层，要求跨城市行程的天数次序严格正确。
 
-**表 B1：ChinaTravel strat_hard_05 各方法评分**
+**表 B1：ChinaTravel hard 难度样本 (strat_hard_05) 四种方法评分。列依次为 parse、schema_full_pass、days_correct、总分及输出状态。Qwen3-14B, temperature=0。**
 
 | 方法 | parseable | schema_full_pass | days_correct | 总分 | 输出状态 |
 |------|:---------:|:---------------:|:------------:|:----:|----------|
@@ -403,7 +403,7 @@ $$W_{\text{merged}} = W_{\text{base}} + B A$$
 
 **v2 补充：常识推理维度的突破（strat_hard_18, L3-hard）**。加入 ChinaTravel 数据训练 QAT 后的 v2 在整体 parseable 率上有所下降（83.3%→51.7%），但在 L3-hard 难度层首次出现了 cs_attractions=1.0 的样本（v1 为 0/20）。以 strat_hard_18 为例：
 
-**表 B1b：ChinaTravel strat_hard_18 v1 vs v2 对比**
+**表 B1b：ChinaTravel L3-hard 样本 (strat_hard_18) v1（仅 WikiText QAT）vs v2（多任务 QAT）对比。列依次为 parse、days_correct、cities_correct、cs_attractions、schema_full_pass。**
 
 | 版本 | parseable | days_correct | cities_correct | cs_attractions | schema_full_pass |
 |------|:---------:|:------------:|:--------------:|:--------------:|:----------------:|
@@ -416,7 +416,7 @@ v2 生成了完整的三日行程（杭州→广州→深圳→广州），第 3
 
 **任务**：根据用户查询，选择正确的工具调用（get_room_devices / set_device_attribute）。
 
-**表 B2：SimuHome qt1_feasible_seed_13 各方法评分**
+**表 B2：SimuHome L1 样本 (qt1_feasible_seed_13) 四种方法评分。列依次为 score、action_match 及输出状态。Qwen3-14B, 2-bit。**
 
 | 方法 | score | action_match | 输出状态 |
 |------|:-----:|:------------:|----------|
@@ -453,9 +453,9 @@ v2 生成了完整的三日行程（杭州→广州→深圳→广州），第 3
 **任务**：MatPlotAgent 基准要求模型根据自然语言指令生成 Python 绘图代码并执行。我们选取四个代表性样本：#9（正弦曲线，L1）、#11（相场图，L2）、#36（CDF 对比图，L2）和 #78（3D 汽车散点图，L2），覆盖不同难度与可视化类型。
 
 ![MatPlotAgent量化方式×样本对比](figures/matplot_method_x_sample.png)
-*图 B3（总览）：MatPlotAgent 量化方式×样本对比。行为量化方法，列为样本（#9、#11、#36、#78）。每个单元格标注 plot_completeness (c)，失败样本以红色 ✕ 标识。FP16 在 #9 (c=0.25)、#11 (c=0.75) 和 #78 (c=1.00) 上成功，但在 #36 上执行失败（OverflowError）。QuIP# @2 仅在 #78 上成功 (c=1.00)。OmniQuant @2 和本文全栈 v1 在四个样本上全部失败。**v2（多任务 QAT）在四个样本上均成功**，其中 #36 达到 completeness=1.00 的完美样本（唯一在 #36 上成功的方法），#78 上生成 3D 散点图与 FP16/QuIP# 质量相当（v2 #78 仅需修复一处 2-bit 量化噪声导致的 import 重复，标注为 c=1.00*）。*
+*图 B3（总览）：MatPlotAgent 量化方式×样本对比网格。行为量化方法（FP16、OmniQuant @2、QuIP# @2、本文 v1/v2），列为四个代表性样本（#9、#11、#36、#78）。每个单元格展示生成的图表或红色 ✕ 标识执行失败，并标注 plot_completeness (c)。Qwen3-14B, 2-bit, temperature=0；v2 为加入任务专属 QAT 数据后的版本。*
 
-**表 B3：MatPlot #36 各方法执行结果**
+**表 B3：MatPlot 样本 #36 五种方法执行结果。列依次为 exec_success、plot_generated、plot_completeness 及输出状态。Qwen3-14B, 2-bit。**
 
 | 方法 | exec_success | plot_generated | plot_completeness | 输出状态 |
 |------|:------------:|:--------------:|:-----------------:|----------|
@@ -509,7 +509,7 @@ plt.show()
   - **ChinaTravel**：整体 parseable 从 83.3% 降至 51.7%，days_correct=1.0 从 39 个降至 22 个；但在 L3-hard 难度上首次出现 cs_attractions=1.0 的样本（v1 为 0/20，v2 为 2/20），表明任务专属 QAT 在常识推理维度上有选择性提升。
   - **SimuHome**：score>0 从 15.0%（12/80）提升至 17.5%（14/80），action_match=1.0 从 18 个提升至 23 个；L1 难度上 score=1.0 从 11 个提升至 13 个。
 
-  **表 B4：v1 vs v2 全量评测对比**
+  **表 B4：v1（仅 WikiText QAT）vs v2（多任务 QAT）全量评测对比。行为任务-指标对，列为 v1、v2 及变化方向。Qwen3-14B, 2-bit (d=8)。**
 
 | 任务 | 指标 | v1 (WikiText QAT) | v2 (多任务 QAT) | 变化 |
 |------|------|:-----------------:|:---------------:|:----:|
@@ -566,7 +566,7 @@ plt.show()
 
 **实验设置**。以 Llama-3.1-8B-Instruct [18] 为基座，4-bit 量化（group size = 128），训练数据均为 WikiText-2（2,000 samples，seq len = 2048）。EfficientQAT 使用 Block-AP 训练 2 个 epoch（逐块训练，每块独立加载至 GPU）；本文方法使用 LoRA-QAT（rank = 16, alpha = 32）训练 1 个 epoch。评测协议统一使用 WikiText-2 PPL（2048 窗口，stride = 512）。
 
-**表 C1：静态 QAT vs 本文 LoRA-QAT 对比（Llama-3.1-8B, w4g128）**
+**表 C1：静态 QAT（EfficientQAT）vs 本文 LoRA-QAT 对比（Llama-3.1-8B, w4g128）。行依次对比 PPL、可训练参数比例、训练耗时、峰值显存、优化器状态及部署属性。两者均使用 WikiText-2（2,000 samples）训练。**
 
 | 维度 | EfficientQAT [21] | 本文方法 |
 |------|:-----------------:|:--------:|

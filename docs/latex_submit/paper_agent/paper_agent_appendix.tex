@@ -66,7 +66,7 @@
 \section{Cross-Model Generalization (WikiText-2 PPL)}
 
 \begin{table}[h]
-\caption{Cross-model PPL comparison}
+\caption{Cross-model WikiText-2 PPL across three architectures. Each block groups one model's FP16 baseline, AWQ@4, WSQ@4, and our full-stack method at 3-bit (d=5) and 2-bit (d=8).}
 \centering
 \small
 \begin{tabular*}{\textwidth}{@{}l@{\extracolsep{\fill}}c@{\extracolsep{\fill}}c@{\extracolsep{\fill}}c@{}}
@@ -103,7 +103,7 @@ To intuitively show the impact of 2-bit quantization on different edge task type
 \subsection{ChinaTravel: Multi-Step Travel Planning (Sample strat\_hard\_05, L4-hard)}
 
 \begin{table}[h]
-\caption{ChinaTravel strat\_hard\_05 method scores}
+\caption{ChinaTravel hard-difficulty sample (strat\_hard\_05) scores across four methods. Columns: parse, schema\_full\_pass, days\_correct, total score, and output status. Evaluated on Qwen3-14B at temperature=0.}
 \centering
 \small
 \begin{tabular*}{\textwidth}{@{}l@{\extracolsep{\fill}}c@{\extracolsep{\fill}}c@{\extracolsep{\fill}}c@{\extracolsep{\fill}}c@{\extracolsep{\fill}}c@{}}
@@ -177,7 +177,7 @@ QuIP\# @2 & 1.00 & 1.00 & \textbf{0.6} & 8.6 & day err \\
 \textbf{v2 supplement: breakthrough in commonsense reasoning (strat\_hard\_18, L3-hard)}. After adding ChinaTravel data for QAT training, v2's overall parseable rate decreases (83.3\%$\to$51.7\%), but for the first time a sample with cs\_attractions=1.0 appears in the L3-hard difficulty layer (v1: 0/20). Taking strat\_hard\_18 as an example:
 
 \begin{table}[h]
-\caption{ChinaTravel strat\_hard\_18 v1 vs v2 comparison}
+\caption{ChinaTravel L3-hard sample (strat\_hard\_18): v1 (WikiText-only QAT) vs.\ v2 (multi-task QAT). Columns: parse, days\_correct, cities\_correct, cs\_attractions, schema\_full\_pass.}
 \centering
 \small
 \begin{tabular*}{\textwidth}{@{}l@{\extracolsep{\fill}}c@{\extracolsep{\fill}}c@{\extracolsep{\fill}}c@{\extracolsep{\fill}}c@{\extracolsep{\fill}}c@{}}
@@ -195,7 +195,7 @@ v2 generates a complete three-day itinerary (Hangzhou$\to$Guangzhou$\to$Shenzhen
 \subsection{SimuHome: Smart Home Tool Calling (Sample qt1\_feasible\_seed\_13, L1)}
 
 \begin{table}[h]
-\caption{SimuHome qt1\_feasible\_seed\_13 method scores}
+\caption{SimuHome L1 sample (qt1\_feasible\_seed\_13) scores across four methods. Columns: score, action\_match, and output status. Evaluated on Qwen3-14B at 2-bit.}
 \centering
 \begin{tabular*}{\textwidth}{@{}l@{\extracolsep{\fill}}c@{\extracolsep{\fill}}c@{\extracolsep{\fill}}l@{}}
 \toprule
@@ -236,11 +236,11 @@ QuIP\# @2 & 1.00 & 1.00 & Correct tool call \\
 \begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/matplot_method_x_sample.png}
-\caption{MatPlotAgent quantization method $\times$ sample comparison. Rows: quantization methods; columns: samples (\#9, \#11, \#36, \#78). Each cell annotated with plot\_completeness (c); failed cells marked with red $\times$. FP16 succeeds on \#9, \#11, \#78 but fails on \#36 (OverflowError). QuIP\# @2 succeeds only on \#78. OmniQuant @2 and v1 fail on all four. \textbf{v2 (multi-task QAT) succeeds on all four samples}, with \#36 achieving completeness=1.00---the only method to succeed on \#36.}
+\caption{MatPlotAgent quantization method $\times$ sample comparison grid. Rows are quantization methods (FP16, OmniQuant @2, QuIP\# @2, ours v1/v2); columns are four representative samples (\#9, \#11, \#36, \#78). Each cell shows the generated plot or a red $\times$ for execution failure, annotated with plot\_completeness (c). Evaluated on Qwen3-14B at 2-bit with temperature=0; v2 adds task-specific QAT data.}
 \end{figure}
 
 \begin{table}[h]
-\caption{MatPlot \#36 method execution results}
+\caption{MatPlot sample \#36 execution results across five methods. Columns: exec\_success, plot\_generated, plot\_completeness, and output status. Evaluated on Qwen3-14B at 2-bit.}
 \centering
 \small
 \setlength{\tabcolsep}{3pt}
@@ -304,7 +304,7 @@ The above response comparisons reveal a phenomenon masked by the PPL metric: \te
 \end{itemize}
 
 \begin{table}[h]
-\caption{v1 vs.\ v2 full evaluation comparison}
+\caption{Full-scale v1 (WikiText-only QAT) vs.\ v2 (multi-task QAT) comparison across three edge tasks. Rows are task-metric pairs; columns show v1, v2, and change direction. Evaluated on Qwen3-14B at 2-bit (d=8).}
 \centering
 \small
 \begin{tabular*}{\textwidth}{@{}l@{\extracolsep{\fill}}l@{\extracolsep{\fill}}c@{\extracolsep{\fill}}c@{\extracolsep{\fill}}c@{}}
@@ -335,7 +335,7 @@ This validates that \textbf{task-specific QAT data can effectively compensate 2-
 \textbf{Experimental setup}. Using Llama-3.1-8B-Instruct \citep{grattafiori2024llama3} as the base, 4-bit quantization (group size = 128), training data is WikiText-2 (2,000 samples, seq len = 2048) for both. EfficientQAT uses Block-AP training for 2 epochs (block-by-block training, each block independently loaded to GPU); our method uses LoRA-QAT (rank = 16, alpha = 32) training for 1 epoch. Evaluation uniformly uses WikiText-2 PPL (2048 window, stride = 512).
 
 \begin{table}[h]
-\caption{Static QAT vs.\ our LoRA-QAT (Llama-3.1-8B, w4g128)}
+\caption{Static QAT (EfficientQAT) vs.\ our LoRA-QAT on Llama-3.1-8B (w4g128). Rows compare PPL, trainable parameter ratio, training time, peak GPU memory, optimizer state, and deployment properties. Both trained on WikiText-2 (2,000 samples).}
 \centering
 \small
 \begin{tabular*}{\textwidth}{@{}p{4.5cm}@{\extracolsep{\fill}}c@{\extracolsep{\fill}}c@{}}
@@ -386,7 +386,7 @@ Conclusion: small amounts of data (500--1000 samples) can significantly improve 
 \section{Weight Absorption vs.\ Parameter-Attached Deployment}
 
 \begin{table}[h]
-\caption{Weight absorption vs.\ parameter attachment}
+\caption{Weight absorption vs.\ parameter-attached deployment on Qwen3-14B 2-bit (WSQ+Rot+VQ, d=8). Three strategies: absorb into quantized weights (A), quantized base + FP16 LoRA (B), and FP16 merged upper bound (C). Trained with WikiText-2 QAT (2,000 samples, 1 epoch).}
 \centering
 \small
 \begin{tabular}{@{}lccc@{}}
@@ -411,7 +411,7 @@ This experiment is conducted on Qwen3-14B with WSQ 2-bit + Rot + VQ (d=8), using
 \textbf{Results}:
 
 \begin{table}[h]
-\caption{Trigger strategy hyperparameter sensitivity}
+\caption{Trigger strategy comparison under simulated distribution drift (200 steps, 4 phases). Three strategies: fixed threshold, fixed period, and learnable trigger with varying $c_{\text{trigger}}$. Columns: trigger count, average success rate, cumulative reward.}
 \centering
 \small
 \begin{tabular*}{\textwidth}{@{}l@{\extracolsep{\fill}}c@{\extracolsep{\fill}}c@{\extracolsep{\fill}}c@{}}
