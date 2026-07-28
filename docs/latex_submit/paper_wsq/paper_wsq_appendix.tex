@@ -33,7 +33,7 @@ Table~\ref{tab:crossmodel} shows cross-model generalization results. PPL is full
 \resizebox{\textwidth}{!}{
 \begin{tabular}{cccccccccc}
 \toprule
-Model & Method & Bits & PPL$\downarrow$ & MMLU$\uparrow$ & MNLI$\uparrow$ & QNLI$\uparrow$ & adv\_glue$\uparrow$ & TQA$\uparrow$ \\
+\textbf{Model} & \textbf{Method} & \textbf{Bits} & \textbf{PPL$\downarrow$} & \textbf{MMLU$\uparrow$} & \textbf{MNLI$\uparrow$} & \textbf{QNLI$\uparrow$} & \textbf{adv\_glue$\uparrow$} & \textbf{TQA$\uparrow$} \\
 \midrule
 \textbf{Qwen3-14B} & FP16 & 16 & 8.128 & 0.540 & 0.820 & 0.840 & 0.780 & 0.320/0.488 \\
  & AWQ & 4 & 8.063 & 0.480 & 0.800 & 0.860 & 0.780 & 0.300/0.462 \\
@@ -75,7 +75,7 @@ Section~3.2 of the main text establishes that the only error dimension a quantiz
 \small
 \begin{tabular}{cccc}
 \toprule
-$K$ (freq.\ components) & Low-freq.\ energy & MSE recovery & Extra bits/param \\
+\textbf{$K$ (freq.\ components)} & \textbf{Low-freq.\ energy} & \textbf{MSE recovery} & \textbf{Extra bits/param$\downarrow$} \\
 \midrule
 4 & 0.19\% & 0.17\% & +0.025 \\
 8 & 0.35\% & 0.33\% & +0.050 \\
@@ -96,7 +96,7 @@ Residual energy is uniformly distributed across all frequencies; $K=64$ recovers
 \small
 \begin{tabular}{ccccc}
 \toprule
-Outlier ratio & Total MSE$\downarrow$ & Scale reduction & Extra bits & Total bits \\
+\textbf{Outlier ratio} & \textbf{Total MSE$\downarrow$} & \textbf{Scale reduction$\uparrow$} & \textbf{Extra bits$\downarrow$} & \textbf{Total bits$\downarrow$} \\
 \midrule
 $p=0.1$\% & 11.1\% & 2--3\% & +0.049 & 4.174 \\
 $p=0.5$\% & 25.6\% & 7--9\% & +0.245 & 4.370 \\
@@ -124,7 +124,7 @@ At $p=0.1$\%, MSE is reduced by 11.1\% at a cost of only +0.049 bits---the only 
 \small
 \begin{tabular*}{\textwidth}{@{}l@{\extracolsep{\fill}}c@{\extracolsep{\fill}}c@{\extracolsep{\fill}}c@{\extracolsep{\fill}}c@{\extracolsep{\fill}}c@{}}
 \toprule
-Threshold & L20 jumps & L20 \% & L25 jumps & L25 \% & L20 avg sev. \\
+\textbf{Threshold} & \textbf{L20 jumps} & \textbf{L20 \%} & \textbf{L25 jumps} & \textbf{L25 \%} & \textbf{L20 avg sev.} \\
 \midrule
 IQR(1.0) & 59 & 11.8\% & 35 & 7.0\% & 5.49 \\
 \textbf{IQR(1.5)} & \textbf{39} & \textbf{7.8\%} & \textbf{24} & \textbf{4.8\%} & \textbf{5.79} \\
@@ -161,7 +161,7 @@ Section~A shows WSQ recovers Qwen3-14B 2-bit PPL to 8.970. To isolate component 
 \resizebox{\textwidth}{!}{
 \begin{tabular}{cccccccc}
 \toprule
-Component & Deploy extra params & PPL$\downarrow$ & MMLU$\uparrow$ & MNLI$\uparrow$ & QNLI$\uparrow$ & adv\_glue$\uparrow$ & TQA$\uparrow$ \\
+\textbf{Component} & \textbf{Deploy extra params$\downarrow$} & \textbf{PPL$\downarrow$} & \textbf{MMLU$\uparrow$} & \textbf{MNLI$\uparrow$} & \textbf{QNLI$\uparrow$} & \textbf{adv\_glue$\uparrow$} & \textbf{TQA$\uparrow$} \\
 \midrule
 Pure WSQ2 & 0 & 676159 & 0.229 & 0.346 & 0.494 & 0.424 & 0.230 \\
 + Rotation & $\approx$0 (seed) & 39049 & 0.245 & 0.332 & 0.482 & 0.432 & 0.214 \\
