@@ -1,0 +1,393 @@
+{
+  "experiment": "warped_space_quantization",
+  "model": "/home/wangsf/maosw/used/model/qwen3_8B",
+  "layers_quantized": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "group_size": 128,
+  "mse_results": {
+    "1.Uniform (identity)": {
+      "avg_mse": 1.0124225348460771e-05,
+      "vs_uniform": 1.0
+    },
+    "2a.WSQ-Quantile (Gauss归一化)": {
+      "avg_mse": 6.366960188383278e-06,
+      "vs_uniform": 0.6288836892939443
+    },
+    "2b.WSQ (Lloyd-Max)": {
+      "avg_mse": 6.3629876909284836e-06,
+      "vs_uniform": 0.6284913138461379
+    },
+    "3.E-WSQ (Empirical CDF)": {
+      "avg_mse": 1.9298935642707094e-05,
+      "vs_uniform": 1.906213559898802
+    },
+    "4.μ-law (μ=255)": {
+      "avg_mse": 3.636244750201253e-05,
+      "vs_uniform": 3.591627630803464
+    },
+    "4b.μ-law (μ=50)": {
+      "avg_mse": 1.8702511592242183e-05,
+      "vs_uniform": 1.8473029736626325
+    },
+    "6.Laplace WSQ": {
+      "avg_mse": 9.370062931728691e-06,
+      "vs_uniform": 0.9255091238317075
+    },
+    "7.Tukey λ=0.14 (≈Normal)": {
+      "avg_mse": 6.374194962128448e-06,
+      "vs_uniform": 0.6295982895222244
+    },
+    "7b.Tukey λ=0.0 (Logistic)": {
+      "avg_mse": 6.988092825719962e-06,
+      "vs_uniform": 0.6902348165119014
+    },
+    "7c.Tukey λ=-0.1 (厚尾)": {
+      "avg_mse": 7.97365165193956e-06,
+      "vs_uniform": 0.7875814077125247
+    },
+    "8.Asym (zero_point)": {
+      "avg_mse": 7.222189706875984e-06,
+      "vs_uniform": 0.713357265202913
+    }
+  },
+  "ppl_results": [
+    {
+      "method": "FP16",
+      "ppl": 8.800712850119126,
+      "bits": 16.0,
+      "time": 120.76878666877747
+    },
+    {
+      "method": "1.Uniform (identity)",
+      "ppl": 8.843015897432954,
+      "bits": 4.125,
+      "time": 120.51806855201721
+    },
+    {
+      "method": "2a.WSQ-Quantile (Gauss归一化)",
+      "ppl": 9.109249020691653,
+      "bits": 4.125,
+      "time": 121.01131200790405
+    },
+    {
+      "method": "2b.WSQ (Lloyd-Max)",
+      "ppl": 8.854530240823124,
+      "bits": 4.125,
+      "time": 120.72186422348022
+    },
+    {
+      "method": "3.E-WSQ (Empirical CDF)",
+      "ppl": 141341.88076280712,
+      "bits": 4.125,
+      "time": 119.9409511089325
+    },
+    {
+      "method": "4.μ-law (μ=255)",
+      "ppl": 8.919383347554858,
+      "bits": 4.125,
+      "time": 120.80532813072205
+    },
+    {
+      "method": "6.Laplace WSQ",
+      "ppl": 8.928761472079582,
+      "bits": 4.125,
+      "time": 121.03534078598022
+    },
+    {
+      "method": "7.Tukey λ=0.14 (≈Normal)",
+      "ppl": 9.121808955552744,
+      "bits": 4.125,
+      "time": 120.95792627334595
+    },
+    {
+      "method": "7b.Tukey λ=0.0 (Logistic)",
+      "ppl": 9.113951531702897,
+      "bits": 4.125,
+      "time": 120.75211453437805
+    },
+    {
+      "method": "7c.Tukey λ=-0.1 (厚尾)",
+      "ppl": 9.057008252720314,
+      "bits": 4.125,
+      "time": 121.01005601882935
+    },
+    {
+      "method": "8.Asym (zero_point)",
+      "ppl": 8.880299825055268,
+      "bits": 4.15625,
+      "time": 120.81500244140625
+    }
+  ],
+  "dist_analysis": {
+    "L0.self_attn.q_proj": {
+      "n_groups_total": 131072,
+      "n_groups_sampled": 200,
+      "shapiro_pass_rate_005": 0.935,
+      "shapiro_pval_median": 0.38910340881781025,
+      "kurtosis_mean": -0.05028357148170471,
+      "kurtosis_std": 0.4609695895078949,
+      "kurtosis_excess_gt1": 0.03,
+      "skewness_mean": -0.0122095938277198,
+      "skewness_std": 0.22415332301341653,
+      "skewness_abs_gt05": 0.03
+    },
+    "L0.self_attn.k_proj": {
+      "n_groups_total": 32768,
+      "n_groups_sampled": 200,
+      "shapiro_pass_rate_005": 0.925,
+      "shapiro_pval_median": 0.4967984940953404,
+      "kurtosis_mean": 0.0616862952709198,
+      "kurtosis_std": 0.7751707575527895,
+      "kurtosis_excess_gt1": 0.05,
+      "skewness_mean": 0.011186437004653271,
+      "skewness_std": 0.23182438850737574,
+      "skewness_abs_gt05": 0.03
+    },
+    "L0.self_attn.v_proj": {
+      "n_groups_total": 32768,
+      "n_groups_sampled": 200,
+      "shapiro_pass_rate_005": 0.93,
+      "shapiro_pval_median": 0.47958500459001496,
+      "kurtosis_mean": 0.08210227370262146,
+      "kurtosis_std": 0.44990737415290455,
+      "kurtosis_excess_gt1": 0.055,
+      "skewness_mean": 0.01572333751420956,
+      "skewness_std": 0.2300732439396478,
+      "skewness_abs_gt05": 0.03
+    },
+    "L0.self_attn.o_proj": {
+      "n_groups_total": 131072,
+      "n_groups_sampled": 200,
+      "shapiro_pass_rate_005": 0.93,
+      "shapiro_pval_median": 0.513130515267433,
+      "kurtosis_mean": 0.04425812244415283,
+      "kurtosis_std": 0.48873234079614947,
+      "kurtosis_excess_gt1": 0.045,
+      "skewness_mean": -0.0018202505796216428,
+      "skewness_std": 0.2029538889589747,
+      "skewness_abs_gt05": 0.02
+    },
+    "L0.mlp.gate_proj": {
+      "n_groups_total": 393216,
+      "n_groups_sampled": 200,
+      "shapiro_pass_rate_005": 0.935,
+      "shapiro_pval_median": 0.5042295044498589,
+      "kurtosis_mean": 0.09239927053451538,
+      "kurtosis_std": 0.8417038390365471,
+      "kurtosis_excess_gt1": 0.055,
+      "skewness_mean": -0.019217451254371555,
+      "skewness_std": 0.24310893742504966,
+      "skewness_abs_gt05": 0.04
+    },
+    "L0.mlp.up_proj": {
+      "n_groups_total": 393216,
+      "n_groups_sampled": 200,
+      "shapiro_pass_rate_005": 0.95,
+      "shapiro_pval_median": 0.4626766965446184,
+      "kurtosis_mean": 0.041331321001052856,
+      "kurtosis_std": 0.9031600797039694,
+      "kurtosis_excess_gt1": 0.02,
+      "skewness_mean": 0.005530691819731146,
+      "skewness_std": 0.24813138403048746,
+      "skewness_abs_gt05": 0.02
+    },
+    "L0.mlp.down_proj": {
+      "n_groups_total": 393216,
+      "n_groups_sampled": 200,
+      "shapiro_pass_rate_005": 0.915,
+      "shapiro_pval_median": 0.4166735217946743,
+      "kurtosis_mean": 0.05183016300201416,
+      "kurtosis_std": 0.47443478831922614,
+      "kurtosis_excess_gt1": 0.05,
+      "skewness_mean": 0.03113986066980942,
+      "skewness_std": 0.23935760989670224,
+      "skewness_abs_gt05": 0.03
+    },
+    "L1.self_attn.q_proj": {
+      "n_groups_total": 131072,
+      "n_groups_sampled": 200,
+      "shapiro_pass_rate_005": 0.87,
+      "shapiro_pval_median": 0.4693672200346826,
+      "kurtosis_mean": 0.3015297532081604,
+      "kurtosis_std": 1.096673728150615,
+      "kurtosis_excess_gt1": 0.1,
+      "skewness_mean": -0.00609503238927573,
+      "skewness_std": 0.3150492220266169,
+      "skewness_abs_gt05": 0.075
+    },
+    "L1.self_attn.k_proj": {
+      "n_groups_total": 32768,
+      "n_groups_sampled": 200,
+      "shapiro_pass_rate_005": 0.905,
+      "shapiro_pval_median": 0.4599205951453118,
+      "kurtosis_mean": 0.10730958819389343,
+      "kurtosis_std": 0.5078241672971306,
+      "kurtosis_excess_gt1": 0.04,
+      "skewness_mean": -0.012609334904464049,
+      "skewness_std": 0.24195282497515058,
+      "skewness_abs_gt05": 0.05
+    },
+    "L1.self_attn.v_proj": {
+      "n_groups_total": 32768,
+      "n_groups_sampled": 200,
+      "shapiro_pass_rate_005": 0.915,
+      "shapiro_pval_median": 0.49605150436733014,
+      "kurtosis_mean": 0.12439387440681457,
+      "kurtosis_std": 0.4950587299081605,
+      "kurtosis_excess_gt1": 0.075,
+      "skewness_mean": 0.0017353672540048137,
+      "skewness_std": 0.24283440688307611,
+      "skewness_abs_gt05": 0.055
+    },
+    "L1.self_attn.o_proj": {
+      "n_groups_total": 131072,
+      "n_groups_sampled": 200,
+      "shapiro_pass_rate_005": 0.945,
+      "shapiro_pval_median": 0.46779459184893696,
+      "kurtosis_mean": 0.003448711633682251,
+      "kurtosis_std": 0.4608843143390297,
+      "kurtosis_excess_gt1": 0.04,
+      "skewness_mean": 0.012441563848988153,
+      "skewness_std": 0.19734757548197324,
+      "skewness_abs_gt05": 0.02
+    },
+    "L1.mlp.gate_proj": {
+      "n_groups_total": 393216,
+      "n_groups_sampled": 200,
+      "shapiro_pass_rate_005": 0.41,
+      "shapiro_pval_median": 4.39198604092315e-06,
+      "kurtosis_mean": 23.087544564008713,
+      "kurtosis_std": 33.736454526481296,
+      "kurtosis_excess_gt1": 0.585,
+      "skewness_mean": 0.4593378982064314,
+      "skewness_std": 3.9352232188977205,
+      "skewness_abs_gt05": 0.525
+    },
+    "L1.mlp.up_proj": {
+      "n_groups_total": 393216,
+      "n_groups_sampled": 200,
+      "shapiro_pass_rate_005": 0.585,
+      "shapiro_pval_median": 0.14405906905098542,
+      "kurtosis_mean": 2.6067968010902405,
+      "kurtosis_std": 5.74421177856389,
+      "kurtosis_excess_gt1": 0.425,
+      "skewness_mean": -0.0854885550076142,
+      "skewness_std": 0.8788015397516421,
+      "skewness_abs_gt05": 0.265
+    },
+    "L1.mlp.down_proj": {
+      "n_groups_total": 393216,
+      "n_groups_sampled": 200,
+      "shapiro_pass_rate_005": 0.005,
+      "shapiro_pval_median": 5.923674246051125e-10,
+      "kurtosis_mean": 3.937637977600098,
+      "kurtosis_std": 2.594297713448463,
+      "kurtosis_excess_gt1": 0.985,
+      "skewness_mean": 0.030668166197137907,
+      "skewness_std": 0.6867441591653112,
+      "skewness_abs_gt05": 0.42
+    },
+    "L2.self_attn.q_proj": {
+      "n_groups_total": 131072,
+      "n_groups_sampled": 200,
+      "shapiro_pass_rate_005": 0.915,
+      "shapiro_pval_median": 0.5198010680038727,
+      "kurtosis_mean": 0.09252226948738099,
+      "kurtosis_std": 0.468659924785723,
+      "kurtosis_excess_gt1": 0.03,
+      "skewness_mean": 0.029081764864968135,
+      "skewness_std": 0.24321094238329408,
+      "skewness_abs_gt05": 0.045
+    },
+    "L2.self_attn.k_proj": {
+      "n_groups_total": 32768,
+      "n_groups_sampled": 200,
+      "shapiro_pass_rate_005": 0.93,
+      "shapiro_pval_median": 0.44515870145547876,
+      "kurtosis_mean": 0.3063534128665924,
+      "kurtosis_std": 2.2278030297815845,
+      "kurtosis_excess_gt1": 0.05,
+      "skewness_mean": 0.010069810748973396,
+      "skewness_std": 0.3933551793921678,
+      "skewness_abs_gt05": 0.055
+    },
+    "L2.self_attn.v_proj": {
+      "n_groups_total": 32768,
+      "n_groups_sampled": 200,
+      "shapiro_pass_rate_005": 0.95,
+      "shapiro_pval_median": 0.4728945538780922,
+      "kurtosis_mean": 0.09534281015396118,
+      "kurtosis_std": 0.4843036843121772,
+      "kurtosis_excess_gt1": 0.04,
+      "skewness_mean": 0.005725309523695614,
+      "skewness_std": 0.22174858546762882,
+      "skewness_abs_gt05": 0.015
+    },
+    "L2.self_attn.o_proj": {
+      "n_groups_total": 131072,
+      "n_groups_sampled": 200,
+      "shapiro_pass_rate_005": 0.935,
+      "shapiro_pval_median": 0.5137123845377654,
+      "kurtosis_mean": -0.040068246126174926,
+      "kurtosis_std": 0.574010737443724,
+      "kurtosis_excess_gt1": 0.015,
+      "skewness_mean": 0.004940803295467049,
+      "skewness_std": 0.2380509768534575,
+      "skewness_abs_gt05": 0.03
+    },
+    "L2.mlp.gate_proj": {
+      "n_groups_total": 393216,
+      "n_groups_sampled": 200,
+      "shapiro_pass_rate_005": 0.36,
+      "shapiro_pval_median": 3.4173436177528674e-08,
+      "kurtosis_mean": 31.75454776883125,
+      "kurtosis_std": 41.2600972176476,
+      "kurtosis_excess_gt1": 0.615,
+      "skewness_mean": -0.23555309550669334,
+      "skewness_std": 5.076183805971612,
+      "skewness_abs_gt05": 0.58
+    },
+    "L2.mlp.up_proj": {
+      "n_groups_total": 393216,
+      "n_groups_sampled": 200,
+      "shapiro_pass_rate_005": 0.485,
+      "shapiro_pval_median": 0.023769926422574986,
+      "kurtosis_mean": 7.350420755147934,
+      "kurtosis_std": 15.705413679505883,
+      "kurtosis_excess_gt1": 0.55,
+      "skewness_mean": -0.032140857168706134,
+      "skewness_std": 1.9173551700816494,
+      "skewness_abs_gt05": 0.405
+    },
+    "L2.mlp.down_proj": {
+      "n_groups_total": 393216,
+      "n_groups_sampled": 200,
+      "shapiro_pass_rate_005": 0.01,
+      "shapiro_pval_median": 9.120179143238942e-11,
+      "kurtosis_mean": 4.670039222240448,
+      "kurtosis_std": 2.394308779444141,
+      "kurtosis_excess_gt1": 0.985,
+      "skewness_mean": -0.055261449409881605,
+      "skewness_std": 0.7535219029236901,
+      "skewness_abs_gt05": 0.455
+    }
+  },
+  "theory_notes": {
+    "WSQ": "Gaussian CDF warp → uniform quant. Optimal iff weights ~ N(0,1)",
+    "E-WSQ": "Empirical CDF warp. Oracle (free levels). Strictly optimal for any distribution",
+    "Bennett": "c'(w) ∝ p(w)^{1/3}. Zador optimal under high-resolution assumption",
+    "mu_law": "Logarithmic compression. Classic telecom, not distribution-matched",
+    "Laplace": "Laplace CDF warp. Optimal iff weights ~ Laplace",
+    "Tukey": "Parametric family. λ controls tail heaviness"
+  }
+}

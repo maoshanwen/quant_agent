@@ -117,6 +117,7 @@ INPUT ./figures/fig4_ablation_ladder.png
 INPUT ./paper_wsq_appendix.bbl
 INPUT ./paper_wsq_appendix.bbl
 INPUT paper_wsq_appendix.bbl
+INPUT /Users/sharon/Library/TinyTeX/texmf-dist/fonts/tfm/public/cm/cmti10.tfm
 INPUT paper_wsq_appendix.aux
 INPUT /Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb
 INPUT /Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb
@@ -131,3 +132,4 @@ INPUT /Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cm
 INPUT /Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb
 INPUT /Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb
 INPUT /Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb
+INPUT /Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmti10.pfb

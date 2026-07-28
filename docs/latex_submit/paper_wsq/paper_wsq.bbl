@@ -1,5 +1,10 @@
-\begin{thebibliography}{32}
+\begin{thebibliography}{41}
 \providecommand{\natexlab}[1]{#1}
+
+\bibitem[{Bennett(1948)}]{bennett1948spectra}
+Bennett, W.~R. 1948.
+\newblock Spectra of Quantized Signals.
+\newblock \emph{Bell System Technical Journal}, 27(3): 446--472.
 
 \bibitem[{Chee et~al.(2024)Chee, Cai, Kuleshov, and Sa}]{chee2024quip2bitquantizationlarge}
 Chee, J.; Cai, Y.; Kuleshov, V.; and Sa, C.~D. 2024.
@@ -10,6 +15,11 @@ Chee, J.; Cai, Y.; Kuleshov, V.; and Sa, C.~D. 2024.
 Chen, Z.; Chen, J.; Arik, S.~O.; Sra, M.; Pfister, T.; and Yoon, J. 2026.
 \newblock {CoDA}: Agentic Systems for Collaborative Data Visualization.
 \newblock In \emph{The Fourteenth International Conference on Learning Representations}.
+
+\bibitem[{Dettmers et~al.(2022)Dettmers, Lewis, Belkada, and Zettlemoyer}]{dettmers2022llmint88bitmatrixmultiplication}
+Dettmers, T.; Lewis, M.; Belkada, Y.; and Zettlemoyer, L. 2022.
+\newblock {LLM.int8()}: 8-bit Matrix Multiplication for Transformers at Scale.
+\newblock arXiv:2208.07339.
 
 \bibitem[{Dettmers et~al.(2023{\natexlab{a}})Dettmers, Pagnoni, Holtzman, and Zettlemoyer}]{dettmers2023qloraefficientfinetuningquantized}
 Dettmers, T.; Pagnoni, A.; Holtzman, A.; and Zettlemoyer, L. 2023{\natexlab{a}}.
@@ -61,6 +71,11 @@ Hendrycks, D.; Burns, C.; Basart, S.; Zou, A.; Mazeika, M.; Song, D.; and Steinh
 \newblock Measuring Massive Multitask Language Understanding.
 \newblock arXiv:2009.03300.
 
+\bibitem[{{ITU-T}(1988)}]{itu1988g711}
+{ITU-T}. 1988.
+\newblock Recommendation {G.711}: Pulse Code Modulation ({PCM}) of Voice Frequencies.
+\newblock International Telecommunication Union.
+
 \bibitem[{Lee and Song(2025)}]{lee2025qpalettefractionalbitquantizersoptimal}
 Lee, D.; and Song, H.~O. 2025.
 \newblock Q-Palette: Fractional-Bit Quantizers Toward Optimal Bit Allocation for Efficient LLM Deployment.
@@ -81,10 +96,20 @@ Lin, S.; Hilton, J.; and Evans, O. 2022.
 \newblock {TruthfulQA}: Measuring How Models Mimic Human Falsehoods.
 \newblock arXiv:2109.07958.
 
+\bibitem[{Lloyd(1982)}]{lloyd1982least}
+Lloyd, S.~P. 1982.
+\newblock Least Squares Quantization in {PCM}.
+\newblock \emph{IEEE Transactions on Information Theory}, 28(2): 129--137.
+
 \bibitem[{Mao et~al.(2026)Mao, Zhang, Li, Qiao, Cai, Wu, and Liu}]{mao2026no}
 Mao, S.; Zhang, H.; Li, J.; Qiao, H.; Cai, C.; Wu, T.; and Liu, J. 2026.
 \newblock No outlier channels but with outlier blocks.
 \newblock In \emph{The Fourteenth International Conference on Learning Representations}.
+
+\bibitem[{Max(1960)}]{max1960quantizing}
+Max, J. 1960.
+\newblock Quantizing for Minimum Distortion.
+\newblock \emph{IRE Transactions on Information Theory}, 6(1): 7--12.
 
 \bibitem[{Merity et~al.(2016)Merity, Xiong, Bradbury, and Socher}]{merity2016pointersentinelmixturemodels}
 Merity, S.; Xiong, C.; Bradbury, J.; and Socher, R. 2016.
@@ -101,6 +126,11 @@ Rajpurkar, P.; Zhang, J.; Lopyrev, K.; and Liang, P. 2016.
 \newblock {SQuAD}: 100,000+ Questions for Machine Comprehension of Text.
 \newblock arXiv:1606.05250.
 
+\bibitem[{Roy and Vetterli(2007)}]{roy2007effectiverank}
+Roy, O.; and Vetterli, M. 2007.
+\newblock The Effective Rank: A Measure of Effective Dimensionality.
+\newblock In \emph{15th European Signal Processing Conference (EUSIPCO)}, 606--610.
+
 \bibitem[{Seo et~al.(2025)Seo, Yang, Pyo, Kim, Lee, and Jo}]{DBLP:journals/corr/abs-2509-24282}
 Seo, G.; Yang, J.; Pyo, J.; Kim, N.; Lee, J.; and Jo, Y. 2025.
 \newblock {SimuHome}: A Temporal- and Environment-Aware Benchmark for Smart Home {LLM} Agents.
@@ -116,6 +146,11 @@ Shao, W.; Chen, M.; Zhang, Z.; Xu, P.; Zhao, L.; Li, Z.; Zhang, K.; Gao, P.; Qia
 \newblock {OmniQuant}: Omnidirectionally Calibrated Quantization for Large Language Models.
 \newblock arXiv:2308.13137.
 
+\bibitem[{Shapiro and Wilk(1965)}]{shapiro1965analysis}
+Shapiro, S.~S.; and Wilk, M.~B. 1965.
+\newblock An Analysis of Variance Test for Normality (Complete Samples).
+\newblock \emph{Biometrika}, 52(3/4): 591--611.
+
 \bibitem[{Shen et~al.(2019)Shen, Dong, Ye, Ma, Yao, Gholami, Mahoney, and Keutzer}]{shen2019qberthessianbasedultra}
 Shen, S.; Dong, Z.; Ye, J.; Ma, L.; Yao, Z.; Gholami, A.; Mahoney, M.~W.; and Keutzer, K. 2019.
 \newblock {Q-BERT}: Hessian Based Ultra Low Precision Quantization of {BERT}.
@@ -125,6 +160,11 @@ Shen, S.; Dong, Z.; Ye, J.; Ma, L.; Yao, Z.; Gholami, A.; Mahoney, M.~W.; and Ke
 Tseng, A.; Chee, J.; Sun, Q.; Kuleshov, V.; and Sa, C.~D. 2024.
 \newblock {QuIP\#}: Even Better {LLM} Quantization with {Hadamard} Incoherence and Lattice Codebooks.
 \newblock arXiv:2402.04396.
+
+\bibitem[{Tukey(1977)}]{tukey1977exploratory}
+Tukey, J.~W. 1977.
+\newblock \emph{Exploratory Data Analysis}.
+\newblock Addison-Wesley.
 
 \bibitem[{Wang et~al.(2019)Wang, Singh, Michael, Hill, Levy, and Bowman}]{wang2019gluemultitaskbenchmarkanalysis}
 Wang, A.; Singh, A.; Michael, J.; Hill, F.; Levy, O.; and Bowman, S.~R. 2019.
@@ -155,6 +195,11 @@ Yang, A.; Li, A.; Yang, B.; Zhang, B.; Hui, B.; Zheng, B.; Yu, B.; Gao, C.; Huan
 Yao, Z.; Dong, Z.; Zheng, Z.; Gholami, A.; Yu, J.; Tan, E.; Wang, L.; Huang, Q.; Wang, Y.; Mahoney, M.~W.; and Keutzer, K. 2021.
 \newblock {HAWQV3}: Dyadic Neural Network Quantization.
 \newblock arXiv:2011.10680.
+
+\bibitem[{Zador(1982)}]{zador1982asymptotic}
+Zador, P.~L. 1982.
+\newblock Asymptotic Quantization Error of Continuous Signals and the Quantization Dimension.
+\newblock \emph{IEEE Transactions on Information Theory}, 28(2): 139--149.
 
 \bibitem[{Zhang and Shrivastava(2025)}]{zhang2025leanquant}
 Zhang, T.; and Shrivastava, A. 2025.

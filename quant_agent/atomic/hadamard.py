@@ -18,15 +18,10 @@ if TYPE_CHECKING:
 
 
 def _largest_power_of_2_factor(n: int) -> int:
-    """找 n 的最大 2^k 因子."""
+    """找 n 的最大 2^k 因子 (e.g. 12288 -> 4096, 5120 -> 1024)."""
     if n == 0:
         return 0
-    k = n
-    while k > 1:
-        if k & (k - 1) == 0:
-            return k
-        k >>= 1
-    return 1
+    return n & (-n)
 
 
 def _hadamard_base(n: int) -> "torch.Tensor":

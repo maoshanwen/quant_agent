@@ -1,8 +1,8 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.6.7)  28 JUL 2026 23:51
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.6.7)  29 JUL 2026 04:19
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
-**paper_wsq
+**paper_wsq.tex
 (./paper_wsq.tex
 LaTeX2e <2026-06-01>
 L3 programming layer <2026-05-26>
@@ -330,24 +330,24 @@ LaTeX Font Info:    Trying to load font information for U+msb on input line 42.
  (/Users/sharon/Library/TinyTeX/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
-<figures/fig_intro_motivation.png, id=1, 982.872pt x 333.1647pt>
-File: figures/fig_intro_motivation.png Graphic file (type png)
-<use figures/fig_intro_motivation.png>
-Package pdftex.def Info: figures/fig_intro_motivation.png  used on input line 47.
-(pdftex.def)             Requested size: 203.48668pt x 68.97533pt.
+<figures/fig_intro_motivation_8b.png, id=1, 989.73766pt x 333.1647pt>
+File: figures/fig_intro_motivation_8b.png Graphic file (type png)
+<use figures/fig_intro_motivation_8b.png>
+Package pdftex.def Info: figures/fig_intro_motivation_8b.png  used on input line 47.
+(pdftex.def)             Requested size: 203.48668pt x 68.49747pt.
+
+Overfull \vbox (38.27644pt too high) has occurred while \output is active []
+
 LaTeX Font Info:    Font shape `T1/ntxtlf/m/it' will be
 (Font)              scaled to size 10.0pt on input line 56.
 
-Overfull \vbox (36.27644pt too high) has occurred while \output is active []
-
-
-Underfull \vbox (badness 2027) has occurred while \output is active []
+Underfull \vbox (badness 4072) has occurred while \output is active []
 
  [1{/Users/sharon/Library/TinyTeX/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{/Users/sharon/Library/TinyTeX/texmf-dist/fonts/enc/dvips/newtx/ntx-ec-tlf.enc}
 
 
 
- <./figures/fig_intro_motivation.png>]
+ <./figures/fig_intro_motivation_8b.png>]
 LaTeX Font Info:    Trying to load font information for TS1+ntxtlf on input line 61.
  (/Users/sharon/Library/TinyTeX/texmf-dist/tex/latex/newtx/ts1ntxtlf.fd
 File: ts1ntxtlf.fd 2015/01/18 v1.0 fd file for TS1/ntxtlf
@@ -358,7 +358,7 @@ LaTeX Font Info:    Font shape `T1/ntxtlf/m/n' will be
 (Font)              scaled to size 10.95pt on input line 68.
 LaTeX Font Info:    Font shape `T1/ntxtlf/b/n' will be
 (Font)              scaled to size 10.95pt on input line 68.
-<figures/wsq_method.pdf, id=19, 452.67317pt x 350.83774pt>
+<figures/wsq_method.pdf, id=17, 452.67317pt x 350.83774pt>
 File: figures/wsq_method.pdf Graphic file (type pdf)
 <use figures/wsq_method.pdf>
 Package pdftex.def Info: figures/wsq_method.pdf  used on input line 82.
@@ -368,16 +368,15 @@ LaTeX Font Info:    Font shape `T1/ntxtlf/m/n' will be
 LaTeX Font Info:    Font shape `T1/ntxtlf/m/n' will be
 (Font)              scaled to size 5.0pt on input line 91.
  [2{/Users/sharon/Library/TinyTeX/texmf-dist/fonts/enc/dvips/tex-gyre/q-ts1.enc} <./figures/wsq_method.pdf>]
+Underfull \vbox (badness 2913) has occurred while \output is active []
+
+ [3]
 Overfull \hbox (13.13661pt too wide) in paragraph at lines 135--152
  [][] 
  []
 
-
-Underfull \vbox (badness 2644) has occurred while \output is active []
-
- [3]
 LaTeX Font Info:    Trying to load font information for T1+pcr on input line 170.
- (/Users/sharon/Library/TinyTeX/texmf-dist/tex/latex/psnfss/t1pcr.fd
+(/Users/sharon/Library/TinyTeX/texmf-dist/tex/latex/psnfss/t1pcr.fd
 File: t1pcr.fd 2001/06/04 font definitions for T1/pcr.
 )
 Underfull \hbox (badness 4132) in paragraph at lines 176--177
@@ -385,30 +384,30 @@ Underfull \hbox (badness 4132) in paragraph at lines 176--177
  []
 
 
-Underfull \vbox (badness 1199) has occurred while \output is active []
+Underfull \vbox (badness 3668) has occurred while \output is active []
 
  [4{/Users/sharon/Library/TinyTeX/texmf-dist/fonts/enc/dvips/base/8r.enc}] [5]
-<figures/fig1_kurtosis_vs_depth.png, id=46, 578.16pt x 216.81pt>
-File: figures/fig1_kurtosis_vs_depth.png Graphic file (type png)
-<use figures/fig1_kurtosis_vs_depth.png>
-Package pdftex.def Info: figures/fig1_kurtosis_vs_depth.png  used on input line 282.
-(pdftex.def)             Requested size: 239.39378pt x 89.77266pt.
-<figures/fig3_distribution_comparison.png, id=47, 578.16pt x 216.81pt>
-File: figures/fig3_distribution_comparison.png Graphic file (type png)
-<use figures/fig3_distribution_comparison.png>
-Package pdftex.def Info: figures/fig3_distribution_comparison.png  used on input line 289.
-(pdftex.def)             Requested size: 239.39378pt x 89.77266pt.
-<figures/fig6_qq_plot.png, id=48, 1437.2094pt x 281.6121pt>
-File: figures/fig6_qq_plot.png Graphic file (type png)
-<use figures/fig6_qq_plot.png>
-Package pdftex.def Info: figures/fig6_qq_plot.png  used on input line 300.
-(pdftex.def)             Requested size: 203.46674pt x 39.86801pt.
-<figures/fig_mse_ppl_scatter.png, id=49, 713.66624pt x 279.6849pt>
+<figures/fig1_kurtosis_vs_depth_8b.png, id=46, 711.1368pt x 240.6591pt>
+File: figures/fig1_kurtosis_vs_depth_8b.png Graphic file (type png)
+<use figures/fig1_kurtosis_vs_depth_8b.png>
+Package pdftex.def Info: figures/fig1_kurtosis_vs_depth_8b.png  used on input line 282.
+(pdftex.def)             Requested size: 239.39607pt x 81.01514pt.
+<figures/fig3_distribution_comparison_8b.png, id=47, 711.1368pt x 240.6591pt>
+File: figures/fig3_distribution_comparison_8b.png Graphic file (type png)
+<use figures/fig3_distribution_comparison_8b.png>
+Package pdftex.def Info: figures/fig3_distribution_comparison_8b.png  used on input line 289.
+(pdftex.def)             Requested size: 239.39607pt x 81.01514pt.
+<figures/fig6_qq_plot_8b.png, id=48, 566.5968pt x 240.6591pt>
+File: figures/fig6_qq_plot_8b.png Graphic file (type png)
+<use figures/fig6_qq_plot_8b.png>
+Package pdftex.def Info: figures/fig6_qq_plot_8b.png  used on input line 300.
+(pdftex.def)             Requested size: 203.48189pt x 86.42789pt.
+ [6 <./figures/fig1_kurtosis_vs_depth_8b.png> <./figures/fig3_distribution_comparison_8b.png>]
+<figures/fig_mse_ppl_scatter.png, id=54, 713.66624pt x 279.6849pt>
 File: figures/fig_mse_ppl_scatter.png Graphic file (type png)
 <use figures/fig_mse_ppl_scatter.png>
 Package pdftex.def Info: figures/fig_mse_ppl_scatter.png  used on input line 328.
 (pdftex.def)             Requested size: 239.3873pt x 93.81558pt.
- [6 <./figures/fig1_kurtosis_vs_depth.png> <./figures/fig3_distribution_comparison.png>]
 LaTeX Font Info:    Font shape `T1/ntxtlf/b/n' will be
 (Font)              scaled to size 9.0pt on input line 344.
 <figures/fig_gptq_interaction.png, id=55, 548.89066pt x 243.18855pt>
@@ -421,15 +420,15 @@ Underfull \hbox (badness 1194) in paragraph at lines 364--365
 \T1/ntxtlf/m/n/10 WSQ's quan-ti-za-tion re-quires only a \T1/pcr/m/n/10 searchsorted
  []
 
-
+[7 <./figures/fig6_qq_plot_8b.png> <./figures/fig_mse_ppl_scatter.png> <./figures/fig_gptq_interaction.png>]
 Underfull \hbox (badness 2103) in paragraph at lines 368--369
 \T1/ntxtlf/m/n/10 the nor-mal weight distribution---and pro-posed WSQ,
  []
 
-[7 <./figures/fig6_qq_plot.png> <./figures/fig_mse_ppl_scatter.png> <./figures/fig_gptq_interaction.png>] [8
+[8
 
 ] (./paper_wsq.bbl
-Underfull \hbox (badness 2334) in paragraph at lines 80--83
+Underfull \hbox (badness 2334) in paragraph at lines 95--98
 []\T1/ntxtlf/m/n/10 Lin, S.; Hilton, J.; and Evans, O. 2022.  Truth-
  []
 
@@ -442,21 +441,17 @@ Underfull \hbox (badness 2334) in paragraph at lines 80--83
 LaTeX2e <2026-06-01>
 L3 programming layer <2020/03/25>
  ***********
-
-
-LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
-
  ) 
 Here is how much of TeX's memory you used:
- 7353 strings out of 469157
- 120823 string characters out of 5459492
- 561071 words of memory out of 5000000
- 36234 multiletter control sequences out of 15000+600000
+ 7380 strings out of 469157
+ 121666 string characters out of 5459492
+ 560369 words of memory out of 5000000
+ 36261 multiletter control sequences out of 15000+600000
  673118 words of font info for 82 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
- 89i,11n,117p,1904b,356s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 89i,11n,117p,2422b,384s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx9.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/symbols/msam10.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/tex-gyre/qtmr.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/urw/courier/ucrr8a.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/newtx/ztmb.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/newtx/ztmr.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/newtx/ztmri.pfb>
-Output written on paper_wsq.pdf (10 pages, 2433521 bytes).
+Output written on paper_wsq.pdf (10 pages, 2480788 bytes).
 PDF statistics:
  158 PDF objects out of 1000 (max. 8388607)
  89 compressed objects within 1 object stream

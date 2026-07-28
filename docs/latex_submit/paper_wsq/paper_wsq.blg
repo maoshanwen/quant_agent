@@ -3,44 +3,44 @@ Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
 The top-level auxiliary file: paper_wsq.aux
 The style file: aaai2027.bst
 Database file #1: paper_wsq.bib
-You've used 32 entries,
+You've used 41 entries,
             2840 wiz_defined-function locations,
-            722 strings with 12361 characters,
-and the built_in function-call counts, 25236 in all, are:
-= -- 1692
-> -- 2291
+            775 strings with 13511 characters,
+and the built_in function-call counts, 29918 in all, are:
+= -- 2092
+> -- 2456
 < -- 0
-+ -- 849
-- -- 812
-* -- 2177
-:= -- 4483
-add.period$ -- 128
-call.type$ -- 32
-change.case$ -- 384
-chr.to.int$ -- 33
-cite$ -- 32
-duplicate$ -- 1383
-empty$ -- 1087
-format.name$ -- 907
-if$ -- 4490
++ -- 916
+- -- 866
+* -- 2466
+:= -- 5282
+add.period$ -- 164
+call.type$ -- 41
+change.case$ -- 436
+chr.to.int$ -- 42
+cite$ -- 41
+duplicate$ -- 1717
+empty$ -- 1447
+format.name$ -- 970
+if$ -- 5393
 int.to.chr$ -- 3
 int.to.str$ -- 1
-missing$ -- 359
-newline$ -- 164
-num.names$ -- 128
-pop$ -- 861
+missing$ -- 428
+newline$ -- 209
+num.names$ -- 164
+pop$ -- 992
 preamble$ -- 1
-purify$ -- 376
+purify$ -- 426
 quote$ -- 0
-skip$ -- 626
+skip$ -- 769
 stack$ -- 0
-substring$ -- 356
-swap$ -- 777
+substring$ -- 607
+swap$ -- 944
 text.length$ -- 0
 text.prefix$ -- 0
 top$ -- 0
-type$ -- 288
+type$ -- 366
 warning$ -- 0
-while$ -- 128
+while$ -- 177
 width$ -- 0
-write$ -- 388
+write$ -- 502

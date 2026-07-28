@@ -1,13 +1,13 @@
 # Fdb version 4
-["bibtex paper_wsq_appendix"] 1785251397.7678 "paper_wsq_appendix.aux" "paper_wsq_appendix.bbl" "paper_wsq_appendix" 1785251398.66051 0
+["bibtex paper_wsq_appendix"] 1785268261.75994 "paper_wsq_appendix.aux" "paper_wsq_appendix.bbl" "paper_wsq_appendix" 1785268262.39279 0
   "./aaai2027.bst" 1784966827.94725 30207 bd248dfe461b9b2fc7481a44feafe197 ""
-  "./paper_wsq_appendix.bib" 1785247915.81682 11975 2dea1f8572be48b401dc1d7891f70ca7 ""
-  "paper_wsq_appendix.aux" 1785251398.51845 7547 8067cd21f5be703a8698e159359e5cf5 "pdflatex"
+  "./paper_wsq_appendix.bib" 1785268208.34525 3894 2418ad966c4e813d0c13a258f2f1644b ""
+  "paper_wsq_appendix.aux" 1785268262.24631 4180 7a0aaf6d8f35025d202594703d17e0c6 "pdflatex"
   (generated)
   "paper_wsq_appendix.bbl"
   "paper_wsq_appendix.blg"
   (rewritten before read)
-["pdflatex"] 1785251397.87964 "paper_wsq_appendix.tex" "paper_wsq_appendix.pdf" "paper_wsq_appendix" 1785251398.66065 0
+["pdflatex"] 1785268261.80116 "paper_wsq_appendix.tex" "paper_wsq_appendix.pdf" "paper_wsq_appendix" 1785268262.39295 0
   "/Users/sharon/Library/TinyTeX/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex7.tfm" 1246382020 1004 54797486969f23fa377b128694d548df ""
   "/Users/sharon/Library/TinyTeX/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex9.tfm" 1246382020 996 a18840b13b499c08ac2de96a99eda4bc ""
   "/Users/sharon/Library/TinyTeX/texmf-dist/fonts/tfm/public/amsfonts/symbols/msam10.tfm" 1246382020 916 f87d7c45f9c908e672703b83b72241a3 ""
@@ -30,6 +30,7 @@
   "/Users/sharon/Library/TinyTeX/texmf-dist/fonts/tfm/public/cm/cmr9.tfm" 1136768653 1292 6b21b9c2c7bebb38aa2273f7ca0fb3af ""
   "/Users/sharon/Library/TinyTeX/texmf-dist/fonts/tfm/public/cm/cmsy6.tfm" 1136768653 1116 933a60c408fc0a863a92debe84b2d294 ""
   "/Users/sharon/Library/TinyTeX/texmf-dist/fonts/tfm/public/cm/cmsy9.tfm" 1136768653 1116 25a7bf822c58caf309a702ef79f4afbb ""
+  "/Users/sharon/Library/TinyTeX/texmf-dist/fonts/tfm/public/cm/cmti10.tfm" 1136768653 1480 aa8e34af0eb6a2941b776984cf1dfdc4 ""
   "/Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb" 1248133631 34811 78b52f49e893bcba91bd7581cdc144c0 ""
   "/Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb" 1248133631 32080 340ef9bf63678554ee606688e7b5339d ""
   "/Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx9.pfb" 1248133631 32298 c6d25bb16d1eac01ebdc6d7084126a1e ""
@@ -43,6 +44,7 @@
   "/Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb" 1248133631 32569 5e5ddc8df908dea60932f3c484a54c0d ""
   "/Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb" 1248133631 32716 08e384dc442464e7285e891af9f45947 ""
   "/Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb" 1248133631 32442 c975af247b6702f7ca0c299af3616b80 ""
+  "/Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmti10.pfb" 1248133631 37944 359e864bd06cde3b1cf57bb20757fb06 ""
   "/Users/sharon/Library/TinyTeX/texmf-dist/tex/context/base/mkii/supp-pdf.mkii" 1461363279 71627 94eb9990bed73c364d7f53f960cc8c5b ""
   "/Users/sharon/Library/TinyTeX/texmf-dist/tex/generic/iftex/iftex.sty" 1734129479 7984 7dbb9280f03c0a315425f1b4f35d43ee ""
   "/Users/sharon/Library/TinyTeX/texmf-dist/tex/generic/iftex/ifvtex.sty" 1572645307 1057 525c2192b5febbd8c1f662c9468335bb ""
@@ -78,9 +80,9 @@
   "/Users/sharon/Library/TinyTeX/texmf.cnf" 1780807155 637 edd806fb06a89761a6034e1968af9017 ""
   "figures/fig4_ablation_ladder.png" 1785081735.60642 161929 207bc6ae0665a34393d32d0044d7bff7 ""
   "figures/fig6_cross_model_difficulty.png" 1784966828.00784 167208 c961b6ff752fac1968d28e2e5dc5c790 ""
-  "paper_wsq_appendix.aux" 1785251398.51845 7547 8067cd21f5be703a8698e159359e5cf5 "pdflatex"
-  "paper_wsq_appendix.bbl" 1785251397.87746 12913 282e7e42c4c7b4198502c01a5516c1a2 "bibtex paper_wsq_appendix"
-  "paper_wsq_appendix.tex" 1785251319.00138 12858 f09cc3ad76d3b21374d8e07bb0a81901 ""
+  "paper_wsq_appendix.aux" 1785268262.24631 4180 7a0aaf6d8f35025d202594703d17e0c6 "pdflatex"
+  "paper_wsq_appendix.bbl" 1785268261.79988 3338 d71643ca8ed22ad6e5b33cd1ef3c192d "bibtex paper_wsq_appendix"
+  "paper_wsq_appendix.tex" 1785268226.12757 13175 3471c51f73f3d567b428e27d199d8839 ""
   (generated)
   "paper_wsq_appendix.aux"
   "paper_wsq_appendix.log"

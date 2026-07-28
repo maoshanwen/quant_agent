@@ -1,13 +1,13 @@
 # Fdb version 4
-["bibtex paper_wsq"] 1785251375.20612 "paper_wsq.aux" "paper_wsq.bbl" "paper_wsq" 1785251377.025 0
+["bibtex paper_wsq"] 1785268827.96575 "paper_wsq.aux" "paper_wsq.bbl" "paper_wsq" 1785268829.16368 0
   "./aaai2027.bst" 1784966827.94725 30207 bd248dfe461b9b2fc7481a44feafe197 ""
-  "./paper_wsq.bib" 1785240763.17021 23552 53bc9748cf9cc41ccebf7438ccf8d6be ""
-  "paper_wsq.aux" 1785251376.84575 11518 a8d4b18a53fb03810a2933b62a9a1fe7 "pdflatex"
+  "./paper_wsq.bib" 1785268153.20146 15637 58e6221f4efe2c010f2874fb1500688b ""
+  "paper_wsq.aux" 1785268828.99294 8143 f616cbbca52fe35d43fa2601c51a11ee "pdflatex"
   (generated)
   "paper_wsq.bbl"
   "paper_wsq.blg"
   (rewritten before read)
-["pdflatex"] 1785251375.28404 "paper_wsq.tex" "paper_wsq.pdf" "paper_wsq" 1785251377.02518 0
+["pdflatex"] 1785268828.01026 "paper_wsq.tex" "paper_wsq.pdf" "paper_wsq" 1785268829.16383 0
   "/Users/sharon/Library/TinyTeX/texmf-dist/fonts/enc/dvips/base/8r.enc" 1165713224 4850 80dc9bab7f31fb78a000ccfed0e27cab ""
   "/Users/sharon/Library/TinyTeX/texmf-dist/fonts/enc/dvips/newtx/ntx-ec-tlf.enc" 1698694482 2914 fdbc4a54b9bc76f4551b5303f2737d33 ""
   "/Users/sharon/Library/TinyTeX/texmf-dist/fonts/enc/dvips/tex-gyre/q-ts1.enc" 1529098226 3124 3813fd4c981d99822890a2861b0d274c ""
@@ -122,12 +122,12 @@
   "figures/fig3_distribution_comparison.png" 1785208493.19702 86974 d7cb18c1bdc8118b5c98a02dad630d78 ""
   "figures/fig6_qq_plot.png" 1785210201.75819 204262 981d2e57fff3d911f21f658a34d3d004 ""
   "figures/fig_gptq_interaction.png" 1785227712.83549 78278 e26198db3b5c940e88cefff80a996b86 ""
-  "figures/fig_intro_motivation.png" 1784966828.00208 283294 9c0e23ba7951965b4faa9688ae5fff85 ""
+  "figures/fig_intro_motivation_8b.png" 1785267891.48913 281095 03cb55b74c2d18d067c6c52d53d55f0b ""
   "figures/fig_mse_ppl_scatter.png" 1785214379.25393 115143 157108e48010246f436bfdb9db2f5e6b ""
   "figures/wsq_method.pdf" 1785169333.91163 1354051 fb5b615528803b8713eb9b0f4c32eb99 ""
-  "paper_wsq.aux" 1785251376.84575 11518 a8d4b18a53fb03810a2933b62a9a1fe7 "pdflatex"
-  "paper_wsq.bbl" 1785251375.28182 21758 639d5b60c4e544e758498ab276fb0283 "bibtex paper_wsq"
-  "paper_wsq.tex" 1785251291.83371 44622 0bca3b4878ee0c4819e96d38e8f8da92 ""
+  "paper_wsq.aux" 1785268828.99294 8143 f616cbbca52fe35d43fa2601c51a11ee "pdflatex"
+  "paper_wsq.bbl" 1785268828.0086 12711 c315edf73602502fdc4f3571cb3dc6d4 "bibtex paper_wsq"
+  "paper_wsq.tex" 1785268775.62995 45708 dde2a19273840848be3c1c0582640c74 ""
   (generated)
   "paper_wsq.aux"
   "paper_wsq.log"

@@ -327,7 +327,7 @@ def per_neuron_attribution(model, tokenizer, inputs, target_layer, num_layers, g
     return results, weight_stats
 
 
-def run_single_method(model, tokenizer, inputs, method, num_layers, group_size, device):
+def run_single_method(model, tokenizer, inputs, method, num_layers, group_size, device, bits=4):
     """对单种方法执行: 量化 + forward + 误差分析."""
     import torch
     import copy
@@ -348,7 +348,7 @@ def run_single_method(model, tokenizer, inputs, method, num_layers, group_size, 
 
     logger.info(f"  Quantizing {num_layers} layers with {method}...")
     t0 = time.time()
-    weight_mses = quantize_all_layers_inplace(model, method, num_layers, group_size, bits=args.bits)
+    weight_mses = quantize_all_layers_inplace(model, method, num_layers, group_size, bits=bits)
     quant_time = time.time() - t0
     logger.info(f"  Quantization done in {quant_time:.1f}s")
 
@@ -485,7 +485,7 @@ def main():
 
     for method in ["uniform", "wsq"]:
         quant_outputs, weight_mses, quant_time = run_single_method(
-            model, tokenizer, inputs, method, num_layers, args.group_size, device,
+            model, tokenizer, inputs, method, num_layers, args.group_size, device, bits=args.bits,
         )
 
         layer_errors = compute_layer_errors(fp_outputs, quant_outputs, num_layers)

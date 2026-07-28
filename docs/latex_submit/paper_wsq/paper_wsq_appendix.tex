@@ -26,7 +26,7 @@
 
 \section{Cross-Model Generalization}
 
-Table~\ref{tab:crossmodel} shows cross-model generalization results. PPL is full WikiText-2; MMLU/MNLI/QNLI/adv\_glue/TQA use 50-sample quick evaluation.
+Table~\ref{tab:crossmodel} shows cross-model generalization results on Qwen3-14B \citep{yang2025qwen3technicalreport}, Gemma 2 9B \citep{gemmateam2024gemma2improvingopen}, and Llama 3.1 8B \citep{grattafiori2024llama3herdmodels}, with FP16 and AWQ \citep{lin2024awqactivationawareweightquantization} as baselines. PPL is full WikiText-2 \citep{merity2016pointersentinelmixturemodels}; MMLU/MNLI/QNLI/adv\_glue/TQA use 50-sample quick evaluation.
 
 \begin{table}[h]
 \caption{Cross-model general benchmark comparison}
@@ -56,7 +56,7 @@ Model & Method & Bits & PPL$\downarrow$ & MMLU$\uparrow$ & MNLI$\uparrow$ & QNLI
 }
 \end{table}
 
-WSQ is effective across architectures: Qwen3 (QK-Norm), Gemma 2 (sliding window attention), Llama 3.1 (GQA) all show consistent patterns. The unified operator $\hat{\mathbf{W}} = T^{-1}(Q_\Lambda(T(\mathbf{W})))$ exhibits different theoretical depth at different bit widths: 4-bit needs only scalar Lloyd-Max levels; 3-bit requires rotation as geometric warp; 2-bit extends to high-dimensional lattice ($E_8$) and end-to-end refinement. This is not engineering patchwork but the natural unfolding of the same mathematical structure under more extreme compression; 3-bit WSQ approaches or exceeds FP16, and 2-bit WSQ recovers to the usable range.
+WSQ is effective across architectures: Qwen3 (QK-Norm), Gemma 2 (sliding window attention), Llama 3.1 (GQA) all show consistent patterns. The unified operator $\hat{\mathbf{W}} = T^{-1}(Q_\Lambda(T(\mathbf{W})))$ exhibits different theoretical depth at different bit widths: 4-bit needs only scalar Lloyd-Max levels \citep{lloyd1982least,max1960quantizing}; 3-bit requires rotation as geometric warp; 2-bit extends to high-dimensional lattice ($E_8$ \citep{tseng2024quipbetterllmquantization}) and end-to-end refinement. This is not engineering patchwork but the natural unfolding of the same mathematical structure under more extreme compression; 3-bit WSQ approaches or exceeds FP16, and 2-bit WSQ recovers to the usable range.
 
 \begin{figure}[t]
 \centering
@@ -71,7 +71,7 @@ Section~3.2 of the main text establishes that the only error dimension a quantiz
 \textbf{B.1 Fourier frequency analysis}. We apply per-row FFT to the 4-bit quantization residual $\mathbf{R} = \mathbf{W}_{\text{fp16}} - \hat{\mathbf{W}}_{\text{4bit}}$, testing whether residual energy concentrates at low frequencies---if so, a small number of Fourier coefficients could recover most of the error, enabling continuous-basis compression.
 
 \begin{table}[h]
-\caption{Fourier residual energy analysis (RTN 4-bit, group\_size=128)}
+\caption{Fourier residual energy analysis (RTN \citep{dettmers2022llmint88bitmatrixmultiplication} 4-bit, group\_size=128)}
 \label{tab:fourier}
 \centering
 \small
