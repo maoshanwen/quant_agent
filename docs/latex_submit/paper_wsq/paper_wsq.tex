@@ -216,14 +216,14 @@ Avg.\ weight MSE & 8.90e-06 & 5.57e-06 & 62.7\% \\
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.7\columnwidth]{figures/fig1_kurtosis_vs_depth.png}
+\includegraphics[width=\columnwidth, height=0.22\textheight, keepaspectratio]{figures/fig1_kurtosis_vs_depth.png}
 \caption{Excess kurtosis distribution across layers of Qwen3-14B. MLP layers (especially down\_proj) show significant heavy-tail characteristics (excess kurtosis 3--5), while attention layers are near-Gaussian (excess kurtosis $<$1). High-kurtosis layers are more prone to jump degradation under uniform quantization.}
 \label{fig:kurtosis}
 \end{figure}
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.75\columnwidth]{figures/fig3_distribution_comparison.png}
+\includegraphics[width=\columnwidth, height=0.22\textheight, keepaspectratio]{figures/fig3_distribution_comparison.png}
 \caption{Weight distribution comparison by module type. Attention layer weights approximate a Gaussian distribution; MLP down\_proj shows clear heavy tails---uniform levels (equal spacing) lack precision in the dense center.}
 \label{fig:distcmp}
 \end{figure}
@@ -262,7 +262,7 @@ WSQ-Quantile & 63.2\% & 8.387 & 4.125 \\
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.85\columnwidth]{figures/fig_mse_ppl_scatter.png}
+\includegraphics[width=\columnwidth, height=0.22\textheight, keepaspectratio]{figures/fig_mse_ppl_scatter.png}
 \caption{MSE-PPL decoupling. X-axis: weight MSE (relative to Uniform, \%); Y-axis: PPL (log scale). $\mu$-law has MSE 353.6\% but PPL only 8.154 (near-optimal)---the worst MSE yet near-best PPL, showing weight MSE is not a reliable proxy for PPL. WSQ (Lloyd-Max centroid) is simultaneously optimal on both dimensions.}
 \label{fig:mseppl}
 \end{figure}
@@ -289,7 +289,7 @@ We design a $2\times2$ factorial experiment \{RTN, GPTQ\} $\times$ \{Uniform, WS
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.6\columnwidth]{figures/fig_gptq_interaction.png}
+\includegraphics[width=\columnwidth, height=0.22\textheight, keepaspectratio]{figures/fig_gptq_interaction.png}
 \caption{GPTQ $\times$ quantization level $2\times2$ factorial. Heatmap shows PPL for \{RTN, GPTQ\} $\times$ \{Uniform, WSQ\}. Under RTN, WSQ brings significant gain ($\Delta$=-0.106, dark arrow); under GPTQ, WSQ gain nearly vanishes ($\Delta$=-0.016, gray dashed arrow). GPTQ's error-correction mechanism modifies the weight distribution, breaking WSQ's optimality premise.}
 \label{fig:gptq}
 \end{figure}
