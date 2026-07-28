@@ -100,7 +100,7 @@ Impact of jump points. In the cascading jump, L34--L39 activation MSE soared fro
 
 \S3.1 leaves a paradox: jumps are input-dependent (30\%--56\% neuron overlap across datasets), yet weight quantization error $\mathbf{E}^{(l)} \triangleq \mathbf{W}^{(l)} - Q(\mathbf{W}^{(l)})$ is a fixed matrix. How can input-independent error cause input-dependent jumps? We first rule out directional concentration, then establish the true cause: excessive total error energy amplified layer by layer.
 
-The intuitive bridge is ``direction'': if error energy concentrates in a few directions, input landing in those directions would be dramatically amplified, explaining input dependence. This ``directional concentration'' hypothesis must be empirically tested.
+The intuitive bridge is ``direction.''' The error matrix $\mathbf{E}$ amplifies input differently along different directions: if error energy concentrates in a few directions (a high-error subspace), then when a layer's input happens to land in those directions, the error is dramatically amplified and a jump erupts; change the input, the aligned directions change, and the jump moves---neatly explaining input dependence. This ``directional concentration'' hypothesis sounds reasonable but must be empirically tested.
 
 Activation error propagates linearly from weight quantization error:
 
@@ -111,9 +111,9 @@ Activation error propagates linearly from weight quantization error:
 \end{aligned}
 \end{equation}
 
-(this holds exactly for linear layers where $\delta \mathbf{h}=\mathbf{E}\mathbf{x}$; for nonlinear layers it is a first-order Taylor approximation, as in GPTQ \citep{frantar2023gptq}). $\mathbf{G}=\mathbf{E}^\top \mathbf{E}$'s eigenvalues rank error strength by direction. If directional concentration holds, $\mathbf{G}$ should be highly anisotropic.
+(this holds exactly for linear projection layers where $\delta \mathbf{h}=(\mathbf{W}-\hat{\mathbf{W}})\mathbf{x}=\mathbf{E}\mathbf{x}$; for layers with nonlinear components such as LayerNorm and activation functions it is a first-order Taylor approximation, which is also the linearization framework used in GPTQ \citep{frantar2023gptq} and OBQ \citep{frantar2023obq} quantization error analysis). Here $\mathbf{G}=\mathbf{E}^\top \mathbf{E}$ is key: its eigenvalues rank the error strength by direction---large-eigenvalue directions are high-error directions. If directional concentration holds, $\mathbf{G}$ should have only a few large eigenvalues, i.e., be highly anisotropic.
 
-We measure the spectrum of $\mathbf{G}$ (Table~\ref{tab:spectrum}) on Qwen3-14B L6/L33/L39 down\_proj under three groups: uniform RTN, rotation + uniform, and WSQ. All three show approximately isotropic $\mathbf{G}$: top-1 eigenvalue ratio $\sigma_1^2/\sum_i \sigma_i^2$ is only 0.001--0.010, and effective rank (Roy \& Vetterli \citep{roy2007effective}) reaches 4199--4379 / 5120. No high-error subspace exists; the directional concentration hypothesis is ruled out.
+We measure the spectrum of $\mathbf{G}$ (Table~\ref{tab:spectrum}) on Qwen3-14B L6/L33/L39 down\_proj under three groups: (i) uniform RTN (distribution-mismatch baseline), (ii) Hadamard rotation + uniform RTN (rotation only), (iii) WSQ (rotation + distribution-adaptive non-uniform levels). All three show approximately isotropic $\mathbf{G}$: a single direction accounts for at most 0.1\%--1\% of energy (top-1 ratio $\sigma_1^2/\sum_i \sigma_i^2$ is 0.001--0.010), and the effective rank $\exp(-\sum_i p_i \log p_i)$ (defined by Roy \& Vetterli \citep{roy2007effective}; closer to full rank means more dispersed energy) reaches 4199--4379 / 5120. Error is uniformly spread across directions; no high-error subspace exists. The directional concentration hypothesis is ruled out.
 
 After excluding directional concentration, attention turns to the total error energy. The key bound is:
 
@@ -121,7 +121,7 @@ After excluding directional concentration, attention turns to the total error en
 \big\|\delta \mathbf{h}^{(l)}\big\|_2^2 = \big\|\mathbf{E}^{(l)} \mathbf{h}^{(l-1)}\big\|_2^2 \leq \big\|\mathbf{E}^{(l)}\big\|_F^2\,\big\|\mathbf{h}^{(l-1)}\big\|_2^2
 \end{equation}
 
-By Cauchy--Schwarz, this bounds each layer's activation error energy: $\|\mathbf{E}\|_F^2 \times \|\mathbf{h}\|^2$, amplified layer by layer. Since $\|\mathbf{h}\|^2$ is not determined by the quantizer, the only compressible quantity is $\|\mathbf{E}\|_F^2$. Table~\ref{tab:spectrum} confirms: WSQ compresses $\|\mathbf{E}\|_F^2$ to about one-third of uniform (relative error 0.316--0.319 vs.\ uniform's 0.55--0.57); rotation alone barely improves energy, confirming gains come from non-uniform levels; and the cascading jump layer L33 has the largest $\|\mathbf{E}\|_F^2$ (18469). Three lines of evidence confirm: compressing $\|\mathbf{E}\|_F^2$ suppresses jumps.
+The right-hand side is the Cauchy--Schwarz inequality (spectral norm does not exceed Frobenius norm: $\|\mathbf{E} \mathbf{h}\|_2 \leq \|\mathbf{E}\|_2\|\mathbf{h}\|_2 \leq \|\mathbf{E}\|_F\|\mathbf{h}\|_2$). It gives an upper bound on each layer's activation error energy: total error energy $\|\mathbf{E}\|_F^2$ $\times$ input energy $\|\mathbf{h}\|^2$, then amplified and accumulated layer by layer. Since input energy $\|\mathbf{h}\|^2$ and layer structure are not determined by the quantizer, the only quantity the quantizer can compress is $\|\mathbf{E}\|_F^2$. Table~\ref{tab:spectrum} confirms: WSQ compresses $\|\mathbf{E}\|_F^2$ to about one-third of uniform (relative error 0.316--0.319 vs.\ uniform's 0.55--0.57), directly explaining why WSQ's jump magnitude is lower; Hadamard rotation alone barely improves error energy, confirming WSQ's gains come from distribution-adaptive non-uniform levels rather than direction scattering; and the cascading jump layer L33 has the largest $\|\mathbf{E}\|_F^2$ (18469) while the non-jump layer L6 has the smallest (13890). Three lines of evidence confirm: compressing $\|\mathbf{E}\|_F^2$ suppresses jumps.
 
 Why is energy large? $\|\mathbf{E}\|_F^2 = \sum_i (w_i - Q(w_i))^2$; uniform levels cannot match the weight distribution's ``dense center, sparse tails''---insufficient precision where weights are dense, wasted levels where sparse. Table~\ref{tab:spectrum} shows uniform's $\|\mathbf{E}\|_F^2$ is about three times WSQ's (e.g., L33: 18469 vs.\ 6147). The root is the mismatch between uniform step size and the weight distribution.
 
@@ -129,7 +129,7 @@ Where does input dependence come from? Even with isotropic $\mathbf{G}$, in $\|\
 
 In summary, the causal chain is: uniform step size mismatches the weight distribution $\to$ per-layer $\|\mathbf{E}\|_F^2$ is elevated $\to$ cascading amplification with input energy triggers jumps. To eliminate jumps, levels must match the distribution and compress $\|\mathbf{E}\|_F^2$---the goal of warped-space quantization.
 
-\begin{table}[t]
+\begin{table}[ht]
 \caption{Spectral analysis of the error-energy operator $\mathbf{G}=\mathbf{E}^\top \mathbf{E}$ (Qwen3-14B, 2-bit, group=128, down\_proj).}
 \label{tab:spectrum}
 \centering
@@ -155,7 +155,7 @@ L39 (cascade) & Uniform & 0.572 & 15738 & 0.0040 & 4345 \\
 
 \subsection{Warped-Space Quantization}
 
-\S3.2 reduces the problem to: minimize $\|\mathbf{E}\|_F^2 = \sum_i (w_i - Q(w_i))^2$. Since error depends on the distance to the nearest level, minimizing it requires level spacing to match weight density---dense where density is high, sparse where low. WSQ achieves this by mapping weights to a ``warped space'' via companding, performing uniform quantization there, then reflecting back; the resulting levels are dense at the center, sparse at the tails. Bennett \citep{bennett1948} proved the optimal companding function satisfies $c'(w) \propto p(w)^{1/3}$; for a Gaussian source, this allocates more resources to high-density regions, compressing $\|\mathbf{E}\|_F^2$ to about one-third of uniform.
+\S3.2 reduces the problem to a clear goal: compress each layer's error energy $\|\mathbf{E}\|_F^2 = \sum_i (w_i - Q(w_i))^2$ to the minimum. Since $\|\mathbf{E}\|_F^2$ is the sum of squared per-weight quantization errors, minimizing it requires making each weight's error $(w_i - Q(w_i))$ as small as possible. The error magnitude depends on the distance from the weight to the nearest level: where levels are packed more densely, weights have smaller errors. Uniform levels with equal spacing have overly large gaps in the dense center where weights concentrate, lacking precision; in the sparse tails, levels are wasted. Thus, to minimize $\|\mathbf{E}\|_F^2$, level spacing should match weight density---dense where density is high, sparse where low. Warped-Space Quantization (WSQ) achieves this by mapping weights to a ``warped space'' via companding, performing uniform quantization there, then reflecting back; the resulting levels are dense at the center, sparse at the tails. Bennett \citep{bennett1948} proved the optimal companding function satisfies $c'(w) \propto p(w)^{1/3}$; for a Gaussian source, this allocates more resources to high-density regions, compressing $\|\mathbf{E}\|_F^2$ to about one-third of uniform.
 
 The Lloyd-Max algorithm \citep{lloyd1982,max1960} iteratively solves, for a given number of levels $K$, the quantizer parameters that minimize mean squared distortion $\mathbb{E}[(w-Q(w))^2]$, with steps: (1) optimal boundaries $b_k = (r_k + r_{k+1}) / 2$; (2) optimal levels $r_k = \mathbb{E}[w \mid b_{k-1} \leq w < b_k]$. For the $\mathcal{N}(0,1)$ distribution, the iteration converges to 16 optimal levels (normalized to $[-1, 1]$):
 
@@ -171,17 +171,17 @@ The quantization process is: $w_{\text{norm}} = w / \text{amax}$, find the neare
 
 Why not use quantiles? Quantiles and Lloyd-Max centroids are numerically close (MSE difference $<$1\%), but centroids consistently outperform quantiles because quantiles minimize cumulative distribution error, whereas centroids minimize pointwise reconstruction error.
 
-Geometric warping. Scalar companding assumes approximately i.i.d.\ coordinates, but real weight columns exhibit outlier clustering that breaks the Gaussian assumption. We introduce an orthogonal transform $\mathbf{H}$ (Hadamard + random sign flips) as geometric warp: $\tilde{\mathbf{W}} = \mathbf{W} \mathbf{H}^\top$. By measure concentration \citep{chee2023quip}, rotated weights approach $\mathcal{N}(0, \sigma^2)$, making companding exactly optimal. Orthogonality ensures foldability ($\mathbf{W}\mathbf{x} = (\mathbf{W}\mathbf{H}^\top)(\mathbf{H}\mathbf{x})$); only the seed is stored. Rotation reduces MLP excess kurtosis from $4.33$ to $1.94$.
+Geometric warping. Scalar companding is optimal only for the marginal distribution, implicitly assuming approximately i.i.d.\ coordinates. However, real weight columns exhibit outlier clustering that breaks separability and the Gaussian assumption. Based on QuIP\# \citep{chee2023quip,chee2024quipp} incoherence transforms, we introduce an orthogonal transform $\mathbf{H}$ (block-diagonal Hadamard matrix + random sign flips) as geometric warp: $\tilde{\mathbf{W}} = \mathbf{W} \mathbf{H}^\top$. By measure concentration \citep{chee2023quip}, after rotation each group of weights approaches $\mathcal{N}(0, \sigma^2)$, making Gaussian-CDF companding exactly optimal. Orthogonality ensures computational foldability: $\mathbf{W}\mathbf{x} = (\mathbf{W}\mathbf{H}^\top)(\mathbf{H}\mathbf{x})$; at deployment only the random seed need be stored, with \textbf{zero extra storage}. Empirically, rotation reduces the excess kurtosis of heavy-tailed MLP layers from $4.33$ to $1.94$, substantially improving the validity of the Gaussian assumption.
 
-High-dimensional extension. When adjacent weights enter the warped space as a $d$-dimensional group, the sampling lattice upgrades from 1D to $d$D---the same principle in higher dimensions. Zador \citep{zador1966} proved that optimal $d$-dimensional quantization uses the optimal lattice matching the warped space, exploiting inter-dimensional structure for tighter distortion bounds. These lattices (e.g., $E_8$ at $d=8$) are pre-computed constants with storage $\approx 0$; per-parameter cost is $\log_2 |\Lambda| / d$, i.e., the bit budget itself.
+High-dimensional extension. Scalar WSQ samples weights point-by-point in the warped space using a one-dimensional lattice (a set of non-uniform scalar levels). When adjacent weights enter the warped space together as a $d$-dimensional group, the sampling lattice naturally upgrades from 1D to $d$D---this is a direct instantiation of the same ``warping transform + lattice quantization + inverse transform'' principle in higher dimensions, not a separate mechanism. Zador \citep{zador1966} proved that optimal quantization of a $d$-dimensional source is given by the optimal $d$-dimensional lattice matching its warped space: high-dimensional lattices can exploit inter-dimensional statistical structure, approaching a tighter distortion lower bound than per-dimension scalar quantization under the same bit budget. These $d$-dimensional optimal lattices (e.g., the $E_8$ lattice at $d=8$) are likewise pre-computed mathematical constants shared across the entire model, with storage overhead $\approx 0$; the per-parameter cost is $\log_2 |\Lambda| / d$, i.e., the bit budget itself, with no extra overhead.
 
-Unified framework. The above reduces to a single operator: apply magnitude transform $T_{\text{magnitude}}$ (companding) and geometric transform $T_{\text{geometric}}$, sample with lattice $\Lambda$, then inverse-transform:
+Unified framework. The above discussion reduces to a single warped-space operator: first apply a magnitude transform $T_{\text{magnitude}}$ (companding) to push weights into the warped space, then apply a geometric transform $T_{\text{geometric}}$ to correct directional structure, sample with lattice $\Lambda$ in that space, and inverse-transform back to the original space:
 
 \begin{equation}
 \hat{\mathbf{W}} = T^{-1}\big(Q_\Lambda(T(\mathbf{W}))\big), \qquad T = T_{\text{magnitude}} \circ T_{\text{geometric}}
 \end{equation}
 
-The operator has two dimensions: $T_{\text{geometric}}$ (identity $\mathbf{I}$ or Hadamard $\mathbf{H}$) and lattice dimensionality (1D scalar or $d=8$ $E_8$). From pure scalar to rotation-corrected to high-dimensional lattice is progressive refinement---not stacking independent modules---unified by the same ``transform $\to$ lattice sampling $\to$ inverse transform'' theorem.
+The operator has two tunable dimensions: the geometric transform $T_{\text{geometric}}$ determines whether rotation correction is introduced (identity $\mathbf{I}$ for the pure scalar case, Hadamard $\mathbf{H}$ for direction-structure correction), and the dimensionality of lattice $\Lambda$ determines sampling precision (1D scalar levels or the $d=8$ $E_8$ high-dimensional lattice). From pure scalar to rotation-corrected to high-dimensional lattice is progressive refinement along these two dimensions---not stacking of independent modules; regardless of configuration, the essence is always the same theorem of ``transform $\to$ lattice sampling $\to$ inverse transform,'' constituting the unified framework of warped-space quantization.
 
 \section{Experiments}
 
@@ -191,11 +191,11 @@ The operator has two dimensions: $T_{\text{geometric}}$ (identity $\mathbf{I}$ o
 
 \subsection{Discovery of Jump Degradation Points}
 
-We apply uniform and WSQ 4-bit quantization to all 40 layers of Qwen3-14B, tracking per-layer metrics. Two jump patterns emerge: \textbf{sudden jumps} (single-layer MSE spikes) and \textbf{cascading jumps} (1.3--1.9$\times$ amplification). Uniform triggers the IQR threshold at L33; WSQ delays it to L34. Table~\ref{tab:tracking} shows WSQ compresses final-layer MSE to 59.4\% of uniform, average MSE to 69.4\%, and reduces jump layers by one.
+We apply uniform and WSQ 4-bit quantization to all 40 layers of Qwen3-14B, tracking activation MSE, cosine similarity, and error amplification rate per layer. Two jump patterns emerge: \textbf{sudden jumps} manifest as single-layer MSE spikes; \textbf{cascading jumps} show error accelerating layer-by-layer (1.3--1.9$\times$ amplification), with uniform triggering the IQR threshold at L33 and WSQ delayed to L34. Table~\ref{tab:tracking} shows WSQ compresses final-layer MSE to 59.4\% of uniform, average MSE to 69.4\%, and reduces jump layers by one. The distinction between the two jump types indicates different error propagation mechanisms, but the common feature is that uniform quantization's cumulative error is always higher than WSQ's.
 
 Jump layers correlate with non-Gaussianity: Figure~\ref{fig:kurtosis} shows MLP layers (especially down\_proj) have excess kurtosis 3--5, while attention layers are near-Gaussian ($<$1). Figure~\ref{fig:distcmp} confirms uniform levels lack precision in the dense center of heavy-tailed distributions---these high-kurtosis layers are most prone to jump degradation.
 
-\begin{table}[t]
+\begin{table}[ht]
 \caption{Uniform vs.\ WSQ per-layer tracking metrics}
 \label{tab:tracking}
 \centering
@@ -214,14 +214,14 @@ Avg.\ weight MSE & 8.90e-06 & 5.57e-06 & 62.7\% \\
 }
 \end{table}
 
-\begin{figure}[t]
+\begin{figure}[ht]
 \centering
 \includegraphics[width=\columnwidth, height=0.22\textheight, keepaspectratio]{figures/fig1_kurtosis_vs_depth.png}
 \caption{Excess kurtosis distribution across layers of Qwen3-14B. MLP layers (especially down\_proj) show significant heavy-tail characteristics (excess kurtosis 3--5), while attention layers are near-Gaussian (excess kurtosis $<$1). High-kurtosis layers are more prone to jump degradation under uniform quantization.}
 \label{fig:kurtosis}
 \end{figure}
 
-\begin{figure}[t]
+\begin{figure}[ht]
 \centering
 \includegraphics[width=\columnwidth, height=0.22\textheight, keepaspectratio]{figures/fig3_distribution_comparison.png}
 \caption{Weight distribution comparison by module type. Attention layer weights approximate a Gaussian distribution; MLP down\_proj shows clear heavy tails---uniform levels (equal spacing) lack precision in the dense center.}
@@ -232,16 +232,16 @@ Avg.\ weight MSE & 8.90e-06 & 5.57e-06 & 62.7\% \\
 
 Shapiro-Wilk tests on 200 weight groups of Qwen3-14B reveal: attention layers 92\%--95\% pass normality, while MLP down\_proj has 0\% pass rate (excess kurtosis 3--5). Figure~\ref{fig:qq} confirms attention-layer points hug the diagonal, while MLP points deviate in the tails. WSQ's Gaussian assumption holds for attention layers; MLP layers require rotation correction (\S3.3).
 
-\begin{figure}[t]
+\begin{figure}[ht]
 \centering
 \includegraphics[width=0.85\columnwidth]{figures/fig6_qq_plot.png}
 \caption{Normal QQ plots of weight distributions. Attention layers (blue) tightly follow the diagonal, confirming near-normality; MLP down\_proj (red) deviates significantly in the tails, exhibiting heavy-tail characteristics---consistent with WSQ's Gaussian assumption holding precisely for attention and requiring rotation correction for MLP.}
 \label{fig:qq}
 \end{figure}
 
-Table~\ref{tab:mseppl} reveals MSE-PPL decoupling: $\mu$-law has the worst MSE (353.6\%) yet near-best PPL (8.154), invalidating MSE as a PPL proxy. WSQ (Lloyd-Max centroid) is simultaneously optimal on MSE (62.5\%) and PPL (8.133), confirming centroids minimize pointwise reconstruction error---what language models truly need.
+Table~\ref{tab:mseppl} reveals MSE-PPL decoupling: $\mu$-law companding has the worst weight MSE (353.6\%) yet near-best PPL (8.154)---the worst MSE yet near-best PPL, completely invalidating the assumption that weight MSE can predict perplexity. WSQ (Lloyd-Max centroid) is simultaneously optimal on both MSE (62.5\%) and PPL (8.133), indicating that the centroid criterion is the correct objective for language model quantization. The methodological implication is that quantization evaluation cannot rely solely on the weight MSE proxy; it must be combined with end-to-end task metrics. The essential difference is that quantiles minimize cumulative distribution error, whereas centroids minimize pointwise reconstruction error---the latter is what language models truly need.
 
-\begin{table}[t]
+\begin{table}[ht]
 \caption{MSE and PPL comparison of different quantization levels}
 \label{tab:mseppl}
 \centering
@@ -260,7 +260,7 @@ WSQ-Quantile & 63.2\% & 8.387 & 4.125 \\
 }
 \end{table}
 
-\begin{figure}[t]
+\begin{figure}[ht]
 \centering
 \includegraphics[width=\columnwidth, height=0.22\textheight, keepaspectratio]{figures/fig_mse_ppl_scatter.png}
 \caption{MSE-PPL decoupling. X-axis: weight MSE (relative to Uniform, \%); Y-axis: PPL (log scale). $\mu$-law has MSE 353.6\% but PPL only 8.154 (near-optimal)---the worst MSE yet near-best PPL, showing weight MSE is not a reliable proxy for PPL. WSQ (Lloyd-Max centroid) is simultaneously optimal on both dimensions.}
@@ -271,7 +271,7 @@ WSQ-Quantile & 63.2\% & 8.387 & 4.125 \\
 
 We design a $2\times2$ factorial experiment \{RTN, GPTQ\} $\times$ \{Uniform, WSQ\}, with results in Table~\ref{tab:interaction} and Figure~\ref{fig:gptq}. Under RTN, switching from Uniform to WSQ reduces PPL by 0.106 (significant gain), but under GPTQ the same switch yields only 0.016 improvement (nearly vanishing); conversely, GPTQ helps Uniform (improvement of 0.079) but hurts WSQ (degradation of 0.010).
 
-\begin{table}[t]
+\begin{table}[ht]
 \caption{Interaction effect of GPTQ and quantization levels}
 \label{tab:interaction}
 \centering
@@ -287,14 +287,14 @@ We design a $2\times2$ factorial experiment \{RTN, GPTQ\} $\times$ \{Uniform, WS
 \end{tabular}
 \end{table}
 
-\begin{figure}[t]
+\begin{figure}[ht]
 \centering
 \includegraphics[width=\columnwidth, height=0.22\textheight, keepaspectratio]{figures/fig_gptq_interaction.png}
 \caption{GPTQ $\times$ quantization level $2\times2$ factorial. Heatmap shows PPL for \{RTN, GPTQ\} $\times$ \{Uniform, WSQ\}. Under RTN, WSQ brings significant gain ($\Delta$=-0.106, dark arrow); under GPTQ, WSQ gain nearly vanishes ($\Delta$=-0.016, gray dashed arrow). GPTQ's error-correction mechanism modifies the weight distribution, breaking WSQ's optimality premise.}
 \label{fig:gptq}
 \end{figure}
 
-The root cause: GPTQ's error-correction modifies weights, altering the distribution shape away from $\mathcal{N}(0,1)$ and breaking WSQ's optimality premise. AWQ's scaling works analogously. The Lloyd-Max quantizer is the MSE-optimal solution under a given level count; optimal rounding on suboptimal levels underperforms nearest-neighbor on optimal levels---\textbf{optimal levels $>$ optimal rounding}.
+The root cause is that GPTQ's error-correction mechanism compensates quantization error by modifying weights, a process that simultaneously alters the weight distribution's shape, pushing it away from $\mathcal{N}(0,1)$ and thereby breaking the optimality premise of WSQ levels. AWQ's activation-aware scaling works analogously---altering the distribution is mutually exclusive with WSQ. From an information-theoretic perspective, the Lloyd-Max quantizer is the optimal solution minimizing mean squared distortion under a given level-count constraint; GPTQ/AWQ optimize ``how to round to given levels,'' but optimal rounding on suboptimal levels still underperforms nearest-neighbor quantization on optimal levels---akin to optimizing moves on the wrong chessboard: no matter how brilliant the moves, the board's own error determines the ceiling. The conclusion is clear: \textbf{optimal levels $>$ optimal rounding}.
 
 \subsection{Baseline Comparison}
 
@@ -325,11 +325,11 @@ LeanQuant & 2 & 12.880 & 0.441 & 0.544 & 0.512 & 0.476 & 0.296/0.481 & 0.000 & 0
 }
 \end{table*}
 
-WSQ 4-bit PPL (8.353) closely approaches FP16 (7.801, $\Delta$PPL $+7.1\%$); 3-bit PPL (8.945) even approaches AWQ's 4-bit (8.925). At 4-bit, WSQ reduces PPL by 6.4\% and 7.2\% vs.\ AWQ and LeanQuant. On edge tasks, WSQ 4-bit matches FP16 on SimuHome (0.425), and 3-bit exceeds it (0.488), confirming QAT compensates instruction-following capability.
+WSQ 4-bit PPL (8.353) closely approaches FP16 (7.801, $\Delta$PPL $+7.1\%$); 3-bit PPL (8.945) even approaches AWQ's 4-bit (8.925), achieving 4-bit competitor performance at 3 bits. At 4-bit, WSQ reduces PPL by 6.4\% and 7.2\% vs.\ AWQ and LeanQuant. On edge tasks, absolute scores on MatPlotAgent and ChinaTravel are low across all methods (0.00--0.40), but WSQ 4-bit matches FP16 on SimuHome (0.425), and 3-bit exceeds it (0.488), confirming QAT compensates instruction-following capability.
 
-\textbf{LeanQuant comparison.} WSQ outperforms LeanQuant \citep{liu2025leanquant} (KMeans per-group on GPTQ) at all bit-widths: 4-bit $-7.2\%$, 3-bit $-4.2\%$, 2-bit $-15.2\%$ PPL. The edge task gap is larger: at 3-bit, WSQ SimuHome 0.488 vs.\ LeanQuant 0.150; MatPlotAgent 0.229 vs.\ 0.050 (4.6$\times$). WSQ's 16 global constants have \textbf{zero extra storage} vs.\ LeanQuant's per-group codebooks. At extreme low bits, WSQ's geometric and high-dimensional warping break scalar limits that LeanQuant's grid improvement cannot.
+\textbf{LeanQuant comparison.} LeanQuant \citep{liu2025leanquant} uses KMeans per group on the GPTQ framework. WSQ full-stack significantly outperforms LeanQuant at all bit-widths: 4-bit PPL $-7.2\%$ (8.353 vs.\ 9.000), 3-bit $-4.2\%$ (8.945 vs.\ 9.334), 2-bit $-15.2\%$ (10.916 vs.\ 12.880). The edge task gap is even more pronounced: at 4-bit both match on SimuHome (0.425), but at 3-bit WSQ reaches 0.488 while LeanQuant drops to 0.150; on MatPlotAgent, WSQ 3-bit (0.229) is 4.6$\times$ LeanQuant (0.050). WSQ's 16 global constants have \textbf{zero extra storage}, while LeanQuant requires per-group codebooks. This demonstrates that at extreme low bits, WSQ's geometric warping (rotation enforcing normality) and high-dimensional warping (VQ exploiting correlations) are key to breaking scalar quantization limits---simply improving grid spacing (LeanQuant) is insufficient.
 
-\begin{table}[t]
+\begin{table}[ht]
 \caption{Cross-architecture generalization (PPL on WikiText-2 full; MMLU/MNLI/QNLI/adv\_glue/TQA on 50-sample fast eval).}
 \label{tab:crossmodel}
 \centering
@@ -357,7 +357,7 @@ Model & Method & bits & PPL$\downarrow$ & MMLU$\uparrow$ & MNLI$\uparrow$ & QNLI
 }
 \end{table}
 
-\textbf{Cross-architecture generalization.} Table~\ref{tab:crossmodel} validates WSQ on Qwen3-14B (QK-Norm), Gemma~2~9B (sliding window), and Llama~3.1~8B (GQA), with FP16 and AWQ 4-bit as references. WSQ 3-bit surpasses or approaches FP16 on all three: Qwen3-14B PPL 7.230 (vs.\ FP16 8.128), Gemma~2~9B 9.358 (53\% lower than FP16 19.912), Llama~3.1~8B 7.303 ($+0.8\%$ vs.\ FP16 7.244). At 2-bit, WSQ recovers to usable PPL (8.97--11.51), while OmniQuant 2-bit collapses (124.47). The unified operator is architecture-agnostic: 4-bit needs scalar levels; 3-bit invokes rotation; 2-bit extends to $E_8$ VQ + QAT.
+\textbf{Cross-architecture generalization.} Table~\ref{tab:crossmodel} validates WSQ on three architectures with distinct attention mechanisms: Qwen3-14B (QK-Norm), Gemma~2~9B (sliding window attention), and Llama~3.1~8B (GQA). We select FP16 as the accuracy upper bound and AWQ 4-bit as the representative uniform-quantization baseline---AWQ is the most widely deployed W4 method, providing a fair same-bit-width reference. WSQ is evaluated at 3-bit and 2-bit only, since its 4-bit performance is already established in Table~\ref{tab:general}; the cross-architecture experiment focuses on whether extreme low-bit generalization holds across architectures. The results confirm this: on Qwen3-14B, WSQ 3-bit PPL (7.230) surpasses FP16 (8.128); on Gemma~2~9B, WSQ 3-bit (9.358) achieves $53.0\%$ lower PPL than FP16 (19.912) and $54.0\%$ lower than AWQ 4-bit (20.332); on Llama~3.1~8B, WSQ 3-bit (7.303) closely approaches FP16 (7.244) with only $+0.8\%$ degradation. At 2-bit, WSQ recovers to a usable range on all three architectures (PPL 8.97--11.51), while OmniQuant 2-bit collapses (PPL 124.47 on Qwen3-8B in Table~\ref{tab:general}). This demonstrates that the unified operator $\hat{\mathbf{W}} = T^{-1}(Q_\Lambda(T(\mathbf{W})))$ is architecture-agnostic: 4-bit requires only scalar Lloyd-Max levels; 3-bit naturally invokes rotation as geometric warping; 2-bit further extends to high-dimensional lattice ($E_8$ VQ) and end-to-end QAT compensation.
 
 \subsection{Efficiency Analysis}
 
