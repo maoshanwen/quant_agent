@@ -133,16 +133,18 @@ def plot_2_jump_rate_vs_depth(data_dict, output_dir):
 
 def plot_3_distribution_comparison(data_dict, output_dir):
     """图3: 多层相似度分布对比."""
-    fig, ax = plt.subplots(figsize=(10, 6))
+    fig, ax = plt.subplots(figsize=(6, 4.5))
 
     colors = ['#1f77b4', '#ff7f0e', '#2ca02c']
 
+    all_sim_drops = []
     for i, layer in enumerate(sorted(data_dict.keys(), key=lambda x: int(x[1:]))):
         stats_dict = compute_statistics(data_dict[layer])
         sims = stats_dict['sims']
 
         # 转换为相似度下降 (1 - similarity) 以便可视化
         sim_drops = 1 - sims
+        all_sim_drops.append(sim_drops)
 
         # KDE
         from scipy.stats import gaussian_kde
@@ -150,14 +152,18 @@ def plot_3_distribution_comparison(data_dict, output_dir):
         x_range = np.linspace(sim_drops.min(), sim_drops.max(), 200)
         y = kde(x_range)
 
-        ax.plot(x_range, y, color=colors[i], linewidth=2, label=f'Layer {layer[1:]}')
+        ax.plot(x_range, y, color=colors[i], linewidth=2.5, label=f'Layer {layer[1:]}')
         ax.fill_between(x_range, y, alpha=0.3, color=colors[i])
 
-    ax.set_xlabel('1 - Cosine Similarity', fontsize=14)
-    ax.set_ylabel('Density', fontsize=14)
-    ax.set_title('Similarity Drop Distribution Across Layers\n(Shows non-normal, peaked distribution)', fontsize=16)
-    ax.legend(fontsize=12)
-    ax.tick_params(axis='both', labelsize=12)
+    # 裁掉 x 轴右侧空旷区域
+    x_max = max(np.percentile(d, 99.5) for d in all_sim_drops)
+    ax.set_xlim(0, x_max)
+
+    ax.set_xlabel('1 - Cosine Similarity', fontsize=16)
+    ax.set_ylabel('Density', fontsize=16)
+    ax.set_title('Similarity Drop Distribution Across Layers\n(Shows non-normal, peaked distribution)', fontsize=18)
+    ax.legend(fontsize=14)
+    ax.tick_params(axis='both', labelsize=13)
     ax.grid(alpha=0.3)
 
     plt.tight_layout()
