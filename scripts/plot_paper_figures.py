@@ -140,7 +140,7 @@ for label, mse, ppl, color, marker, size in data:
 ax_bot.plot([62.5, 63.2], [8.133, 8.387], 'r--', alpha=0.6, lw=1.5)
 ax_bot.annotate('', xy=(63.2, 8.387), xytext=(62.5, 8.133),
                 arrowprops=dict(arrowstyle='->', color='red', lw=1.5))
-ax_bot.text(75, 8.26, '<1% MSE diff\nbut PPL differs', fontsize=10, color='red', ha='left',
+ax_bot.text(150, 8.11, '<1% MSE diff\nbut PPL differs', fontsize=10, color='red', ha='left',
             bbox=dict(boxstyle='round,pad=0.2', facecolor='#ffeaa7', edgecolor='red', alpha=0.8))
 
 # μ-law annotation: highest MSE but good PPL
@@ -182,8 +182,6 @@ ax_bot.spines['top'].set_visible(False)
 # MSE ≠ PPL annotation spanning both panels
 fig.text(0.72, 0.52, 'MSE ≠ PPL', fontsize=16, fontweight='bold', color='red',
          ha='center', rotation=0, alpha=0.5)
-
-ax_top.set_title('MSE-PPL Decoupling: Weight MSE Does Not Predict Perplexity', fontsize=14, fontweight='bold')
 
 plt.savefig('docs/paper_wsq/figures/fig_mse_ppl_scatter.png', dpi=200, bbox_inches='tight')
 plt.close()
