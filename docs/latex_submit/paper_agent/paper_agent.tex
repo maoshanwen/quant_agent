@@ -190,7 +190,7 @@ QuIP\# @2 & 0.000 & 0.00 & 0.00 & 0.00 & 0.00 & 0.05 & 0.10 & 0.00 & 0.05 & 0.33
 }
 \end{table*}
 
-\textbf{SimuHome} exhibits the cleanest monotonic difficulty collapse: FP16 gradually decreases from L1 0.75 to L4 0.00, while quantization methods drop much faster---differences are small at L1 across methods, but L2/L3 sharply diverge. Pure WSQ @2 zeros out all layers, while Q-agent @2 still maintains residual capability at L1=0.55. \textbf{MatPlot}'s difficulty curve is non-monotonic: L2 is lower than both L1 and L3, reflecting that its difficulty stratification does not fully align with pure reasoning complexity; among 3-bit methods, QuIP\# @3 surpasses FP16 at 0.583 vs.\ 0.567, but at 2-bit all methods generally collapse (exec\_success $<$ 0.1). \textbf{ChinaTravel}'s structured output (schema) is relatively robust to quantization, with most methods near-perfect even at 3-bit, but at 2-bit methods diverge dramatically: OmniQuant @2 completely collapses, QuIP\# @2's schema drops to 0.333, while Q-agent @2 maintains 0.80.
+\textbf{SimuHome} exhibits the cleanest monotonic difficulty collapse: FP16 gradually decreases from L1 0.75 to L4 0.00, while quantization methods drop much faster---differences are small at L1 across methods, but L2/L3 sharply diverge. Pure WSQ @2 zeros out all layers, while Q-agent @2 still maintains residual capability at L1=0.55. \textbf{MatPlot}'s difficulty curve is non-monotonic: L2 is lower than both L1 and L3, reflecting that its difficulty stratification does not fully align with pure reasoning complexity; among 3-bit methods, QuIP\# @3 surpasses FP16 at 0.583 vs.\ 0.567, but at 2-bit all methods generally collapse (exec\_success $<$ 0.1). Figure~4 visualizes this collapse across representative samples. \textbf{ChinaTravel}'s structured output (schema) is relatively robust to quantization, with most methods near-perfect even at 3-bit, but at 2-bit methods diverge dramatically: OmniQuant @2 completely collapses, QuIP\# @2's schema drops to 0.333, while Q-agent @2 maintains 0.80.
 
 The three tasks collectively point to one conclusion: methods with similar PPL on general benchmarks can differ by several-fold on the high-difficulty layers of edge tasks. SimuHome's difficulty amplification effect is the cleanest and most visualizable; Figure~3 illustrates this phenomenon.
 
@@ -200,7 +200,13 @@ The three tasks collectively point to one conclusion: methods with similar PPL o
 \caption{SimuHome score across four difficulty levels (L1$\to$L4, left to right). The gray band at the bottom marks the collapse zone; the annotation arrow between L1 and L2 highlights that quantized lines descend far steeper than FP16. Evaluated on Qwen3-14B (group\_size=128) comparing FP16, 4/3/2-bit PTQ methods, and Q-agent---methods with near-identical PPL diverge sharply as difficulty rises.}
 \end{figure}
 
-To validate universality, we compare two architecturally different models. Qwen3 (GQA + sliding window) and Llama 3.1 (RoPE + GQA) both exhibit cliff-like drops from intermediate to high difficulty on SimuHome, confirming ``difficulty amplifies damage'' is a model-agnostic phenomenon. Notably, on Llama~3.1~8B, Q-agent @2 reaches 0.933 at L1 (exceeding FP16, Figure~4) but L2 still collapses to 0---QAT recovered simple-task capability but could not cure high-difficulty fragility, precisely motivating Agent online adaptation.
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/matplot_method_x_sample.png}
+\caption{MatPlotAgent method $\times$ sample comparison at 2-bit. Rows: FP16, OmniQuant @2, QuIP\# @2, Q-agent @2. Columns: four representative samples (\#9, \#11, \#36, \#78). Each cell shows the generated plot or a red $\times$ for execution failure, annotated with plot\_completeness (c). Q-agent @2 on \#36 achieves completeness=1.0, surpassing FP16 which fails with OverflowError.}
+\end{figure*}
+
+To validate universality, we compare two architecturally different models. Qwen3 (GQA + sliding window) and Llama 3.1 (RoPE + GQA) both exhibit cliff-like drops from intermediate to high difficulty on SimuHome, confirming ``difficulty amplifies damage'' is a model-agnostic phenomenon. Notably, on Llama~3.1~8B, Q-agent @2 reaches 0.933 at L1 (exceeding FP16, Figure~5) but L2 still collapses to 0---QAT recovered simple-task capability but could not cure high-difficulty fragility, precisely motivating Agent online adaptation.
 
 \begin{figure}[t]
 \centering
