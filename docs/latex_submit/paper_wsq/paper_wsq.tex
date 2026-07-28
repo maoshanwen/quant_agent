@@ -45,7 +45,7 @@ Modern weight quantization methods such as GPTQ and AWQ focus on improving round
 \begin{figure}[t]
 \centering
 \includegraphics[width=0.85\columnwidth]{figures/fig_intro_motivation_8b.png}
-\caption{Left---mismatch between uniform quantization levels and the LLM weight normal distribution: insufficient precision in the center (red shading), wasted codewords in the tails (orange shading); WSQ's non-uniform levels (orange dashed) match the distribution. Right---per-layer activation MSE (log scale) on Qwen3-8B: uniform quantization (blue) shows a sudden jump at L16 (495$\times$ amplification) with cascading escalation across L31--33; WSQ (orange) eliminates the L16 jump entirely and reduces final-layer MSE to 67.2\% of uniform.
+\caption{Left---mismatch between uniform quantization levels and the LLM weight normal distribution: insufficient precision in the center (red shading), wasted codewords in the tails (orange shading); WSQ's non-uniform levels (orange dashed) match the distribution. Right---per-layer activation MSE (log scale) on Qwen3-8B: uniform quantization (blue) shows a sudden jump at L16 (495$\times$ amplification) with cascading escalation across L31--33; WSQ (orange) eliminates the L16 jump entirely and reduces final-layer MSE to 67.2\% of uniform.}
 \label{fig:intro}
 \end{figure}
 
