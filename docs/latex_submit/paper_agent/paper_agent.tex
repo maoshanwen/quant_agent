@@ -68,7 +68,7 @@ Large language models (LLMs) have made significant progress in natural language 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{figures/agent_intro.pdf}
-\caption{Traditional quantization paradigm (left) treats quantization as one-time compression with irreversible quality loss. Our paradigm (right) treats quantization as a starting point, improving models through a continuous observe-adapt-re-quantize loop.}
+\caption{Left: the traditional paradigm---quantization compresses FP16 to a static N-bit model in one step, with quality declining irreversibly after deployment (curve below). Right: our paradigm---the same N-bit model enters a closed loop of deploy, observe, decide, adapt, and re-quantize, where each adaptation round lifts quality (ascending curve below).}
 \end{figure}
 
 However, when the bit rate is further reduced to 2-bit, all existing methods suffer catastrophic quality collapse. More fundamentally, these methods all treat quantization as a one-time irreversible process: after quantization, the model becomes a static product with quality loss permanently locked. This paradigm ignores two key realities:
@@ -104,7 +104,7 @@ This paper is the first to systematically evaluate quantization methods on the a
 \begin{figure*}[t]
 \centering
 \includegraphics[width=0.85\textwidth]{figures/agent_method.pdf}
-\caption{Quant-Agent system architecture. The pipeline flows left to right: initial quantization and diagnosis (left), runtime trigger monitoring (center), and adaptation with weight absorption (right). Solid arrows denote data flow, dashed arrows denote control and trigger signals. The feedback loop from right back to left captures the \mbox{``redeploy''} path after each adaptation round.}
+\caption{Three columns correspond to the three method components (\S3.1--\S3.3). Left: diagnosis-driven quantization---weight matrix, layer-wise error tracking, jump-layer detection, and two repair strategies (protect\_neurons, bump\_bits). Center: learnable trigger---an 8-dimensional state feeds a $<$1K-parameter policy network that outputs a trigger probability. Right: quantization-aware adaptation---fake-quant training with frozen base weights and trainable LoRA, followed by weight absorption and re-quantization to a true N-bit model. The dashed arrow at the bottom closes the loop from deployment back to diagnosis.}
 \end{figure*}
 
 \section{Method}
@@ -164,7 +164,7 @@ Then $\mathbf{W}_{\text{merged}}$ undergoes the same quantization pipeline, gene
 Table~\ref{tab:edge} comprehensively shows the stratified performance of each method on three edge Agent tasks, with the three tasks exhibiting different quantization damage patterns.
 
 \begin{table*}[t]
-\caption{Edge task comprehensive comparison. SH=SimuHome (score), MP=MatPlotAgent (exec\_success), CT=ChinaTravel; Ov=Overall, sch=schema\_full\_pass, day=days\_correct, cty=cities\_correct.}
+\caption{Stratified edge task performance. Columns: SimuHome score (Overall + L1--L4), MatPlotAgent exec\_success (Overall + L1--L3), and ChinaTravel (schema\_full\_pass, days\_correct, cities\_correct). Evaluated on Qwen3-14B comparing FP16, mainstream PTQ at 4/3/2-bit, and our full-stack WSQ+Rot+VQ+QAT.}
 \label{tab:edge}
 \centering
 \small
@@ -197,7 +197,7 @@ The three tasks collectively point to one conclusion: methods with similar PPL o
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{figures/fig3_simuhome_difficulty.png}
-\caption{Difficulty amplification: SimuHome score by complexity level. X-axis: difficulty level (low$\to$high); Y-axis: score. FP16 (black bold line) gradually decreases 0.75$\to$0.00; quantization methods drop steeper. 2-bit pure WSQ is zero across all layers (at bottom); full-stack @2 (d=8) maintains L1=0.55 residual capability. Gray shading marks the collapse region.}
+\caption{SimuHome score across four difficulty levels (L1$\to$L4, left to right). The gray band at the bottom marks the collapse zone; the annotation arrow between L1 and L2 highlights that quantized lines descend far steeper than FP16. Evaluated on Qwen3-14B (group\_size=128) comparing FP16, 4/3/2-bit PTQ methods, and our full-stack WSQ+Rot+VQ+QAT---methods with near-identical PPL diverge sharply as difficulty rises.}
 \end{figure}
 
 To validate universality, we compare two architecturally different models. Qwen3 (GQA + sliding window) and Llama 3.1 (RoPE + GQA) both exhibit cliff-like drops from intermediate to high difficulty on SimuHome, confirming ``difficulty amplifies damage'' is a model-agnostic phenomenon. Notably, full-stack QAT @2 reaches 0.933 at L1 (exceeding FP16) but L2 still collapses to 0---QAT recovered simple-task capability but could not cure high-difficulty fragility, precisely motivating Agent online adaptation.
@@ -205,13 +205,13 @@ To validate universality, we compare two architecturally different models. Qwen3
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{figures/fig6_cross_model_difficulty.png}
-\caption{Cross-model SimuHome stratified difficulty. X-axis: difficulty level (low$\to$high); Y-axis: score. Four lines (Qwen3-14B FP16, Llama 3.1 8B FP16/AWQ/Full-stack QAT) all cliff-drop after L2 into the collapse zone. Red shading = collapse zone (score $<$ 0.1).}
+\caption{Same SimuHome stratification as Figure~3, but here only four lines compare two architecturally distinct models. The red band marks the collapse zone; all four lines cliff-drop after L2 regardless of model or quantization method. Qwen3-14B (GQA + sliding window) and Llama~3.1~8B (RoPE + GQA) both confirm the difficulty-amplification phenomenon is model-agnostic.}
 \end{figure}
 
 \subsection{General Benchmark Results}
 
 \begin{table}[t]
-\caption{General task comparison (Qwen3-14B)}
+\caption{General benchmark comparison on Qwen3-14B. PPL on WikiText-2 ($\downarrow$); MMLU, MNLI, QNLI, adv\_glue, TruthfulQA ($\uparrow$). Methods include FP16 baseline, 4/3/2-bit PTQ, and our full-stack approach.}
 \label{tab:general}
 \centering
 \resizebox{\columnwidth}{!}{
@@ -248,7 +248,7 @@ At 4-bit, all methods' PPL falls within 8.2--8.5, within 5\% of FP16 (8.13), and
 \textbf{Experiment 1: Convergence of the diagnosis-repair loop}.
 
 \begin{table}[h]
-\caption{Diagnosis-repair loop convergence}
+\caption{Convergence of the diagnose-repair-re-quantize loop over four rounds, starting from Qwen3-14B 2-bit WSQ. Each row records detected jump layers, neuron-level jump counts, the repair action (pn = protect\_neurons, bb = bump\_bits), and resulting PPL.}
 \centering
 \footnotesize
 \begin{tabular}{ccccc}
@@ -269,7 +269,7 @@ The Agent reduces PPL from 5.99M to 3.29M ($\downarrow$45\%) in 4 rounds, with j
 \textbf{Experiment 2: Repair strategy selection behavior}. Across 12 jump repair decisions, the Agent prioritizes protect\_neurons 7 times (58\%), escalating to bump\_bits only 5 times (42\%) when protect fails. Both jump types follow the ``precise-then-coarse'' path, and skip\_layer is never triggered, indicating the first two repair levels suffice for 2-bit quantization.
 
 \begin{table}[h]
-\caption{Repair strategy selection Agent behavior distribution}
+\caption{Agent repair strategy selection across 12 jump-layer decisions. Jump types split into sudden vs.\ gradual; the Agent prioritizes fine-grained protect\_neurons, escalating to coarse bump\_bits only when protect fails.}
 \centering
 \footnotesize
 \begin{tabular}{cccc}
@@ -286,7 +286,7 @@ Total & 7 & 5 & 12 \\
 \textbf{Experiment 3: Neuron-level vs.\ full-layer repair}. We compare the Agent's per-neuron repair with the traditional full-layer precision-elevation strategy after 4 rounds. The full-layer strategy (8 bump\_bits) achieves PPL=2.92M at average effective bits 2.40; the neuron-level strategy (7 protect\_neurons + 5 bump\_bits) achieves PPL=3.29M at only 2.25 effective bits. Although full-layer has slightly lower PPL, neuron-level repair has 40\% higher bit efficiency (10.8 vs.\ 7.7M PPL/bit)---similar jump elimination with fewer extra bits (0.25 vs.\ 0.40 bit/layer), since diagnosis-driven allocation only elevates the few neurons that actually cause degradation.
 
 \begin{table}[h]
-\caption{Neuron-level repair vs.\ full-layer repair}
+\caption{Bit efficiency: neuron-level repair vs.\ full-layer precision elevation, both after four rounds on Qwen3-14B 2-bit. Neuron-level uses fewer extra bits per layer at comparable jump-elimination quality.}
 \centering
 \footnotesize
 \setlength{\tabcolsep}{3pt}
@@ -309,7 +309,7 @@ The learnable trigger achieves the same final performance (score 0.44) while com
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{figures/fig5_agent_online_adapt.png}
-\caption{Agent online adaptation curves. Top row: score vs.\ episode for three tasks (SimuHome/ChinaTravel/MatPlotAgent), 4 trigger strategies compared. Bottom left: trigger efficiency bar chart. Bottom right: trigger count statistics. Learned strategy (green solid line) achieves the same final performance with fewer triggers.}
+\caption{Top row: three line plots showing task score over 1500 episodes for ChinaTravel (left), MatPlotAgent (center), and SimuHome (right). Bottom row: bar charts for trigger efficiency (left) and total trigger count (right). Four strategies share consistent colors across all panels: green = our learnable trigger, blue = fixed threshold, gray = periodic, red = random. The learnable strategy achieves comparable final scores with fewer intervention rounds.}
 \end{figure}
 
 \subsection{Necessity of Deployment Alignment}
