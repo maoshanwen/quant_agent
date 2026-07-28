@@ -301,28 +301,32 @@ The root cause is that GPTQ's error-correction mechanism compensates quantizatio
 Table~\ref{tab:general} shows the general benchmark and edge agent task comparison on Qwen3-8B. WSQ's 4-bit PPL (8.353) closely approaches the FP16 baseline (7.801), and 3-bit PPL (8.945) still outperforms all baseline methods, benefiting from QAT's end-to-end compensation.
 
 \begin{table*}[t]
-\caption{General and edge task comparison (Qwen3-8B). TQA reports mc1/mc2.}
+\caption{General and edge task comparison (Qwen3-8B). TQA reports mc1/mc2. Best quantized result per column in \textbf{bold}; FP16 is the unquantized reference.}
 \label{tab:general}
 \centering
-\resizebox{0.85\textwidth}{!}{
-\begin{tabular}{cccccccccccc}
+\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{l c c c c c c c c c c}
 \toprule
+ & & \multicolumn{6}{c}{General} & \multicolumn{3}{c}{Edge Agent} \\
+\cmidrule(lr){3-8} \cmidrule(lr){9-11}
 Method & bits & PPL$\downarrow$ & MMLU$\uparrow$ & MNLI$\uparrow$ & QNLI$\uparrow$ & adv\_glue$\uparrow$ & TQA$\uparrow$ & MatPlot$\uparrow$ & SimuHome$\uparrow$ & ChinaTr.$\uparrow$ \\
 \midrule
-\textbf{FP16} & 16 & 7.801 & \textbf{0.748} & \textbf{0.805} & \textbf{0.913} & \textbf{0.716} & 0.351/0.552 & 0.363 & 0.425 & 0.011 \\
-AWQ & 4 & 8.925 & 0.735 & 0.786 & 0.839 & 0.698 & 0.351/0.553 & 0.404 & 0.388 & 0.006 \\
-OmniQuant & 4 & 9.358 & 0.725 & 0.811 & 0.556 & 0.695 & 0.342/0.548 & 0.390 & 0.343 & 0.233 \\
+FP16 & 16 & 7.801 & 0.748 & 0.805 & 0.913 & 0.716 & 0.351/0.552 & 0.363 & 0.425 & 0.011 \\
+\addlinespace
+AWQ & 4 & 8.925 & 0.735 & 0.786 & 0.839 & 0.698 & 0.351/0.553 & \textbf{0.404} & 0.388 & 0.006 \\
+OmniQuant & 4 & 9.358 & 0.725 & \textbf{0.811} & 0.556 & 0.695 & 0.342/0.548 & 0.390 & 0.343 & \textbf{0.233} \\
 OmniQuant & 3 & 11.394 & 0.639 & 0.644 & 0.540 & 0.589 & 0.322/0.524 & 0.200 & 0.317 & 0.200 \\
 OmniQuant & 2 & 124.47 & 0.231 & 0.358 & 0.506 & 0.432 & 0.301/0.533 & 0.110 & 0.000 & 0.000 \\
 LeanQuant & 4 & 9.000 & 0.736 & 0.776 & 0.896 & 0.706 & 0.338/0.538 & 0.367 & 0.425 & 0.000 \\
 LeanQuant & 3 & 9.334 & 0.696 & 0.711 & 0.840 & 0.686 & 0.361/0.554 & 0.050 & 0.150 & 0.000 \\
 LeanQuant & 2 & 12.880 & 0.441 & 0.544 & 0.512 & 0.476 & 0.296/0.481 & 0.000 & 0.000 & 0.000 \\
-\textbf{WSQ (ours)} & 4 & \textbf{8.353} & 0.748 & 0.802 & 0.897 & 0.709 & 0.338/0.538 & 0.321 & 0.425 & 0.009 \\
-\textbf{WSQ (ours)} & 3 & \textbf{8.945} & 0.692 & 0.785 & 0.872 & 0.633 & 0.294/0.471 & 0.229 & \textbf{0.488} & 0.006 \\
-\textbf{WSQ (ours)} & 2 & \textbf{10.916} & 0.509 & 0.543 & 0.507 & 0.480 & 0.269/0.450 & 0.033 & 0.000 & 0.026 \\
+\addlinespace
+\textbf{WSQ (ours)} & 4 & \textbf{8.353} & \textbf{0.748} & 0.802 & \textbf{0.897} & \textbf{0.709} & 0.338/0.538 & 0.321 & 0.425 & 0.009 \\
+\textbf{WSQ (ours)} & 3 & 8.945 & 0.692 & 0.785 & 0.872 & 0.633 & 0.294/0.471 & 0.229 & \textbf{0.488} & 0.006 \\
+\textbf{WSQ (ours)} & 2 & 10.916 & 0.509 & 0.543 & 0.507 & 0.480 & 0.269/0.450 & 0.033 & 0.000 & 0.026 \\
 \bottomrule
 \end{tabular}
-}
 \end{table*}
 
 WSQ 4-bit PPL (8.353) closely approaches the FP16 baseline (7.801), a $\Delta$PPL of only $+7.1\%$, attributable to QAT's end-to-end compensation on general corpus; the 3-bit PPL of 8.945 even approaches AWQ's 4-bit PPL (8.925), achieving 4-bit competitor performance at 3 bits. At 4-bit, WSQ reduces PPL by 6.4\% and 7.2\% relative to AWQ (8.925) and LeanQuant (9.000) respectively. On edge tasks, absolute scores on MatPlotAgent and ChinaTravel are low across all methods (0.00--0.40), but WSQ 4-bit matches FP16 on SimuHome (0.425) and 3-bit even exceeds it (0.488), indicating QAT effectively compensates instruction-following capability on edge tasks.
