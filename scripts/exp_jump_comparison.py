@@ -45,6 +45,7 @@ def parse_args():
     parser.add_argument("--group-size", type=int, default=128)
     parser.add_argument("--calib-text", type=str, default="eval/general/wikitext2/raw/test.txt")
     parser.add_argument("--max-seq-len", type=int, default=512)
+    parser.add_argument("--bits", type=int, default=4)
     parser.add_argument("--output", type=str, default="./results/jump_comparison.json")
     return parser.parse_args()
 
@@ -99,7 +100,7 @@ def capture_layer_outputs(model, inputs, device, num_layers):
     return layer_outputs
 
 
-def quantize_all_layers_inplace(model, method, num_layers, group_size=128):
+def quantize_all_layers_inplace(model, method, num_layers, group_size=128, bits=4):
     """原地量化所有层, 返回逐模块权重 MSE."""
     import torch
     import torch.nn as nn
@@ -122,9 +123,9 @@ def quantize_all_layers_inplace(model, method, num_layers, group_size=128):
             w = module.weight.data.float()
 
             if method == "uniform":
-                qw = AtomicOps.quantize_uniform(w, bits=4, group_size=group_size)
+                qw = AtomicOps.quantize_uniform(w, bits=bits, group_size=group_size)
             elif method == "wsq":
-                qw = AtomicOps.quantize_wsq(w, bits=4, group_size=group_size)
+                qw = AtomicOps.quantize_wsq(w, bits=bits, group_size=group_size)
             else:
                 raise ValueError(f"Unknown method: {method}")
 
@@ -207,7 +208,7 @@ def detect_jumps(layer_errors, method="iqr"):
     return jump_layers
 
 
-def per_neuron_attribution(model, tokenizer, inputs, target_layer, num_layers, group_size, device):
+def per_neuron_attribution(model, tokenizer, inputs, target_layer, num_layers, group_size, device, bits=4):
     """E5: Per-neuron activation MSE attribution for a specific layer.
 
     Returns:
@@ -255,9 +256,9 @@ def per_neuron_attribution(model, tokenizer, inputs, target_layer, num_layers, g
             orig_weights[key] = module.weight.data.clone()
             w = module.weight.data.float()
             if method == "uniform":
-                qw = AtomicOps.quantize_uniform(w, bits=4, group_size=group_size)
+                qw = AtomicOps.quantize_uniform(w, bits=bits, group_size=group_size)
             else:
-                qw = AtomicOps.quantize_wsq(w, bits=4, group_size=group_size)
+                qw = AtomicOps.quantize_wsq(w, bits=bits, group_size=group_size)
             w_deq = AtomicOps.dequantize(qw).float()
             module.weight.data = w_deq.to(module.weight.dtype)
 
@@ -347,7 +348,7 @@ def run_single_method(model, tokenizer, inputs, method, num_layers, group_size, 
 
     logger.info(f"  Quantizing {num_layers} layers with {method}...")
     t0 = time.time()
-    weight_mses = quantize_all_layers_inplace(model, method, num_layers, group_size)
+    weight_mses = quantize_all_layers_inplace(model, method, num_layers, group_size, bits=args.bits)
     quant_time = time.time() - t0
     logger.info(f"  Quantization done in {quant_time:.1f}s")
 
@@ -514,7 +515,7 @@ def main():
         jump_layer = results["uniform"]["jump_layers"][0]  # first jump layer
         logger.info(f"\n=== E5: Per-neuron attribution for jump layer {jump_layer} ===")
         neuron_results, weight_stats = per_neuron_attribution(
-            model, tokenizer, inputs, jump_layer, num_layers, args.group_size, device
+            model, tokenizer, inputs, jump_layer, num_layers, args.group_size, device, bits=args.bits
         )
         results["e5_neuron_attribution"] = {
             "target_layer": jump_layer,
