@@ -101,15 +101,15 @@ Existing quantization evaluation focuses mainly on general benchmarks such as Wi
 
 This paper is the first to systematically evaluate quantization methods on the above stratified difficulty edge Agent benchmarks, revealing the ``difficulty amplifies damage'' phenomenon---methods with similar PPL can differ by several-fold on high-difficulty tasks, a capability dimension that general benchmarks cannot capture.
 
-\section{Method}
-
-The core difficulty of quantization lies in the highly uneven distribution of errors; uniform precision allocation inevitably over-damages sensitive regions and wastes budget on insensitive ones. Therefore, every decision in the system should have a diagnostic basis. As shown in Figure~2, this paper unfolds this idea into three connected components: \S3.1 tracks errors layer-by-layer during compression to locate the few neurons that actually cause degradation and directionally elevates their precision; after deployment, task distributions drift and static configurations cannot remain optimal indefinitely, so \S3.2 lets the Agent learn from online experience when to re-engage; once engaged, \S3.3 learns compensation under real quantization noise and then absorbs it back into the weights via re-quantization, ensuring the deployment state is always a true N-bit model. The three components form a ``quantize $\to$ observe $\to$ trigger $\to$ adapt $\to$ redeploy'' closed loop, enabling the system to self-improve through continuous use.
-
 \begin{figure*}[t]
 \centering
 \includegraphics[width=0.7\textwidth, trim=0 25 0 25, clip]{figures/agent_method.pdf}
 \caption{Quant-Agent system architecture. The pipeline flows left to right: initial quantization and diagnosis (left), runtime trigger monitoring (center), and adaptation with weight absorption (right). Solid arrows denote data flow, dashed arrows denote control and trigger signals. The feedback loop from right back to left captures the \mbox{``redeploy''} path after each adaptation round.}
 \end{figure*}
+
+\section{Method}
+
+The core difficulty of quantization lies in the highly uneven distribution of errors; uniform precision allocation inevitably over-damages sensitive regions and wastes budget on insensitive ones. Therefore, every decision in the system should have a diagnostic basis. As shown in Figure~2, this paper unfolds this idea into three connected components: \S3.1 tracks errors layer-by-layer during compression to locate the few neurons that actually cause degradation and directionally elevates their precision; after deployment, task distributions drift and static configurations cannot remain optimal indefinitely, so \S3.2 lets the Agent learn from online experience when to re-engage; once engaged, \S3.3 learns compensation under real quantization noise and then absorbs it back into the weights via re-quantization, ensuring the deployment state is always a true N-bit model. The three components form a ``quantize $\to$ observe $\to$ trigger $\to$ adapt $\to$ redeploy'' closed loop, enabling the system to self-improve through continuous use.
 
 \subsection{Diagnosis-Driven Quantization}
 
