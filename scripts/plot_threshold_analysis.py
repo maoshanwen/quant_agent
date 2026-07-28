@@ -76,7 +76,6 @@ def plot_1_kurtosis_vs_depth(data_dict, output_dir):
     ax.axhline(y=0, color='red', linestyle='--', label='Normal Distribution (Kurtosis=0)')
     ax.set_xlabel('Layer Index', fontsize=17)
     ax.set_ylabel('Kurtosis', fontsize=17)
-    ax.set_title('Distribution Kurtosis vs Layer Depth\n(High kurtosis = peaked distribution = jump detection needed)', fontsize=18)
     ax.legend(fontsize=14)
     ax.tick_params(axis='both', labelsize=14)
     ax.grid(axis='y', alpha=0.3)
@@ -162,7 +161,6 @@ def plot_3_distribution_comparison(data_dict, output_dir):
 
     ax.set_xlabel('1 - Cosine Similarity', fontsize=16)
     ax.set_ylabel('Density', fontsize=16)
-    ax.set_title('Similarity Drop Distribution Across Layers\n(Shows non-normal, peaked distribution)', fontsize=18)
     ax.legend(fontsize=14)
     ax.tick_params(axis='both', labelsize=13)
     ax.grid(alpha=0.3)
@@ -286,11 +284,13 @@ def plot_6_qq_plot(data_dict, output_dir):
 
         ax = axes[i]
         stats.probplot(grads, dist='norm', plot=ax)
-        ax.set_title(f'Layer {layer[1:]}: Q-Q Plot\n(Deviation from line = non-normal)', fontsize=14)
         ax.set_xlabel('Theoretical Quantiles', fontsize=13)
         ax.set_ylabel('Ordered Values', fontsize=13)
         ax.tick_params(axis='both', labelsize=11)
         ax.grid(True, alpha=0.3)
+        ax.text(0.97, 0.03, f'Layer {layer[1:]}', transform=ax.transAxes,
+                fontsize=13, fontweight='bold', va='bottom', ha='right',
+                bbox=dict(boxstyle='round,pad=0.3', facecolor='wheat', alpha=0.8))
 
     plt.tight_layout()
     plt.savefig(output_dir / 'fig6_qq_plot.png', dpi=300)
