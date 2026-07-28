@@ -22,6 +22,11 @@
 
 \setcounter{secnumdepth}{2}
 
+% Tighten float spacing
+\addtolength{\textfloatsep}{-3pt}
+\addtolength{\intextsep}{-3pt}
+\addtolength{\floatsep}{-3pt}
+
 \title{From Jump Degradation to Warped-Space Quantization: Lifetime Tracking Reveals the Optimal Weight Quantizer for Large Language Models}
 \author{
     Anonymous Submission
@@ -143,12 +148,12 @@ L39 (cascade) & Uniform & 0.572 & 15738 & 0.0040 & 4345 \\
 
 \subsection{Warped-Space Quantization}
 
-\begin{figure*}[t]
+\begin{figure}[t]
 \centering
-\includegraphics[width=0.5\textwidth, height=0.3\textheight]{figures/wsq_method.pdf}
+\includegraphics[width=\columnwidth, height=0.3\textheight]{figures/wsq_method.pdf}
 \caption{WSQ three-stage progressive pipeline. Top (What happens?): atomic progressive quantization tracking discovers jump degradation points (sudden jumps and the L33--39 cascade). Middle (Why?): root cause diagnosis---mismatch between uniform levels and the normal weight distribution. Bottom (How to fix?): the ``warp $\to$ uniform lattice quantization $\to$ unwarp'' sandwich structure automatically produces distribution-matched non-uniform levels. The bottom formula is the unified expression; the three special cases correspond to scalar WSQ, rotation WSQ, and lattice WSQ.}
 \label{fig:method}
-\end{figure*}
+\end{figure}
 
 \S3.2 reduces the problem to a clear goal: compress each layer's error energy $\|E\|_F^2$ to the minimum. Since $\|E\|_F^2 = \sum_i (w_i - Q(w_i))^2$ is the sum of squared quantization errors over all weights, minimizing it requires making each weight's quantization error $(w_i - Q(w_i))$ as small as possible. The magnitude of the quantization error depends on the distance from the weight to the nearest quantization level: where levels are packed more densely, weights falling therein have smaller errors. Uniform quantization levels with equal spacing have overly large gaps in the dense center where weights concentrate, lacking precision, so many weights carry biased-large errors; in the sparse tails, levels are wasted. Thus, to minimize $\|E\|_F^2$, level spacing should match the weight density---dense where density is high, sparse where density is low. Warped-Space Quantization (WSQ) is designed precisely along this line: it maps the original weights to a ``warped space'' via companding, performs uniform quantization in that space, then reflects back to the original space; the inferred levels naturally exhibit ``dense center, sparse tails.'' Bennett \citep{bennett1948} proved that under the high-rate approximation, the optimal companding function satisfies $c'(w) \propto p(w)^{1/3}$, where $p(w)$ is the probability density of the weights. For a Gaussian source, this companding function allocates more quantization resources to high-density regions, minimizing each weight's quantization error and thereby compressing each layer's $\|E\|_F^2$ to about one-third of uniform quantization---suppressing cascading amplification and jumps at the energy-baseline level.
 
