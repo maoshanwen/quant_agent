@@ -60,6 +60,8 @@
 \author{}
 \date{}
 
+\setcounter{secnumdepth}{-2}
+
 \begin{document}
 \maketitle
 
@@ -289,9 +291,9 @@ These qualitative evidence supplement the quantitative metrics in Table~2 (main 
 
 \subsection{Comparison with Static QAT Baseline (EfficientQAT)}
 
-\textbf{Motivation}. Both Q-agent and EfficientQAT \citep{chen2024efficientqat} involve quantization-aware training (QAT), but their design philosophies are fundamentally different: EfficientQAT is one-time static QAT that updates all model parameters block-by-block during training; Q-agent trains only LoRA adapter parameters ($\sim$0.5\% trainable parameters) and achieves transparent deployment via weight absorption and re-quantization. This experiment aims to compare the two approaches' training overhead and adaptation capability from both practical and theoretical perspectives under controlled similar precision starting points.
+\textbf{Motivation}. Both Q-agent and EfficientQAT \citep{chen2025efficientqatefficientquantizationawaretraining} involve quantization-aware training (QAT), but their design philosophies are fundamentally different: EfficientQAT is one-time static QAT that updates all model parameters block-by-block during training; Q-agent trains only LoRA adapter parameters ($\sim$0.5\% trainable parameters) and achieves transparent deployment via weight absorption and re-quantization. This experiment aims to compare the two approaches' training overhead and adaptation capability from both practical and theoretical perspectives under controlled similar precision starting points.
 
-\textbf{Experimental setup}. Using Llama-3.1-8B-Instruct \citep{grattafiori2024llama3} as the base, 4-bit quantization (group size = 128), training data is WikiText-2 (2,000 samples, seq len = 2048) for both. EfficientQAT uses Block-AP training for 2 epochs (block-by-block training, each block independently loaded to GPU); Q-agent uses LoRA-QAT (rank = 16, alpha = 32) training for 1 epoch. Evaluation uniformly uses WikiText-2 PPL (2048 window, stride = 512).
+\textbf{Experimental setup}. Using Llama-3.1-8B-Instruct \citep{grattafiori2024llama3herdmodels} as the base, 4-bit quantization (group size = 128), training data is WikiText-2 (2,000 samples, seq len = 2048) for both. EfficientQAT uses Block-AP training for 2 epochs (block-by-block training, each block independently loaded to GPU); Q-agent uses LoRA-QAT (rank = 16, alpha = 32) training for 1 epoch. Evaluation uniformly uses WikiText-2 PPL (2048 window, stride = 512).
 
 \begin{table}[h]
 \caption{Static QAT (EfficientQAT) vs.\ Q-agent's LoRA-QAT on Llama-3.1-8B (w4g128). Rows compare PPL, trainable parameter ratio, training time, peak GPU memory, optimizer state, and deployment properties. Both trained on WikiText-2 (2,000 samples).}
@@ -363,7 +365,7 @@ This experiment is conducted on Qwen3-14B with WSQ 2-bit + Rot + VQ (d=8), using
 
 \section{Learnable Trigger Strategy Hyperparameter Sensitivity}
 
-\textbf{Experimental setup}. Simulated task distribution drift: 200 steps, 4 phases (wikitext $\to$ simuhome $\to$ mixed $\to$ wikitext), simulating dynamic task distribution changes in real deployment. Three trigger strategies compared: (1) fixed threshold (trigger when error rate $>$ 0.3); (2) fixed period (trigger every 20 steps); (3) learnable (2-layer MLP $8 \to 32 \to 1$, REINFORCE policy gradient update, sweeping $c_{\text{trigger}} \in \{0.01, 0.05, 0.1, 0.2, 0.5\}$). 50 episodes averaged per configuration.
+\textbf{Experimental setup}. Simulated task distribution drift: 200 steps, 4 phases (wikitext $\to$ simuhome $\to$ mixed $\to$ wikitext), simulating dynamic task distribution changes in real deployment. Three trigger strategies compared: (1) fixed threshold (trigger when error rate $>$ 0.3); (2) fixed period (trigger every 20 steps); (3) learnable (2-layer MLP $8 \to 32 \to 1$, REINFORCE \citep{roux2025taperedoffpolicyreinforcestable} policy gradient update, sweeping $c_{\text{trigger}} \in \{0.01, 0.05, 0.1, 0.2, 0.5\}$). 50 episodes averaged per configuration.
 
 \textbf{State features} (8-dimensional): recent success rate, success-rate gradient, failure-mode entropy, steps since last trigger, task difficulty, score variance, no-trigger proportion, last reward.
 

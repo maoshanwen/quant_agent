@@ -23,16 +23,21 @@ N_CHUNKS = 5  # 分成 5 个 chunk
 SEQ_LEN = 512
 TOP_K = 50  # 每层取 top-k 异常神经元
 
+import os as _os
+PROJECT_ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
+WIKI_RAW = _os.path.join(PROJECT_ROOT, "eval", "general", "wikitext2", "raw")
+SIMUHOME_BENCH = _os.path.join(PROJECT_ROOT, "eval", "edge_task", "SimuHome", "data", "benchmark")
 
-def load_model():
-    print("Loading model...")
+
+def load_model(model_path=MODEL_PATH):
+    print(f"Loading model: {model_path} ...")
     model = AutoModelForCausalLM.from_pretrained(
-        MODEL_PATH,
+        model_path,
         torch_dtype="auto",
         device_map="cuda",
         cache_dir=CACHE_DIR,
     ).eval()
-    tokenizer = AutoTokenizer.from_pretrained(MODEL_PATH, cache_dir=CACHE_DIR)
+    tokenizer = AutoTokenizer.from_pretrained(model_path, cache_dir=CACHE_DIR)
     return model, tokenizer
 
 
@@ -44,7 +49,7 @@ def load_different_datasets():
     datasets = {}
     
     # 1. wikitext2（维基百科文章）
-    wiki_path = "/home/wangsf/quant_agent/eval/general/wikitext2/raw"
+    wiki_path = WIKI_RAW
     wiki_texts = []
     for split in ["train.txt", "valid.txt"]:
         fpath = os.path.join(wiki_path, split)
@@ -57,7 +62,7 @@ def load_different_datasets():
     datasets["wikitext2"] = wiki_texts[:100]  # 取前 100 篇
     
     # 2. SimuHome（智能家居对话指令）
-    simuhome_path = "/home/wangsf/quant_agent/eval/edge_task/SimuHome/data/benchmark"
+    simuhome_path = SIMUHOME_BENCH
     simuhome_texts = []
     if os.path.exists(simuhome_path):
         for fname in os.listdir(simuhome_path)[:50]:  # 取前 50 个任务
@@ -65,11 +70,10 @@ def load_different_datasets():
                 fpath = os.path.join(simuhome_path, fname)
                 with open(fpath, "r") as f:
                     data = json.load(f)
-                    # 提取对话内容
-                    if "messages" in data:
-                        for msg in data["messages"]:
-                            if "content" in msg and len(msg["content"]) > 20:
-                                simuhome_texts.append(msg["content"])
+                    # 提取任务指令（query 字段为字符串）
+                    q = data.get("query")
+                    if isinstance(q, str) and len(q) > 20:
+                        simuhome_texts.append(q)
     datasets["simuhome"] = simuhome_texts[:100]
     
     # 3. 混合文本（用不同风格的文本）
@@ -138,13 +142,25 @@ def compute_overlap(set_a, set_b):
 
 
 def main():
-    model, tokenizer = load_model()
+    global TOP_K
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--model", default=MODEL_PATH)
+    ap.add_argument("--layers", default="6,33,39")
+    ap.add_argument("--output", default=OUTPUT_PATH)
+    ap.add_argument("--top-k", type=int, default=TOP_K)
+    args = ap.parse_args()
+
+    TOP_K = args.top_k
+
+    model, tokenizer = load_model(args.model)
     datasets = load_different_datasets()
-    
-    # 选 3 个代表性层：L6（突发跳变）, L33（级联区）, L39（尾部）
-    target_layers = [6, 33, 39]
+
+    # 选 3 个代表性层（默认 L6/L33/L39 对应 Qwen3-14B；其他模型请按层数调整）
+    target_layers = [int(x) for x in args.layers.split(",") if x.strip()]
     
     results = {
+        "model": args.model,
         "datasets": list(datasets.keys()),
         "top_k": TOP_K,
         "target_layers": target_layers,
@@ -180,9 +196,11 @@ def main():
         }
     
     # 保存
-    with open(OUTPUT_PATH, "w") as f:
+    out_path = args.output
+    _os.makedirs(_os.path.dirname(_os.path.abspath(out_path)), exist_ok=True)
+    with open(out_path, "w") as f:
         json.dump(results, f, indent=2)
-    print(f"\nResults saved to {OUTPUT_PATH}")
+    print(f"\nResults saved to {out_path}")
     
     # 打印总结
     print("\n=== 总结 ===")

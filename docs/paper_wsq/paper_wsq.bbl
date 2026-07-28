@@ -1,4 +1,4 @@
-\begin{thebibliography}{31}
+\begin{thebibliography}{34}
 \providecommand{\natexlab}[1]{#1}
 
 \bibitem[{Bennett(1948)}]{bennett1948}
@@ -16,10 +16,6 @@ Chee, J.; Kulesza, A.; Ghosh, A.; Cai, Y.; Dgh~Fouhey, D.; Song, H.~J.; and Kaut
 \newblock {QuIP\#}: Even Better {LLM} Quantization with {Hadamard} Incoherence and Lattice Codebooks.
 \newblock In \emph{International Conference on Machine Learning (ICML)}.
 
-\bibitem[{{ChinaTravel}(2024)}]{chinatravel2024}
-{ChinaTravel}. 2024.
-\newblock Benchmark for Evaluating {LLM} Agents in Travel Planning Tasks.
-
 \bibitem[{Dettmers et~al.(2023{\natexlab{a}})Dettmers, Pagnoni, Holtzman, and Zettlemoyer}]{dettmers2023qlora}
 Dettmers, T.; Pagnoni, A.; Holtzman, A.; and Zettlemoyer, L. 2023{\natexlab{a}}.
 \newblock {QLoRA}: Efficient Finetuning of Quantized {LLMs}.
@@ -35,6 +31,11 @@ Dong, Z.; Yao, Z.; Gholami, A.; Mahoney, M.~W.; and Keutzer, K. 2020.
 \newblock {HAWQ-V2}: Hessian Aware Trace-Weighted Quantization of Neural Networks.
 \newblock In \emph{Advances in Neural Information Processing Systems (NeurIPS)}.
 
+\bibitem[{Dubey et~al.(2024)Dubey, Jauhri, Pandey et~al.}]{grattafiori2024llama3}
+Dubey, A.; Jauhri, A.; Pandey, A.; et~al. 2024.
+\newblock The {Llama 3} Herd of Models.
+\newblock \emph{CoRR}, abs/2407.21783.
+
 \bibitem[{Egiazarian et~al.(2024)Egiazarian, Panferov, Kuznedelev, Frantar, Babenko, and Alistarh}]{egiazarian2024aqlm}
 Egiazarian, V.; Panferov, A.; Kuznedelev, D.; Frantar, E.; Babenko, A.; and Alistarh, D. 2024.
 \newblock Extreme Compression of Large Language Models via Additive Quantization.
@@ -48,6 +49,16 @@ Frantar, E.; and Alistarh, D. 2023.
 \bibitem[{Frantar et~al.(2023)Frantar, Ashkboos, Hoefler, and Alistarh}]{frantar2023gptq}
 Frantar, E.; Ashkboos, S.; Hoefler, T.; and Alistarh, D. 2023.
 \newblock {GPTQ}: Accurate Post-Training Quantization for Generative Pre-trained Transformers.
+\newblock In \emph{International Conference on Learning Representations (ICLR)}.
+
+\bibitem[{{Gemma Team} et~al.(2024){Gemma Team}, Riviere, Pathak et~al.}]{gemma2024}
+{Gemma Team}; Riviere, M.; Pathak, S.; et~al. 2024.
+\newblock Gemma 2: Improving Open Language Models at a Practical Size.
+\newblock arXiv:2408.00118.
+
+\bibitem[{Hendrycks et~al.(2021)Hendrycks, Burns, Basart, Zou, Mazeika, Song, and Steinhardt}]{hendrycks2020mmlu}
+Hendrycks, D.; Burns, C.; Basart, S.; Zou, A.; Mazeika, M.; Song, D.; and Steinhardt, J. 2021.
+\newblock Measuring Massive Multitask Language Understanding.
 \newblock In \emph{International Conference on Learning Representations (ICLR)}.
 
 \bibitem[{Li et~al.(2021)Li, Gong, Tan, Yang, Hu, Zhang, Yu, Wang, and Gu}]{li2021brecq}
@@ -80,9 +91,10 @@ Lloyd, S.~P. 1982.
 \newblock Least Squares Quantization in {PCM}.
 \newblock \emph{IEEE Transactions on Information Theory}, 28(2): 129--137.
 
-\bibitem[{{MatPlotAgent}(2024)}]{matplotagent2024}
-{MatPlotAgent}. 2024.
-\newblock Benchmark for Evaluating {LLM} Agents in Data Visualization Tasks.
+\bibitem[{Mao et~al.(2026)Mao, Zhang, Li, Qiao, Cai, Wu, and Liu}]{mao2026no}
+Mao, S.; Zhang, H.; Li, J.; Qiao, H.; Cai, C.; Wu, T.; and Liu, J. 2026.
+\newblock No outlier channels but with outlier blocks.
+\newblock In \emph{The Fourteenth International Conference on Learning Representations}.
 
 \bibitem[{Max(1960)}]{max1960}
 Max, J. 1960.
@@ -99,6 +111,11 @@ Nagel, M.; Amjad, R.~A.; Van~Baalen, M.; Louizos, C.; and Blankevoort, T. 2020.
 \newblock Up or Down? Adaptive Rounding for Post-Training Quantization.
 \newblock In \emph{International Conference on Learning Representations (ICLR)}.
 
+\bibitem[{Rajpurkar et~al.(2016)Rajpurkar, Zhang, Lopyrev, and Liang}]{rajpurkar2016squad}
+Rajpurkar, P.; Zhang, J.; Lopyrev, K.; and Liang, P. 2016.
+\newblock {SQuAD}: 100,000+ Questions for Machine Comprehension of Text.
+\newblock In \emph{Proceedings of the 2016 Conference on Empirical Methods in Natural Language Processing (EMNLP)}, 2383--2392.
+
 \bibitem[{Roy and Vetterli(2007)}]{roy2007effective}
 Roy, O.; and Vetterli, M. 2007.
 \newblock The Effective Rank: A Measure of Effective Dimensionality.
@@ -108,10 +125,6 @@ Roy, O.; and Vetterli, M. 2007.
 Shen, S.; Dong, Z.; Ye, J.; Ma, L.; Yao, Z.; Gholami, A.; Mahoney, M.~W.; and Keutzer, K. 2020.
 \newblock {Q-BERT}: Hessian Based Ultra Low Precision Quantization of {BERT}.
 \newblock In \emph{AAAI Conference on Artificial Intelligence}.
-
-\bibitem[{{SimuHome}(2024)}]{simuhome2024}
-{SimuHome}. 2024.
-\newblock Benchmark for Evaluating {LLM} Agents in Smart Home Control Tasks.
 
 \bibitem[{Song et~al.(2024)}]{song2024paroquant}
 Song, Y.; et~al. 2024.
@@ -127,6 +140,11 @@ Wang, A.; Singh, A.; Michael, J.; Hill, F.; Levy, O.; and Bowman, S.~R. 2018.
 Wei, X.; Gong, R.; Li, Y.; Liu, X.; Yu, F.; Wang, W.; and Gu, S. 2022.
 \newblock {QDrop}: Randomly Dropping Quantization for Extremely Low-Bit Post-Training Quantization.
 \newblock In \emph{International Conference on Learning Representations (ICLR)}.
+
+\bibitem[{Williams, Nangia, and Bowman(2018)}]{williams2018mnli}
+Williams, A.; Nangia, N.; and Bowman, S.~R. 2018.
+\newblock A Broad-Coverage Challenge Corpus for Sentence Understanding through Inference.
+\newblock In \emph{Proceedings of the 2018 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies (NAACL-HLT)}, 1112--1122.
 
 \bibitem[{Xiao et~al.(2023)Xiao, Lin, Seznec, Wu, Demouth, and Han}]{xiao2023smoothquant}
 Xiao, G.; Lin, J.; Seznec, M.; Wu, H.; Demouth, J.; and Han, S. 2023.

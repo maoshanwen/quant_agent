@@ -9,6 +9,22 @@ from typing import Optional
 logger = logging.getLogger(__name__)
 
 
+def _is_awq_model(model_path: str) -> bool:
+    """Check if model_path points to an AWQ quantized model."""
+    import os, json
+    config_path = os.path.join(model_path, "config.json")
+    if os.path.isfile(config_path):
+        try:
+            with open(config_path) as f:
+                cfg = json.load(f)
+            qcfg = cfg.get("quantization_config", {})
+            if qcfg.get("quant_method") == "awq":
+                return True
+        except Exception:
+            pass
+    return False
+
+
 class LocalModelClient:
     """Direct local model inference via transformers — no server needed."""
 
@@ -50,6 +66,14 @@ class LocalModelClient:
             from quant_agent.evaluator.model_loader import load_causal_lm_dequantized
             logger.info("Detected atomic packed model — dequantizing to dense for fast generation")
             self._model = load_causal_lm_dequantized(self.model_path, device=self._device)
+        elif (os.path.exists(os.path.join(self.model_path, "quant_config.json"))
+              or _is_awq_model(self.model_path)):
+            # AWQ quantized model — use AutoAWQ for proper loading
+            from awq import AutoAWQForCausalLM
+            logger.info("Detected AWQ model — loading with AutoAWQ")
+            awq_model = AutoAWQForCausalLM.from_quantized(
+                self.model_path, fuse_layers=False, trust_remote_code=True)
+            self._model = awq_model.model
         else:
             self._model = AutoModelForCausalLM.from_pretrained(
                 self.model_path,

@@ -54,7 +54,7 @@ Model & Method & Bits & PPL$\downarrow$ & MMLU$\uparrow$ & MNLI$\uparrow$ & QNLI
 }
 \end{table}
 
-Full-stack (WSQ+Rot+VQ+QAT) is effective across architectures: Qwen3 (QK-Norm), Gemma 2 (sliding window attention), Llama 3.1 (GQA) all show consistent patterns. The unified operator $\hat{W} = T^{-1}(Q_\Lambda(T(W)))$ exhibits different theoretical depth at different bit widths: 4-bit needs only scalar Lloyd-Max levels; 3-bit requires rotation as geometric warp; 2-bit extends to high-dimensional lattice ($E_8$ VQ) and end-to-end mapping (QAT). This is not engineering patchwork but the natural unfolding of the same mathematical structure under more extreme compression; 3-bit full-stack approaches or exceeds FP16, and 2-bit full-stack recovers to the usable range.
+Full-stack (WSQ+Rot+VQ+QAT) is effective across architectures: Qwen3 (QK-Norm), Gemma 2 (sliding window attention), Llama 3.1 (GQA) all show consistent patterns. The unified operator $\hat{\mathbf{W}} = T^{-1}(Q_\Lambda(T(\mathbf{W})))$ exhibits different theoretical depth at different bit widths: 4-bit needs only scalar Lloyd-Max levels; 3-bit requires rotation as geometric warp; 2-bit extends to high-dimensional lattice ($E_8$ VQ) and end-to-end mapping (QAT). This is not engineering patchwork but the natural unfolding of the same mathematical structure under more extreme compression; 3-bit full-stack approaches or exceeds FP16, and 2-bit full-stack recovers to the usable range.
 
 \begin{figure}[t]
 \centering
@@ -64,9 +64,9 @@ Full-stack (WSQ+Rot+VQ+QAT) is effective across architectures: Qwen3 (QK-Norm), 
 
 \section{Element-Level Compensation Strategy Analysis}
 
-Section~3.2 of the main text establishes that the only error dimension a quantizer can compress is $\|E\|_F^2$. A natural question arises: beyond improving level spacing (WSQ's core approach), do other element-level compensation strategies exist that can further reduce error energy? This appendix systematically examines four strategies, analyzing their viability under the 4-bit budget.
+Section~3.2 of the main text establishes that the only error dimension a quantizer can compress is $\|\mathbf{E}\|_F^2$. A natural question arises: beyond improving level spacing (WSQ's core approach), do other element-level compensation strategies exist that can further reduce error energy? This appendix systematically examines four strategies, analyzing their viability under the 4-bit budget.
 
-\textbf{B.1 Fourier frequency analysis}. We apply per-row FFT to the 4-bit quantization residual $R = W_{\text{fp16}} - \hat{W}_{\text{4bit}}$, testing whether residual energy concentrates at low frequencies---if so, a small number of Fourier coefficients could recover most of the error, enabling continuous-basis compression.
+\textbf{B.1 Fourier frequency analysis}. We apply per-row FFT to the 4-bit quantization residual $\mathbf{R} = \mathbf{W}_{\text{fp16}} - \hat{\mathbf{W}}_{\text{4bit}}$, testing whether residual energy concentrates at low frequencies---if so, a small number of Fourier coefficients could recover most of the error, enabling continuous-basis compression.
 
 \begin{table}[h]
 \caption{Fourier residual energy analysis (RTN 4-bit, group\_size=128)}
@@ -107,9 +107,9 @@ $p=1.0$\% & 35.2\% & 11--14\% & +0.488 & 4.613 \\
 
 At $p=0.1$\%, MSE is reduced by 11.1\% at a cost of only +0.049 bits---the only strategy effective within the 4-bit budget. However, sparse outlier storage introduces non-uniform memory access patterns, inconsistent with WSQ's design goal of zero extra storage and FP16-equivalent inference efficiency. WSQ eliminates the scale-stretching effect of outliers at the source through non-uniform levels, requiring no post-hoc compensation.
 
-\textbf{B.3 Residual quantization}. We stack $k$-bit residual quantization on top of 4-bit base quantization ($W \approx \hat{W}_{4\text{bit}} + \hat{R}_{k\text{bit}}$), testing whether residual quantization can significantly reduce error at low additional bit cost. The 4+2-bit scheme reduces MSE by approximately 75\%, but the total bit budget reaches 6-bit, exceeding the 4-bit target; 1-bit residual introduces additional error. Residual quantization is suitable for 6-bit and above scenarios, not for 4-bit extreme compression.
+\textbf{B.3 Residual quantization}. We stack $k$-bit residual quantization on top of 4-bit base quantization ($\mathbf{W} \approx \hat{\mathbf{W}}_{4\text{bit}} + \hat{\mathbf{R}}_{k\text{bit}}$), testing whether residual quantization can significantly reduce error at low additional bit cost. The 4+2-bit scheme reduces MSE by approximately 75\%, but the total bit budget reaches 6-bit, exceeding the 4-bit target; 1-bit residual introduces additional error. Residual quantization is suitable for 6-bit and above scenarios, not for 4-bit extreme compression.
 
-\textbf{B.4 Row pairing transform}. We identify row pairs with high cosine similarity in the weight matrix, apply sum/diff orthogonal transforms, then quantize---testing whether the reduced scale of diff rows lowers total MSE. Experiments show that sum/diff transforms do reduce diff-row scales by 40--60\% on average, but sum-row scales increase correspondingly---the orthogonal transform only redistributes error energy without reducing the total. This is consistent with the theoretical bound in Section~3.2 of the main text: orthogonal transforms preserve the Frobenius norm ($\|E\|_F^2 = \|EH^\top\|_F^2$), and cannot reduce the total error energy.
+\textbf{B.4 Row pairing transform}. We identify row pairs with high cosine similarity in the weight matrix, apply sum/diff orthogonal transforms, then quantize---testing whether the reduced scale of diff rows lowers total MSE. Experiments show that sum/diff transforms do reduce diff-row scales by 40--60\% on average, but sum-row scales increase correspondingly---the orthogonal transform only redistributes error energy without reducing the total. This is consistent with the theoretical bound in Section~3.2 of the main text: orthogonal transforms preserve the Frobenius norm ($\|\mathbf{E}\|_F^2 = \|\mathbf{E}\mathbf{H}^\top\|_F^2$), and cannot reduce the total error energy.
 
 \section{Jump Detection Hyperparameter Sensitivity}
 
@@ -152,7 +152,7 @@ MAD(4) & 26 & 5.2\% & 17 & 3.4\% & 5.40 \\
 
 \section{Full-Stack Ablation (2-bit)}
 
-Section~A shows full-stack (WSQ+Rot+VQ+QAT) recovers Qwen3-14B 2-bit PPL to 8.970. To isolate component contributions of the unified framework $\hat{W}=T^{-1}(Q_\Lambda(T(W)))$, we design incremental ablation on Qwen3-14B: starting from pure WSQ2, sequentially adding rotation ($T_{\text{geometric}}=H$, enforcing normality), vector quantization ($E_8$ lattice codebook, dimension $d$, exploiting correlations), and quantization-aware adaptation training (QAT, end-to-end residual compensation).
+Section~A shows full-stack (WSQ+Rot+VQ+QAT) recovers Qwen3-14B 2-bit PPL to 8.970. To isolate component contributions of the unified framework $\hat{\mathbf{W}}=T^{-1}(Q_\Lambda(T(\mathbf{W})))$, we design incremental ablation on Qwen3-14B: starting from pure WSQ2, sequentially adding rotation ($T_{\text{geometric}}=\mathbf{H}$, enforcing normality), vector quantization ($E_8$ lattice codebook, dimension $d$, exploiting correlations), and quantization-aware adaptation training (QAT, end-to-end residual compensation).
 
 \begin{table}[h]
 \caption{Full-stack incremental ablation (2-bit)}

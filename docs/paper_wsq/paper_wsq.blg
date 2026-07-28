@@ -3,44 +3,48 @@ Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
 The top-level auxiliary file: paper_wsq.aux
 The style file: aaai2027.bst
 Database file #1: paper_wsq.bib
-You've used 31 entries,
+Warning--I didn't find a database entry for "simuhome2024"
+Warning--I didn't find a database entry for "matplotagent2024"
+Warning--I didn't find a database entry for "chinatravel2024"
+You've used 34 entries,
             2840 wiz_defined-function locations,
-            709 strings with 9541 characters,
-and the built_in function-call counts, 20408 in all, are:
-= -- 1452
-> -- 1379
+            733 strings with 10515 characters,
+and the built_in function-call counts, 23892 in all, are:
+= -- 1710
+> -- 1632
 < -- 0
-+ -- 514
-- -- 480
-* -- 1468
-:= -- 3548
-add.period$ -- 121
-call.type$ -- 31
-change.case$ -- 307
-chr.to.int$ -- 32
-cite$ -- 31
-duplicate$ -- 1359
-empty$ -- 1269
-format.name$ -- 551
-if$ -- 3805
++ -- 609
+- -- 568
+* -- 1744
+:= -- 4083
+add.period$ -- 136
+call.type$ -- 34
+change.case$ -- 353
+chr.to.int$ -- 35
+cite$ -- 34
+duplicate$ -- 1582
+empty$ -- 1474
+format.name$ -- 657
+if$ -- 4495
 int.to.chr$ -- 3
 int.to.str$ -- 1
-missing$ -- 314
-newline$ -- 156
-num.names$ -- 124
-pop$ -- 773
+missing$ -- 366
+newline$ -- 174
+num.names$ -- 136
+pop$ -- 893
 preamble$ -- 1
-purify$ -- 265
+purify$ -- 303
 quote$ -- 0
-skip$ -- 594
+skip$ -- 706
 stack$ -- 0
-substring$ -- 413
-swap$ -- 636
+substring$ -- 530
+swap$ -- 762
 text.length$ -- 0
 text.prefix$ -- 0
 top$ -- 0
-type$ -- 279
+type$ -- 306
 warning$ -- 0
-while$ -- 130
+while$ -- 148
 width$ -- 0
-write$ -- 372
+write$ -- 417
+(There were 3 warnings)

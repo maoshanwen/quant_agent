@@ -1,0 +1,80 @@
+{
+  "experiment": "fullstack_progressive_diagnosis",
+  "model": "/home/wangsf/maosw/used/model/qwen3_14B",
+  "calib_text": "请帮我查询客厅里有哪些设备，然后把客厅的灯光亮度调到 50%，接着把卧室的空调温度设置为 26 度。",
+  "method": "iqr",
+  "rounds": [
+    {
+      "round": 0,
+      "label": "纯 WSQ2（初始）",
+      "action": "—",
+      "ppl": 676159,
+      "n_jump_layers": 8,
+      "n_neuron_jumps": 2342,
+      "jump_layer_ids": [
+        38,
+        6,
+        37,
+        34,
+        36,
+        32,
+        35,
+        33
+      ]
+    },
+    {
+      "round": 1,
+      "label": "+旋转",
+      "action": "apply_rotation",
+      "ppl": 39049,
+      "n_jump_layers": 8,
+      "n_neuron_jumps": 2277,
+      "jump_layer_ids": [
+        38,
+        36,
+        39,
+        37,
+        34,
+        6,
+        32,
+        35
+      ]
+    },
+    {
+      "round": 2,
+      "label": "+VQ(d=4)",
+      "action": "apply_vq",
+      "ppl": 52.16,
+      "n_jump_layers": 6,
+      "n_neuron_jumps": 1773,
+      "jump_layer_ids": [
+        38,
+        6,
+        37,
+        36,
+        34,
+        19
+      ]
+    },
+    {
+      "round": 3,
+      "label": "+QAT(d=8)",
+      "action": "apply_qat",
+      "ppl": 8.97,
+      "n_jump_layers": 10,
+      "n_neuron_jumps": 3516,
+      "jump_layer_ids": [
+        6,
+        38,
+        19,
+        27,
+        37,
+        34,
+        24,
+        36,
+        22,
+        35
+      ]
+    }
+  ]
+}

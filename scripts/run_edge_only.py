@@ -135,16 +135,16 @@ def main():
     args = parser.parse_args()
 
     results = {}
-    run_matplot = args.task is None or args.task == "matplot"
-    run_chinatravel = args.task is None or args.task == "chinatravel"
+    do_matplot = args.task is None or args.task == "matplot"
+    do_chinatravel = args.task is None or args.task == "chinatravel"
 
-    if run_matplot:
+    if do_matplot:
         logger.info("=" * 60)
         logger.info("MatPlot Edge Task")
         logger.info("=" * 60)
         results["matplot"] = run_matplot(args.model, args.matplot_data, args.max_samples)
 
-    if run_chinatravel:
+    if do_chinatravel:
         logger.info("=" * 60)
         logger.info("ChinaTravel Edge Task")
         logger.info("=" * 60)

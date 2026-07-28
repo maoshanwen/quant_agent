@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.6.7)  27 JUL 2026 14:01
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.6.7)  28 JUL 2026 12:04
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -265,8 +265,8 @@ LaTeX Font Info:    Trying to load font information for U+msb on input line 54.
  (/Users/sharon/Library/TinyTeX/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
-Overfull \hbox (2.61545pt too wide) in paragraph at lines 57--58
-\OT1/cmr/m/n/10 win-dow at-ten-tion), Llama 3.1 (GQA) all show con-sis-tent pat-terns. The uni-fied op-er-a-tor $[] = \OML/cmm/m/it/10 T[]\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 Q[]\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 T\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 W\OT1/cmr/m/n/10 )))$
+Overfull \hbox (5.04587pt too wide) in paragraph at lines 57--58
+\OT1/cmr/m/n/10 win-dow at-ten-tion), Llama 3.1 (GQA) all show con-sis-tent pat-terns. The uni-fied op-er-a-tor $[] = \OML/cmm/m/it/10 T[]\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 Q[]\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 T\OT1/cmr/m/n/10 (\OT1/cmr/bx/n/10 W\OT1/cmr/m/n/10 )))$
  []
 
 <figures/fig6_cross_model_difficulty.png, id=1, 643.203pt x 281.853pt>
@@ -299,15 +299,15 @@ L3 programming layer <2026-05-26>
  ***********
  ) 
 Here is how much of TeX's memory you used:
- 5015 strings out of 469157
- 79684 string characters out of 5459492
+ 5021 strings out of 469157
+ 79741 string characters out of 5459492
  502280 words of memory out of 5000000
- 33989 multiletter control sequences out of 15000+600000
- 634686 words of font info for 67 fonts, out of 8000000 for 9000
+ 33992 multiletter control sequences out of 15000+600000
+ 635617 words of font info for 70 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
  57i,9n,65p,858b,325s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx9.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr17.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmti10.pfb>
-Output written on paper_wsq_appendix.pdf (5 pages, 495734 bytes).
+Output written on paper_wsq_appendix.pdf (5 pages, 495252 bytes).
 PDF statistics:
  95 PDF objects out of 1000 (max. 8388607)
  55 compressed objects within 1 object stream

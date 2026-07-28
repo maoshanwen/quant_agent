@@ -1,0 +1,19 @@
+\begin{thebibliography}{3}
+\providecommand{\natexlab}[1]{#1}
+
+\bibitem[{Chen et~al.(2025)Chen, Shao, Xu, Wang, Gao, Zhang, and Luo}]{chen2025efficientqatefficientquantizationawaretraining}
+Chen, M.; Shao, W.; Xu, P.; Wang, J.; Gao, P.; Zhang, K.; and Luo, P. 2025.
+\newblock {EfficientQAT}: Efficient Quantization-Aware Training for Large Language Models.
+\newblock arXiv:2407.11062.
+
+\bibitem[{Grattafiori et~al.(2024)Grattafiori, Dubey, Jauhri, Pandey, Kadian, Al-Dahle, Letman, Mathur, Schelten, Vaughan et~al.}]{grattafiori2024llama3herdmodels}
+Grattafiori, A.; Dubey, A.; Jauhri, A.; Pandey, A.; Kadian, A.; Al-Dahle, A.; Letman, A.; Mathur, A.; Schelten, A.; Vaughan, A.; et~al. 2024.
+\newblock The {Llama 3} Herd of Models.
+\newblock arXiv:2407.21783.
+
+\bibitem[{Roux et~al.(2025)Roux, Bellemare, Lebensold, Bergeron, Greaves, Fréchette, Pelletier, Thibodeau-Laufer, Toth, and Work}]{roux2025taperedoffpolicyreinforcestable}
+Roux, N.~L.; Bellemare, M.~G.; Lebensold, J.; Bergeron, A.; Greaves, J.; Fréchette, A.; Pelletier, C.; Thibodeau-Laufer, E.; Toth, S.; and Work, S. 2025.
+\newblock Tapered Off-Policy REINFORCE: Stable and efficient reinforcement learning for LLMs.
+\newblock arXiv:2503.14286.
+
+\end{thebibliography}

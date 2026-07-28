@@ -1,159 +1,159 @@
 \begin{thebibliography}{31}
 \providecommand{\natexlab}[1]{#1}
 
-\bibitem[{Ashkboos et~al.(2024)Ashkboos, Mohtashami, Croci, Li, Jaggi, Alistarh, Hoefler, and Hensman}]{quarot}
-Ashkboos, S.; Mohtashami, A.; Croci, M.~L.; Li, B.; Jaggi, M.; Alistarh, D.; Hoefler, T.; and Hensman, J. 2024.
-\newblock {QuaRot}: Outlier-free 4-bit Inference in Rotated {LLMs}.
-\newblock \emph{Advances in Neural Information Processing Systems (NeurIPS)}, 37: 100213--100240.
+\bibitem[{Ashkboos et~al.(2024)Ashkboos, Mohtashami, Croci, Li, Cameron, Jaggi, Jaggi, Hoefler, and Hensman}]{Ashkboos2024QuaRotO4}
+Ashkboos, S.; Mohtashami, A.; Croci, M.~L.; Li, B.; Cameron, P.; Jaggi, M.; Jaggi, M.; Hoefler, T.; and Hensman, J. 2024.
+\newblock {QuaRot}: Outlier-Free 4-Bit Inference in Rotated {LLMs}.
+\newblock \emph{ArXiv}, abs/2404.00456.
 
-\bibitem[{Chee et~al.(2024)Chee, Kulesza, Ghosh, Cai, Dgh~Fouhey, Song, and Kautz}]{chee2024quipp}
-Chee, J.; Kulesza, A.; Ghosh, A.; Cai, Y.; Dgh~Fouhey, D.; Song, H.~J.; and Kautz, J. 2024.
-\newblock {QuIP\#}: Even Better {LLM} Quantization with {Hadamard} Incoherence and Lattice Codebooks.
-\newblock In \emph{International Conference on Machine Learning (ICML)}.
-
-\bibitem[{Chen et~al.(2025)Chen, Shao, Xu, Wang, Gao, Zhang, Qiao, and Luo}]{chen2024efficientqat}
-Chen, M.; Shao, W.; Xu, P.; Wang, J.; Gao, P.; Zhang, K.; Qiao, Y.; and Luo, P. 2025.
+\bibitem[{Chen et~al.(2025)Chen, Shao, Xu, Wang, Gao, Zhang, and Luo}]{chen2025efficientqatefficientquantizationawaretraining}
+Chen, M.; Shao, W.; Xu, P.; Wang, J.; Gao, P.; Zhang, K.; and Luo, P. 2025.
 \newblock {EfficientQAT}: Efficient Quantization-Aware Training for Large Language Models.
-\newblock In \emph{Annual Meeting of the Association for Computational Linguistics (ACL)}.
+\newblock arXiv:2407.11062.
 
-\bibitem[{Dettmers et~al.(2023)Dettmers, Pagnoni, Holtzman, and Zettlemoyer}]{dettmers2023qlora}
-Dettmers, T.; Pagnoni, A.; Holtzman, A.; and Zettlemoyer, L. 2023.
-\newblock {QLoRA}: Efficient Finetuning of Quantized Language Models.
-\newblock In \emph{Advances in Neural Information Processing Systems (NeurIPS)}.
+\bibitem[{Chen et~al.(2026)Chen, Chen, Arik, Sra, Pfister, and Yoon}]{chen2026coda}
+Chen, Z.; Chen, J.; Arik, S.~O.; Sra, M.; Pfister, T.; and Yoon, J. 2026.
+\newblock {CoDA}: Agentic Systems for Collaborative Data Visualization.
+\newblock In \emph{The Fourteenth International Conference on Learning Representations}.
 
-\bibitem[{Dettmers et~al.(2024)Dettmers, Svirschevski, Egiazarian, Kuznedelev, Frantar, Ashkboos, Borzunov, Hoefler, and Alistarh}]{dettmers2023spqr}
-Dettmers, T.; Svirschevski, R.; Egiazarian, V.; Kuznedelev, D.; Frantar, E.; Ashkboos, S.; Borzunov, A.; Hoefler, T.; and Alistarh, D. 2024.
+\bibitem[{Dettmers et~al.(2023{\natexlab{a}})Dettmers, Pagnoni, Holtzman, and Zettlemoyer}]{dettmers2023qloraefficientfinetuningquantized}
+Dettmers, T.; Pagnoni, A.; Holtzman, A.; and Zettlemoyer, L. 2023{\natexlab{a}}.
+\newblock {QLoRA}: Efficient Finetuning of Quantized {LLMs}.
+\newblock arXiv:2305.14314.
+
+\bibitem[{Dettmers et~al.(2023{\natexlab{b}})Dettmers, Svirschevski, Egiazarian, Kuznedelev, Frantar, Ashkboos, Borzunov, Hoefler, and Alistarh}]{dettmers2023spqrsparsequantizedrepresentationnearlossless}
+Dettmers, T.; Svirschevski, R.; Egiazarian, V.; Kuznedelev, D.; Frantar, E.; Ashkboos, S.; Borzunov, A.; Hoefler, T.; and Alistarh, D. 2023{\natexlab{b}}.
 \newblock {SpQR}: A Sparse-Quantized Representation for Near-Lossless {LLM} Weight Compression.
-\newblock In \emph{International Conference on Learning Representations (ICLR)}.
+\newblock arXiv:2306.03078.
 
-\bibitem[{Dong et~al.(2020)Dong, Yao, Gholami, Mahoney, and Keutzer}]{dong2020hawqv2}
-Dong, Z.; Yao, Z.; Gholami, A.; Mahoney, M.~W.; and Keutzer, K. 2020.
-\newblock {HAWQ-V2}: Hessian Aware Trace-Weighted Quantization of Neural Networks.
-\newblock In \emph{Advances in Neural Information Processing Systems (NeurIPS)}.
+\bibitem[{Dong et~al.(2019)Dong, Yao, Cai, Arfeen, Gholami, Mahoney, and Keutzer}]{dong2019hawqv2hessianawaretraceweighted}
+Dong, Z.; Yao, Z.; Cai, Y.; Arfeen, D.; Gholami, A.; Mahoney, M.~W.; and Keutzer, K. 2019.
+\newblock {HAWQ-V2}: Hessian Aware trace-Weighted Quantization of Neural Networks.
+\newblock arXiv:1911.03852.
 
-\bibitem[{Dubey et~al.(2024)Dubey, Jauhri, Pandey et~al.}]{grattafiori2024llama3}
-Dubey, A.; Jauhri, A.; Pandey, A.; et~al. 2024.
-\newblock The {Llama 3} Herd of Models.
-\newblock \emph{CoRR}, abs/2407.21783.
-
-\bibitem[{Fifty et~al.(2025)Fifty, Junkins, Duan, Iyengar, Liu, Amid, Thrun, and R{\'e}}]{rotationtrick}
-Fifty, C.; Junkins, R.~G.; Duan, D.; Iyengar, A.; Liu, J.~W.; Amid, E.; Thrun, S.; and R{\'e}, C. 2025.
+\bibitem[{Fifty et~al.(2025)Fifty, Junkins, Duan, Iyengar, Liu, Amid, Thrun, and R\'e}]{fifty2025restructuringvectorquantizationrotation}
+Fifty, C.; Junkins, R.~G.; Duan, D.; Iyengar, A.; Liu, J.~W.; Amid, E.; Thrun, S.; and R\'e, C. 2025.
 \newblock Restructuring Vector Quantization with the Rotation Trick.
-\newblock In \emph{International Conference on Learning Representations (ICLR)}.
+\newblock arXiv:2410.06424.
 
-\bibitem[{Frantar et~al.(2023)Frantar, Ashkboos, Hoefler, and Alistarh}]{frantar2023gptq}
+\bibitem[{Frantar et~al.(2023)Frantar, Ashkboos, Hoefler, and Alistarh}]{frantar2023gptqaccurateposttrainingquantization}
 Frantar, E.; Ashkboos, S.; Hoefler, T.; and Alistarh, D. 2023.
 \newblock {GPTQ}: Accurate Post-Training Quantization for Generative Pre-trained Transformers.
-\newblock In \emph{International Conference on Learning Representations (ICLR)}.
+\newblock arXiv:2210.17323.
 
-\bibitem[{{Gemma Team} et~al.(2024){Gemma Team}, Riviere, Pathak, Sessa, Hardin, Bhupatiraju, Hussenot, Mesnard, Shahriari, Ram{\'e}, Ferret, Liu, Tafti, Casbon, Ramos, Kumar, Le~Lan, Jerome, Tsitsulin, Vieillard, Stanczyk, Girgin, Momchev, Hoffman, Thakoor, Grill, Neyshabur, Bachem, Walton, Severyn, Parrish, Ahmad, Hutchison, Abdagic, Carl, Shen, Brock, Coenen, Laforge, Paterson, Bastian, Piot, Wu, Royal, Chen, Kumar, Perry, Welty, Choquette-Choo, Sinopalnikov, Weinberger, Vijaykumar, Rogozi{\'n}ska, Herbison, Bandy, Wang, Noland, Senter, Eltyshev, Visin, Rasskin, Wei, Cameron, Martins, Dharmadhikari, Hashemi, Klimczak-Pluci{\'n}ska, Batra, Dhand, Nardini, Mein, Zhou, Svensson, Stanway, Chan, Iljazi, Becker, Fernandez, van Amersfoort, Gordon, Lipschultz, Newlan, Ji, Mohamed, Badola, Black, Millican, McDonell, Nguyen, Sodhia, Greene, Sj{\oe}sund, Usui, Sifre, Heuermann, Lago, McNealus, Soares, Dixon, Martins, Rahtz, Davidow, Miller, Watson, Risdal, Kazemi, Moynihan, Zhang, Kahng, Park, Rahman, Khatwani, Dao, Bardoliwalla, Devanathan, Dumai, Chauhan, Wahltinez, Botarda, Barnes, Barham, Michel, Jin, Georgiev, Culliton, Kuppala, Comanescu, Merhej, Jana, Rokni, Agarwal, Mullins, Saadat, Mc~Carthy, Cogan, Perrin, Arnold, Krause, Dai, Garg, Sheth, Ronstrom, Chan, Jordan, Yu, Eccles, Hennigan, Kocisky, Doshi, Jain, Yadav, Meshram, Dharmadhikari, Barkley, Wei, Ye, Han, Kwon, Xu, Shen, Gong, Wei, Cotruta, Kirk, Rao, Giang, Peran, Warkentin, Collins, Barral, Ghahramani, Hadsell, Sculley, Banks, Dragan, Petrov, Vinyals, Dean, Hassabis, Kavukcuoglu, Farabet, Buchatskaya, Borgeaud, Fiedel, Joulin, Kenealy, Dadashi, and Andreev}]{gemma2024}
-{Gemma Team}; Riviere, M.; Pathak, S.; Sessa, P.~G.; Hardin, C.; Bhupatiraju, S.; Hussenot, L.; Mesnard, T.; Shahriari, B.; Ram{\'e}, A.; Ferret, J.; Liu, P.; Tafti, P.; Casbon, M.; Ramos, S.; Kumar, R.; Le~Lan, C.; Jerome, S.; Tsitsulin, N.; Vieillard, N.; Stanczyk, P.; Girgin, S.; Momchev, N.; Hoffman, M.; Thakoor, S.; Grill, J.-B.; Neyshabur, B.; Bachem, O.; Walton, A.; Severyn, A.; Parrish, A.; Ahmad, A.; Hutchison, A.; Abdagic, A.; Carl, A.; Shen, A.; Brock, A.; Coenen, A.; Laforge, A.; Paterson, A.; Bastian, B.; Piot, B.; Wu, B.; Royal, B.; Chen, C.; Kumar, C.; Perry, C.; Welty, C.; Choquette-Choo, C.~A.; Sinopalnikov, D.; Weinberger, D.; Vijaykumar, D.; Rogozi{\'n}ska, D.; Herbison, D.; Bandy, E.; Wang, E.; Noland, E.; Senter, E.; Eltyshev, E.; Visin, F.; Rasskin, G.; Wei, G.; Cameron, G.; Martins, G.; Dharmadhikari, H.; Hashemi, H.; Klimczak-Pluci{\'n}ska, H.; Batra, H.; Dhand, H.; Nardini, I.; Mein, J.; Zhou, J.~P.; Svensson, J.; Stanway, J.; Chan, J.; Iljazi, J.; Becker, J.; Fernandez, J.; van Amersfoort, J.; Gordon, J.; Lipschultz, J.; Newlan, J.; Ji, J.-y.; Mohamed, K.; Badola, K.; Black, K.; Millican, K.; McDonell, K.; Nguyen, K.; Sodhia, K.; Greene, K.; Sj{\oe}sund, L.~L.; Usui, L.; Sifre, L.; Heuermann, L.; Lago, L.; McNealus, L.; Soares, L.~B.; Dixon, L.; Martins, L.; Rahtz, M.; Davidow, M.; Miller, M.; Watson, M.; Risdal, M.; Kazemi, M.; Moynihan, M.; Zhang, M.; Kahng, M.; Park, M.; Rahman, M.; Khatwani, N.; Dao, N.; Bardoliwalla, N.; Devanathan, N.; Dumai, N.; Chauhan, N.; Wahltinez, O.; Botarda, P.; Barnes, P.; Barham, P.; Michel, P.; Jin, P.; Georgiev, P.; Culliton, P.; Kuppala, P.; Comanescu, R.; Merhej, R.; Jana, R.; Rokni, R.~A.; Agarwal, R.; Mullins, R.; Saadat, S.; Mc~Carthy, S.; Cogan, S.; Perrin, S.; Arnold, S. M.~R.; Krause, S.; Dai, S.; Garg, S.; Sheth, S.; Ronstrom, S.; Chan, S.; Jordan, T.; Yu, T.; Eccles, T.; Hennigan, T.; Kocisky, T.; Doshi, T.; Jain, V.; Yadav, V.; Meshram, V.; Dharmadhikari, V.; Barkley, W.; Wei, W.; Ye, W.; Han, W.; Kwon, W.; Xu, X.; Shen, Z.; Gong, Z.; Wei, Z.; Cotruta, V.; Kirk, P.; Rao, A.; Giang, M.; Peran, L.; Warkentin, T.; Collins, E.; Barral, J.; Ghahramani, Z.; Hadsell, R.; Sculley, D.; Banks, J.; Dragan, A.; Petrov, S.; Vinyals, O.; Dean, J.; Hassabis, D.; Kavukcuoglu, K.; Farabet, C.; Buchatskaya, E.; Borgeaud, S.; Fiedel, N.; Joulin, A.; Kenealy, K.; Dadashi, R.; and Andreev, A. 2024.
+\bibitem[{{Gemma Team} et~al.(2024){Gemma Team}, Riviere, Pathak, Sessa, Hardin et~al.}]{gemmateam2024gemma2improvingopen}
+{Gemma Team}; Riviere, M.; Pathak, S.; Sessa, P.~G.; Hardin, C.; et~al. 2024.
 \newblock Gemma 2: Improving Open Language Models at a Practical Size.
 \newblock arXiv:2408.00118.
 
-\bibitem[{Hendrycks et~al.(2021)Hendrycks, Burns, Basart, Zou, Mazeika, Song, and Steinhardt}]{hendrycks2020mmlu}
+\bibitem[{Grattafiori et~al.(2024)Grattafiori, Dubey, Jauhri, Pandey, Kadian, Al-Dahle, Letman, Mathur, Schelten, Vaughan et~al.}]{grattafiori2024llama3herdmodels}
+Grattafiori, A.; Dubey, A.; Jauhri, A.; Pandey, A.; Kadian, A.; Al-Dahle, A.; Letman, A.; Mathur, A.; Schelten, A.; Vaughan, A.; et~al. 2024.
+\newblock The {Llama 3} Herd of Models.
+\newblock arXiv:2407.21783.
+
+\bibitem[{Hendrycks et~al.(2021)Hendrycks, Burns, Basart, Zou, Mazeika, Song, and Steinhardt}]{hendrycks2021measuringmassivemultitasklanguage}
 Hendrycks, D.; Burns, C.; Basart, S.; Zou, A.; Mazeika, M.; Song, D.; and Steinhardt, J. 2021.
 \newblock Measuring Massive Multitask Language Understanding.
-\newblock In \emph{International Conference on Learning Representations (ICLR)}.
+\newblock arXiv:2009.03300.
 
-\bibitem[{Hu et~al.(2021)Hu, Shen, Wallis, Allen-Zhu, Li, Wang, Wang, and Chen}]{hu2021lora}
+\bibitem[{Hu et~al.(2021)Hu, Shen, Wallis, Allen-Zhu, Li, Wang, Wang, and Chen}]{hu2021loralowrankadaptationlarge}
 Hu, E.~J.; Shen, Y.; Wallis, P.; Allen-Zhu, Z.; Li, Y.; Wang, S.; Wang, L.; and Chen, W. 2021.
 \newblock {LoRA}: Low-Rank Adaptation of Large Language Models.
-\newblock ArXiv:2106.09685.
+\newblock arXiv:2106.09685.
 
-\bibitem[{Kim et~al.(2024)Kim, Hooper, Gholami, Dong, Li, Shen, Mahoney, and Keutzer}]{kim2024squeezellm}
+\bibitem[{Kim et~al.(2024)Kim, Hooper, Gholami, Dong, Li, Shen, Mahoney, and Keutzer}]{kim2024squeezellmdenseandsparsequantization}
 Kim, S.; Hooper, C.; Gholami, A.; Dong, Z.; Li, X.; Shen, S.; Mahoney, M.~W.; and Keutzer, K. 2024.
-\newblock {SqueezeLLM}: Dense-and-Sparse Quantization for Efficient {LLM} Inference.
-\newblock In \emph{International Conference on Machine Learning (ICML)}.
+\newblock {SqueezeLLM}: Dense-and-Sparse Quantization.
+\newblock arXiv:2306.07629.
 
-\bibitem[{Li et~al.(2024{\natexlab{a}})}]{simuhome2024}
-Li, X.; et~al. 2024{\natexlab{a}}.
-\newblock {SimuHome}: A Benchmark for Evaluating {LLM} Agents in Smart Home Automation.
-\newblock ArXiv preprint.
-
-\bibitem[{Li et~al.(2024{\natexlab{b}})Li, Yu, Liang, He, Karampatziakis, Chen, and Zhou}]{li2024loftq}
-Li, Y.; Yu, Y.; Liang, C.; He, P.; Karampatziakis, N.; Chen, W.; and Zhou, T. 2024{\natexlab{b}}.
+\bibitem[{Li et~al.(2023)Li, Yu, Liang, He, Karampatziakis, Chen, and Zhao}]{li2023loftqlorafinetuningawarequantizationlarge}
+Li, Y.; Yu, Y.; Liang, C.; He, P.; Karampatziakis, N.; Chen, W.; and Zhao, T. 2023.
 \newblock {LoftQ}: {LoRA}-Fine-Tuning-Aware Quantization for Large Language Models.
-\newblock In \emph{International Conference on Learning Representations (ICLR)}.
+\newblock arXiv:2310.08659.
 
-\bibitem[{Lin et~al.(2024)Lin, Tang, Tang, Yang, Chen, Wang, Xiao, Dang, Gan, and Han}]{lin2024awq}
+\bibitem[{Liang et~al.(2026)Liang, Chen, Han, and Liu}]{liang2026paroquant}
+Liang, Y.; Chen, H.; Han, S.; and Liu, Z. 2026.
+\newblock {ParoQuant}: Pairwise Rotation Quantization for Efficient Reasoning {LLM} Inference.
+\newblock In \emph{The Fourteenth International Conference on Learning Representations}.
+
+\bibitem[{Lin et~al.(2024)Lin, Tang, Tang, Yang, Chen, Wang, Xiao, Dang, Gan, and Han}]{lin2024awqactivationawareweightquantization}
 Lin, J.; Tang, J.; Tang, H.; Yang, S.; Chen, W.-M.; Wang, W.-C.; Xiao, G.; Dang, X.; Gan, C.; and Han, S. 2024.
-\newblock {AWQ}: Activation-Aware Weight Quantization for {LLM} Compression and Acceleration.
-\newblock In \emph{MLSys}.
+\newblock {AWQ}: Activation-aware Weight Quantization for {LLM} Compression and Acceleration.
+\newblock arXiv:2306.00978.
 
-\bibitem[{Lin, Hilton, and Evans(2022)}]{lin2022truthfulqa}
+\bibitem[{Lin, Hilton, and Evans(2022)}]{lin2022truthfulqameasuringmodelsmimic}
 Lin, S.; Hilton, J.; and Evans, O. 2022.
 \newblock {TruthfulQA}: Measuring How Models Mimic Human Falsehoods.
-\newblock In \emph{Annual Meeting of the Association for Computational Linguistics (ACL)}.
+\newblock arXiv:2109.07958.
 
-\bibitem[{Liu et~al.(2024)Liu, Xu, Dong, Li, Zhang, Liang, Feng, Cao, Qiao et~al.}]{liu2024omniquant}
-Liu, X.; Xu, Y.; Dong, J.; Li, Z.; Zhang, W.; Liang, Y.; Feng, R.; Cao, P.; Qiao, Y.; et~al. 2024.
-\newblock {OmniQuant}: Omnidirectionally Accurate and Efficient Model Quantization.
-\newblock In \emph{International Conference on Learning Representations (ICLR)}.
-
-\bibitem[{Liu et~al.(2025)Liu, Zhao, Fedorov, Soran, Choudhary, Krishnamoorthi, Chandra, Tian, and Blankevoort}]{spinquant}
+\bibitem[{Liu et~al.(2025)Liu, Zhao, Fedorov, Soran, Choudhary, Krishnamoorthi, Chandra, Tian, and Blankevoort}]{liu2025spinquantllmquantizationlearned}
 Liu, Z.; Zhao, C.; Fedorov, I.; Soran, B.; Choudhary, D.; Krishnamoorthi, R.; Chandra, V.; Tian, Y.; and Blankevoort, T. 2025.
-\newblock {SpinQuant}: {LLM} Quantization with Learned Rotations.
-\newblock In \emph{International Conference on Learning Representations (ICLR)}.
+\newblock {SpinQuant}: {LLM} quantization with learned rotations.
+\newblock arXiv:2405.16406.
 
-\bibitem[{Merity et~al.(2017)Merity, Xiong, Bradbury, and Socher}]{merity2016wikitext}
-Merity, S.; Xiong, C.; Bradbury, J.; and Socher, R. 2017.
+\bibitem[{Mao et~al.(2026)Mao, Zhang, Li, Qiao, Cai, Wu, and Liu}]{mao2026no}
+Mao, S.; Zhang, H.; Li, J.; Qiao, H.; Cai, C.; Wu, T.; and Liu, J. 2026.
+\newblock No outlier channels but with outlier blocks.
+\newblock In \emph{The Fourteenth International Conference on Learning Representations}.
+
+\bibitem[{Merity et~al.(2016)Merity, Xiong, Bradbury, and Socher}]{merity2016pointersentinelmixturemodels}
+Merity, S.; Xiong, C.; Bradbury, J.; and Socher, R. 2016.
 \newblock Pointer Sentinel Mixture Models.
-\newblock In \emph{International Conference on Learning Representations (ICLR)}.
+\newblock arXiv:1609.07843.
 
-\bibitem[{Rajpurkar et~al.(2016)Rajpurkar, Zhang, Lopyrev, and Liang}]{rajpurkar2016squad}
+\bibitem[{Rajpurkar et~al.(2016)Rajpurkar, Zhang, Lopyrev, and Liang}]{rajpurkar2016squad100000questionsmachine}
 Rajpurkar, P.; Zhang, J.; Lopyrev, K.; and Liang, P. 2016.
 \newblock {SQuAD}: 100,000+ Questions for Machine Comprehension of Text.
-\newblock In \emph{Proceedings of the 2016 Conference on Empirical Methods in Natural Language Processing (EMNLP)}, 2383--2392.
+\newblock arXiv:1606.05250.
 
-\bibitem[{Song et~al.(2024)}]{song2024paroquant}
-Song, Y.; et~al. 2024.
-\newblock {PAROQUANT}: Parameterized Rotation Optimized Quantization for Large Language Models.
-\newblock ArXiv preprint.
+\bibitem[{Roux et~al.(2025)Roux, Bellemare, Lebensold, Bergeron, Greaves, Fréchette, Pelletier, Thibodeau-Laufer, Toth, and Work}]{roux2025taperedoffpolicyreinforcestable}
+Roux, N.~L.; Bellemare, M.~G.; Lebensold, J.; Bergeron, A.; Greaves, J.; Fréchette, A.; Pelletier, C.; Thibodeau-Laufer, E.; Toth, S.; and Work, S. 2025.
+\newblock Tapered Off-Policy REINFORCE: Stable and efficient reinforcement learning for LLMs.
+\newblock arXiv:2503.14286.
 
-\bibitem[{Tukey(1977)}]{tukey1977}
-Tukey, J.~W. 1977.
-\newblock \emph{Exploratory Data Analysis}.
-\newblock Reading, MA: Addison-Wesley.
+\bibitem[{Seo et~al.(2025)Seo, Yang, Pyo, Kim, Lee, and Jo}]{DBLP:journals/corr/abs-2509-24282}
+Seo, G.; Yang, J.; Pyo, J.; Kim, N.; Lee, J.; and Jo, Y. 2025.
+\newblock {SimuHome}: A Temporal- and Environment-Aware Benchmark for Smart Home {LLM} Agents.
+\newblock \emph{CoRR}, abs/2509.24282.
 
-\bibitem[{Wang et~al.(2021)Wang, Xu, Wang, Gan, Cheng, Gao, Awadallah, and Li}]{wang2021advglue}
-Wang, B.; Xu, C.; Wang, S.; Gan, Z.; Cheng, Y.; Gao, J.; Awadallah, A.~H.; and Li, B. 2021.
-\newblock {Adversarial GLUE}: A Multi-Task Benchmark for Robustness Evaluation of Language Models.
-\newblock In \emph{NeurIPS Datasets and Benchmarks Track}.
+\bibitem[{Shao et~al.(2025)Shao, Zhang, Yang, Chen, Han, Wei, Cai, Dong, Guo, and Li}]{shao2025chinatravel}
+Shao, J.-J.; Zhang, B.-W.; Yang, X.-W.; Chen, B.; Han, S.; Wei, W.-D.; Cai, G.; Dong, Z.; Guo, L.-Z.; and Li, Y.-F. 2025.
+\newblock {ChinaTravel}: An Open-Ended Benchmark for Language Agents in Chinese Travel Planning.
+\newblock In \emph{Workshop on Scaling Environments for Agents}.
 
-\bibitem[{Williams, Nangia, and Bowman(2018)}]{williams2018mnli}
+\bibitem[{Shao et~al.(2024)Shao, Chen, Zhang, Xu, Zhao, Li, Zhang, Gao, Qiao, and Luo}]{shao2024omniquantomnidirectionallycalibratedquantization}
+Shao, W.; Chen, M.; Zhang, Z.; Xu, P.; Zhao, L.; Li, Z.; Zhang, K.; Gao, P.; Qiao, Y.; and Luo, P. 2024.
+\newblock {OmniQuant}: Omnidirectionally Calibrated Quantization for Large Language Models.
+\newblock arXiv:2308.13137.
+
+\bibitem[{Tseng et~al.(2024)Tseng, Chee, Sun, Kuleshov, and Sa}]{tseng2024quipbetterllmquantization}
+Tseng, A.; Chee, J.; Sun, Q.; Kuleshov, V.; and Sa, C.~D. 2024.
+\newblock {QuIP\#}: Even Better {LLM} Quantization with {Hadamard} Incoherence and Lattice Codebooks.
+\newblock arXiv:2402.04396.
+
+\bibitem[{Wang et~al.(2022)Wang, Xu, Wang, Gan, Cheng, Gao, Awadallah, and Li}]{wang2022adversarialgluemultitaskbenchmark}
+Wang, B.; Xu, C.; Wang, S.; Gan, Z.; Cheng, Y.; Gao, J.; Awadallah, A.~H.; and Li, B. 2022.
+\newblock Adversarial {GLUE}: A Multi-Task Benchmark for Robustness Evaluation of Language Models.
+\newblock arXiv:2111.02840.
+
+\bibitem[{Williams, Nangia, and Bowman(2018)}]{williams2018broadcoveragechallengecorpussentence}
 Williams, A.; Nangia, N.; and Bowman, S.~R. 2018.
 \newblock A Broad-Coverage Challenge Corpus for Sentence Understanding through Inference.
-\newblock In \emph{Proceedings of the 2018 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies (NAACL-HLT)}, 1112--1122.
+\newblock arXiv:1704.05426.
 
-\bibitem[{Williams(1992)}]{williams1992reinforce}
-Williams, R.~J. 1992.
-\newblock Simple Statistical Gradient-Following Algorithms for Connectionist Reinforcement Learning.
-\newblock \emph{Machine Learning}, 8(3-4): 229--256.
-
-\bibitem[{Xiao et~al.(2023)Xiao, Lin, Seznec, Wu, Demouth, and Han}]{xiao2023smoothquant}
-Xiao, G.; Lin, J.; Seznec, M.; Wu, H.; Demouth, J.; and Han, S. 2023.
+\bibitem[{Xiao et~al.(2024)Xiao, Lin, Seznec, Wu, Demouth, and Han}]{xiao2024smoothquantaccurateefficientposttraining}
+Xiao, G.; Lin, J.; Seznec, M.; Wu, H.; Demouth, J.; and Han, S. 2024.
 \newblock {SmoothQuant}: Accurate and Efficient Post-Training Quantization for Large Language Models.
-\newblock In \emph{International Conference on Machine Learning (ICML)}.
+\newblock arXiv:2211.10438.
 
-\bibitem[{Xie et~al.(2024)}]{chinatravel2024}
-Xie, Z.; et~al. 2024.
-\newblock {TravelPlanner}: A Benchmark for Real-World Planning with Language Agents.
-\newblock ArXiv:2402.01622.
-
-\bibitem[{Xu et~al.(2024{\natexlab{a}})}]{matplotagent2024}
-Xu, K.; et~al. 2024{\natexlab{a}}.
-\newblock {MatPlotAgent}: A Benchmark for Evaluating {LLM} Agents in Scientific Plotting.
-\newblock ArXiv:2402.11463.
-
-\bibitem[{Xu et~al.(2024{\natexlab{b}})Xu, Lee, Shang et~al.}]{xu2024qalora}
-Xu, Y.; Lee, L.; Shang, D.; et~al. 2024{\natexlab{b}}.
+\bibitem[{Xu et~al.(2023)Xu, Xie, Gu, Chen, Chang, Zhang, Chen, Zhang, and Tian}]{xu2023qaloraquantizationawarelowrankadaptation}
+Xu, Y.; Xie, L.; Gu, X.; Chen, X.; Chang, H.; Zhang, H.; Chen, Z.; Zhang, X.; and Tian, Q. 2023.
 \newblock {QA-LoRA}: Quantization-Aware Low-Rank Adaptation of Large Language Models.
-\newblock In \emph{International Conference on Learning Representations (ICLR)}.
+\newblock arXiv:2309.14717.
 
-\bibitem[{Yang et~al.(2025)Yang, Li, Yang, Zhang, Hui, Zheng, Yu, Gao, Huang, Lv, Zheng, Liu, Zhou, Huang, Hu, Ge, Wei, Lin, Tang, Yang, Tu, Zhang, Yang, Zhou, Zhou, Lin, Dang, Bao, Yang, Yu, Deng, Li, Xue, Li, Zhang, Wang, Zhu, Men, Gao, Liu, Luo, Li, Tang, Yin, Ren, Wang, Zhang, Ren, Fan, Su, Zhang, Zhang, Wan, Liu, Wang, Cui, Zhang, Zhou, and Qiu}]{qwen2025}
-Yang, A.; Li, A.; Yang, B.; Zhang, B.; Hui, B.; Zheng, B.; Yu, B.; Gao, C.; Huang, C.; Lv, C.; Zheng, C.; Liu, D.; Zhou, F.; Huang, F.; Hu, F.; Ge, H.; Wei, H.; Lin, H.; Tang, J.; Yang, J.; Tu, J.; Zhang, J.; Yang, J.; Zhou, J.; Zhou, J.; Lin, J.; Dang, K.; Bao, K.; Yang, K.; Yu, L.; Deng, L.; Li, M.; Xue, M.; Li, M.; Zhang, P.; Wang, P.; Zhu, Q.; Men, R.; Gao, R.; Liu, S.; Luo, S.; Li, T.; Tang, T.; Yin, W.; Ren, X.; Wang, X.; Zhang, X.; Ren, X.; Fan, Y.; Su, Y.; Zhang, Y.; Zhang, Y.; Wan, Y.; Liu, Y.; Wang, Z.; Cui, Z.; Zhang, Z.; Zhou, Z.; and Qiu, Z. 2025.
-\newblock Qwen3 Technical Report.
+\bibitem[{Yang et~al.(2025)Yang, Li, Yang, Zhang, Hui, Zheng, Yu, Gao, Huang, Lv, Zheng, Liu, Zhou, Huang, Hu, Ge, Wei, Lin, Tang, Yang, Tu, Zhang, Yang, Yang, Zhou, Zhou, Lin, Dang, Bao, Yang, Yu, Deng, Li, Xue, Li, Zhang, Wang, Zhu, Men, Gao, Liu, Luo, Li, Tang, Yin, Ren, Wang, Zhang, Ren, Fan, Su, Zhang, Zhang, Wan, Liu, Wang, Cui, Zhang, Zhou, and Qiu}]{yang2025qwen3technicalreport}
+Yang, A.; Li, A.; Yang, B.; Zhang, B.; Hui, B.; Zheng, B.; Yu, B.; Gao, C.; Huang, C.; Lv, C.; Zheng, C.; Liu, D.; Zhou, F.; Huang, F.; Hu, F.; Ge, H.; Wei, H.; Lin, H.; Tang, J.; Yang, J.; Tu, J.; Zhang, J.; Yang, J.; Yang, J.; Zhou, J.; Zhou, J.; Lin, J.; Dang, K.; Bao, K.; Yang, K.; Yu, L.; Deng, L.; Li, M.; Xue, M.; Li, M.; Zhang, P.; Wang, P.; Zhu, Q.; Men, R.; Gao, R.; Liu, S.; Luo, S.; Li, T.; Tang, T.; Yin, W.; Ren, X.; Wang, X.; Zhang, X.; Ren, X.; Fan, Y.; Su, Y.; Zhang, Y.; Zhang, Y.; Wan, Y.; Liu, Y.; Wang, Z.; Cui, Z.; Zhang, Z.; Zhou, Z.; and Qiu, Z. 2025.
+\newblock {Qwen3} Technical Report.
 \newblock arXiv:2505.09388.
 
 \end{thebibliography}

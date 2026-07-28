@@ -81,6 +81,8 @@ def parse_args():
                    help="Max samples per edge task (0=all)")
     p.add_argument("--display-name", type=str, nargs="*", default=None,
                    help="Display names for each model (same order as --model)")
+    p.add_argument("--skip-hardware", action="store_true",
+                   help="Skip hardware benchmark (useful for slow atomic models)")
     return p.parse_args()
 
 
@@ -729,7 +731,7 @@ def load_model(model_path: str, model_type: str):
             model_path, device_map={"": 0}, trust_remote_code=True)
     else:
         model = AutoModelForCausalLM.from_pretrained(
-            model_path, torch_dtype=torch.float16, device_map="auto",
+            model_path, torch_dtype=torch.float16, device_map={"": 0},
             trust_remote_code=True)
 
     device = next(model.parameters()).device
@@ -787,14 +789,18 @@ def evaluate_single_model(model_path: str, args, display_name: str = None,
     logger.info("\n--- Module 5: Model Metadata ---")
     result["metadata"] = collect_metadata(model_path, model, model_type)
 
-    # Module 4: Hardware Bench (always runs)
-    logger.info("\n--- Module 4: Hardware Bench ---")
-    result["hardware"] = run_hardware_bench(
-        model, tokenizer, device,
-        num_tokens=args.bench_tokens,
-        warmup_rounds=args.bench_warmup,
-        bench_rounds=args.bench_rounds,
-    )
+    # Module 4: Hardware Bench (always runs unless --skip-hardware)
+    if getattr(args, 'skip_hardware', False):
+        logger.info("\n--- Module 4: Hardware Bench (SKIPPED) ---")
+        result["hardware"] = {"skipped": True}
+    else:
+        logger.info("\n--- Module 4: Hardware Bench ---")
+        result["hardware"] = run_hardware_bench(
+            model, tokenizer, device,
+            num_tokens=args.bench_tokens,
+            warmup_rounds=args.bench_warmup,
+            bench_rounds=args.bench_rounds,
+        )
 
     if args.mode == "perf-only":
         del model

@@ -10,3 +10,4 @@ logs/
 .claude/
 eval/edge_task/results/
 eval/edge_task/SimuHome/data/vector_db/
+models/

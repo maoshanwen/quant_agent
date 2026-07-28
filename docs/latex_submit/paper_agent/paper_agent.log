@@ -1,8 +1,8 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.6.7)  27 JUL 2026 16:47
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.6.7)  29 JUL 2026 01:30
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
-**paper_agent.tex
+**paper_agent
 (./paper_agent.tex
 LaTeX2e <2026-06-01>
 L3 programming layer <2026-05-26>
@@ -361,9 +361,6 @@ File: figures/agent_intro.pdf Graphic file (type pdf)
 <use figures/agent_intro.pdf>
 Package pdftex.def Info: figures/agent_intro.pdf  used on input line 63.
 (pdftex.def)             Requested size: 239.39438pt x 115.36731pt.
-
-Overfull \vbox (39.77646pt too high) has occurred while \output is active []
-
 LaTeX Font Info:    Trying to load font information for U+msa on input line 70.
  (/Users/sharon/Library/TinyTeX/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
@@ -371,98 +368,109 @@ File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 LaTeX Font Info:    Trying to load font information for U+msb on input line 70.
  (/Users/sharon/Library/TinyTeX/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
-)
-Underfull \vbox (badness 3803) has occurred while \output is active []
-
- [1{/Users/sharon/Library/TinyTeX/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{/Users/sharon/Library/TinyTeX/texmf-dist/fonts/enc/dvips/newtx/ntx-ec-tlf.enc}
+) [1{/Users/sharon/Library/TinyTeX/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{/Users/sharon/Library/TinyTeX/texmf-dist/fonts/enc/dvips/newtx/ntx-ec-tlf.enc}
 
 
 
  <./figures/agent_intro.pdf>]
-LaTeX Font Info:    Font shape `T1/ntxtlf/m/n' will be
-(Font)              scaled to size 10.95pt on input line 85.
-LaTeX Font Info:    Font shape `T1/ntxtlf/b/n' will be
-(Font)              scaled to size 10.95pt on input line 85.
-<figures/agent_method.pdf, id=66, 956.57375pt x 540.0175pt>
+LaTeX Font Info:    Trying to load font information for TS1+ntxtlf on input line 74.
+ (/Users/sharon/Library/TinyTeX/texmf-dist/tex/latex/newtx/ts1ntxtlf.fd
+File: ts1ntxtlf.fd 2015/01/18 v1.0 fd file for TS1/ntxtlf
+)
+LaTeX Font Info:    Font shape `TS1/ntxtlf/m/n' will be
+(Font)              scaled to size 10.0pt on input line 74.
+<figures/agent_method.pdf, id=65, 956.57375pt x 540.0175pt>
 File: figures/agent_method.pdf Graphic file (type pdf)
 <use figures/agent_method.pdf>
-Package pdftex.def Info: figures/agent_method.pdf  used on input line 103.
-(pdftex.def)             Requested size: 455.2979pt x 257.03009pt.
- [2]
+Package pdftex.def Info: figures/agent_method.pdf  used on input line 90.
+(pdftex.def)             Requested size: 430.00958pt x 242.75018pt.
 LaTeX Font Info:    Font shape `T1/ntxtlf/m/n' will be
-(Font)              scaled to size 7.0pt on input line 113.
+(Font)              scaled to size 10.95pt on input line 98.
+LaTeX Font Info:    Font shape `T1/ntxtlf/b/n' will be
+(Font)              scaled to size 10.95pt on input line 98.
+ [2{/Users/sharon/Library/TinyTeX/texmf-dist/fonts/enc/dvips/tex-gyre/q-ts1.enc}]
 LaTeX Font Info:    Font shape `T1/ntxtlf/m/n' will be
-(Font)              scaled to size 5.0pt on input line 113.
+(Font)              scaled to size 7.0pt on input line 104.
+LaTeX Font Info:    Font shape `T1/ntxtlf/m/n' will be
+(Font)              scaled to size 5.0pt on input line 104.
 
+Underfull \vbox (badness 3229) has occurred while \output is active []
+
+ [3 <./figures/agent_method.pdf>]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
-
-Underfull \vbox (badness 3514) has occurred while \output is active []
-
- [3 <./figures/agent_method.pdf>] [4]
+ [4]
 LaTeX Font Info:    Font shape `T1/ntxtlf/b/n' will be
-(Font)              scaled to size 9.0pt on input line 168.
-
-Overfull \hbox (22.9529pt too wide) in paragraph at lines 164--182
- [][] 
- []
-
-<figures/fig3_simuhome_difficulty.png, id=281, 568.7649pt x 387.72855pt>
+(Font)              scaled to size 9.0pt on input line 172.
+<figures/fig3_simuhome_difficulty.png, id=284, 568.7649pt x 387.00584pt>
 File: figures/fig3_simuhome_difficulty.png Graphic file (type png)
 <use figures/fig3_simuhome_difficulty.png>
-Package pdftex.def Info: figures/fig3_simuhome_difficulty.png  used on input line 190.
-(pdftex.def)             Requested size: 239.39438pt x 163.19392pt.
-[5 <./figures/fig3_simuhome_difficulty.png>]
+Package pdftex.def Info: figures/fig3_simuhome_difficulty.png  used on input line 183.
+(pdftex.def)             Requested size: 239.39438pt x 162.88974pt.
+<figures/matplot_method_x_sample.png, id=286, 1033.461pt x 994.917pt>
+File: figures/matplot_method_x_sample.png Graphic file (type png)
+<use figures/matplot_method_x_sample.png>
+Package pdftex.def Info: figures/matplot_method_x_sample.png  used on input line 189.
+(pdftex.def)             Requested size: 239.39438pt x 230.46567pt.
 <figures/fig6_cross_model_difficulty.png, id=287, 463.0098pt x 317.988pt>
 File: figures/fig6_cross_model_difficulty.png Graphic file (type png)
 <use figures/fig6_cross_model_difficulty.png>
-Package pdftex.def Info: figures/fig6_cross_model_difficulty.png  used on input line 198.
+Package pdftex.def Info: figures/fig6_cross_model_difficulty.png  used on input line 197.
 (pdftex.def)             Requested size: 239.39438pt x 164.41339pt.
- [6 <./figures/fig6_cross_model_difficulty.png>]
-<figures/fig5_agent_online_adapt.png, id=293, 741.7311pt x 503.2401pt>
+ [5 <./figures/fig3_simuhome_difficulty.png>]
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+[6 <./figures/matplot_method_x_sample.png> <./figures/fig6_cross_model_difficulty.png>]
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+<figures/fig5_agent_online_adapt.png, id=298, 741.7311pt x 503.2401pt>
 File: figures/fig5_agent_online_adapt.png Graphic file (type png)
 <use figures/fig5_agent_online_adapt.png>
 Package pdftex.def Info: figures/fig5_agent_online_adapt.png  used on input line 301.
 (pdftex.def)             Requested size: 239.39438pt x 162.4223pt.
+[7] [8
 
-Underfull \hbox (badness 10000) in paragraph at lines 302--302
-[]\T1/ntxtlf/m/n/10 Figure 5: |Agent on-line adap-ta-tion curves.
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 302--302
-\T1/ntxtlf/m/n/10 Top row: score vs. episode for three tasks
- []
-
-[7] [8 <./figures/fig5_agent_online_adapt.png>] (./paper_agent.bbl
+ <./figures/fig5_agent_online_adapt.png>] (./paper_agent.bbl
 LaTeX Font Info:    Font shape `T1/ntxtlf/m/it' will be
 (Font)              scaled to size 10.0pt on input line 7.
- [9]) [10
 
-] (./paper_agent.aux
+Underfull \hbox (badness 1152) in paragraph at lines 70--73
+\T1/ntxtlf/m/n/10 Chen, W.; and Zhao, T. 2023.  LoftQ: LoRA-Fine-
+ []
 
-Package natbib Warning: Citation(s) may have changed.
-(natbib)                Rerun to get citations correct.
 
-)
+Underfull \hbox (badness 2334) in paragraph at lines 85--88
+[]\T1/ntxtlf/m/n/10 Lin, S.; Hilton, J.; and Evans, O. 2022.  Truth-
+ []
+
+[9
+
+]) [10
+
+] (./paper_agent.aux)
  ***********
 LaTeX2e <2026-06-01>
 L3 programming layer <2020/03/25>
  ***********
  ) 
 Here is how much of TeX's memory you used:
- 8994 strings out of 469157
- 142883 string characters out of 5459492
- 582747 words of memory out of 5000000
- 37875 multiletter control sequences out of 15000+600000
- 670574 words of font info for 74 fonts, out of 8000000 for 9000
+ 9046 strings out of 469157
+ 146085 string characters out of 5459492
+ 583561 words of memory out of 5000000
+ 37917 multiletter control sequences out of 15000+600000
+ 672497 words of font info for 80 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
- 89i,9n,117p,2454b,346s stack positions out of 10000i,1000n,20000p,200000b,200000s
-</Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi5.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/newtx/ztmb.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/newtx/ztmr.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/newtx/ztmri.pfb>
-Output written on paper_agent.pdf (10 pages, 1593859 bytes).
+ 89i,9n,117p,2131b,356s stack positions out of 10000i,1000n,20000p,200000b,200000s
+</Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx7.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi5.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/tex-gyre/qtmr.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/newtx/ztmb.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/newtx/ztmr.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/newtx/ztmri.pfb>
+Output written on paper_agent.pdf (10 pages, 2432677 bytes).
 PDF statistics:
- 362 PDF objects out of 1000 (max. 8388607)
- 141 compressed objects within 2 object streams
+ 380 PDF objects out of 1000 (max. 8388607)
+ 151 compressed objects within 2 object streams
  0 named destinations out of 1000 (max. 500000)
- 26 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 31 words of extra memory for PDF output out of 10000 (max. 10000000)
 

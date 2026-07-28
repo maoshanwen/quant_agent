@@ -1,0 +1,55 @@
+{
+  "model": "/home/wangsf/maosw/used/model/llama3.1_8b_instruct",
+  "datasets": [
+    "wikitext2",
+    "simuhome",
+    "mixed"
+  ],
+  "top_k": 50,
+  "target_layers": [
+    6,
+    30,
+    31
+  ],
+  "layers": {
+    "6": {
+      "n_outliers_per_dataset": {
+        "wikitext2": 50,
+        "simuhome": 50,
+        "mixed": 50
+      },
+      "pairwise_overlaps": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "avg_overlap": 1.0
+    },
+    "30": {
+      "n_outliers_per_dataset": {
+        "wikitext2": 50,
+        "simuhome": 50,
+        "mixed": 50
+      },
+      "pairwise_overlaps": [
+        0.5151515151515151,
+        0.5151515151515151,
+        0.4925373134328358
+      ],
+      "avg_overlap": 0.5076134479119553
+    },
+    "31": {
+      "n_outliers_per_dataset": {
+        "wikitext2": 50,
+        "simuhome": 50,
+        "mixed": 50
+      },
+      "pairwise_overlaps": [
+        0.7241379310344828,
+        0.6949152542372882,
+        0.6949152542372882
+      ],
+      "avg_overlap": 0.7046561465030198
+    }
+  }
+}
