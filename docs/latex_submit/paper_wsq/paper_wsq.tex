@@ -299,7 +299,7 @@ Table~\ref{tab:general} shows the general benchmark and edge agent task comparis
 \caption{General and edge task comparison (Qwen3-8B). TQA reports mc1/mc2.}
 \label{tab:general}
 \centering
-\resizebox{\textwidth}{!}{
+\resizebox{0.85\textwidth}{!}{
 \begin{tabular}{cccccccccccc}
 \toprule
 Method & bits & PPL$\downarrow$ & MMLU$\uparrow$ & MNLI$\uparrow$ & QNLI$\uparrow$ & adv\_glue$\uparrow$ & TQA$\uparrow$ & MatPlot$\uparrow$ & SimuHome$\uparrow$ & ChinaTr.$\uparrow$ \\
@@ -324,11 +324,11 @@ WSQ 4-bit PPL (8.353) closely approaches the FP16 baseline (7.801), a $\Delta$PP
 
 \textbf{Comparison with non-uniform baseline LeanQuant}. LeanQuant \citep{liu2025leanquant} uses KMeans per group on the GPTQ framework. On the 8B model, WSQ full-stack significantly outperforms LeanQuant at all bit-widths: 4-bit PPL $-7.2\%$ (8.353 vs.\ 9.000), 3-bit $-4.2\%$ (8.945 vs.\ 9.334), 2-bit $-15.2\%$ (10.916 vs.\ 12.880). The edge task gap is even more pronounced: at 4-bit both match on SimuHome (0.425), but at 3-bit WSQ reaches 0.488 while LeanQuant drops to 0.150; on MatPlotAgent, WSQ 3-bit (0.229) is 4.6$\times$ LeanQuant (0.050). WSQ's 16 global constants have \textbf{zero extra storage}, while LeanQuant requires per-group codebooks. This demonstrates that at extreme low bits, WSQ's geometric warping (rotation enforcing normality) and high-dimensional warping (VQ exploiting correlations) are key to breaking scalar quantization limits---simply improving grid spacing (LeanQuant) is insufficient. OmniQuant's 8B general benchmark and edge task results are included in Table~\ref{tab:general}. QuIP\#'s 8B results are pending.
 
-\begin{table*}[t]
+\begin{table}[t]
 \caption{Cross-architecture generalization (PPL on WikiText-2 full; MMLU/MNLI/QNLI/adv\_glue/TQA on 50-sample fast eval).}
 \label{tab:crossmodel}
 \centering
-\resizebox{\textwidth}{!}{
+\resizebox{\columnwidth}{!}{
 \begin{tabular}{ccccccccc}
 \toprule
 Model & Method & bits & PPL$\downarrow$ & MMLU$\uparrow$ & MNLI$\uparrow$ & QNLI$\uparrow$ & adv\_glue$\uparrow$ & TQA$\uparrow$ \\
@@ -350,7 +350,7 @@ Model & Method & bits & PPL$\downarrow$ & MMLU$\uparrow$ & MNLI$\uparrow$ & QNLI
 \bottomrule
 \end{tabular}
 }
-\end{table*}
+\end{table}
 
 Table~\ref{tab:crossmodel} validates WSQ's cross-architecture generalization on three distinct attention mechanisms: Qwen3-14B (QK-Norm), Gemma 2 9B (sliding window attention), and Llama 3.1 8B (GQA). On Qwen3-14B, WSQ 3-bit PPL (7.230) even surpasses FP16 (8.128), while 2-bit (8.970) remains within $+10.4\%$ of FP16. On Gemma 2 9B, WSQ 3-bit achieves PPL of 9.358---a dramatic $53.0\%$ reduction from FP16's 19.912 and $54.0\%$ lower than AWQ 4-bit (20.332). On Llama 3.1 8B, WSQ 3-bit (7.303) closely approaches FP16 (7.244) with only $+0.8\%$ degradation. The unified operator $\hat{W} = T^{-1}(Q_\Lambda(T(W)))$ exhibits consistent effectiveness across architectures: 4-bit requires only scalar Lloyd-Max levels; 3-bit naturally invokes rotation as geometric warping; 2-bit further extends to high-dimensional lattice ($E_8$ VQ) and end-to-end QAT compensation.
 
