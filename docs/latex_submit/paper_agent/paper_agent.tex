@@ -72,13 +72,13 @@ To address these limitations, this paper proposes a fundamentally different quan
 
 The main contributions of this paper are threefold:
 
-\begin{enumerate}
+\begin{itemize}
 \item \textbf{New paradigm}: proposing the paradigm of ``quantized models improve through use''---treating quantization as a starting point rather than an endpoint, enabling quantized models to evolve with task distribution through a ``deploy $\to$ observe $\to$ adapt $\to$ re-quantize'' loop, distinct from traditional one-time quantization and offline QAT.
 
 \item \textbf{Stratified evaluation of edge tasks}: systematically evaluating quantization methods on three edge Agent benchmarks with stratified difficulty, constructing difficulty-sensitive evaluation dimensions that reveal capability gaps undetectable by general benchmarks such as PPL/MMLU.
 
 \item \textbf{Task difficulty amplifies quantization damage}: experiments reveal that quantization methods with similar PPL can differ by more than 5$\times$ on high-difficulty tasks (SimuHome stratification + cross-model validation), a dimension masked by traditional evaluation and the key space where Agent adaptation is effective.
-\end{enumerate}
+\end{itemize}
 
 \section{Related Work}
 
