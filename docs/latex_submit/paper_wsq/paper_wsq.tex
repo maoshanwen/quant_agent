@@ -23,9 +23,9 @@
 \setcounter{secnumdepth}{2}
 
 % Tighten float spacing
-\addtolength{\textfloatsep}{-3pt}
-\addtolength{\intextsep}{-3pt}
-\addtolength{\floatsep}{-3pt}
+\addtolength{\textfloatsep}{-5pt}
+\addtolength{\intextsep}{-5pt}
+\addtolength{\floatsep}{-5pt}
 
 \title{From Jump Degradation to Warped-Space Quantization: Lifetime Tracking Reveals the Optimal Weight Quantizer for Large Language Models}
 \author{
@@ -53,7 +53,7 @@ Modern weight quantization methods such as GPTQ and AWQ focus on improving round
 
 Large language models (LLMs) excel in reasoning, generation, and agent tasks, but their massive parameter scale poses severe deployment challenges. Weight quantization---mapping high-precision weights to low-bit representations---is the most direct compression method. However, existing mainstream methods---GPTQ \citep{frantar2023gptq}, AWQ \citep{lin2024awq}, QuIP\# \citep{chee2024quipp}---all use uniform quantization levels, optimizing rounding decisions while leaving level spacing equally spaced.
 
-These methods optimize ``how to round weights to given levels,'' yet never observe ``how errors propagate during quantization and where they erupt.'' To fill this gap, we build the Atomic Progressive Quantization Framework---applying quantization layer-by-layer while tracking error signals across the full chain---and discover three phenomena: \emph{jump degradation points}---certain layers experience sudden error spikes with multi-layer cascading failure (layers 33--39); \emph{jump-distribution correlation}---jump layers exhibit high kurtosis and heavy tails; \emph{MSE-PPL decoupling}---$\mu$-law companding has the worst MSE (353.6\%) yet near-optimal PPL (8.154). The root cause is a systematic mismatch: after per-group normalization, LLM weights approximately follow $\mathcal{N}(0,1)$, but uniform levels waste codewords in sparse tails and lack precision in the dense center, causing error energy to accumulate and trigger jumps.
+These methods optimize ``how to round weights to given levels,'' yet never observe ``how errors propagate during quantization and where they erupt.'' To fill this gap, we build the Atomic Progressive Quantization Framework---applying quantization layer-by-layer while tracking error signals across the full chain---and discover three phenomena: \emph{jump degradation points}---certain layers experience sudden error spikes with multi-layer cascading failure (layers 33--39); \emph{jump-distribution correlation}---jump layers exhibit high kurtosis and heavy tails; \emph{MSE-PPL decoupling}---$\mu$-law companding has the worst MSE (353.6\%) yet near-optimal PPL (8.154), invalidating the standard assumption that minimizing weight MSE improves model quality. The root cause unifying all three phenomena is a systematic mismatch: after per-group normalization, LLM weights approximately follow $\mathcal{N}(0,1)$, but uniform levels waste codewords in sparse tails and lack precision in the dense center, causing error energy to accumulate and trigger jumps.
 
 Based on these findings, we propose \textbf{Warped-Space Quantization (WSQ)}: a companding function maps weights into a warped space for uniform quantization, then maps back, automatically producing non-uniform levels that are dense in the center and sparse in the tails. Combined with Lloyd-Max optimal levels for $\mathcal{N}(0,1)$, we obtain 16 global constants with zero extra storage. We further introduce Hadamard rotation (enforcing normality) and $E_8$ lattices (exploiting correlations), forming the unified framework $\hat{\mathbf{W}} = T^{-1}(Q_\Lambda(T(\mathbf{W})))$. On Qwen3-8B, 4-bit WSQ achieves PPL of 8.353, closely approaching FP16 (7.801) and outperforming AWQ (8.925). Notably, GPTQ/AWQ's error-correction mechanism---which modifies weight distributions---inherently conflicts with non-uniform quantization. Our main contributions are:
 
@@ -92,7 +92,7 @@ Definition of jump points. We define jump points as locations where the error gr
 
 Discovery of jump points. We design the Atomic Progressive Quantization Framework: starting from 8-bit, it progressively compresses to the target precision by halving the bit count each round. In each round, quantization is applied layer-by-layer and chunk-by-chunk, tracking three error signals: activation error $e_{\text{act}}^{(l)} = \text{MSE}(\mathbf{h}_{\text{fp}}^{(l)}, \mathbf{h}_{q}^{(l)})$, amplification rate $\alpha^{(l)} = e_{\text{act}}^{(l)} / e_{\text{act}}^{(l-1)}$, and gradient $\Delta e^{(l)}$. Only one layer plus one chunk resides on the GPU at any time. If a layer exhibits a jump, its precision is frozen until the jump subsides.
 
-On Qwen3-14B \citep{qwen2024} 2-bit quantization, the framework discovered a typical cascading jump pattern: L34--L39, six consecutive layers, exhibit exponential growth in error gradient---from 1.31 (L34) to 16.69 (L39), a 12.7$\times$ increase. At neuron granularity, scanning 500 neurons of the L20 q\_proj module one by one, IQR(1.5) detected 39 jump neurons (7.8\%), whose average error gradient is 11.7$\times$ that of normal neurons.
+We use 2-bit as the discovery setting because extreme compression amplifies per-layer error, making jump patterns far more pronounced than at 4-bit. On Qwen3-14B \citep{qwen2024} 2-bit quantization, the framework discovered a typical cascading jump pattern: L34--L39, six consecutive layers, exhibit exponential growth in error gradient---from 1.31 (L34) to 16.69 (L39), a 12.7$\times$ increase. At neuron granularity, scanning 500 neurons of the L20 q\_proj module one by one, IQR(1.5) detected 39 jump neurons (7.8\%), whose average error gradient is 11.7$\times$ that of normal neurons.
 
 Impact of jump points. In the cascading jump, L34--L39 activation MSE soared from 5.21 to 35.61 (6.8$\times$); these six layers (15\% of total) contributed the vast majority of overall quantization error. Crucially, jump points are dynamic: we computed cross-dataset Jaccard overlap of anomalous neurons on three datasets (WikiText-2 \citep{merity2017pointer}, SimuHome \citep{simuhome2024}, mixed literary text) for L6/L33/L39. Overlap is only 71.4\%, 44.3\%, and 50.9\% respectively---30\%--56\% of anomalous neurons shift with changing input. Jump locations are input-dependent, not inherent channel attributes, rendering static calibration methods blind to such fluctuations. WSQ reduces L39's jump gradient from 16.69 to 7.24 ($\downarrow$57\%) and activation MSE from 35.61 to 21.16 ($\downarrow$40\%).
 
@@ -121,7 +121,7 @@ After excluding directional concentration, attention turns to the total error en
 \big\|\delta \mathbf{h}^{(l)}\big\|_2^2 = \big\|\mathbf{E}^{(l)} \mathbf{h}^{(l-1)}\big\|_2^2 \leq \big\|\mathbf{E}^{(l)}\big\|_F^2\,\big\|\mathbf{h}^{(l-1)}\big\|_2^2
 \end{equation}
 
-The right-hand side is the Cauchy--Schwarz inequality (spectral norm does not exceed Frobenius norm: $\|\mathbf{E} \mathbf{h}\|_2 \leq \|\mathbf{E}\|_2\|\mathbf{h}\|_2 \leq \|\mathbf{E}\|_F\|\mathbf{h}\|_2$). It gives an upper bound on each layer's activation error energy: total error energy $\|\mathbf{E}\|_F^2$ $\times$ input energy $\|\mathbf{h}\|^2$, then amplified and accumulated layer by layer. Since input energy $\|\mathbf{h}\|^2$ and layer structure are not determined by the quantizer, the only quantity the quantizer can compress is $\|\mathbf{E}\|_F^2$. Table~\ref{tab:spectrum} confirms: WSQ compresses $\|\mathbf{E}\|_F^2$ to about one-third of uniform (relative error 0.316--0.319 vs.\ uniform's 0.55--0.57), directly explaining why WSQ's jump magnitude is lower; Hadamard rotation alone barely improves error energy, confirming WSQ's gains come from distribution-adaptive non-uniform levels rather than direction scattering; and the cascading jump layer L33 has the largest $\|\mathbf{E}\|_F^2$ (18469) while the non-jump layer L6 has the smallest (13890). Three lines of evidence confirm: compressing $\|\mathbf{E}\|_F^2$ suppresses jumps.
+The right-hand side is the Cauchy--Schwarz inequality (spectral norm does not exceed Frobenius norm: $\|\mathbf{E} \mathbf{h}\|_2 \leq \|\mathbf{E}\|_2\|\mathbf{h}\|_2 \leq \|\mathbf{E}\|_F\|\mathbf{h}\|_2$). It gives an upper bound on each layer's activation error energy: total error energy $\|\mathbf{E}\|_F^2$ $\times$ input energy $\|\mathbf{h}\|^2$, then amplified and accumulated layer by layer. This bound also explains why jumps cascade: if each layer's error ceiling is high, errors compound exponentially across depth; reducing $\|\mathbf{E}\|_F^2$ at each layer lowers the ceiling and breaks the cascade. Since input energy $\|\mathbf{h}\|^2$ and layer structure are not determined by the quantizer, the only quantity the quantizer can compress is $\|\mathbf{E}\|_F^2$. Table~\ref{tab:spectrum} provides three converging lines of evidence: (i) WSQ compresses $\|\mathbf{E}\|_F^2$ to about one-third of uniform (relative error 0.316--0.319 vs.\ 0.55--0.57), and correspondingly reduces jump magnitude; (ii) Hadamard rotation alone barely improves error energy (0.547 vs.\ 0.568 on L6), confirming that WSQ's gains come from distribution-adaptive non-uniform levels rather than direction scattering; (iii) the cascading jump layer L33 has the largest $\|\mathbf{E}\|_F^2$ (18469) while the non-jump layer L6 has the smallest (13890), consistent with the prediction that high error energy triggers jumps.
 
 Why is energy large? $\|\mathbf{E}\|_F^2 = \sum_i (w_i - Q(w_i))^2$; uniform levels cannot match the weight distribution's ``dense center, sparse tails''---insufficient precision where weights are dense, wasted levels where sparse. Table~\ref{tab:spectrum} shows uniform's $\|\mathbf{E}\|_F^2$ is about three times WSQ's (e.g., L33: 18469 vs.\ 6147). The root is the mismatch between uniform step size and the weight distribution.
 
@@ -191,7 +191,7 @@ The operator has two tunable dimensions: the geometric transform $T_{\text{geome
 
 \subsection{Baseline Comparison}
 
-Table~\ref{tab:general} shows the general benchmark and edge agent task comparison on Qwen3-8B. WSQ's 4-bit PPL (8.353) closely approaches the FP16 baseline (7.801), and 3-bit PPL (8.945) still outperforms all baseline methods, benefiting from QAT's end-to-end compensation.
+Table~\ref{tab:general} presents the general benchmark and edge agent task comparison on Qwen3-8B. At 4-bit, all methods degrade PPL relative to FP16 (7.801), but the degradation magnitudes differ substantially: AWQ reaches 8.925, OmniQuant 9.358, LeanQuant 9.000, while WSQ achieves 8.353---the smallest gap to FP16 ($+7.1\%$). At 3-bit, OmniQuant collapses to 11.394 and LeanQuant reaches 9.334, whereas WSQ maintains 8.945, even approaching AWQ's 4-bit result (8.925). At 2-bit, OmniQuant diverges entirely (124.47) and LeanQuant reaches 12.880, while WSQ remains usable at 10.916. The pattern is clear: as bit-width decreases, the gap between WSQ and uniform-level methods widens, because lower bit-widths amplify the cost of mismatched level spacing---exactly the mechanism predicted by \S3.2.
 
 \begin{table*}[t]
 \caption{General and edge task comparison (Qwen3-8B). TQA reports mc1/mc2.}
@@ -218,9 +218,9 @@ LeanQuant & 2 & 12.880 & 0.441 & 0.544 & 0.512 & 0.476 & 0.296/0.481 & 0.000 & 0
 }
 \end{table*}
 
-WSQ 4-bit PPL (8.353) closely approaches FP16 (7.801, $\Delta$PPL $+7.1\%$); 3-bit PPL (8.945) even approaches AWQ's 4-bit (8.925), achieving 4-bit competitor performance at 3 bits. At 4-bit, WSQ reduces PPL by 6.4\% and 7.2\% vs.\ AWQ and LeanQuant. On edge tasks, absolute scores on MatPlotAgent and ChinaTravel are low across all methods (0.00--0.40), but WSQ 4-bit matches FP16 on SimuHome (0.425), and 3-bit exceeds it (0.488), confirming QAT compensates instruction-following capability.
+On general benchmarks, WSQ preserves MMLU and MNLI within 1\% of FP16 at 4-bit, demonstrating that the PPL improvement does not come at the cost of task accuracy. The 3-bit result (8.945) is particularly noteworthy: it matches AWQ's 4-bit PPL (8.925), meaning WSQ achieves 4-bit-level language modeling quality using 25\% fewer bits. On edge agent tasks, absolute scores on MatPlotAgent and ChinaTravel are low across all methods (0.00--0.40) because these tasks require multi-step reasoning that is sensitive to any quantization degradation; nonetheless, WSQ 4-bit matches FP16 on SimuHome (0.425), and 3-bit exceeds it (0.488), suggesting that QAT's end-to-end compensation recovers instruction-following capability that pure weight quantization loses.
 
-\textbf{LeanQuant comparison.} LeanQuant \citep{liu2025leanquant} uses KMeans per group on the GPTQ framework. WSQ full-stack significantly outperforms LeanQuant at all bit-widths: 4-bit PPL $-7.2\%$ (8.353 vs.\ 9.000), 3-bit $-4.2\%$ (8.945 vs.\ 9.334), 2-bit $-15.2\%$ (10.916 vs.\ 12.880). The edge task gap is even more pronounced: at 4-bit both match on SimuHome (0.425), but at 3-bit WSQ reaches 0.488 while LeanQuant drops to 0.150; on MatPlotAgent, WSQ 3-bit (0.229) is 4.6$\times$ LeanQuant (0.050). WSQ's 16 global constants have \textbf{zero extra storage}, while LeanQuant requires per-group codebooks. This demonstrates that at extreme low bits, WSQ's geometric warping (rotation enforcing normality) and high-dimensional warping (VQ exploiting correlations) are key to breaking scalar quantization limits---simply improving grid spacing (LeanQuant) is insufficient.
+\textbf{LeanQuant comparison.} LeanQuant \citep{liu2025leanquant} uses KMeans per group on the GPTQ framework---the closest non-uniform baseline. WSQ outperforms it at all bit-widths: 4-bit PPL $-7.2\%$ (8.353 vs.\ 9.000), 3-bit $-4.2\%$ (8.945 vs.\ 9.334), 2-bit $-15.2\%$ (10.916 vs.\ 12.880). The edge task gap is even more pronounced: at 3-bit WSQ reaches 0.488 on SimuHome while LeanQuant drops to 0.150; on MatPlotAgent, WSQ 3-bit (0.229) is 4.6$\times$ LeanQuant (0.050). WSQ's 16 global constants have \textbf{zero extra storage}, while LeanQuant requires per-group codebooks. This demonstrates that at extreme low bits, geometric warping (rotation enforcing normality) and high-dimensional warping (VQ exploiting correlations) are key to breaking scalar quantization limits---simply improving grid spacing is insufficient.
 
 \begin{table}[ht]
 \caption{Cross-architecture generalization (PPL on WikiText-2 full; MMLU/MNLI/QNLI/adv\_glue/TQA on 50-sample fast eval).}
@@ -254,9 +254,9 @@ Model & Method & bits & PPL$\downarrow$ & MMLU$\uparrow$ & MNLI$\uparrow$ & QNLI
 
 \subsection{Discovery of Jump Degradation Points}
 
-We apply uniform and WSQ 4-bit quantization to all 40 layers of Qwen3-14B, tracking activation MSE, cosine similarity, and error amplification rate per layer. Two jump patterns emerge: \textbf{sudden jumps} manifest as single-layer MSE spikes; \textbf{cascading jumps} show error accelerating layer-by-layer (1.3--1.9$\times$ amplification), with uniform triggering the IQR threshold at L33 and WSQ delayed to L34. Table~\ref{tab:tracking} shows WSQ compresses final-layer MSE to 59.4\% of uniform, average MSE to 69.4\%, and reduces jump layers by one. The distinction between the two jump types indicates different error propagation mechanisms, but the common feature is that uniform quantization's cumulative error is always higher than WSQ's.
+Having established WSQ's overall advantage in \S4.2, we now zoom in to the per-layer dynamics that underpin it. We apply uniform and WSQ 4-bit quantization to all 40 layers of Qwen3-14B---using 4-bit (rather than the 2-bit in \S3.1) because at 4-bit all baseline methods produce usable models, enabling fair side-by-side comparison of error propagation. Two jump patterns emerge: \textbf{sudden jumps} manifest as single-layer MSE spikes, where one module's distribution mismatch causes a localized error burst; \textbf{cascading jumps} show error accelerating layer-by-layer (1.3--1.9$\times$ amplification), where cumulative energy buildup across consecutive layers eventually exceeds the amplification tolerance predicted by the Cauchy--Schwarz bound. Under uniform, the IQR threshold triggers at L33; under WSQ, it is delayed to L34. Table~\ref{tab:tracking} shows WSQ compresses final-layer MSE to 59.4\% of uniform, average MSE to 69.4\%, and reduces jump layers by one---consistent with \S3.2's prediction that lower $\|\mathbf{E}\|_F^2$ reduces both jump frequency and magnitude.
 
-Jump layers correlate with non-Gaussianity: Figure~\ref{fig:kurtosis} shows MLP layers (especially down\_proj) have excess kurtosis 3--5, while attention layers are near-Gaussian ($<$1). Figure~\ref{fig:distcmp} confirms uniform levels lack precision in the dense center of heavy-tailed distributions---these high-kurtosis layers are most prone to jump degradation.
+The jump locations are not random: Figure~\ref{fig:kurtosis} shows MLP layers (especially down\_proj) have excess kurtosis 3--5, while attention layers are near-Gaussian ($<$1). This correlation has a direct mechanical explanation---high kurtosis means a sharper peak and heavier tails, so uniform levels are even more mismatched: the dense center is even denser (needing tighter spacing) and the tails are even heavier (wasting more levels). Figure~\ref{fig:distcmp} confirms this visually, showing that uniform levels lack precision in the dense center of heavy-tailed MLP distributions, explaining why these high-kurtosis layers are the ones that jump.
 
 \begin{table}[ht]
 \caption{Uniform vs.\ WSQ per-layer tracking metrics}
@@ -279,14 +279,14 @@ Avg.\ weight MSE & 8.90e-06 & 5.57e-06 & 62.7\% \\
 
 \begin{figure}[ht]
 \centering
-\includegraphics[width=\columnwidth, height=0.22\textheight, keepaspectratio]{figures/fig1_kurtosis_vs_depth.png}
+\includegraphics[width=\columnwidth, height=0.16\textheight, keepaspectratio]{figures/fig1_kurtosis_vs_depth.png}
 \caption{Excess kurtosis distribution across layers of Qwen3-14B. MLP layers (especially down\_proj) show significant heavy-tail characteristics (excess kurtosis 3--5), while attention layers are near-Gaussian (excess kurtosis $<$1). High-kurtosis layers are more prone to jump degradation under uniform quantization.}
 \label{fig:kurtosis}
 \end{figure}
 
 \begin{figure}[ht]
 \centering
-\includegraphics[width=\columnwidth, height=0.22\textheight, keepaspectratio]{figures/fig3_distribution_comparison.png}
+\includegraphics[width=\columnwidth, height=0.16\textheight, keepaspectratio]{figures/fig3_distribution_comparison.png}
 \caption{Weight distribution comparison by module type. Attention layer weights approximate a Gaussian distribution; MLP down\_proj shows clear heavy tails---uniform levels (equal spacing) lack precision in the dense center.}
 \label{fig:distcmp}
 \end{figure}
@@ -297,12 +297,12 @@ Shapiro-Wilk tests on 200 weight groups of Qwen3-14B reveal: attention layers 92
 
 \begin{figure}[ht]
 \centering
-\includegraphics[width=0.85\columnwidth]{figures/fig6_qq_plot.png}
+\includegraphics[width=0.85\columnwidth, height=0.16\textheight, keepaspectratio]{figures/fig6_qq_plot.png}
 \caption{Normal QQ plots of weight distributions. Attention layers (blue) tightly follow the diagonal, confirming near-normality; MLP down\_proj (red) deviates significantly in the tails, exhibiting heavy-tail characteristics---consistent with WSQ's Gaussian assumption holding precisely for attention and requiring rotation correction for MLP.}
 \label{fig:qq}
 \end{figure}
 
-Table~\ref{tab:mseppl} reveals MSE-PPL decoupling: $\mu$-law companding has the worst weight MSE (353.6\%) yet near-best PPL (8.154)---the worst MSE yet near-best PPL, completely invalidating the assumption that weight MSE can predict perplexity. WSQ (Lloyd-Max centroid) is simultaneously optimal on both MSE (62.5\%) and PPL (8.133), indicating that the centroid criterion is the correct objective for language model quantization. The methodological implication is that quantization evaluation cannot rely solely on the weight MSE proxy; it must be combined with end-to-end task metrics. The essential difference is that quantiles minimize cumulative distribution error, whereas centroids minimize pointwise reconstruction error---the latter is what language models truly need.
+Table~\ref{tab:mseppl} reveals a striking decoupling: $\mu$-law companding has the worst weight MSE (353.6\%) yet near-best PPL (8.154). If weight MSE were a reliable proxy for model quality, the worst MSE should produce the worst PPL---but the opposite holds. The reason is that $\mu$-law's companding function concentrates levels near zero where most weights lie, so although tail weights have huge individual errors (inflating MSE), the majority of weights are well-quantized, preserving the model's functional behavior. WSQ (Lloyd-Max centroid) is simultaneously optimal on both MSE (62.5\%) and PPL (8.133), because the centroid criterion minimizes pointwise reconstruction error---the quantity that determines layer output fidelity---rather than cumulative distribution error (which quantiles optimize). This finding has a direct methodological implication: quantization evaluation cannot rely solely on the weight MSE proxy and must be validated with end-to-end task metrics.
 
 \begin{table}[ht]
 \caption{MSE and PPL comparison of different quantization levels}
@@ -325,14 +325,14 @@ WSQ-Quantile & 63.2\% & 8.387 & 4.125 \\
 
 \begin{figure}[ht]
 \centering
-\includegraphics[width=\columnwidth, height=0.22\textheight, keepaspectratio]{figures/fig_mse_ppl_scatter.png}
+\includegraphics[width=\columnwidth, height=0.15\textheight, keepaspectratio]{figures/fig_mse_ppl_scatter.png}
 \caption{MSE-PPL decoupling. X-axis: weight MSE (relative to Uniform, \%); Y-axis: PPL (log scale). $\mu$-law has MSE 353.6\% but PPL only 8.154 (near-optimal)---the worst MSE yet near-best PPL, showing weight MSE is not a reliable proxy for PPL. WSQ (Lloyd-Max centroid) is simultaneously optimal on both dimensions.}
 \label{fig:mseppl}
 \end{figure}
 
 \subsection{Why Engineering Tricks Cannot Beat Theoretical Optimum}
 
-We design a $2\times2$ factorial experiment \{RTN, GPTQ\} $\times$ \{Uniform, WSQ\}, with results in Table~\ref{tab:interaction} and Figure~\ref{fig:gptq}. Under RTN, switching from Uniform to WSQ reduces PPL by 0.106 (significant gain), but under GPTQ the same switch yields only 0.016 improvement (nearly vanishing); conversely, GPTQ helps Uniform (improvement of 0.079) but hurts WSQ (degradation of 0.010).
+A natural question arises: if WSQ provides optimal levels and GPTQ provides optimal rounding, can they be combined for even better results? We design a $2\times2$ factorial experiment \{RTN, GPTQ\} $\times$ \{Uniform, WSQ\}, with results in Table~\ref{tab:interaction} and Figure~\ref{fig:gptq}. Under RTN, switching from Uniform to WSQ reduces PPL by 0.106 (significant gain), but under GPTQ the same switch yields only 0.016 improvement (nearly vanishing); conversely, GPTQ helps Uniform (improvement of 0.079) but hurts WSQ (degradation of 0.010).
 
 \begin{table}[ht]
 \caption{Interaction effect of GPTQ and quantization levels}
@@ -352,20 +352,20 @@ We design a $2\times2$ factorial experiment \{RTN, GPTQ\} $\times$ \{Uniform, WS
 
 \begin{figure}[ht]
 \centering
-\includegraphics[width=\columnwidth, height=0.22\textheight, keepaspectratio]{figures/fig_gptq_interaction.png}
+\includegraphics[width=\columnwidth, height=0.15\textheight, keepaspectratio]{figures/fig_gptq_interaction.png}
 \caption{GPTQ $\times$ quantization level $2\times2$ factorial. Heatmap shows PPL for \{RTN, GPTQ\} $\times$ \{Uniform, WSQ\}. Under RTN, WSQ brings significant gain ($\Delta$=-0.106, dark arrow); under GPTQ, WSQ gain nearly vanishes ($\Delta$=-0.016, gray dashed arrow). GPTQ's error-correction mechanism modifies the weight distribution, breaking WSQ's optimality premise.}
 \label{fig:gptq}
 \end{figure}
 
-The root cause is that GPTQ's error-correction mechanism compensates quantization error by modifying weights, a process that simultaneously alters the weight distribution's shape, pushing it away from $\mathcal{N}(0,1)$ and thereby breaking the optimality premise of WSQ levels. AWQ's activation-aware scaling works analogously---altering the distribution is mutually exclusive with WSQ. From an information-theoretic perspective, the Lloyd-Max quantizer is the optimal solution minimizing mean squared distortion under a given level-count constraint; GPTQ/AWQ optimize ``how to round to given levels,'' but optimal rounding on suboptimal levels still underperforms nearest-neighbor quantization on optimal levels---akin to optimizing moves on the wrong chessboard: no matter how brilliant the moves, the board's own error determines the ceiling. The conclusion is clear: \textbf{optimal levels $>$ optimal rounding}.
+The root cause is a fundamental incompatibility between two paradigms. GPTQ's error-correction mechanism compensates quantization error by modifying individual weights based on inverse-Hessian information; this modification simultaneously alters the weight distribution's shape, pushing it away from $\mathcal{N}(0,1)$ and thereby invalidating the premise on which WSQ's optimal levels are computed. AWQ's activation-aware scaling works analogously---it rescales weight channels, which also distorts the distribution. In both cases, the correction mechanism and the level-optimization mechanism operate on the same quantity (the weight values) but with contradictory objectives: one tries to fix rounding errors by shifting weights, the other tries to match levels to the original distribution. From an information-theoretic perspective, the Lloyd-Max quantizer is the global optimum for mean squared distortion under a given level-count constraint; GPTQ/AWQ optimize a different objective (rounding decisions) on suboptimal levels, and optimal rounding on suboptimal levels provably underperforms nearest-neighbor quantization on optimal levels---akin to optimizing moves on the wrong chessboard. The conclusion is clear: \textbf{optimal levels $>$ optimal rounding}.
 
 \subsection{Efficiency Analysis}
 
-WSQ's quantization process requires only a \texttt{searchsorted} operation (same speed tier as RTN), with no Hessian matrix computation (GPTQ) or activation statistics collection (AWQ). The levels are pre-computed mathematical constants requiring no calibration data; the 16 global constants are shared across the entire model with zero extra storage overhead; under the fake-quant regime, inference efficiency is equivalent to FP16, with storage compression of approximately 4$\times$ at 4-bit and 8$\times$ at 2-bit.
+WSQ's quantization requires only a \texttt{searchsorted} operation---same complexity as RTN. In contrast, GPTQ requires Hessian computation and inversion ($O(d^3)$ per group), and AWQ requires activation statistics collection and grid search. The 16 Lloyd-Max levels are pre-computed constants requiring no calibration data, with zero extra storage. Under fake-quant, inference efficiency is identical to FP16, with storage compression of approximately 4$\times$ at 4-bit and 8$\times$ at 2-bit.
 
 \section{Conclusion}
 
-Through atomic progressive quantization tracking, we discovered jump degradation---cascading error spikes caused by the systematic mismatch between uniform levels and the normal weight distribution---and proposed WSQ, the information-theoretically optimal quantizer based on warped-space theory. WSQ achieves 4-bit $\Delta$PPL 37\% lower than AWQ with zero extra overhead, and reveals a fundamental conflict: GPTQ/AWQ's error-correction distorts the weight distribution that non-uniform quantization relies upon. The unified framework $\hat{\mathbf{W}} = T^{-1}(Q_\Lambda(T(\mathbf{W})))$ encompasses scalar levels, rotation, and lattice codebooks in one system. Current limitation: WSQ assumes approximate normality and may be suboptimal for extremely non-Gaussian modules. Future work includes adaptive level optimization for non-Gaussian modules and combination with double quantization.
+Through atomic progressive quantization tracking, we discovered jump degradation---cascading error spikes caused by the systematic mismatch between uniform levels and the normal weight distribution---and proposed WSQ, the information-theoretically optimal quantizer based on warped-space theory. WSQ achieves 4-bit $\Delta$PPL 37\% lower than AWQ with zero extra overhead, and reveals a fundamental conflict: GPTQ/AWQ's error-correction distorts the weight distribution that non-uniform quantization relies upon. The unified framework $\hat{\mathbf{W}} = T^{-1}(Q_\Lambda(T(\mathbf{W})))$ encompasses scalar levels, rotation, and lattice codebooks in one system. Current limitation: WSQ assumes approximate normality; future work includes adaptive level optimization for non-Gaussian modules and combination with double quantization.
 
 \clearpage
 \bibliography{paper_wsq}
