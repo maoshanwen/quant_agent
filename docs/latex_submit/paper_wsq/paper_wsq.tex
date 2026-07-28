@@ -77,6 +77,13 @@ Quantization sensitivity analysis aims to answer ``which layers/channels are mor
 
 The common limitation is that sensitivity is treated as a pre-computed static prior---a single metric computed once before or after quantization, neither tracking dynamic error propagation during compression nor monitoring error-gradient spikes. Thus they can locate ``which layer is vulnerable'' but cannot reveal ``when and along what path errors cascadingly erupt.'' The full-chain tracking mechanism proposed in this paper dynamically tracks multiple error signals (activation error, parameter perturbation, error amplification rate) layer-by-layer during quantization, enabling the first observation of the jump degradation phenomenon and its cascading propagation path, providing the empirical foundation for subsequent theoretical analysis and quantizer design.
 
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth, height=0.3\textheight]{figures/wsq_method.pdf}
+\caption{WSQ three-stage progressive pipeline. Top (What happens?): atomic progressive quantization tracking discovers jump degradation points (sudden jumps and the L33--39 cascade). Middle (Why?): root cause diagnosis---mismatch between uniform levels and the normal weight distribution. Bottom (How to fix?): the ``warp $\to$ uniform lattice quantization $\to$ unwarp'' sandwich structure automatically produces distribution-matched non-uniform levels. The bottom formula is the unified expression; the three special cases correspond to scalar WSQ, rotation WSQ, and lattice WSQ.}
+\label{fig:method}
+\end{figure}
+
 \section{Method}
 
 \subsection{Discovery and Diagnosis of Jump Points}
@@ -148,13 +155,6 @@ L39 (cascade) & Uniform & 0.572 & 15738 & 0.0040 & 4345 \\
 
 \subsection{Warped-Space Quantization}
 
-\begin{figure}[t]
-\centering
-\includegraphics[width=\columnwidth, height=0.3\textheight]{figures/wsq_method.pdf}
-\caption{WSQ three-stage progressive pipeline. Top (What happens?): atomic progressive quantization tracking discovers jump degradation points (sudden jumps and the L33--39 cascade). Middle (Why?): root cause diagnosis---mismatch between uniform levels and the normal weight distribution. Bottom (How to fix?): the ``warp $\to$ uniform lattice quantization $\to$ unwarp'' sandwich structure automatically produces distribution-matched non-uniform levels. The bottom formula is the unified expression; the three special cases correspond to scalar WSQ, rotation WSQ, and lattice WSQ.}
-\label{fig:method}
-\end{figure}
-
 \S3.2 reduces the problem to a clear goal: compress each layer's error energy $\|E\|_F^2$ to the minimum. Since $\|E\|_F^2 = \sum_i (w_i - Q(w_i))^2$ is the sum of squared quantization errors over all weights, minimizing it requires making each weight's quantization error $(w_i - Q(w_i))$ as small as possible. The magnitude of the quantization error depends on the distance from the weight to the nearest quantization level: where levels are packed more densely, weights falling therein have smaller errors. Uniform quantization levels with equal spacing have overly large gaps in the dense center where weights concentrate, lacking precision, so many weights carry biased-large errors; in the sparse tails, levels are wasted. Thus, to minimize $\|E\|_F^2$, level spacing should match the weight density---dense where density is high, sparse where density is low. Warped-Space Quantization (WSQ) is designed precisely along this line: it maps the original weights to a ``warped space'' via companding, performs uniform quantization in that space, then reflects back to the original space; the inferred levels naturally exhibit ``dense center, sparse tails.'' Bennett \citep{bennett1948} proved that under the high-rate approximation, the optimal companding function satisfies $c'(w) \propto p(w)^{1/3}$, where $p(w)$ is the probability density of the weights. For a Gaussian source, this companding function allocates more quantization resources to high-density regions, minimizing each weight's quantization error and thereby compressing each layer's $\|E\|_F^2$ to about one-third of uniform quantization---suppressing cascading amplification and jumps at the energy-baseline level.
 
 The Lloyd-Max algorithm \citep{lloyd1982,max1960} iteratively solves, for a given number of levels $K$, the quantizer parameters that minimize mean squared distortion $\mathbb{E}[(w-Q(w))^2]$, with steps: (1) optimal boundaries $b_k = (r_k + r_{k+1}) / 2$; (2) optimal levels $r_k = \mathbb{E}[w \mid b_{k-1} \leq w < b_k]$. For the $\mathcal{N}(0,1)$ distribution, the iteration converges to 16 optimal levels (normalized to $[-1, 1]$):
@@ -216,14 +216,14 @@ Avg.\ weight MSE & 8.90e-06 & 5.57e-06 & 62.7\% \\
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\columnwidth, height=0.22\textheight, keepaspectratio, trim=54 48 46 46, clip]{figures/fig1_kurtosis_vs_depth.png}
+\includegraphics[width=\columnwidth, height=0.22\textheight, keepaspectratio]{figures/fig1_kurtosis_vs_depth.png}
 \caption{Excess kurtosis distribution across layers of Qwen3-14B. MLP layers (especially down\_proj) show significant heavy-tail characteristics (excess kurtosis 3--5), while attention layers are near-Gaussian (excess kurtosis $<$1). High-kurtosis layers are more prone to jump degradation under uniform quantization.}
 \label{fig:kurtosis}
 \end{figure}
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\columnwidth, height=0.22\textheight, keepaspectratio, trim=41 41 42 43, clip]{figures/fig3_distribution_comparison.png}
+\includegraphics[width=\columnwidth, height=0.22\textheight, keepaspectratio]{figures/fig3_distribution_comparison.png}
 \caption{Weight distribution comparison by module type. Attention layer weights approximate a Gaussian distribution; MLP down\_proj shows clear heavy tails---uniform levels (equal spacing) lack precision in the dense center.}
 \label{fig:distcmp}
 \end{figure}
@@ -262,7 +262,7 @@ WSQ-Quantile & 63.2\% & 8.387 & 4.125 \\
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\columnwidth, height=0.22\textheight, keepaspectratio, trim=20 20 21 20, clip]{figures/fig_mse_ppl_scatter.png}
+\includegraphics[width=\columnwidth, height=0.22\textheight, keepaspectratio]{figures/fig_mse_ppl_scatter.png}
 \caption{MSE-PPL decoupling. X-axis: weight MSE (relative to Uniform, \%); Y-axis: PPL (log scale). $\mu$-law has MSE 353.6\% but PPL only 8.154 (near-optimal)---the worst MSE yet near-best PPL, showing weight MSE is not a reliable proxy for PPL. WSQ (Lloyd-Max centroid) is simultaneously optimal on both dimensions.}
 \label{fig:mseppl}
 \end{figure}
@@ -289,7 +289,7 @@ We design a $2\times2$ factorial experiment \{RTN, GPTQ\} $\times$ \{Uniform, WS
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\columnwidth, height=0.22\textheight, keepaspectratio, trim=22 3 20 17, clip]{figures/fig_gptq_interaction.png}
+\includegraphics[width=\columnwidth, height=0.22\textheight, keepaspectratio]{figures/fig_gptq_interaction.png}
 \caption{GPTQ $\times$ quantization level $2\times2$ factorial. Heatmap shows PPL for \{RTN, GPTQ\} $\times$ \{Uniform, WSQ\}. Under RTN, WSQ brings significant gain ($\Delta$=-0.106, dark arrow); under GPTQ, WSQ gain nearly vanishes ($\Delta$=-0.016, gray dashed arrow). GPTQ's error-correction mechanism modifies the weight distribution, breaking WSQ's optimality premise.}
 \label{fig:gptq}
 \end{figure}

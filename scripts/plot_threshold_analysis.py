@@ -62,7 +62,7 @@ def compute_statistics(layer_data):
 
 def plot_1_kurtosis_vs_depth(data_dict, output_dir):
     """图1: 峰度随深度变化."""
-    fig, ax = plt.subplots(figsize=(5, 4))
+    fig, ax = plt.subplots(figsize=(8, 3))
 
     layers = []
     kurtoses = []
@@ -133,7 +133,7 @@ def plot_2_jump_rate_vs_depth(data_dict, output_dir):
 
 def plot_3_distribution_comparison(data_dict, output_dir):
     """图3: 多层相似度分布对比."""
-    fig, ax = plt.subplots(figsize=(6, 4.5))
+    fig, ax = plt.subplots(figsize=(8, 3))
 
     colors = ['#1f77b4', '#ff7f0e', '#2ca02c']
 

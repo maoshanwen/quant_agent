@@ -104,7 +104,7 @@ print("✓ fig2_method_pipeline.png saved")
 # ============================================================
 import matplotlib.gridspec as gridspec
 
-fig = plt.figure(figsize=(7, 6))
+fig = plt.figure(figsize=(9, 4))
 gs = gridspec.GridSpec(2, 1, height_ratios=[1, 3], hspace=0.08)
 
 ax_top = fig.add_subplot(gs[0])
@@ -191,7 +191,7 @@ print("✓ fig_mse_ppl_scatter.png saved")
 # ============================================================
 # Figure: GPTQ Negative Interaction 2×2
 # ============================================================
-fig, ax = plt.subplots(1, 1, figsize=(6, 5))
+fig, ax = plt.subplots(1, 1, figsize=(8, 3.5))
 
 # Data from Table 5
 ppl_data = np.array([
