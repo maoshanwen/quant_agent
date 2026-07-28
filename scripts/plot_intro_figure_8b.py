@@ -125,7 +125,7 @@ def plot_layer_mse_panel(ax):
                 arrowprops=dict(arrowstyle="->", color=C_WSQ, lw=1.2),
                 ha="center")
 
-    ax.legend(loc="upper left", fontsize=15, framealpha=0.9)
+    ax.legend(loc="upper left", fontsize=11, framealpha=0.9)
     ax.set_xlabel("Transformer layer", fontsize=19)
     ax.set_ylabel("Activation MSE (log scale)", fontsize=19)
     ax.set_title("(b) Jump degradation across layers (Qwen3-8B)", fontsize=20, fontweight="bold")
