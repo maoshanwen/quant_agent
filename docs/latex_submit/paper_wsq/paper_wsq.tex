@@ -295,11 +295,11 @@ The root cause is that GPTQ's error-correction mechanism compensates quantizatio
 
 Table~\ref{tab:general} shows the general benchmark and edge agent task comparison on Qwen3-8B. WSQ's 4-bit PPL (8.353) closely approaches the FP16 baseline (7.801), and 3-bit PPL (8.945) still outperforms all baseline methods, benefiting from QAT's end-to-end compensation.
 
-\begin{table*}[t]
+\begin{table}[t]
 \caption{General and edge task comparison (Qwen3-8B). TQA reports mc1/mc2.}
 \label{tab:general}
 \centering
-\resizebox{0.85\textwidth}{!}{
+\resizebox{\columnwidth}{!}{
 \begin{tabular}{cccccccccccc}
 \toprule
 Method & bits & PPL$\downarrow$ & MMLU$\uparrow$ & MNLI$\uparrow$ & QNLI$\uparrow$ & adv\_glue$\uparrow$ & TQA$\uparrow$ & MatPlot$\uparrow$ & SimuHome$\uparrow$ & ChinaTr.$\uparrow$ \\
@@ -318,7 +318,7 @@ LeanQuant & 2 & 12.880 & 0.441 & 0.544 & 0.512 & 0.476 & 0.296/0.481 & 0.000 & 0
 \bottomrule
 \end{tabular}
 }
-\end{table*}
+\end{table}
 
 WSQ 4-bit PPL (8.353) closely approaches the FP16 baseline (7.801), a $\Delta$PPL of only $+7.1\%$, attributable to QAT's end-to-end compensation on general corpus; the 3-bit PPL of 8.945 even approaches AWQ's 4-bit PPL (8.925), achieving 4-bit competitor performance at 3 bits. At 4-bit, WSQ reduces PPL by 6.4\% and 7.2\% relative to AWQ (8.925) and LeanQuant (9.000) respectively. On edge tasks, absolute scores on MatPlotAgent and ChinaTravel are low across all methods (0.00--0.40), but WSQ 4-bit matches FP16 on SimuHome (0.425) and 3-bit even exceeds it (0.488), indicating QAT effectively compensates instruction-following capability on edge tasks.
 
@@ -352,7 +352,7 @@ Model & Method & bits & PPL$\downarrow$ & MMLU$\uparrow$ & MNLI$\uparrow$ & QNLI
 }
 \end{table}
 
-Table~\ref{tab:crossmodel} validates WSQ's cross-architecture generalization on three distinct attention mechanisms: Qwen3-14B (QK-Norm), Gemma 2 9B (sliding window attention), and Llama 3.1 8B (GQA). On Qwen3-14B, WSQ 3-bit PPL (7.230) even surpasses FP16 (8.128), while 2-bit (8.970) remains within $+10.4\%$ of FP16. On Gemma 2 9B, WSQ 3-bit achieves PPL of 9.358---a dramatic $53.0\%$ reduction from FP16's 19.912 and $54.0\%$ lower than AWQ 4-bit (20.332). On Llama 3.1 8B, WSQ 3-bit (7.303) closely approaches FP16 (7.244) with only $+0.8\%$ degradation. The unified operator $\hat{W} = T^{-1}(Q_\Lambda(T(W)))$ exhibits consistent effectiveness across architectures: 4-bit requires only scalar Lloyd-Max levels; 3-bit naturally invokes rotation as geometric warping; 2-bit further extends to high-dimensional lattice ($E_8$ VQ) and end-to-end QAT compensation.
+\textbf{Cross-architecture generalization.} Table~\ref{tab:crossmodel} validates WSQ on three architectures with distinct attention mechanisms: Qwen3-14B (QK-Norm), Gemma~2~9B (sliding window attention), and Llama~3.1~8B (GQA). We select FP16 as the accuracy upper bound and AWQ 4-bit as the representative uniform-quantization baseline---AWQ is the most widely deployed W4 method, providing a fair same-bit-width reference. WSQ is evaluated at 3-bit and 2-bit only, since its 4-bit performance is already established in Table~\ref{tab:general}; the cross-architecture experiment focuses on whether extreme low-bit generalization holds across architectures. The results confirm this: on Qwen3-14B, WSQ 3-bit PPL (7.230) surpasses FP16 (8.128); on Gemma~2~9B, WSQ 3-bit (9.358) achieves $53.0\%$ lower PPL than FP16 (19.912) and $54.0\%$ lower than AWQ 4-bit (20.332); on Llama~3.1~8B, WSQ 3-bit (7.303) closely approaches FP16 (7.244) with only $+0.8\%$ degradation. At 2-bit, WSQ recovers to a usable range on all three architectures (PPL 8.97--11.51), while OmniQuant 2-bit collapses (PPL 124.47 on Qwen3-8B in Table~\ref{tab:general}). This demonstrates that the unified operator $\hat{W} = T^{-1}(Q_\Lambda(T(W)))$ is architecture-agnostic: 4-bit requires only scalar Lloyd-Max levels; 3-bit naturally invokes rotation as geometric warping; 2-bit further extends to high-dimensional lattice ($E_8$ VQ) and end-to-end QAT compensation.
 
 \subsection{Efficiency Analysis}
 
