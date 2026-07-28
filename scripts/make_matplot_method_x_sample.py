@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""制作MatPlotAgent量化方式×样本对比图（5行×4列）"""
+"""制作MatPlotAgent量化方式×样本对比图（4行×4列）"""
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
@@ -10,15 +10,17 @@ import os
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FIG = os.path.join(BASE, 'results', 'edge_matplot_3samp')
-OUT = os.path.join(BASE, 'docs', 'paper_agent', 'figures', 'matplot_method_x_sample.png')
+OUT_DIRS = [
+    os.path.join(BASE, 'docs', 'paper_agent', 'figures'),
+    os.path.join(BASE, 'docs', 'latex_submit', 'paper_agent', 'figures'),
+]
 
-# 5行×4列: 量化方法 × 样本
+# 4行×4列: 量化方法 × 样本
 methods = [
     ('FP16',           'fp16'),
     ('OmniQuant @2',   'omni2'),
     ('QuIP# @2',       'quip2'),
-    ('Ours @2 (v1)',   'v1'),
-    ('Ours @2 (v2)',   'v2'),
+    ('Q-agent @2',     'v2'),
 ]
 samples = ['9', '11', '36', '78']
 
@@ -54,12 +56,8 @@ completeness = {
     ('fp16', '9'): 0.25,  ('fp16', '11'): 0.75, ('fp16', '36'): None, ('fp16', '78'): 1.00,
     ('omni2', '9'): None, ('omni2', '11'): None, ('omni2', '36'): None, ('omni2', '78'): None,
     ('quip2', '9'): None, ('quip2', '11'): None, ('quip2', '36'): None, ('quip2', '78'): 1.00,
-    ('v1', '9'): None,    ('v1', '11'): None,    ('v1', '36'): None,    ('v1', '78'): None,
     ('v2', '9'): 0.25,    ('v2', '11'): 0.75,    ('v2', '36'): 1.00,    ('v2', '78'): 1.00,
 }
-
-# v2 #78 标注：修了 import
-v2_78_note = True
 
 
 def draw_failed_badge(ax):
@@ -85,7 +83,7 @@ def draw_failed_badge(ax):
 
 nrows = len(methods)
 ncols = len(samples)
-fig, axes = plt.subplots(nrows, ncols, figsize=(16, 18))
+fig, axes = plt.subplots(nrows, ncols, figsize=(16, 14))
 
 for ri, (method_label, method_key) in enumerate(methods):
     for ci, tid in enumerate(samples):
@@ -103,10 +101,6 @@ for ri, (method_label, method_key) in enumerate(methods):
             else:
                 status = 'OK'
                 color = 'black'
-            # v2 #78 特殊标注
-            if method_key == 'v2' and tid == '78' and v2_78_note:
-                status = 'c=1.00*'
-                color = 'green'
             ax.set_title(status, fontsize=11, color=color, fontweight='bold', pad=8)
         else:
             draw_failed_badge(ax)
@@ -116,8 +110,8 @@ for ri, (method_label, method_key) in enumerate(methods):
 
         # 行标签（方法名）
         if ci == 0:
-            ax.set_ylabel(method_label, fontsize=13, fontweight='bold',
-                          rotation=0, labelpad=90, va='center')
+            ax.set_ylabel(method_label, fontsize=14, fontweight='bold',
+                          rotation=0, labelpad=100, va='center')
 
         # 列标签（样本号）
         if ri == 0:
@@ -125,13 +119,12 @@ for ri, (method_label, method_key) in enumerate(methods):
             ax.set_xlabel(label, fontsize=12, fontweight='bold', labelpad=12)
             ax.xaxis.set_label_position('top')
 
-# 脚注
-footnote = '* v2 on #78: fixed minor import error (mpl_toolkits duplication from 2-bit quantization noise)'
-fig.text(0.5, 0.005, footnote, ha='center', fontsize=9, color='#666666', style='italic')
-
 plt.suptitle('MatPlotAgent: Method × Sample Comparison (2-bit Quantization)',
              fontsize=16, fontweight='bold', y=0.99)
 plt.tight_layout(rect=[0.10, 0.01, 1, 0.97])
-plt.savefig(OUT, dpi=180, bbox_inches='tight', facecolor='white')
+for out_dir in OUT_DIRS:
+    os.makedirs(out_dir, exist_ok=True)
+    out_path = os.path.join(out_dir, 'matplot_method_x_sample.png')
+    plt.savefig(out_path, dpi=180, bbox_inches='tight', facecolor='white')
+    print(f'Saved: {out_path}')
 plt.close()
-print(f'Saved: {OUT}')
