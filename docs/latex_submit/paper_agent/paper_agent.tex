@@ -37,13 +37,6 @@
 
 \setcounter{secnumdepth}{2}
 
-% Reduce float spacing for compact layout
-\setlength{\textfloatsep}{17pt plus 2pt minus 2pt}
-\setlength{\floatsep}{9pt plus 2pt minus 2pt}
-\setlength{\intextsep}{9pt plus 2pt minus 2pt}
-\setlength{\abovecaptionskip}{7pt plus 1pt minus 1pt}
-\setlength{\belowcaptionskip}{1pt plus 1pt minus 1pt}
-
 \title{Task-Adaptive Quantization for Edge LLMs: Learning to Improve Quantized Models Through Use}
 \author{
     Anonymous Submission
@@ -91,13 +84,13 @@ The main contributions of this paper are threefold:
 
 \subsection{Quantization}
 
-LLM quantization compresses FP16/BF16 weights to low-bit representations to reduce storage and inference costs. Post-Training Quantization (PTQ) determines parameters from a small calibration set without gradient training: GPTQ \citep{frantar2023gptq} uses Hessian-based layer-wise optimal rounding; AWQ \citep{lin2024awq} identifies salient channels via activation magnitudes; QuIP\# \citep{chee2024quipp} combines Hadamard rotation with $E_8$ lattice coding; QuaRot \citep{quarot} eliminates outliers through randomized Hadamard rotation; SpinQuant \citep{spinquant} learns optimal rotation matrices via Cayley optimization; and rotationtrick \citep{rotationtrick} restructures vector quantization through random rotation to smooth codebook utilization; OmniQuant \citep{liu2024omniquant} introduces learnable equivalent transforms; SmoothQuant \citep{xiao2023smoothquant} migrates quantization difficulty from activations to weights; SpQR \citep{dettmers2023spqr} isolates small sets of outlier weights at higher precision; and SqueezeLLM \citep{kim2024squeezellm} applies sensitivity-based non-uniform quantization with sparse storage. Quantization-Aware Training (QAT) inserts fake-quantization during training: QLoRA \citep{dettmers2023qlora} trains LoRA adapters on an NF4 base; QA-LoRA \citep{xu2024qalora} designs adapters absorbable into quantized weights; LoftQ \citep{li2024loftq} jointly initializes quantized base and adapters; and EfficientQAT \citep{chen2024efficientqat} pushes QAT to extreme low-bit regimes.
+LLM quantization compresses FP16/BF16 weights to low-bit representations to reduce storage and inference costs. Post-Training Quantization (PTQ) determines parameters from a small calibration set without gradient training: GPTQ \citep{frantar2023gptq} uses Hessian-based layer-wise optimal rounding; AWQ \citep{lin2024awq} identifies salient channels via activation magnitudes; QuIP\# \citep{chee2024quipp} combines Hadamard rotation with $E_8$ lattice coding; QuaRot \citep{quarot} eliminates outliers through randomized Hadamard rotation; SpinQuant \citep{spinquant} learns optimal rotation matrices via Cayley optimization; and rotationtrick \citep{rotationtrick} restructures vector quantization through random rotation to smooth codebook utilization; OmniQuant \citep{liu2024omniquant} introduces learnable equivalent transforms; SmoothQuant \citep{xiao2023smoothquant} migrates quantization difficulty from activations to weights; SpQR \citep{dettmers2023spqr} isolates small sets of outlier weights at higher precision; SqueezeLLM \citep{kim2024squeezellm} applies sensitivity-based non-uniform quantization with sparse storage; and Mao et al.\ \citep{mao2026no} reveal that outlier structure resides at block rather than channel granularity. Quantization-Aware Training (QAT) inserts fake-quantization during training: QLoRA \citep{dettmers2023qlora} trains LoRA adapters on an NF4 base; QA-LoRA \citep{xu2024qalora} designs adapters absorbable into quantized weights; LoftQ \citep{li2024loftq} jointly initializes quantized base and adapters; and EfficientQAT \citep{chen2024efficientqat} pushes QAT to extreme low-bit regimes.
 
 Despite their diversity, all these methods share a common assumption: quantization parameters are determined once and remain fixed thereafter. The calibration or training data represents a snapshot of some task distribution, and once deployed, the model cannot adapt when the actual task distribution drifts. In contrast, this paper treats quantization as a starting point rather than an endpoint: the Agent continuously monitors task performance, identifies capability gaps, and executes targeted adaptation under deployment-time quantization noise, enabling the quantized model to self-improve through continuous use.
 
 \subsection{Edge Task Evaluation}
 
-Existing quantization evaluation focuses mainly on general benchmarks such as WikiText-2 \citep{merity2016wikitext} perplexity and MMLU \citep{hendrycks2020mmlu}. These metrics measure overall quality in standard language modeling and knowledge QA, but cannot reflect the model's task completion capability in real edge deployment scenarios. In recent years, task benchmarks oriented toward Agent capabilities have emerged: MatPlotAgent \citep{matplotagent2024} evaluates code generation and scientific visualization capabilities, ChinaTravel \citep{chinatravel2024} evaluates constraint satisfaction in multi-step travel planning, and SimuHome \citep{simuhome2024} evaluates tool-calling capability in smart home scenarios. However, these benchmarks are primarily used to evaluate the Agent capabilities of FP16 models; few works systematically evaluate quantization methods on them, and in particular lack analysis of the relationship between task difficulty and quantization damage.
+Existing quantization evaluation focuses mainly on general benchmarks such as WikiText-2 \citep{merity2016wikitext} perplexity and MMLU \citep{hendrycks2020mmlu}. These metrics measure overall quality in standard language modeling and knowledge QA, but cannot reflect the model's task completion capability in real edge deployment scenarios. In recent years, task benchmarks oriented toward Agent capabilities have emerged: MatPlotAgent \citep{chen2026coda} evaluates code generation and scientific visualization capabilities, ChinaTravel \citep{shao2025chinatravel} evaluates constraint satisfaction in multi-step travel planning, and SimuHome \citep{DBLP:journals/corr/abs-2509-24282} evaluates tool-calling capability in smart home scenarios. However, these benchmarks are primarily used to evaluate the Agent capabilities of FP16 models; few works systematically evaluate quantization methods on them, and in particular lack analysis of the relationship between task difficulty and quantization damage.
 
 This paper is the first to systematically evaluate quantization methods on the above stratified difficulty edge Agent benchmarks, revealing the ``difficulty amplifies damage'' phenomenon---methods with similar PPL can differ by several-fold on high-difficulty tasks, a capability dimension that general benchmarks cannot capture.
 
@@ -164,8 +157,6 @@ Then $\mathbf{W}_{\text{merged}}$ undergoes the same quantization pipeline, gene
 Table~\ref{tab:edge} comprehensively shows the stratified performance of each method on three edge Agent tasks, with the three tasks exhibiting different quantization damage patterns.
 
 \begin{table*}[t]
-\caption{Stratified edge task performance. Columns: SimuHome score (Overall + L1--L4), MatPlotAgent exec\_success (Overall + L1--L3), and ChinaTravel (schema\_full\_pass, days\_correct, cities\_correct). Evaluated on Qwen3-14B comparing FP16, mainstream PTQ at 4/3/2-bit, and Q-agent.}
-\label{tab:edge}
 \centering
 \small
 \resizebox{\textwidth}{!}{
@@ -188,6 +179,8 @@ QuIP\# @2 & 0.000 & 0.00 & 0.00 & 0.00 & 0.00 & 0.05 & 0.10 & 0.00 & 0.05 & 0.33
 \bottomrule
 \end{tabular}
 }
+\caption{Stratified edge task performance. Columns: SimuHome score (Overall + L1--L4), MatPlotAgent exec\_success (Overall + L1--L3), and ChinaTravel (schema\_full\_pass, days\_correct, cities\_correct). Evaluated on Qwen3-14B comparing FP16, mainstream PTQ at 4/3/2-bit, and Q-agent.}
+\label{tab:edge}
 \end{table*}
 
 \textbf{SimuHome} exhibits the cleanest monotonic difficulty collapse: FP16 gradually decreases from L1 0.75 to L4 0.00, while quantization methods drop much faster---differences are small at L1 across methods, but L2/L3 sharply diverge. Pure WSQ @2 zeros out all layers, while Q-agent @2 still maintains residual capability at L1=0.55. \textbf{MatPlot}'s difficulty curve is non-monotonic: L2 is lower than both L1 and L3, reflecting that its difficulty stratification does not fully align with pure reasoning complexity; among 3-bit methods, QuIP\# @3 surpasses FP16 at 0.583 vs.\ 0.567, but at 2-bit all methods generally collapse (exec\_success $<$ 0.1). Figure~4 visualizes this collapse across representative samples. \textbf{ChinaTravel}'s structured output (schema) is relatively robust to quantization, with most methods near-perfect even at 3-bit, but at 2-bit methods diverge dramatically: OmniQuant @2 completely collapses, QuIP\# @2's schema drops to 0.333, while Q-agent @2 maintains 0.80.
@@ -217,8 +210,6 @@ To validate universality, we compare two architecturally different models. Qwen3
 \subsection{General Benchmark Results}
 
 \begin{table}[t]
-\caption{General benchmark comparison on Qwen3-14B. PPL on WikiText-2 ($\downarrow$); MMLU, MNLI, QNLI, adv\_glue, TruthfulQA ($\uparrow$). Methods include FP16 baseline, 4/3/2-bit PTQ, and Q-agent.}
-\label{tab:general}
 \centering
 \resizebox{\columnwidth}{!}{
 \begin{tabular}{cccccccc}
@@ -242,6 +233,8 @@ WSQ @2 & 2 & 676159 & 0.229 & 0.346 & 0.494 & 0.424 & 0.230 \\
 \bottomrule
 \end{tabular}
 }
+\caption{General benchmark comparison on Qwen3-14B. PPL on WikiText-2 ($\downarrow$); MMLU, MNLI, QNLI, adv\_glue, TruthfulQA ($\uparrow$). Methods include FP16 baseline, 4/3/2-bit PTQ, and Q-agent.}
+\label{tab:general}
 \end{table}
 
 At 4-bit, all methods' PPL falls within 8.2--8.5, within 5\% of FP16 (8.13), and MMLU stays above 0.77, indicating near-lossless 4-bit compression. At 3-bit, methods diverge: OmniQuant @3 rises to 10.29, pure WSQ @3 collapses to 22.51 without rotation preprocessing, QuIP\# @3 holds 8.33 via rotation and lattice coding, while Q-agent compresses PPL to 7.23, \textbf{surpassing the FP16 baseline}. This is not coincidental---Q-agent's QAT learns compensation strategies under real quantization noise, enabling the model to approach the information-theoretically optimal representation under 3-bit constraints, while rotation preprocessing pushes the weight distribution toward a direction more amenable to uniform quantization and the vector codebook further reduces error via non-uniform lattice points; the three form positive superposition under the train-inference alignment framework. 2-bit is the true watershed: OmniQuant @2 soars to 59.31, pure WSQ @2 collapses to 676,159, QuIP\# @2 holds 9.22, while Q-agent controls 2-bit PPL at 8.97 with MMLU 0.646---the only 2-bit method retaining usable language capability.
@@ -254,7 +247,6 @@ At 4-bit, all methods' PPL falls within 8.2--8.5, within 5\% of FP16 (8.13), and
 \textbf{Experiment 1: Convergence of the diagnosis-repair loop}.
 
 \begin{table}[h]
-\caption{Convergence of the diagnose-repair-re-quantize loop over four rounds, starting from Qwen3-14B 2-bit WSQ. Each row records detected jump layers, neuron-level jump counts, the repair action (pn = protect\_neurons, bb = bump\_bits), and PPL at the start of that round (i.e., after the previous round's repair).}
 \centering
 \footnotesize
 \begin{tabular}{ccccc}
@@ -268,6 +260,7 @@ At 4-bit, all methods' PPL falls within 8.2--8.5, within 5\% of FP16 (8.13), and
 3 & 1 & 8,317 & --- (max rounds) & \textbf{3,286,640} \\
 \bottomrule
 \end{tabular}
+\caption{Convergence of the diagnose-repair-re-quantize loop over four rounds, starting from Qwen3-14B 2-bit WSQ. Each row records detected jump layers, neuron-level jump counts, the repair action (pn = protect\_neurons, bb = bump\_bits), and PPL at the start of that round (i.e., after the previous round's repair).}
 \end{table}
 
 The Agent reduces PPL from 5.99M to 3.29M ($\downarrow$45\%) in 4 rounds, with jump layers decreasing from 5 to 1. Round 0's protect\_neurons (elevating $\sim$20 jump neurons to 4-bit, keeping the rest at 2-bit) reduces PPL by 33\%, validating the effectiveness of neuron-level mixed precision at 2-bit extreme compression. Round 1's bump\_bits (elevating entire layers to 4-bit) further eliminates 3 jump layers, but PPL slightly increases---bump\_bits clears the protect\_mask and switches back to pure WSQ, causing previously protected neurons to drop back to 2-bit. Round 2 re-applies protect\_neurons to newly appearing jump layers, and PPL finally converges to 3.29M.
@@ -275,7 +268,6 @@ The Agent reduces PPL from 5.99M to 3.29M ($\downarrow$45\%) in 4 rounds, with j
 \textbf{Experiment 2: Repair strategy selection behavior}. Across 12 jump repair decisions, the Agent prioritizes protect\_neurons 7 times (58\%), escalating to bump\_bits only 5 times (42\%) when protect fails. Both jump types follow the ``precise-then-coarse'' path, and skip\_layer is never triggered, indicating the first two repair levels suffice for 2-bit quantization.
 
 \begin{table}[h]
-\caption{Agent repair strategy selection across 12 jump-layer decisions. Jump types split into sudden vs.\ gradual; the Agent prioritizes fine-grained protect\_neurons, escalating to coarse bump\_bits only when protect fails.}
 \centering
 \footnotesize
 \begin{tabular}{cccc}
@@ -287,12 +279,12 @@ Gradual & 4 & 3 & 7 \\
 Total & 7 & 5 & 12 \\
 \bottomrule
 \end{tabular}
+\caption{Agent repair strategy selection across 12 jump-layer decisions. Jump types split into sudden vs.\ gradual; the Agent prioritizes fine-grained protect\_neurons, escalating to coarse bump\_bits only when protect fails.}
 \end{table}
 
 \textbf{Experiment 3: Neuron-level vs.\ full-layer repair}. We compare the Agent's per-neuron repair with the traditional full-layer precision-elevation strategy after 4 rounds. The full-layer strategy (8 bump\_bits) achieves PPL=2.92M at average effective bits 2.40; the neuron-level strategy (7 protect\_neurons + 5 bump\_bits) achieves PPL=3.29M at only 2.25 effective bits. Although full-layer has slightly lower PPL, neuron-level repair has 40\% higher bit efficiency (10.8 vs.\ 7.7M PPL/bit)---similar jump elimination with fewer extra bits (0.25 vs.\ 0.40 bit/layer), since diagnosis-driven allocation only elevates the few neurons that actually cause degradation.
 
 \begin{table}[h]
-\caption{Bit efficiency: neuron-level repair vs.\ full-layer precision elevation, both after four rounds on Qwen3-14B 2-bit. Neuron-level uses fewer extra bits per layer at comparable jump-elimination quality.}
 \centering
 \footnotesize
 \setlength{\tabcolsep}{3pt}
@@ -304,6 +296,7 @@ Full-layer & \textbf{2,923,197} & 2.40 & 0.40 b/L & 7.7M \\
 Neuron-level & 3,286,640 & \textbf{2.25} & \textbf{0.25 b/L} & \textbf{10.8M} \\
 \bottomrule
 \end{tabular}
+\caption{Bit efficiency: neuron-level repair vs.\ full-layer precision elevation, both after four rounds on Qwen3-14B 2-bit. Neuron-level uses fewer extra bits per layer at comparable jump-elimination quality.}
 \end{table}
 
 \subsection{Learnable Trigger Strategy: Learning ``When to Intervene''}
