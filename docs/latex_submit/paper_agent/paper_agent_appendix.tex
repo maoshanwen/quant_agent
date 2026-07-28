@@ -71,7 +71,7 @@
 \small
 \begin{tabular*}{\textwidth}{@{}l@{\extracolsep{\fill}}c@{\extracolsep{\fill}}c@{\extracolsep{\fill}}c@{}}
 \toprule
-Model & Method & Bits & PPL$\downarrow$ \\
+\textbf{Model} & \textbf{Method} & \textbf{Bits} & \textbf{PPL$\downarrow$} \\
 \midrule
 \textbf{Qwen3-14B} & FP16 & 16 & 8.128 \\
  & AWQ & 4 & 8.063 \\
@@ -108,7 +108,7 @@ To intuitively show the impact of 2-bit quantization on different edge task type
 \small
 \begin{tabular*}{\textwidth}{@{}l@{\extracolsep{\fill}}c@{\extracolsep{\fill}}c@{\extracolsep{\fill}}c@{\extracolsep{\fill}}c@{\extracolsep{\fill}}c@{}}
 \toprule
-Method & parse & schema & days & total & status \\
+\textbf{Method} & \textbf{parse$\uparrow$} & \textbf{schema$\uparrow$} & \textbf{days$\uparrow$} & \textbf{total$\uparrow$} & \textbf{status} \\
 \midrule
 FP16 & 1.00 & 1.00 & \textbf{0.6} & 8.6 & day err \\
 Omni @2 & 0.00 & 0.00 & 0.0 & 0.0 & zeros \\
@@ -182,7 +182,7 @@ QuIP\# @2 & 1.00 & 1.00 & \textbf{0.6} & 8.6 & day err \\
 \small
 \begin{tabular*}{\textwidth}{@{}l@{\extracolsep{\fill}}c@{\extracolsep{\fill}}c@{\extracolsep{\fill}}c@{\extracolsep{\fill}}c@{\extracolsep{\fill}}c@{}}
 \toprule
-Version & parse & days & cities & cs\_attr & schema \\
+\textbf{Version} & \textbf{parse$\uparrow$} & \textbf{days$\uparrow$} & \textbf{cities$\uparrow$} & \textbf{cs\_attr$\uparrow$} & \textbf{schema$\uparrow$} \\
 \midrule
 v1 (WikiText QAT) & 1.00 & 0.67 & 1.00 & 0.00 & 1.00 \\
 \textbf{v2 (multi-task QAT)} & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} \\
@@ -199,7 +199,7 @@ v2 generates a complete three-day itinerary (Hangzhou$\to$Guangzhou$\to$Shenzhen
 \centering
 \begin{tabular*}{\textwidth}{@{}l@{\extracolsep{\fill}}c@{\extracolsep{\fill}}c@{\extracolsep{\fill}}l@{}}
 \toprule
-Method & score & action\_match & output status \\
+\textbf{Method} & \textbf{score$\uparrow$} & \textbf{action\_match$\uparrow$} & \textbf{output status} \\
 \midrule
 FP16 & 1.00 & 1.00 & Correct tool call \\
 OmniQuant @2 & 0.00 & 0.00 & Wrong tool name/params \\
@@ -242,9 +242,11 @@ QuIP\# @2 & 1.00 & 1.00 & Correct tool call \\
 \begin{table}[h]
 \caption{MatPlot \#36 method execution results}
 \centering
+\small
+\setlength{\tabcolsep}{3pt}
 \begin{tabular}{ccccc}
 \toprule
-Method & exec\_success & plot\_generated & plot\_completeness & output status \\
+\textbf{Method} & \textbf{exec\_success$\uparrow$} & \textbf{plot\_generated$\uparrow$} & \textbf{plot\_completeness$\uparrow$} & \textbf{output status} \\
 \midrule
 FP16 & 0.00 & 0.00 & 0.00 & OverflowError \\
 QuIP\# @2 & 0.00 & 0.00 & 0.00 & Syntax error (bracket mismatch) \\
@@ -307,7 +309,7 @@ The above response comparisons reveal a phenomenon masked by the PPL metric: \te
 \small
 \begin{tabular*}{\textwidth}{@{}l@{\extracolsep{\fill}}l@{\extracolsep{\fill}}c@{\extracolsep{\fill}}c@{\extracolsep{\fill}}c@{}}
 \toprule
-Task & Metric & v1 & v2 & Change \\
+\textbf{Task} & \textbf{Metric} & \textbf{v1} & \textbf{v2} & \textbf{Change} \\
 \midrule
 MatPlot (60) & exec\_success & 2 (3.3\%) & \textbf{11 (18.3\%)} & $\uparrow$5.5$\times$ \\
 MatPlot (60) & completeness=1.0 & 2 & 1 & --- \\
@@ -338,7 +340,7 @@ This validates that \textbf{task-specific QAT data can effectively compensate 2-
 \small
 \begin{tabular*}{\textwidth}{@{}p{4.5cm}@{\extracolsep{\fill}}c@{\extracolsep{\fill}}c@{}}
 \toprule
-Dimension & EfficientQAT & Ours \\
+\textbf{Dimension} & \textbf{EfficientQAT} & \textbf{Ours} \\
 \midrule
 \textbf{WikiText-2 PPL$\downarrow$} & 7.41 & \textbf{6.84} \\
 Trainable params & 100\% (8.03B) & \textbf{0.53\% (42.7M)} \\
@@ -369,9 +371,9 @@ Multi-round storage & full model re-stored & \textbf{zero growth} \\
 \caption{Data volume sensitivity (WSQ+Rot+VQ+QAT, WikiText-2 PPL$\downarrow$)}
 \centering
 \small
-\begin{tabular}{@{}lcccc@{}}
+\begin{tabular}{@{}lccccc@{}}
 \toprule
- & pre-QAT & 500 & 1000 & 2000 & 4000 \\
+ & \textbf{pre-QAT} & \textbf{500} & \textbf{1000} & \textbf{2000} & \textbf{4000} \\
 \midrule
 2-bit & 15.57 & 14.92 & 9.17 & 8.17 & 7.87 \\
 3-bit & 9.48 & 9.23 & 7.52 & 7.05 & 6.90 \\
@@ -389,7 +391,7 @@ Conclusion: small amounts of data (500--1000 samples) can significantly improve 
 \small
 \begin{tabular}{@{}lccc@{}}
 \toprule
- & A. Absorb & B. Quant+FP16 & C. FP16 \\
+ & \textbf{A. Absorb} & \textbf{B. Quant+FP16} & \textbf{C. FP16} \\
 \midrule
 PPL (WikiText-2) & 8.99 & 8.38 & 7.12 \\
 Weight & 2-bit & 2-bit + FP16 LoRA & FP16 \\
@@ -414,7 +416,7 @@ This experiment is conducted on Qwen3-14B with WSQ 2-bit + Rot + VQ (d=8), using
 \small
 \begin{tabular*}{\textwidth}{@{}l@{\extracolsep{\fill}}c@{\extracolsep{\fill}}c@{\extracolsep{\fill}}c@{}}
 \toprule
-Strategy & Trig.\ count & Avg.\ succ.\ rate & Cumul.\ reward \\
+\textbf{Strategy} & \textbf{Trig.\ count} & \textbf{Avg.\ succ.\ rate$\uparrow$} & \textbf{Cumul.\ reward$\uparrow$} \\
 \midrule
 Fixed threshold & 55.0 & 0.781 & 150.60 \\
 Fixed period & 9.0 & 0.721 & 143.25 \\

@@ -103,7 +103,7 @@ This paper is the first to systematically evaluate quantization methods on the a
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.7\textwidth, trim=0 25 0 25, clip]{figures/agent_method.pdf}
+\includegraphics[width=0.85\textwidth]{figures/agent_method.pdf}
 \caption{Quant-Agent system architecture. The pipeline flows left to right: initial quantization and diagnosis (left), runtime trigger monitoring (center), and adaptation with weight absorption (right). Solid arrows denote data flow, dashed arrows denote control and trigger signals. The feedback loop from right back to left captures the \mbox{``redeploy''} path after each adaptation round.}
 \end{figure*}
 
@@ -168,9 +168,10 @@ Table~\ref{tab:edge} comprehensively shows the stratified performance of each me
 \label{tab:edge}
 \centering
 \small
+\resizebox{\textwidth}{!}{
 \begin{tabular}{ccccccccccccc}
 \toprule
-Method & SH-Ov & SH-L1 & SH-L2 & SH-L3 & SH-L4 & MP-Ov & MP-L1 & MP-L2 & MP-L3 & CT-sch & CT-day & CT-cty \\
+\textbf{Method} & \textbf{SH-Ov$\uparrow$} & \textbf{SH-L1$\uparrow$} & \textbf{SH-L2$\uparrow$} & \textbf{SH-L3$\uparrow$} & \textbf{SH-L4$\uparrow$} & \textbf{MP-Ov$\uparrow$} & \textbf{MP-L1$\uparrow$} & \textbf{MP-L2$\uparrow$} & \textbf{MP-L3$\uparrow$} & \textbf{CT-sch$\uparrow$} & \textbf{CT-day$\uparrow$} & \textbf{CT-cty$\uparrow$} \\
 \midrule
 \textbf{FP16} & \textbf{0.375} & 0.75 & 0.70 & 0.05 & 0.00 & \textbf{0.567} & 0.70 & 0.25 & 0.75 & \textbf{0.983} & \textbf{0.939} & \textbf{0.942} \\
 AWQ @4 & 0.413 & 0.75 & 0.85 & 0.05 & 0.00 & 0.517 & 0.70 & 0.20 & 0.65 & 1.00 & 0.917 & 0.875 \\
@@ -186,6 +187,7 @@ QuIP\# @2 & 0.000 & 0.00 & 0.00 & 0.00 & 0.00 & 0.05 & 0.10 & 0.00 & 0.05 & 0.33
 \textbf{Ours @2 (d=8)} & 0.150 & 0.55 & 0.05 & 0.00 & 0.00 & 0.033 & 0.10 & 0.00 & 0.00 & 0.80 & 0.735 & 0.75 \\
 \bottomrule
 \end{tabular}
+}
 \end{table*}
 
 \textbf{SimuHome} exhibits the cleanest monotonic difficulty collapse: FP16 gradually decreases from L1 0.75 to L4 0.00, while quantization methods drop much faster---differences are small at L1 across methods, but L2/L3 sharply diverge. Pure WSQ @2 zeros out all layers, while the full-stack @2 still maintains residual capability at L1=0.55. \textbf{MatPlot}'s difficulty curve is non-monotonic: L2 is lower than both L1 and L3, reflecting that its difficulty stratification does not fully align with pure reasoning complexity; among 3-bit methods, QuIP\# @3 surpasses FP16 at 0.583 vs.\ 0.567, but at 2-bit all methods generally collapse (exec\_success $<$ 0.1). \textbf{ChinaTravel}'s structured output (schema) is relatively robust to quantization, with most methods near-perfect even at 3-bit, but at 2-bit methods diverge dramatically: OmniQuant @2 completely collapses, QuIP\# @2's schema drops to 0.333, while the full-stack @2 maintains 0.80.
@@ -215,7 +217,7 @@ To validate universality, we compare two architecturally different models. Qwen3
 \resizebox{\columnwidth}{!}{
 \begin{tabular}{cccccccc}
 \toprule
-Method & bits & PPL$\downarrow$ & MMLU$\uparrow$ & MNLI$\uparrow$ & QNLI$\uparrow$ & adv\_glue$\uparrow$ & TQA$\uparrow$ \\
+\textbf{Method} & \textbf{bits} & \textbf{PPL$\downarrow$} & \textbf{MMLU$\uparrow$} & \textbf{MNLI$\uparrow$} & \textbf{QNLI$\uparrow$} & \textbf{adv\_glue$\uparrow$} & \textbf{TQA$\uparrow$} \\
 \midrule
 \textbf{FP16} & 16 & \textbf{8.128} & \textbf{0.784} & \textbf{0.857} & \textbf{0.918} & \textbf{0.747} & \textbf{0.362} \\
 AWQ @4 & 4 & 8.386 & 0.775 & 0.844 & 0.910 & 0.739 & 0.349 \\
@@ -251,8 +253,8 @@ At 4-bit, all methods' PPL falls within 8.2--8.5, within 5\% of FP16 (8.13), and
 \footnotesize
 \begin{tabular}{ccccc}
 \toprule
-Round & Jump & Neuron & Repair & PPL$\downarrow$ \\
- & layers & jumps & action & \\
+\textbf{Round} & \textbf{Jump} & \textbf{Neuron} & \textbf{Repair} & \textbf{PPL$\downarrow$} \\
+ & \textbf{layers} & \textbf{jumps} & \textbf{action} & \\
 \midrule
 0 (init) & 5 & 859 & pn$\times$5 & 5,992,334 \\
 1 & 5 & 611 & bb$\times$5 & 4,036,474 \\
@@ -272,7 +274,7 @@ The Agent reduces PPL from 5.99M to 3.29M ($\downarrow$45\%) in 4 rounds, with j
 \footnotesize
 \begin{tabular}{cccc}
 \toprule
-Jump type & protect\_neurons & bump\_bits & Total \\
+\textbf{Jump type} & \textbf{protect\_neurons} & \textbf{bump\_bits} & \textbf{Total} \\
 \midrule
 Sudden & 3 & 2 & 5 \\
 Gradual & 4 & 3 & 7 \\
@@ -287,9 +289,10 @@ Total & 7 & 5 & 12 \\
 \caption{Neuron-level repair vs.\ full-layer repair}
 \centering
 \footnotesize
+\setlength{\tabcolsep}{3pt}
 \begin{tabular}{ccccc}
 \toprule
-Strategy & PPL$\downarrow$ & Eff.\ bits & Bit cost & Efficiency \\
+\textbf{Strategy} & \textbf{PPL$\downarrow$} & \textbf{Eff.\ bits$\downarrow$} & \textbf{Bit cost$\downarrow$} & \textbf{Efficiency$\uparrow$} \\
 \midrule
 Full-layer & \textbf{2,923,197} & 2.40 & 0.40 b/L & 7.7M \\
 Neuron-level & 3,286,640 & \textbf{2.25} & \textbf{0.25 b/L} & \textbf{10.8M} \\
