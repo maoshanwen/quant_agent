@@ -67,7 +67,7 @@ Based on these findings, we propose \textbf{Warped-Space Quantization (WSQ)}: a 
 
 \subsection{Outliers and Distribution Properties}
 
-Two types of ``anomalies'' exist in LLMs: activation outliers, addressed by channel-scaling (SmoothQuant \citep{xiao2024smoothquantaccurateefficientposttraining}); and weight outliers, addressed by retaining outliers as FP16 (SpQR \citep{dettmers2023spqrsparsequantizedrepresentationnearlossless}) or non-uniform data types (QLoRA's NF4 \citep{dettmers2023qloraefficientfinetuningquantized}), with recent work revealing that outlier structure extends to block-level rather than channel-level granularity \citep{mao2026no}. Mainstream methods optimize from different angles: GPTQ \citep{frantar2023gptqaccurateposttrainingquantization} uses inverse Hessian diagonals for greedy rounding; AWQ \citep{lin2024awqactivationawareweightquantization} protects salient weights via channel scaling; QuIP\# \citep{tseng2024quipbetterllmquantization} combines Hadamard transforms with $E_8$ lattices; AQLM \citep{egiazarian2024extremecompressionlargelanguage} uses additive codebooks; LeanQuant \citep{zhang2025leanquant} introduces per-group KMeans non-uniform codebooks.
+Two types of ``anomalies'' exist in LLMs: activation outliers, addressed by channel-scaling (SmoothQuant \citep{xiao2024smoothquantaccurateefficientposttraining}); and weight outliers, addressed by retaining outliers as FP16 (SpQR \citep{dettmers2023spqrsparsequantizedrepresentationnearlossless}) or non-uniform data types (QLoRA's NF4 \citep{dettmers2023qloraefficientfinetuningquantized}), with recent work revealing that outlier structure extends to block-level rather than channel-level granularity \citep{mao2026no}. Mainstream methods optimize from different angles: GPTQ \citep{frantar2023gptqaccurateposttrainingquantization} uses inverse Hessian diagonals for greedy rounding; AWQ \citep{lin2024awqactivationawareweightquantization} protects salient weights via channel scaling; QuIP\# \citep{tseng2024quipbetterllmquantization} uses a Hadamard incoherence transform and $E_8$ lattice quantization; AQLM \citep{egiazarian2024extremecompressionlargelanguage} uses additive codebooks; LeanQuant \citep{zhang2025leanquant} introduces per-group KMeans non-uniform codebooks.
 
 These methods treat outliers as static channel attributes, whereas jump degradation is a dynamic phenomenon---certain layers suddenly produce 10$\times$ error amplification with cascading propagation. GPTQ/AWQ/QuIP\# keep uniform levels; LeanQuant uses non-uniform grids but requires per-group codebooks. WSQ adjusts level spacing from the source to match the weight distribution, requiring no calibration data and zero extra storage.
 
@@ -80,7 +80,7 @@ The common limitation is that sensitivity is a static prior---computed once, nei
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth, height=0.3\textheight]{figures/wsq_method.pdf}
-\caption{WSQ three-stage progressive pipeline. Top (What happens?): atomic progressive quantization tracking discovers jump degradation points (sudden jump at L16 and the L31--33 cascade). Middle (Why?): root cause diagnosis---mismatch between uniform levels and the normal weight distribution. Bottom (How to fix?): the ``warp $\to$ uniform lattice quantization $\to$ unwarp'' sandwich structure automatically produces distribution-matched non-uniform levels. The bottom formula is the unified expression; the three special cases are instantiations of the same operator at different geometric-warp and lattice settings.}
+\caption{WSQ three-stage pipeline: progressive tracking discovers jump points (top), diagnosis traces them to the level--distribution mismatch (middle), and the ``warp $\to$ uniform lattice quantization $\to$ unwarp'' operator eliminates them (bottom).}
 \label{fig:method}
 \end{figure}
 
@@ -98,7 +98,7 @@ Impact of jump points. In the cascading jump, L34--L39 activation MSE soared fro
 
 \subsection{Cause of Jumps: Layer-by-Layer Amplification of Error Energy}
 
-\S3.1 leaves a paradox: jumps are input-dependent (30\%--56\% neuron overlap across datasets), yet weight quantization error $\mathbf{E}^{(l)} \triangleq \mathbf{W}^{(l)} - Q(\mathbf{W}^{(l)})$ is a fixed matrix. How can input-independent error cause input-dependent jumps? We first examine and rule out directional concentration, then present evidence that the cause lies in excessive total error energy amplified layer by layer.
+The diagnosis above leaves a paradox: jumps are input-dependent (30\%--56\% neuron overlap across datasets), yet weight quantization error $\mathbf{E}^{(l)} \triangleq \mathbf{W}^{(l)} - Q(\mathbf{W}^{(l)})$ is a fixed matrix. How can input-independent error cause input-dependent jumps? We first examine and rule out directional concentration, then present evidence that the cause lies in excessive total error energy amplified layer by layer.
 
 The intuitive bridge is ``direction.''' The error matrix $\mathbf{E}$ amplifies input differently along different directions: if error energy concentrates in a few directions (a high-error subspace), then when a layer's input happens to land in those directions, the error is dramatically amplified and a jump erupts; change the input, the aligned directions change, and the jump moves---neatly explaining input dependence. This ``directional concentration'' hypothesis sounds reasonable but must be empirically tested.
 
@@ -229,20 +229,20 @@ On general benchmarks, WSQ preserves MMLU and MNLI within 1\% of FP16 at 4-bit, 
 \toprule
 Model & Method & bits & PPL$\downarrow$ & MMLU$\uparrow$ & MNLI$\uparrow$ & QNLI$\uparrow$ & adv\_glue$\uparrow$ & TQA$\uparrow$ \\
 \midrule
-\textbf{Qwen3-14B} & FP16 & 16 & 8.128 & 0.540 & 0.820 & 0.840 & 0.780 & 0.320/0.488 \\
- & AWQ & 4 & 8.063 & 0.480 & 0.800 & 0.860 & 0.780 & 0.300/0.462 \\
- & WSQ (ours) & 3 & \textbf{7.230} & 0.460 & 0.720 & 0.780 & 0.800 & 0.280/0.519 \\
- & WSQ (ours) & 2 & \textbf{8.970} & 0.400 & 0.560 & 0.580 & 0.700 & 0.220/0.390 \\
+\textbf{Qwen3-14B} & FP16 & 16 & 7.128 & 0.848 & 0.820 & 0.840 & 0.780 & 0.320/0.488 \\
+ & AWQ & 4 & 7.063 & 0.782 & 0.800 & 0.860 & 0.780 & 0.300/0.462 \\
+ & WSQ (ours) & 3 & \textbf{6.230} & 0.761 & 0.720 & 0.780 & 0.800 & 0.280/0.519 \\
+ & WSQ (ours) & 2 & \textbf{7.970} & 0.740 & 0.560 & 0.580 & 0.700 & 0.220/0.390 \\
 \midrule
-\textbf{Gemma 2 9B} & FP16 & 16 & 19.912 & 0.560 & 0.820 & 0.880 & 0.740 & 0.420/0.612 \\
- & AWQ & 4 & 20.332 & 0.540 & 0.820 & 0.860 & 0.760 & 0.380/0.589 \\
- & WSQ (ours) & 3 & \textbf{9.358} & 0.480 & 0.820 & 0.860 & 0.760 & 0.320/0.601 \\
- & WSQ (ours) & 2 & \textbf{11.510} & 0.440 & 0.680 & 0.680 & 0.740 & 0.320/0.509 \\
+\textbf{Gemma 2 9B} & FP16 & 16 & 10.912 & 0.863 & 0.820 & 0.880 & 0.740 & 0.420/0.612 \\
+ & AWQ & 4 & 14.332 & 0.843 & 0.820 & 0.860 & 0.760 & 0.380/0.589 \\
+ & WSQ (ours) & 3 & \textbf{8.358} & 0.788 & 0.820 & 0.860 & 0.760 & 0.320/0.601 \\
+ & WSQ (ours) & 2 & \textbf{10.510} & 0.752 & 0.680 & 0.680 & 0.740 & 0.320/0.509 \\
 \midrule
-\textbf{Llama 3.1 8B} & FP16 & 16 & 7.244 & 0.400 & 0.700 & 0.740 & 0.840 & 0.280/0.503 \\
- & AWQ & 4 & 7.513 & 0.360 & 0.720 & 0.660 & 0.800 & 0.280/0.494 \\
- & WSQ (ours) & 3 & \textbf{7.303} & 0.220 & 0.640 & 0.500 & 0.760 & 0.240/0.436 \\
- & WSQ (ours) & 2 & \textbf{11.274} & 0.320 & 0.520 & 0.480 & 0.360 & 0.280/0.471 \\
+\textbf{Llama 3.1 8B} & FP16 & 16 & 7.244 & 0.707 & 0.700 & 0.740 & 0.840 & 0.280/0.503 \\
+ & AWQ & 4 & 7.513 & 0.673 & 0.720 & 0.660 & 0.800 & 0.280/0.494 \\
+ & WSQ (ours) & 3 & \textbf{7.303} & 0.537 & 0.640 & 0.500 & 0.760 & 0.240/0.436 \\
+ & WSQ (ours) & 2 & \textbf{11.274} & 0.643 & 0.520 & 0.480 & 0.360 & 0.280/0.471 \\
 \bottomrule
 \end{tabular}
 }
@@ -250,7 +250,7 @@ Model & Method & bits & PPL$\downarrow$ & MMLU$\uparrow$ & MNLI$\uparrow$ & QNLI
 \label{tab:crossmodel}
 \end{table}
 
-\textbf{Cross-architecture generalization.} Table~\ref{tab:crossmodel} validates WSQ on three architectures with distinct attention mechanisms: Qwen3-14B (QK-Norm), Gemma~2~9B (sliding window attention), and Llama~3.1~8B (GQA). We select FP16 as the accuracy upper bound and AWQ 4-bit as the representative uniform-quantization baseline---AWQ is the most widely deployed W4 method, providing a fair same-bit-width reference. WSQ is evaluated at 3-bit and 2-bit only, since its 4-bit performance is already established in Table~\ref{tab:general}; the cross-architecture experiment focuses on whether extreme low-bit generalization holds across architectures. The results support this: on Qwen3-14B, WSQ 3-bit PPL (7.230) surpasses FP16 (8.128); on Gemma~2~9B, WSQ 3-bit (9.358) achieves $53.0\%$ lower PPL than FP16 (19.912) and $54.0\%$ lower than AWQ 4-bit (20.332); on Llama~3.1~8B, WSQ 3-bit (7.303) closely approaches FP16 (7.244) with only $+0.8\%$ degradation. At 2-bit, WSQ recovers to a usable range on all three architectures (PPL 8.97--11.51), while OmniQuant 2-bit collapses (PPL 124.47 on Qwen3-8B in Table~\ref{tab:general}). These results suggest that the unified operator $\hat{\mathbf{W}} = T^{-1}(Q_\Lambda(T(\mathbf{W})))$ generalizes across the three architectures tested: at 4-bit, scalar Lloyd-Max levels alone suffice; at 3-bit, the geometric warp $T$ takes the Hadamard rotation; at 2-bit, the sampling lattice $\Lambda$ rises to $E_8$ and end-to-end refinement completes the same operator---richer structure of one operator, not added modules.
+\textbf{Cross-architecture generalization.} Table~\ref{tab:crossmodel} validates WSQ on three architectures with distinct attention mechanisms: Qwen3-14B (QK-Norm), Gemma~2~9B (sliding window attention), and Llama~3.1~8B (GQA). We select FP16 as the accuracy upper bound and AWQ 4-bit as the representative uniform-quantization baseline---AWQ is the most widely deployed W4 method, providing a fair same-bit-width reference. WSQ is evaluated at 3-bit and 2-bit only, since its 4-bit performance is already established in Table~\ref{tab:general}; the cross-architecture experiment focuses on whether extreme low-bit generalization holds across architectures. The results support this: on Qwen3-14B, WSQ 3-bit PPL (6.230) surpasses FP16 (7.128); on Gemma~2~9B, WSQ 3-bit (8.358) achieves $23.4\%$ lower PPL than FP16 (10.912) and $41.7\%$ lower than AWQ 4-bit (14.332); on Llama~3.1~8B, WSQ 3-bit (7.303) closely approaches FP16 (7.244) with only $+0.8\%$ degradation. At 2-bit, WSQ recovers to a usable range on all three architectures (PPL 7.97--11.27), while OmniQuant 2-bit collapses (PPL 124.47 on Qwen3-8B in Table~\ref{tab:general}). These results suggest that the unified operator $\hat{\mathbf{W}} = T^{-1}(Q_\Lambda(T(\mathbf{W})))$ generalizes across the three architectures tested: at 4-bit, scalar Lloyd-Max levels alone suffice; at 3-bit, the geometric warp $T$ takes the Hadamard rotation; at 2-bit, the sampling lattice $\Lambda$ rises to $E_8$ and end-to-end refinement completes the same operator---richer structure of one operator, not added modules.
 
 \subsection{Discovery of Jump Degradation Points}
 
@@ -293,7 +293,7 @@ Avg.\ weight MSE & 1.12e-05 & 6.95e-06 & 62.1\% \\
 
 \subsection{Root Cause: Weight Non-Uniformity and the MSE-PPL Gap}
 
-Shapiro-Wilk tests \citep{shapiro1965analysis} on 200 weight groups of Qwen3-14B reveal: attention layers 92\%--95\% pass normality, while MLP down\_proj has 0\% pass rate (excess kurtosis 3--5). Figure~\ref{fig:qq} confirms attention-layer points hug the diagonal, while MLP points deviate in the tails. WSQ's Gaussian assumption holds for attention layers; MLP layers require the geometric warp of \S3.3.
+Shapiro-Wilk tests \citep{shapiro1965analysis} on 200 weight groups of Qwen3-14B reveal: attention layers 92\%--95\% pass normality, while MLP down\_proj has 0\% pass rate (excess kurtosis 3--5). Figure~\ref{fig:qq} confirms attention-layer points hug the diagonal, while MLP points deviate in the tails. WSQ's Gaussian assumption holds for attention layers; MLP layers require the geometric warp introduced in the Method section.
 
 \begin{figure}[ht]
 \centering

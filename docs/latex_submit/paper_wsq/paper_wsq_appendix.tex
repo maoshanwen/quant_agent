@@ -66,7 +66,7 @@ WSQ is effective across architectures: Qwen3 (QK-Norm), Gemma 2 (sliding window 
 
 \section{Element-Level Compensation Strategy Analysis}
 
-Section~3.2 of the main text establishes that the only error dimension a quantizer can compress is $\|\mathbf{E}\|_F^2$. A natural question arises: beyond improving level spacing (WSQ's core approach), do other element-level compensation strategies exist that can further reduce error energy? This appendix systematically examines four strategies, analyzing their viability under the 4-bit budget.
+The main text establishes that the only error dimension a quantizer can compress is $\|\mathbf{E}\|_F^2$. A natural question arises: beyond improving level spacing (WSQ's core approach), do other element-level compensation strategies exist that can further reduce error energy? This appendix systematically examines four strategies, analyzing their viability under the 4-bit budget.
 
 \textbf{B.1 Fourier frequency analysis}. We apply per-row FFT to the 4-bit quantization residual $\mathbf{R} = \mathbf{W}_{\text{fp16}} - \hat{\mathbf{W}}_{\text{4bit}}$, testing whether residual energy concentrates at low frequencies---if so, a small number of Fourier coefficients could recover most of the error, enabling continuous-basis compression.
 
@@ -111,7 +111,7 @@ At $p=0.1$\%, MSE is reduced by 11.1\% at a cost of only +0.049 bits---the only 
 
 \textbf{B.3 Residual quantization}. We stack $k$-bit residual quantization on top of 4-bit base quantization ($\mathbf{W} \approx \hat{\mathbf{W}}_{4\text{bit}} + \hat{\mathbf{R}}_{k\text{bit}}$), testing whether residual quantization can significantly reduce error at low additional bit cost. The 4+2-bit scheme reduces MSE by approximately 75\%, but the total bit budget reaches 6-bit, exceeding the 4-bit target; 1-bit residual introduces additional error. Residual quantization is suitable for 6-bit and above scenarios, not for 4-bit extreme compression.
 
-\textbf{B.4 Row pairing transform}. We identify row pairs with high cosine similarity in the weight matrix, apply sum/diff orthogonal transforms, then quantize---testing whether the reduced scale of diff rows lowers total MSE. Experiments show that sum/diff transforms do reduce diff-row scales by 40--60\% on average, but sum-row scales increase correspondingly---the orthogonal transform only redistributes error energy without reducing the total. This is consistent with the theoretical bound in Section~3.2 of the main text: orthogonal transforms preserve the Frobenius norm ($\|\mathbf{E}\|_F^2 = \|\mathbf{E}\mathbf{H}^\top\|_F^2$), and cannot reduce the total error energy.
+\textbf{B.4 Row pairing transform}. We identify row pairs with high cosine similarity in the weight matrix, apply sum/diff orthogonal transforms, then quantize---testing whether the reduced scale of diff rows lowers total MSE. Experiments show that sum/diff transforms do reduce diff-row scales by 40--60\% on average, but sum-row scales increase correspondingly---the orthogonal transform only redistributes error energy without reducing the total. This is consistent with the theoretical bound in the main text: orthogonal transforms preserve the Frobenius norm ($\|\mathbf{E}\|_F^2 = \|\mathbf{E}\mathbf{H}^\top\|_F^2$), and cannot reduce the total error energy.
 
 \section{Jump Detection Hyperparameter Sensitivity}
 
@@ -165,22 +165,22 @@ Section~A shows WSQ recovers Qwen3-14B 2-bit PPL to 8.970. To isolate the contri
 \toprule
 Configuration & Deploy extra params & PPL$\downarrow$ & MMLU$\uparrow$ & MNLI$\uparrow$ & QNLI$\uparrow$ & adv\_glue$\uparrow$ & TQA$\uparrow$ \\
 \midrule
-Pure WSQ2 & 0 & 676159 & 0.229 & 0.346 & 0.494 & 0.424 & 0.230 \\
-+ Rotation & $\approx$0 (seed) & 39049 & 0.245 & 0.332 & 0.482 & 0.432 & 0.214 \\
-+ Rot + Lattice(d=4) & $\approx$0 (shared lattice) & 52.16 & 0.340 & 0.335 & 0.507 & 0.442 & 0.288 \\
-+ E2E(d=4) & $\approx$0 (weight absorption) & 9.630 & 0.565 & \textbf{0.582} & 0.524 & 0.544 & \textbf{0.359} \\
-+ E2E(d=8) & $\approx$0 (weight absorption) & \textbf{8.970} & \textbf{0.646} & 0.558 & \textbf{0.573} & \textbf{0.600} & 0.319 \\
+Scalar WSQ2 & 0 & 676159 & 0.229 & 0.346 & 0.494 & 0.424 & 0.230 \\
++ Geom.\ warp & $\approx$0 (seed) & 39049 & 0.245 & 0.332 & 0.482 & 0.432 & 0.214 \\
++ Lattice ($d$=4) & $\approx$0 (shared lattice) & 52.16 & 0.340 & 0.335 & 0.507 & 0.442 & 0.288 \\
++ Refine ($d$=4) & $\approx$0 (weight absorption) & 9.630 & 0.565 & \textbf{0.582} & 0.524 & 0.544 & \textbf{0.359} \\
++ Refine ($d$=8) & $\approx$0 (weight absorption) & \textbf{8.970} & \textbf{0.646} & 0.558 & \textbf{0.573} & \textbf{0.600} & 0.319 \\
 \bottomrule
 \end{tabular}
 }
 \end{table}
 
-Ablation shows a clear four-level ladder: pure WSQ2 unusable (PPL 676159) $\to$ rotation necessary but insufficient (39049) $\to$ high-dimensional lattice introduces decisive transition (52.16) $\to$ end-to-end refinement pushes into usable range (8.970, near FP16 baseline 8.128). This is consistent with the unified framework's theoretical structure: scalar levels suffice at 4-bit, but 2-bit extreme compression requires sequential unfolding of geometric warping (rotation enforcing the Gaussian assumption), high-dimensional lattice ($E_8$ exploiting correlations), and end-to-end refinement (compensating residuals). Notably, rotation and lattice deploy-time extra params $\approx 0$ (only a seed or shared lattice); end-to-end refinement increments are absorbed back into quantized weights via weight absorption---the deployed model remains a true 2-bit model.
+Ablation shows a clear four-level ladder: scalar WSQ2 unusable (PPL 676159) $\to$ geometric warp necessary but insufficient (39049) $\to$ high-dimensional lattice introduces decisive transition (52.16) $\to$ end-to-end refinement pushes into usable range (8.970, near FP16 baseline 8.128). This is consistent with the unified framework's theoretical structure: scalar levels suffice at 4-bit, but 2-bit extreme compression requires sequential unfolding of geometric warping (rotation enforcing the Gaussian assumption), high-dimensional lattice ($E_8$ exploiting correlations), and end-to-end refinement (compensating residuals). Notably, the geometric warp and lattice deploy-time extra params $\approx 0$ (only a seed or shared lattice); end-to-end refinement increments are absorbed back into quantized weights via weight absorption---the deployed model remains a true 2-bit model.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig4_ablation_ladder.png}
-\caption{WSQ ablation ladder. X-axis: configuration accumulation stage; Y-axis: PPL (log scale). Pure WSQ2 PPL extremely high (labeled ``collapse''); +Rot drops significantly but still unusable; +Lattice enters usable degradation zone; +E2E(d=8) approaches FP16 baseline.}
+\caption{WSQ 2-bit ablation ladder. X-axis: progressive activation of the operator's dimensions; Y-axis: PPL (log scale). Scalar WSQ2 PPL is extremely high (labeled ``collapse''); activating the geometric warp lowers PPL but it remains unusable; raising the lattice to $d$=4 enters the usable degradation zone; end-to-end refinement ($d$=8) brings PPL close to the FP16 baseline.}
 \end{figure}
 
 \newpage
