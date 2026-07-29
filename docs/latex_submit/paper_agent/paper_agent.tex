@@ -181,7 +181,7 @@ Beyond absolute scores, difficulty stratification reveals a phenomenon that aggr
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{figures/fig3_simuhome_difficulty.png}
-\caption{SimuHome score across four difficulty levels (L1$\to$L4, left to right). The gray band at the bottom marks the collapse zone; the annotation arrow highlights that most quantized lines descend far steeper than the FP16 baseline between L1 and L2. Evaluated on Qwen3-14B (group\_size=128) under a fair-comparison protocol: the FP16 baseline is QAT-adapted on the edge data, and all PTQ methods use the same edge data for calibration. Even so, methods with near-identical PPL diverge sharply as difficulty rises, while Q-agent (red) degrades most gracefully at each bit width.}
+\caption{SimuHome score across four difficulty levels (L1$\to$L4). The gray band marks the collapse zone; the arrow highlights that most quantized lines drop steeper than FP16 between L1 and L2. Evaluated on Qwen3-14B (group\_size=128) under the fair-comparison protocol described above.}
 \end{figure}
 
 \begin{figure}[t]
