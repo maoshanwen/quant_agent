@@ -1,13 +1,13 @@
 # Fdb version 4
-["bibtex paper_agent"] 1785294298.78751 "paper_agent.aux" "paper_agent.bbl" "paper_agent" 1785296887.57138 0
+["bibtex paper_agent"] 1785294298.78751 "paper_agent.aux" "paper_agent.bbl" "paper_agent" 1785300593.22121 0
   "./aaai2027.bst" 1784966819.82798 30207 bd248dfe461b9b2fc7481a44feafe197 ""
   "./paper_agent.bib" 1785253888.37408 13893 a474fa7f09adf06b1db1dd2f857a8996 ""
-  "paper_agent.aux" 1785296886.98674 7179 18bdc871fe712ee6caa705bb5d028186 "pdflatex"
+  "paper_agent.aux" 1785300593.04238 7179 18bdc871fe712ee6caa705bb5d028186 "pdflatex"
   (generated)
   "paper_agent.bbl"
   "paper_agent.blg"
   (rewritten before read)
-["pdflatex"] 1785296883.38426 "paper_agent.tex" "paper_agent.pdf" "paper_agent" 1785296887.57187 0
+["pdflatex"] 1785300591.66421 "paper_agent.tex" "paper_agent.pdf" "paper_agent" 1785300593.22136 0
   "/Users/sharon/Library/TinyTeX/texmf-dist/fonts/enc/dvips/newtx/ntx-ec-tlf.enc" 1698694482 2914 fdbc4a54b9bc76f4551b5303f2737d33 ""
   "/Users/sharon/Library/TinyTeX/texmf-dist/fonts/enc/dvips/tex-gyre/q-ts1.enc" 1529098226 3124 3813fd4c981d99822890a2861b0d274c ""
   "/Users/sharon/Library/TinyTeX/texmf-dist/fonts/tfm/jknappen/ec/ecrm1000.tfm" 1136768653 3584 adb004a0c8e7c46ee66cad73671f37b4 ""
@@ -115,13 +115,13 @@
   "aaai2027.sty" 1784966819.77417 16915 1b1c792e2acfbbd8b672259e267b95d8 ""
   "figures/agent_intro.pdf" 1785118177.13314 176211 5c51445fbe7b9ee8b99afaa8d36ee9f5 ""
   "figures/agent_method.pdf" 1785118177.15068 505299 041619a2d26a6da7a59b406d2029b150 ""
-  "figures/fig3_simuhome_difficulty.png" 1785205807.2463 196001 684ab8c768ff2a50a44ba2a2baf39a34 ""
+  "figures/fig3_simuhome_difficulty.png" 1785298871.369 244198 27ad6fbfda51f8bc1af8b91256eed8af ""
   "figures/fig5_agent_online_adapt.png" 1785081161.56829 392526 4eedc523597a43921cf376d722fd8cf8 ""
   "figures/fig6_cross_model_difficulty.png" 1785081161.55223 180631 b1affe87c508167ffd0822af1b4c0312 ""
   "figures/matplot_method_x_sample.png" 1785222608.11331 843215 0781920bf3b20eb7e92726a57b93e721 ""
-  "paper_agent.aux" 1785296886.98674 7179 18bdc871fe712ee6caa705bb5d028186 "pdflatex"
-  "paper_agent.bbl" 1785295524.88237 10994 15bf91bc98d3bcec59d2bd499e6fb3e7 "bibtex paper_agent"
-  "paper_agent.tex" 1785296864.80336 43459 bdb8213ba2e995d22f972c2de1bb34f7 ""
+  "paper_agent.aux" 1785300593.04238 7179 18bdc871fe712ee6caa705bb5d028186 "pdflatex"
+  "paper_agent.bbl" 1785297336.48255 10994 15bf91bc98d3bcec59d2bd499e6fb3e7 "bibtex paper_agent"
+  "paper_agent.tex" 1785300567.71805 43763 574b692450367b689f78d5b017a058f8 ""
   (generated)
   "paper_agent.aux"
   "paper_agent.log"
