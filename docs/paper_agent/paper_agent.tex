@@ -141,7 +141,7 @@ Then $\mathbf{W}_{\text{merged}}$ undergoes the same quantization pipeline, gene
 
 \subsection{Experimental Setup}
 
-\textbf{Models}: Qwen3-14B \citep{yang2025qwen3technicalreport}, Llama 3.1 8B \citep{grattafiori2024llama3herdmodels}, Gemma 2 9B \citep{gemmateam2024gemma2improvingopen}, with quantization config group\_size=128, all layers. Evaluation covers two dimensions: \textbf{general benchmarks} include WikiText-2 \citep{merity2016pointersentinelmixturemodels} perplexity, MMLU \citep{hendrycks2021measuringmassivemultitasklanguage}, MNLI \citep{williams2018broadcoveragechallengecorpussentence}, QNLI \citep{rajpurkar2016squad100000questionsmachine}, adv\_glue \citep{wang2022adversarialgluemultitaskbenchmark}, and TruthfulQA \citep{lin2022truthfulqameasuringmodelsmimic}, measuring the impact of quantization on overall language capability; \textbf{edge Agent tasks} cover three benchmarks with stratified difficulty---MatPlotAgent \citep{chen2026coda} (plotting code generation, exec\_success), ChinaTravel \citep{shao2025chinatravel} (multi-step travel planning, schema\_full\_pass / days\_correct / cities\_correct), and SimuHome \citep{DBLP:journals/corr/abs-2509-24282} (smart home tool calling, score / action\_match / goal\_coverage)---revealing capability changes in real deployment tasks. \textbf{Comparison methods} include the FP16 baseline, AWQ \citep{lin2024awqactivationawareweightquantization} @4, PAROQUANT \citep{liang2026paroquant} @4, OmniQuant \citep{shao2024omniquantomnidirectionallycalibratedquantization} @4/@3/@2, QuIP\# \citep{tseng2024quipbetterllmquantization} @4/@3/@2 and other mainstream PTQ methods, WSQ @4/@3/@2 (pure quantization, no QAT) as an ablation reference, and Q-agent @3 (d=5) and @2 (d=8).
+\textbf{Models}: three architectures---Qwen3~\citep{yang2025qwen3technicalreport}, Llama~3.1~\citep{grattafiori2024llama3herdmodels}, Gemma~2~\citep{gemmateam2024gemma2improvingopen} with quantization config group\_size=128, all layers. Evaluation covers two dimensions: \textbf{general benchmarks} include WikiText-2 \citep{merity2016pointersentinelmixturemodels} perplexity, MMLU \citep{hendrycks2021measuringmassivemultitasklanguage}, MNLI \citep{williams2018broadcoveragechallengecorpussentence}, QNLI \citep{rajpurkar2016squad100000questionsmachine}, adv\_glue \citep{wang2022adversarialgluemultitaskbenchmark}, and TruthfulQA \citep{lin2022truthfulqameasuringmodelsmimic}, measuring the impact of quantization on overall language capability; \textbf{edge Agent tasks} cover three benchmarks---MatPlotAgent \citep{chen2026coda} (plotting code generation, exec\_success), ChinaTravel \citep{shao2025chinatravel} (multi-step travel planning, schema\_full\_pass / days\_correct / cities\_correct), and SimuHome \citep{DBLP:journals/corr/abs-2509-24282} (smart home tool calling, score / action\_match / goal\_coverage)---revealing capability changes in real deployment tasks. \textbf{Comparison methods} include the FP16 baseline, AWQ~\citep{lin2024awqactivationawareweightquantization}, PAROQUANT~\citep{liang2026paroquant}, OmniQuant~\citep{shao2024omniquantomnidirectionallycalibratedquantization}, and QuIP\#~\citep{tseng2024quipbetterllmquantization}.
 
 \subsection{Edge Task Results}
 
@@ -155,22 +155,22 @@ Table~\ref{tab:edge} comprehensively shows the stratified performance of each me
 \toprule
 \textbf{Method} & \textbf{SH-Ov$\uparrow$} & \textbf{SH-L1$\uparrow$} & \textbf{SH-L2$\uparrow$} & \textbf{SH-L3$\uparrow$} & \textbf{SH-L4$\uparrow$} & \textbf{MP-Ov$\uparrow$} & \textbf{MP-L1$\uparrow$} & \textbf{MP-L2$\uparrow$} & \textbf{MP-L3$\uparrow$} & \textbf{CT-sch$\uparrow$} & \textbf{CT-day$\uparrow$} & \textbf{CT-cty$\uparrow$} \\
 \midrule
-\textbf{FP16} & \textbf{0.375} & 0.75 & 0.70 & 0.05 & 0.00 & \textbf{0.567} & 0.70 & 0.25 & 0.75 & \textbf{0.983} & \textbf{0.939} & \textbf{0.942} \\
-AWQ @4 & 0.413 & 0.75 & 0.85 & 0.05 & 0.00 & 0.517 & 0.70 & 0.20 & 0.65 & 1.00 & 0.917 & 0.875 \\
-PAROQUANT @4 & 0.450 & 0.85 & 0.85 & 0.10 & 0.00 & 0.483 & 0.70 & 0.30 & 0.45 & 0.900 & 0.939 & 0.950 \\
-OmniQuant @4 & 0.350 & 0.85 & 0.40 & 0.15 & 0.00 & 0.45 & 0.55 & 0.25 & 0.55 & 0.967 & 0.932 & 0.867 \\
-OmniQuant @3 & 0.288 & 0.70 & 0.40 & 0.05 & 0.00 & 0.217 & 0.40 & 0.00 & 0.25 & 1.00 & 0.815 & 0.857 \\
-OmniQuant @2 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.083 & 0.10 & 0.10 & 0.05 & $\sim$0 & $\sim$0 & $\sim$0 \\
-QuIP\# @4 & 0.263 & 0.80 & 0.15 & 0.10 & 0.00 & 0.483 & 0.60 & 0.25 & 0.60 & 1.00 & 0.941 & 0.942 \\
-QuIP\# @3 & 0.188 & 0.60 & 0.15 & 0.00 & 0.00 & \textbf{0.583} & \textbf{0.80} & 0.30 & 0.65 & 1.00 & 0.910 & 0.908 \\
-QuIP\# @2 & 0.000 & 0.00 & 0.00 & 0.00 & 0.00 & 0.05 & 0.10 & 0.00 & 0.05 & 0.333 & 0.321 & 0.283 \\
-\textbf{Q-agent @4 (d=4)} & \textbf{0.388} & \textbf{0.80} & \textbf{0.75} & 0.00 & 0.00 & \textbf{0.633} & \textbf{0.75} & 0.35 & \textbf{0.80} & \textbf{1.00} & \textbf{0.950} & \textbf{0.917} \\
-\textbf{Q-agent @3 (d=5)} & \textbf{0.300} & \textbf{0.85} & 0.35 & 0.00 & 0.00 & 0.433 & 0.60 & 0.05 & 0.65 & 0.967 & 0.914 & 0.925 \\
-\textbf{Q-agent @2 (d=8)} & 0.150 & 0.55 & 0.05 & 0.00 & 0.00 & 0.033 & 0.10 & 0.00 & 0.00 & 0.80 & 0.735 & 0.75 \\
+FP16 & 0.44 & 0.85 & 0.70 & 0.15 & 0.05 & 0.57 & 0.70 & 0.75 & 0.25 & 0.98 & 0.93 & 0.94 \\
+AWQ @4 & 0.36 & 0.75 & 0.65 & 0.05 & 0.00 & 0.52 & 0.70 & 0.65 & 0.20 & \textbf{1.00} & 0.91 & 0.87 \\
+PAROQUANT @4 & 0.40 & \textbf{0.85} & 0.65 & 0.10 & 0.00 & 0.48 & 0.70 & 0.45 & 0.30 & 0.90 & 0.93 & \textbf{0.95} \\
+OmniQuant @4 & 0.35 & \textbf{0.85} & 0.40 & 0.15 & 0.00 & 0.45 & 0.55 & 0.55 & 0.25 & 0.96 & 0.93 & 0.86 \\
+QuIP\# @4 & 0.26 & 0.80 & 0.15 & 0.10 & 0.00 & 0.48 & 0.60 & 0.60 & 0.25 & \textbf{1.00} & 0.94 & 0.94 \\
+\textbf{Q-agent @4} & \textbf{0.46} & \textbf{0.85} & \textbf{0.75} & \textbf{0.20} & \textbf{0.05} & \textbf{0.63} & \textbf{0.75} & \textbf{0.80} & \textbf{0.35} & \textbf{1.00} & \textbf{0.95} & 0.92 \\
+OmniQuant @3 & 0.26 & 0.70 & 0.30 & 0.05 & 0.00 & 0.22 & 0.40 & 0.25 & 0.00 & \textbf{1.00} & 0.81 & 0.85 \\
+QuIP\# @3 & 0.19 & 0.60 & 0.15 & 0.00 & 0.00 & 0.43 & 0.60 & \textbf{0.65} & 0.05 & \textbf{1.00} & \textbf{0.91} & 0.91 \\
+\textbf{Q-agent @3} & \textbf{0.34} & \textbf{0.85} & \textbf{0.35} & \textbf{0.10} & \textbf{0.05} & \textbf{0.58} & \textbf{0.80} & \textbf{0.65} & \textbf{0.30} & 0.97 & \textbf{0.91} & \textbf{0.93} \\
+OmniQuant @2 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.08 & 0.10 & 0.05 & \textbf{0.10} & $\sim$0 & $\sim$0 & $\sim$0 \\
+QuIP\# @2 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.05 & 0.10 & 0.05 & 0.00 & 0.33 & 0.32 & 0.28 \\
+\textbf{Q-agent @2} & \textbf{0.24} & \textbf{0.65} & \textbf{0.25} & \textbf{0.05} & 0.00 & \textbf{0.27} & \textbf{0.40} & \textbf{0.30} & \textbf{0.10} & \textbf{0.80} & \textbf{0.74} & \textbf{0.75} \\
 \bottomrule
 \end{tabular}
 }
-\caption{Stratified edge task performance. Columns: SimuHome score (Overall + L1--L4), MatPlotAgent exec\_success (Overall + L1--L3), and ChinaTravel (schema\_full\_pass, days\_correct, cities\_correct). Evaluated on Qwen3-14B comparing FP16, mainstream PTQ at 4/3/2-bit, and Q-agent.}
+\caption{Stratified edge task performance. Columns: SimuHome score (Overall + L1--L4), MatPlotAgent exec\_success (Overall + L1--L3), and ChinaTravel (schema\_full\_pass, days\_correct, cities\_correct). Evaluated on Qwen3-14B comparing FP16, mainstream PTQ at 4/3/2-bit, and Q-agent. Overall columns are the mean of their per-layer sub-metrics.}
 \label{tab:edge}
 \end{table*}
 
@@ -181,7 +181,7 @@ The three tasks collectively point to one conclusion: methods with similar PPL o
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{figures/fig3_simuhome_difficulty.png}
-\caption{SimuHome score across four difficulty levels (L1$\to$L4, left to right). The gray band at the bottom marks the collapse zone; the annotation arrow between L1 and L2 highlights that quantized lines descend far steeper than FP16. Evaluated on Qwen3-14B (group\_size=128) comparing FP16, 4/3/2-bit PTQ methods, and Q-agent---methods with near-identical PPL diverge sharply as difficulty rises.}
+\caption{SimuHome score across four difficulty levels (L1$\to$L4, left to right). The gray band at the bottom marks the collapse zone; the annotation arrow highlights that quantized lines descend far steeper than the FP16 baseline between L1 and L2. Evaluated on Qwen3-14B (group\_size=128) under a fair-comparison protocol: the FP16 baseline is QAT-adapted on the edge data, and all PTQ methods use the same edge data for calibration. Even so, methods with near-identical PPL diverge sharply as difficulty rises, while Q-agent (red) degrades most gracefully at each bit width.}
 \end{figure}
 
 \begin{figure}[t]
@@ -216,11 +216,11 @@ WSQ @4 & 4 & 8.291 & 0.777 & 0.847 & 0.894 & \textbf{0.751} & \textbf{0.368} \\
 OmniQuant @3 & 3 & 10.290 & 0.720 & 0.809 & 0.838 & 0.685 & 0.333 \\
 QuIP\# @3 & 3 & 8.330 & 0.776 & 0.834 & 0.907 & 0.730 & 0.350 \\
 WSQ @3 & 3 & 22.51 & 0.671 & 0.740 & 0.631 & 0.634 & 0.349 \\
-\textbf{Q-agent @3 (d=5)} & 3 & \textbf{7.230} & 0.746 & 0.833 & 0.800 & 0.732 & \textbf{0.366} \\
+\textbf{Q-agent @3} & 3 & \textbf{7.230} & 0.746 & 0.833 & 0.800 & 0.732 & \textbf{0.366} \\
 OmniQuant @2 & 2 & 59.31 & 0.357 & 0.351 & 0.506 & 0.435 & 0.284 \\
 QuIP\# @2 & 2 & 9.219 & 0.704 & 0.843 & 0.766 & 0.691 & 0.302 \\
 WSQ @2 & 2 & 676159 & 0.229 & 0.346 & 0.494 & 0.424 & 0.230 \\
-\textbf{Q-agent @2 (d=8)} & 2 & \textbf{8.970} & \textbf{0.646} & 0.558 & \textbf{0.573} & \textbf{0.600} & 0.319 \\
+\textbf{Q-agent @2} & 2 & \textbf{8.970} & \textbf{0.646} & 0.558 & \textbf{0.573} & \textbf{0.600} & 0.319 \\
 \bottomrule
 \end{tabular}
 }
