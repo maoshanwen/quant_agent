@@ -24,7 +24,7 @@
 
 ## Abstract
 
-Non-uniform quantization is not new: codebook- and lookup-table-based methods have long abandoned uniform spacing to let quantization levels follow the weight distribution, at the cost of extra codebook storage and lookup overhead. This is precisely why mainstream efficient scalar quantization pipelines such as GPTQ and AWQ retain uniform levels and innovate only on rounding decisions. A basic question has thus never been answered head-on: how much does uniform spacing actually cost, and can distribution-matched non-uniform quantization be obtained without a codebook? To answer the first question, we build a layer-by-layer quantization simulator with full-chain error tracking. On Qwen3-8B 4-bit quantization, we observe an anomalous layer-wise collapse: error abruptly amplifies 495× at L16 and cascades across L31–33. The root cause is exactly the systematic mismatch between uniform levels and the bell-shaped weight distribution—the dense center lacks precision while the sparse tails waste resolution—keeping per-layer error energy elevated; this energy accumulates layer by layer and finally triggers jumps in the worst-mismatched layers. An intuitive remedy is to redistribute levels to minimize quantization error, yet on Qwen3-14B we find that mean squared error (MSE) does not reliably predict perplexity (PPL): μ-law, a companding transform, has MSE as high as 353.6% yet PPL as low as 8.154—the worst MSE, the best PPL. This both rules out the "minimize MSE" route and suggests that the warped-space direction itself works. We therefore propose Warped-Space Quantization (WSQ): a companding function maps weights into a warped space where the distribution is flattened to near-uniform, so uniform lattice sampling naturally matches it; mapping back yields non-uniform levels that are dense at the center and sparse at the tails. Crucially, this non-uniformity is realized by a transform plus a uniform lattice—no codebook lookup—preserving the hardware efficiency of uniform quantization. On Qwen3-8B 4-bit quantization, WSQ achieves a PPL of 8.353, approaching the FP16 baseline (7.801) and clearly outperforming AWQ (8.925). We further show that the iterative error correction of GPTQ/AWQ conflicts with non-uniform quantization, as it distorts the very weight distribution WSQ relies on.
+Non-uniform quantization is not new: codebook- and lookup-table-based methods have long abandoned uniform spacing to let quantization levels follow the weight distribution, at the cost of extra codebook storage and lookup overhead. This is precisely why mainstream efficient scalar quantization pipelines such as GPTQ and AWQ retain uniform levels and innovate only on rounding decisions. A basic question has thus never been answered head-on: how much does uniform spacing actually cost, and can distribution-matched non-uniform quantization be obtained without a codebook? To answer the first question, we build a layer-by-layer quantization simulator with full-chain error tracking. On Qwen3-8B 4-bit quantization, we observe an anomalous layer-wise collapse: error abruptly amplifies 495× at L16 and cascades across L31–33. The root cause is exactly the systematic mismatch between uniform levels and the bell-shaped weight distribution—the dense center lacks precision while the sparse tails waste resolution—keeping per-layer error energy elevated; this energy accumulates layer by layer and finally triggers jumps in the worst-mismatched layers. An intuitive remedy is to redistribute levels to minimize quantization error, yet on Qwen3-14B we find that MSE and PPL, while often correlated, do not always agree: μ-law, a companding transform, has MSE as high as 353.6% yet PPL of only 8.154. This loosens the "minimize MSE" assumption and suggests that the warped-space direction itself works. We therefore propose Warped-Space Quantization (WSQ): a companding function maps weights into a warped space where the distribution is flattened to near-uniform, so uniform lattice sampling naturally matches it; mapping back yields non-uniform levels that are dense at the center and sparse at the tails. Crucially, this non-uniformity is realized by a transform plus a uniform lattice—no codebook lookup—preserving the hardware efficiency of uniform quantization. On Qwen3-8B 4-bit quantization, WSQ achieves a PPL of 8.353, approaching the FP16 baseline (7.801) and clearly outperforming AWQ (8.925). We further show that the iterative error correction of GPTQ/AWQ conflicts with non-uniform quantization, as it distorts the very weight distribution WSQ relies on.
 
 ---
 
@@ -53,7 +53,7 @@ Non-uniform quantization is not new: codebook- and lookup-table-based methods ha
 
 **贡献清单 (4 条):**
 1. **工具**: 原子渐进量化框架 + 多信号全链路追踪，弥补现有方法在动态性与细粒度上的不足
-2. **现象发现**: 首次定义并实证"量化跳变劣变点"，揭示跳变与权重分布非均匀性的关联；发现 MSE-PPL 解耦
+2. **现象发现**: 首次定义并实证"量化跳变劣变点"，揭示跳变与权重分布非均匀性的关联；发现 MSE 与 PPL 不总是一致
 3. **理论方案**: 基于扭曲空间理论（companding + Lloyd-Max），从信息论推导 4-bit 权重量化的最优级别
 4. **实验验证**: 在通用 + 边缘 Agent 任务上，WSQ 零额外开销显著优于 AWQ，并证明 GPTQ/AWQ 核心机制与非均匀量化的根本性负交互
 
@@ -124,9 +124,9 @@ Non-uniform quantization is not new: codebook- and lookup-table-based methods ha
 >
 > **底部横贯**: 一条渐进阶梯线，从 "4-bit: WSQ levels" 到 "3-bit: + rotation + VQ" 到 "2-bit: + QAT"，标注"比特越低，需要越多层扭曲来维持正态假设"
 
-### Figure 3 — 实验图: MSE-PPL 解耦散点图
+### Figure 3 — 实验图: MSE-PPL 关系散点图
 
-> **用途**: §5.2 D2，展示 MSE 不是 PPL 的可靠代理
+> **用途**: §5.2 D2，展示 MSE 与 PPL 不总是一致
 >
 > **文本描述（供 AIGC 生成）**:
 >
@@ -352,14 +352,14 @@ $$\hat W = T^{-1}\big(Q_\Lambda(T(W))\big),\qquad T = T_{\text{幅值}}(\text{CD
 - **发现**: 尾部级联跳变是通用的（两模型均出现在最后几层）；早期突发跳变（Qwen L6）是模型特异的
 - **结论**: WSQ 在两种架构上均显著降低 MSE（Qwen 59.4%、LLaMA 39.3%），但跳变模式因模型而异
 
-### §5.2 D2: Root Cause — 权重非均匀性 + MSE-PPL 解耦
+### §5.2 D2: Root Cause — 权重非均匀性 + MSE-PPL 关系
 
 **Part A — 权重分布非均匀性**
 1. Shapiro-Wilk 检验 (200 groups/module)
 2. attention 层 92-95% 通过正态检验；**mlp.down_proj 全层通过率 0%**（超额峰度 3-5，重尾）
 3. 论点: WSQ 对中等偏差鲁棒；高峰度模块更易在均匀量化下跳变
 
-**Part B — MSE-PPL 解耦 + warping 对比** (全 40 层量化)
+**Part B — MSE-PPL 关系 + warping 对比** (全 40 层量化)
 
 | 方法 | MSE vs Uniform | PPL | bits |
 |------|---------------|-----|------|
