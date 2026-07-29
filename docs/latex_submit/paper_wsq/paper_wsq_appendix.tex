@@ -154,7 +154,7 @@ MAD(4) & 26 & 5.2\% & 17 & 3.4\% & 5.40 \\
 
 \section{WSQ Ablation (2-bit)}
 
-Section~A shows WSQ recovers Qwen3-14B 2-bit PPL to 8.970. To isolate the contribution of each dimension of the unified framework $\hat{\mathbf{W}}=T^{-1}(Q_\Lambda(T(\mathbf{W})))$, we design incremental ablation on Qwen3-14B: starting from pure scalar WSQ2, sequentially activating geometric warping ($T_{\text{geometric}}=\mathbf{H}$, enforcing normality), high-dimensional lattice ($E_8$, dimension $d$, exploiting correlations), and end-to-end refinement (residual compensation).
+The cross-model generalization results above show that WSQ recovers Qwen3-14B 2-bit PPL to 8.970. To isolate the contribution of each dimension of the unified framework $\hat{\mathbf{W}}=T^{-1}(Q_\Lambda(T(\mathbf{W})))$, we design incremental ablation on Qwen3-14B: starting from pure scalar WSQ2, sequentially activating geometric warping ($T_{\text{geometric}}=\mathbf{H}$, enforcing normality), high-dimensional lattice ($E_8$, dimension $d$, exploiting correlations), and end-to-end refinement (residual compensation).
 
 \begin{table}[h]
 \caption{WSQ incremental ablation (2-bit)}

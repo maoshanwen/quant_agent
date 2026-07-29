@@ -13,7 +13,7 @@
 \providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
 \newlabel{tab:crossmodel}{{1}{1}{}{table.1}{}}
 \@writefile{toc}{\contentsline {section}{Element-Level Compensation Strategy Analysis}{1}{}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Difficulty-stratified performance on edge tasks across three architectures (Qwen3-14B, Gemma 2 9B, Llama 3.1 8B). WSQ is effective on all architectures---at lower bits, the unified operator naturally unfolds richer mathematical structure (rotation $\to $ high-dim lattice $\to $ end-to-end optimization), validating cross-architecture universality of warped-space theory.}}{2}{}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Difficulty-stratified performance on edge tasks across three architectures (Qwen3-14B, Gemma 2 9B, Llama 3.1 8B). WSQ is effective on all architectures---at lower bits, the unified operator naturally unfolds richer mathematical structure (rotation $\to $ high-dim lattice $\to $ end-to-end refinement), consistent with the cross-architecture applicability of warped-space theory.}}{2}{}\protected@file@percent }
 \@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Fourier residual energy analysis (RTN \citep  {dettmers2022llmint88bitmatrixmultiplication} 4-bit, group\_size=128)}}{2}{}\protected@file@percent }
 \newlabel{tab:fourier}{{2}{2}{}{table.2}{}}
 \@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Sparse outlier correction analysis (RTN 4-bit, group\_size=128)}}{2}{}\protected@file@percent }
@@ -36,5 +36,5 @@
 \bibcite{merity2016pointersentinelmixturemodels}{{7}{2016}{{Merity et~al.}}{{Merity, Xiong, Bradbury, and Socher}}}
 \bibcite{tseng2024quipbetterllmquantization}{{8}{2024}{{Tseng et~al.}}{{Tseng, Chee, Sun, Kuleshov, and Sa}}}
 \bibcite{yang2025qwen3technicalreport}{{9}{2025}{{Yang et~al.}}{{Yang, Li, Yang, Zhang, Hui, Zheng, Yu, Gao, Huang, Lv, Zheng, Liu, Zhou, Huang, Hu, Ge, Wei, Lin, Tang, Yang, Tu, Zhang, Yang, Yang, Zhou, Zhou, Lin, Dang, Bao, Yang, Yu, Deng, Li, Xue, Li, Zhang, Wang, Zhu, Men, Gao, Liu, Luo, Li, Tang, Yin, Ren, Wang, Zhang, Ren, Fan, Su, Zhang, Zhang, Wan, Liu, Wang, Cui, Zhang, Zhou, and Qiu}}}
-\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces WSQ ablation ladder. X-axis: configuration accumulation stage; Y-axis: PPL (log scale). Pure WSQ2 PPL extremely high (labeled ``collapse''); +Rot drops significantly but still unusable; +Lattice enters usable degradation zone; +E2E(d=8) approaches FP16 baseline.}}{5}{}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces WSQ 2-bit ablation ladder. X-axis: progressive activation of the operator's dimensions; Y-axis: PPL (log scale). Scalar WSQ2 PPL is extremely high (labeled ``collapse''); activating the geometric warp lowers PPL but it remains unusable; raising the lattice to $d$=4 enters the usable degradation zone; end-to-end refinement ($d$=8) brings PPL close to the FP16 baseline.}}{5}{}\protected@file@percent }
 \gdef \@abspage@last{6}

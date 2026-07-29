@@ -1,13 +1,13 @@
 # Fdb version 4
-["bibtex paper_wsq"] 1785268827.96575 "paper_wsq.aux" "paper_wsq.bbl" "paper_wsq" 1785268829.16368 0
+["bibtex paper_wsq"] 1785323097.43848 "paper_wsq.aux" "paper_wsq.bbl" "paper_wsq" 1785323099.6821 0
   "./aaai2027.bst" 1784966827.94725 30207 bd248dfe461b9b2fc7481a44feafe197 ""
   "./paper_wsq.bib" 1785268153.20146 15637 58e6221f4efe2c010f2874fb1500688b ""
-  "paper_wsq.aux" 1785268828.99294 8143 f616cbbca52fe35d43fa2601c51a11ee "pdflatex"
+  "paper_wsq.aux" 1785323099.48564 8499 ec4b51a78a77a25595b6c341073f662a "pdflatex"
   (generated)
   "paper_wsq.bbl"
   "paper_wsq.blg"
   (rewritten before read)
-["pdflatex"] 1785268828.01026 "paper_wsq.tex" "paper_wsq.pdf" "paper_wsq" 1785268829.16383 0
+["pdflatex"] 1785323097.52902 "paper_wsq.tex" "paper_wsq.pdf" "paper_wsq" 1785323099.6823 0
   "/Users/sharon/Library/TinyTeX/texmf-dist/fonts/enc/dvips/base/8r.enc" 1165713224 4850 80dc9bab7f31fb78a000ccfed0e27cab ""
   "/Users/sharon/Library/TinyTeX/texmf-dist/fonts/enc/dvips/newtx/ntx-ec-tlf.enc" 1698694482 2914 fdbc4a54b9bc76f4551b5303f2737d33 ""
   "/Users/sharon/Library/TinyTeX/texmf-dist/fonts/enc/dvips/tex-gyre/q-ts1.enc" 1529098226 3124 3813fd4c981d99822890a2861b0d274c ""
@@ -125,9 +125,9 @@
   "figures/fig_intro_motivation_8b.png" 1785267891.48913 281095 03cb55b74c2d18d067c6c52d53d55f0b ""
   "figures/fig_mse_ppl_scatter.png" 1785214379.25393 115143 157108e48010246f436bfdb9db2f5e6b ""
   "figures/wsq_method.pdf" 1785169333.91163 1354051 fb5b615528803b8713eb9b0f4c32eb99 ""
-  "paper_wsq.aux" 1785268828.99294 8143 f616cbbca52fe35d43fa2601c51a11ee "pdflatex"
-  "paper_wsq.bbl" 1785268828.0086 12711 c315edf73602502fdc4f3571cb3dc6d4 "bibtex paper_wsq"
-  "paper_wsq.tex" 1785268775.62995 45708 dde2a19273840848be3c1c0582640c74 ""
+  "paper_wsq.aux" 1785323099.48564 8499 ec4b51a78a77a25595b6c341073f662a "pdflatex"
+  "paper_wsq.bbl" 1785323097.52587 12711 c315edf73602502fdc4f3571cb3dc6d4 "bibtex paper_wsq"
+  "paper_wsq.tex" 1785323038.30188 47123 ccab9f4d67f5728e4a3b43e53b5db0fa ""
   (generated)
   "paper_wsq.aux"
   "paper_wsq.log"
