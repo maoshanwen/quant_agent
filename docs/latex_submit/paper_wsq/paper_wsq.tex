@@ -27,6 +27,13 @@
 \addtolength{\intextsep}{-5pt}
 \addtolength{\floatsep}{-5pt}
 
+% Pack floats to the top of float columns/pages (avoid stretched gaps)
+\makeatletter
+\setlength{\@fptop}{0pt}
+\setlength{\@fpsep}{8pt plus 2pt}
+\setlength{\@fpbot}{0pt plus 1fil}
+\makeatother
+
 \title{From Jump Degradation to Warped-Space Quantization: Lifetime Tracking Reveals the Optimal Weight Quantizer for Large Language Models}
 \author{
     Anonymous Submission
