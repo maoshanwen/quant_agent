@@ -329,23 +329,6 @@ WSQ-Quantile & 63.2\% & 8.387 & 4.125 \\
 Table~\ref{tab:mseppl} reveals on Qwen3-14B that MSE and PPL, while often correlated, do not always agree: $\mu$-law companding \citep{itu1988g711} has the worst weight MSE (353.6\%) yet a PPL (8.154) better than Uniform (8.239); Figure~\ref{fig:mseppl} visualizes this decoupling in the MSE--PPL plane. The reason is that $\mu$-law's companding function concentrates levels near zero where most weights lie, so although tail weights have huge individual errors (inflating MSE), the majority of weights are well-quantized, preserving the model's functional behavior. WSQ (Lloyd-Max centroid) achieves the best result on both MSE (62.5\%) and PPL (8.133) among the compared levels, because the centroid criterion minimizes pointwise reconstruction error---the quantity that determines layer output fidelity---rather than cumulative distribution error (which quantiles optimize). The methodological implication: MSE is an imperfect proxy for end-to-end quality, so quantization evaluation should also include task-level metrics.
 
 
-
-
-\begin{center}
-\small
-\begin{tabular}{cccc}
-\toprule
- & Uniform & WSQ & WSQ gain \\
-\midrule
-\textbf{RTN} & 8.2393 & 8.1333 & \textbf{+0.1060} \\
-\textbf{GPTQ} & 8.1601 & 8.1436 & +0.0165 \\
-\textbf{GPTQ gain} & +0.0793 & \textbf{-0.0103} & \\
-\bottomrule
-\end{tabular}
-\captionof{table}{Interaction effect of GPTQ and quantization levels}
-\label{tab:interaction}
-\end{center}
-
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\columnwidth, height=0.15\textheight, keepaspectratio]{figures/fig_gptq_interaction.png}
@@ -355,10 +338,10 @@ Table~\ref{tab:mseppl} reveals on Qwen3-14B that MSE and PPL, while often correl
 
 \subsection{Why Rounding Optimization Conflicts with Non-Uniform Levels}
 
-A natural question arises: if WSQ provides distribution-matched levels and GPTQ \citep{frantar2023gptqaccurateposttrainingquantization} optimizes rounding decisions, can they be combined for even better results? We design a $2\times2$ factorial experiment \{RTN \citep{dettmers2022llmint88bitmatrixmultiplication}, GPTQ\} $\times$ \{Uniform, WSQ\}, with results in Table~\ref{tab:interaction} and Figure~\ref{fig:gptq}. Under RTN, switching from Uniform to WSQ reduces PPL by 0.106, but under GPTQ the same switch yields only 0.016; conversely, GPTQ improves Uniform by 0.079 yet slightly degrades WSQ by 0.010. This is a negative interaction in the factorial sense: each technique helps on its own, but their gains do not add, and the best cell is RTN$\times$WSQ---plain nearest-neighbor rounding on distribution-matched levels---rather than the combination.
+A natural question arises: if WSQ provides distribution-matched levels and GPTQ \citep{frantar2023gptqaccurateposttrainingquantization} optimizes rounding decisions, can they be combined for even better results? We design a $2\times2$ factorial experiment \{RTN \citep{dettmers2022llmint88bitmatrixmultiplication}, GPTQ\} $\times$ \{Uniform, WSQ\}, with results in Figure~\ref{fig:gptq}. Under RTN, switching from Uniform to WSQ reduces PPL by 0.106, but under GPTQ the same switch yields only 0.016; conversely, GPTQ improves Uniform by 0.079 yet slightly degrades WSQ by 0.010. This is a negative interaction in the factorial sense: each technique helps on its own, but their gains do not add, and the best cell is RTN$\times$WSQ---plain nearest-neighbor rounding on distribution-matched levels---rather than the combination.
 
 
-A plausible explanation is that the two mechanisms act on the same quantity---the weight values---with conflicting objectives, and the conflict surfaces asymmetrically across the four cells. On uniform levels, the level--distribution mismatch leaves substantial residual error, so GPTQ's inverse-Hessian compensation has room to work. On WSQ levels, most of that residual is already removed by matching levels to the distribution, so little remains for GPTQ to exploit; meanwhile its weight adjustments shift the distribution away from the near-Gaussian shape on which the levels are derived. Since Lloyd-Max levels \citep{lloyd1982least,max1960quantizing} minimize mean squared distortion only for the distribution they were fitted to, this shift erodes precisely the premise of the non-uniform levels, and once the distortion cost exceeds the shrinking compensation benefit the net effect turns negative---matching the sign flip observed in Table~\ref{tab:interaction}. The same reasoning extends to AWQ's activation-aware scaling \citep{lin2024awqactivationawareweightquantization}, which rescales weight channels and likewise reshapes the distribution. Within the scope of our experiments (4-bit, Qwen3-14B), matching levels to the weight distribution contributes more than optimizing rounding decisions on mismatched levels; we do not claim the two paradigms are irreconcilable---a rounding scheme constrained to preserve the distributional premise might restore complementarity, which we leave to future work.
+A plausible explanation is that the two mechanisms act on the same quantity---the weight values---with conflicting objectives, and the conflict surfaces asymmetrically across the four cells. On uniform levels, the level--distribution mismatch leaves substantial residual error, so GPTQ's inverse-Hessian compensation has room to work. On WSQ levels, most of that residual is already removed by matching levels to the distribution, so little remains for GPTQ to exploit; meanwhile its weight adjustments shift the distribution away from the near-Gaussian shape on which the levels are derived. Since Lloyd-Max levels \citep{lloyd1982least,max1960quantizing} minimize mean squared distortion only for the distribution they were fitted to, this shift erodes precisely the premise of the non-uniform levels, and once the distortion cost exceeds the shrinking compensation benefit the net effect turns negative---matching the sign flip observed in Figure~\ref{fig:gptq}. The same reasoning extends to AWQ's activation-aware scaling \citep{lin2024awqactivationawareweightquantization}, which rescales weight channels and likewise reshapes the distribution. Within the scope of our experiments (4-bit, Qwen3-14B), matching levels to the weight distribution contributes more than optimizing rounding decisions on mismatched levels; we do not claim the two paradigms are irreconcilable---a rounding scheme constrained to preserve the distributional premise might restore complementarity, which we leave to future work.
 
 \subsection{Efficiency Analysis}
 
