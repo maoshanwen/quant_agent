@@ -334,8 +334,7 @@ WSQ-Quantile & 63.2\% & 8.387 & 4.125 \\
 
 A natural question arises: if WSQ provides optimal levels and GPTQ \citep{frantar2023gptqaccurateposttrainingquantization} provides optimal rounding, can they be combined for even better results? We design a $2\times2$ factorial experiment \{RTN \citep{dettmers2022llmint88bitmatrixmultiplication}, GPTQ\} $\times$ \{Uniform, WSQ\}, with results in Table~\ref{tab:interaction} and Figure~\ref{fig:gptq}. Under RTN, switching from Uniform to WSQ reduces PPL by 0.106 (significant gain), but under GPTQ the same switch yields only 0.016 improvement (nearly vanishing); conversely, GPTQ helps Uniform (improvement of 0.079) but hurts WSQ (degradation of 0.010).
 
-\begin{table}[htbp]
-\centering
+\begin{center}
 \small
 \begin{tabular}{cccc}
 \toprule
@@ -346,9 +345,9 @@ A natural question arises: if WSQ provides optimal levels and GPTQ \citep{franta
 \textbf{GPTQ gain} & +0.0793 & \textbf{-0.0103} & \\
 \bottomrule
 \end{tabular}
-\caption{Interaction effect of GPTQ and quantization levels}
+\captionof{table}{Interaction effect of GPTQ and quantization levels}
 \label{tab:interaction}
-\end{table}
+\end{center}
 
 \begin{figure}[htbp]
 \centering
