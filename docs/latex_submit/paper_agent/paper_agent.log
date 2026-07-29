@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.6.7)  29 JUL 2026 12:37
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.6.7)  29 JUL 2026 12:41
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -418,9 +418,6 @@ File: figures/fig6_cross_model_difficulty.png Graphic file (type png)
 Package pdftex.def Info: figures/fig6_cross_model_difficulty.png  used on input line 199.
 (pdftex.def)             Requested size: 239.39438pt x 164.41339pt.
  [5 <./figures/fig3_simuhome_difficulty.png>]
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
-
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
@@ -464,7 +461,7 @@ Here is how much of TeX's memory you used:
  14 hyphenation exceptions out of 8191
  89i,9n,117p,2135b,356s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx7.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi5.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/tex-gyre/qtmr.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/newtx/ztmb.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/newtx/ztmr.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/newtx/ztmri.pfb>
-Output written on paper_agent.pdf (10 pages, 2464229 bytes).
+Output written on paper_agent.pdf (10 pages, 2464008 bytes).
 PDF statistics:
  380 PDF objects out of 1000 (max. 8388607)
  151 compressed objects within 2 object streams

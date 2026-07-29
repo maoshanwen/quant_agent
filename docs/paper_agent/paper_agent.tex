@@ -174,7 +174,7 @@ QuIP\# @2 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.05 & 0.10 & 0.05 & 0.00 & 0.33 
 \label{tab:edge}
 \end{table*}
 
-Figure~4 visualizes this gap at the sample level. On four representative MatPlotAgent samples at 2-bit, OmniQuant and QuIP\# fail to produce executable plots in most cells, whereas Q-agent @2 still generates well-formed figures; on sample \#36 it reaches plot\_completeness = 1.0, surpassing even FP16, which aborts with an OverflowError. The qualitative comparison confirms that the numbers in Table~\ref{tab:edge} correspond to visible, task-level capability differences rather than metric artifacts.
+Figure~4 visualizes this gap at the sample level. On four representative MatPlotAgent samples at 2-bit, OmniQuant and QuIP\# fail to produce executable plots in most cells, whereas Q-agent @2 still generates well-formed figures.
 
 Difficulty stratification further reveals a dimension that aggregate scores hide: methods with near-identical PPL diverge sharply as task difficulty rises. SimuHome exhibits the cleanest monotonic collapse---even the edge-QAT FP16 baseline decreases from L1 0.85 to L4 0.05, and most quantized methods drop far faster (e.g., at L2, QuIP\# @4 falls to 0.15 while AWQ @4 holds 0.65 despite near-identical PPL); Q-agent degrades most gracefully at each bit width. Figure~3 illustrates this difficulty-amplification effect, a capability dimension that standard perplexity benchmarks cannot capture.
 
