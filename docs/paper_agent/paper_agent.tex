@@ -176,7 +176,7 @@ QuIP\# @2 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.05 & 0.10 & 0.05 & 0.00 & 0.33 
 
 Figure~4 visualizes this gap at the sample level. On four representative MatPlotAgent samples at 2-bit, OmniQuant and QuIP\# fail to produce executable plots in most cells, whereas Q-agent @2 still generates well-formed figures.
 
-Difficulty stratification further reveals a dimension that aggregate scores hide: methods with near-identical PPL diverge sharply as task difficulty rises. SimuHome exhibits the cleanest monotonic collapse---even the edge-QAT FP16 baseline decreases from L1 0.85 to L4 0.05, and most quantized methods drop far faster (e.g., at L2, QuIP\# @4 falls to 0.15 while AWQ @4 holds 0.65 despite near-identical PPL); Q-agent degrades most gracefully at each bit width. Figure~3 illustrates this difficulty-amplification effect, a capability dimension that standard perplexity benchmarks cannot capture.
+Difficulty stratification reveals a dimension hidden by aggregate scores: methods with near-identical PPL diverge sharply as difficulty rises (Figure~3). On SimuHome, even the edge-QAT FP16 baseline falls from 0.85 (L1) to 0.05 (L4), and most quantized methods drop far faster---at L2, QuIP\# @4 falls to 0.15 while AWQ @4 holds 0.65; Q-agent degrades most gracefully at each bit width. This difficulty-amplification effect is invisible to standard perplexity benchmarks.
 
 \begin{figure}[t]
 \centering
@@ -190,7 +190,7 @@ Difficulty stratification further reveals a dimension that aggregate scores hide
 \caption{MatPlotAgent method $\times$ sample comparison at 2-bit. Rows: Q-agent @2, OmniQuant @2, QuIP\# @2, FP16. Columns: four representative samples. Each cell shows the generated plot, or a red $\times$ for execution failure.}
 \end{figure}
 
-To validate universality, we compare two architecturally different models. Qwen3 (GQA + sliding window) and Llama 3.1 (RoPE + GQA) both exhibit cliff-like drops from intermediate to high difficulty on SimuHome, confirming ``difficulty amplifies damage'' is a model-agnostic phenomenon. Notably, on Llama~3.1~8B, Q-agent @2 reaches 0.933 at L1 (exceeding FP16, Figure~5) but L2 still collapses to 0---QAT recovered simple-task capability but could not cure high-difficulty fragility, precisely motivating Agent online adaptation.
+The phenomenon is model-agnostic: Qwen3 (GQA + sliding window) and Llama~3.1 (RoPE + GQA) both cliff-drop from intermediate to high difficulty on SimuHome (Figure~5). Notably, Q-agent @2 on Llama~3.1~8B reaches 0.933 at L1---exceeding FP16---yet still collapses at L2: QAT recovers simple-task capability but not high-difficulty fragility, precisely motivating Agent online adaptation.
 
 \begin{figure}[t]
 \centering
