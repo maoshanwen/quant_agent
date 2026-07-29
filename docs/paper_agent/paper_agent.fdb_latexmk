@@ -1,13 +1,13 @@
 # Fdb version 4
-["bibtex paper_agent"] 1785209802.41077 "paper_agent.aux" "paper_agent.bbl" "paper_agent" 1785209804.15411 0
+["bibtex paper_agent"] 1785294298.78751 "paper_agent.aux" "paper_agent.bbl" "paper_agent" 1785296887.57138 0
   "./aaai2027.bst" 1784966819.82798 30207 bd248dfe461b9b2fc7481a44feafe197 ""
-  "./paper_agent.bib" 1785143036.0712 13372 48b941c5672adac4b8e2ffe90c45c623 ""
-  "paper_agent.aux" 1785209803.94071 6319 f539f24ee905f93251f1974b2bef1b28 "pdflatex"
+  "./paper_agent.bib" 1785253888.37408 13893 a474fa7f09adf06b1db1dd2f857a8996 ""
+  "paper_agent.aux" 1785296886.98674 7179 18bdc871fe712ee6caa705bb5d028186 "pdflatex"
   (generated)
   "paper_agent.bbl"
   "paper_agent.blg"
   (rewritten before read)
-["pdflatex"] 1785209802.4858 "paper_agent.tex" "paper_agent.pdf" "paper_agent" 1785209804.1543 0
+["pdflatex"] 1785296883.38426 "paper_agent.tex" "paper_agent.pdf" "paper_agent" 1785296887.57187 0
   "/Users/sharon/Library/TinyTeX/texmf-dist/fonts/enc/dvips/newtx/ntx-ec-tlf.enc" 1698694482 2914 fdbc4a54b9bc76f4551b5303f2737d33 ""
   "/Users/sharon/Library/TinyTeX/texmf-dist/fonts/enc/dvips/tex-gyre/q-ts1.enc" 1529098226 3124 3813fd4c981d99822890a2861b0d274c ""
   "/Users/sharon/Library/TinyTeX/texmf-dist/fonts/tfm/jknappen/ec/ecrm1000.tfm" 1136768653 3584 adb004a0c8e7c46ee66cad73671f37b4 ""
@@ -19,6 +19,11 @@
   "/Users/sharon/Library/TinyTeX/texmf-dist/fonts/tfm/public/amsfonts/symbols/msbm10.tfm" 1246382020 908 2921f8a10601f252058503cc6570e581 ""
   "/Users/sharon/Library/TinyTeX/texmf-dist/fonts/tfm/public/amsfonts/symbols/msbm5.tfm" 1246382020 940 75ac932a52f80982a9f8ea75d03a34cf ""
   "/Users/sharon/Library/TinyTeX/texmf-dist/fonts/tfm/public/amsfonts/symbols/msbm7.tfm" 1246382020 940 228d6584342e91276bf566bcf9716b83 ""
+  "/Users/sharon/Library/TinyTeX/texmf-dist/fonts/tfm/public/cm/cmbx10.tfm" 1136768653 1328 c834bbb027764024c09d3d2bf908b5f0 ""
+  "/Users/sharon/Library/TinyTeX/texmf-dist/fonts/tfm/public/cm/cmbx5.tfm" 1136768653 1332 f817c21a1ba54560425663374f1b651a ""
+  "/Users/sharon/Library/TinyTeX/texmf-dist/fonts/tfm/public/cm/cmbx6.tfm" 1136768653 1344 8a0be4fe4d376203000810ad4dc81558 ""
+  "/Users/sharon/Library/TinyTeX/texmf-dist/fonts/tfm/public/cm/cmbx7.tfm" 1136768653 1336 3125ccb448c1a09074e3aa4a9832f130 ""
+  "/Users/sharon/Library/TinyTeX/texmf-dist/fonts/tfm/public/cm/cmbx9.tfm" 1136768653 1328 5442e22a7072966dbaf88ca900acf3f0 ""
   "/Users/sharon/Library/TinyTeX/texmf-dist/fonts/tfm/public/cm/cmmi6.tfm" 1136768653 1512 f21f83efb36853c0b70002322c1ab3ad ""
   "/Users/sharon/Library/TinyTeX/texmf-dist/fonts/tfm/public/cm/cmmi9.tfm" 1136768653 1524 d89e2d087a9828407a196f428428ef4a ""
   "/Users/sharon/Library/TinyTeX/texmf-dist/fonts/tfm/public/cm/cmr6.tfm" 1136768653 1300 b62933e007d01cfd073f79b963c01526 ""
@@ -29,6 +34,8 @@
   "/Users/sharon/Library/TinyTeX/texmf-dist/fonts/tfm/public/newtx/ntx-Italic-tlf-t1.tfm" 1708895146 11524 8ba2f557ba7dc63d1e9e4c8cc65c9b60 ""
   "/Users/sharon/Library/TinyTeX/texmf-dist/fonts/tfm/public/newtx/ntx-Regular-tlf-t1.tfm" 1708895146 11580 86fb9f1fbe830bcc3e5ca9d9fb704e6b ""
   "/Users/sharon/Library/TinyTeX/texmf-dist/fonts/tfm/public/tex-gyre/ts1-qtmr.tfm" 1255129411 1600 20cdf11dab97d5d39e847571f9314407 ""
+  "/Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb" 1248133631 34811 78b52f49e893bcba91bd7581cdc144c0 ""
+  "/Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx7.pfb" 1248133631 32007 e8fa0078355f39467039935974716569 ""
   "/Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb" 1248133631 36299 5f9df58c2139e7edcf37c8fca4bd384d ""
   "/Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi5.pfb" 1248133631 37912 77d683123f92148345f3fc36a38d9ab1 ""
   "/Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb" 1248133631 36281 c355509802a035cadc5f15869451dcee ""
@@ -111,9 +118,10 @@
   "figures/fig3_simuhome_difficulty.png" 1785205807.2463 196001 684ab8c768ff2a50a44ba2a2baf39a34 ""
   "figures/fig5_agent_online_adapt.png" 1785081161.56829 392526 4eedc523597a43921cf376d722fd8cf8 ""
   "figures/fig6_cross_model_difficulty.png" 1785081161.55223 180631 b1affe87c508167ffd0822af1b4c0312 ""
-  "paper_agent.aux" 1785209803.94071 6319 f539f24ee905f93251f1974b2bef1b28 "pdflatex"
-  "paper_agent.bbl" 1785209802.48362 14248 86be5d6dfe8297db3fc7f73f2fca951c "bibtex paper_agent"
-  "paper_agent.tex" 1785209796.05081 40066 264551b1f47e5f1ee3ae484bd71fdf96 ""
+  "figures/matplot_method_x_sample.png" 1785222608.11331 843215 0781920bf3b20eb7e92726a57b93e721 ""
+  "paper_agent.aux" 1785296886.98674 7179 18bdc871fe712ee6caa705bb5d028186 "pdflatex"
+  "paper_agent.bbl" 1785295524.88237 10994 15bf91bc98d3bcec59d2bd499e6fb3e7 "bibtex paper_agent"
+  "paper_agent.tex" 1785296864.80336 43459 bdb8213ba2e995d22f972c2de1bb34f7 ""
   (generated)
   "paper_agent.aux"
   "paper_agent.log"

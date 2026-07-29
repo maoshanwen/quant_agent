@@ -79,7 +79,7 @@ leg = ax.legend(fontsize=8.5, loc="center left", bbox_to_anchor=(1.02, 0.5),
 ax.grid(True, alpha=0.2, axis="y", linestyle="-")
 
 # Annotate key insight
-ax.annotate("L1→L2: quantized methods\ndrop faster than FP16",
+ax.annotate("L1→L2: most quantized methods\ndrop faster than FP16",
             xy=(1.1, 0.42), xytext=(2.15, 0.78),
             fontsize=8.5, color="#555555",
             arrowprops=dict(arrowstyle="->", color="#555555", lw=1.2),
