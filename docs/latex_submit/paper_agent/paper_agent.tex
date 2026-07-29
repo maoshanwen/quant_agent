@@ -176,7 +176,7 @@ QuIP\# @2 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.05 & 0.10 & 0.05 & 0.00 & 0.33 
 \end{table*}
 
 
-Difficulty stratification reveals a dimension hidden by aggregate scores: methods with near-identical PPL diverge sharply as difficulty rises (Figure~3). On SimuHome, even the edge-QAT FP16 baseline falls from 0.85 (L1) to 0.05 (L4), and most quantized methods drop far faster---at L2, QuIP\# @4 falls to 0.15 while AWQ @4 holds 0.65; Q-agent degrades most gracefully at each bit width.
+Beyond absolute scores, difficulty stratification reveals a phenomenon that aggregate metrics conceal: methods with near-identical PPL diverge sharply as difficulty rises (Figure~3). On SimuHome, even the edge-QAT FP16 baseline falls from 0.85 (L1) to 0.05 (L4), and most quantized methods drop far faster---at L2, QuIP\# @4 falls to 0.15 while AWQ @4 holds 0.65. Q-agent @4 mitigates this most effectively, holding L2 at 0.75 with the gentlest descent; yet at 3-bit and below the downward trend persists despite higher absolute scores, confirming that offline repair raises the baseline but cannot eliminate difficulty amplification---precisely motivating online adaptation.
 
 \begin{figure}[t]
 \centering
@@ -190,12 +190,12 @@ Difficulty stratification reveals a dimension hidden by aggregate scores: method
 \caption{MatPlotAgent method $\times$ sample comparison at 2-bit. Rows: Q-agent @2, OmniQuant @2, QuIP\# @2, FP16. Columns: four representative samples. Each cell shows the generated plot, or a red $\times$ for execution failure.}
 \end{figure}
 
-The phenomenon is model-agnostic: Qwen3 (GQA + sliding window) and Llama~3.1 (RoPE + GQA) both cliff-drop from intermediate to high difficulty on SimuHome (Figure~5). Notably, on Llama~3.1~8B even Q-agent @2---which reaches 0.933 at L1, exceeding FP16---still collapses to 0 at L2: its offline QAT repair recovers simple-task capability but cannot cure high-difficulty fragility, precisely motivating Agent online adaptation.
+The phenomenon is model-agnostic: Qwen3 (GQA + sliding window) and Llama~3.1 (RoPE + GQA) both cliff-drop from intermediate to high difficulty on SimuHome (Figure~5). On Llama~3.1~8B, FP16 falls from 0.867 (L1) to 0.033 (L2) and AWQ @4 from 0.900 to 0.067---all lines collapse into the red zone after L2 regardless of architecture, confirming that difficulty amplification is not specific to one model family.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{figures/fig6_cross_model_difficulty.png}
-\caption{Same SimuHome stratification as Figure~3, but here only four lines compare two architecturally distinct models. The red band marks the collapse zone; all four lines cliff-drop after L2 regardless of model or quantization method. Qwen3-14B (GQA + sliding window) and Llama~3.1~8B (RoPE + GQA) both confirm the difficulty-amplification phenomenon is model-agnostic.}
+\caption{Same SimuHome stratification as Figure~3, applied to two architecturally distinct models. The red band marks the collapse zone; all lines cliff-drop after L2 regardless of model or quantization method. Qwen3-14B (GQA + sliding window) and Llama~3.1~8B (RoPE + GQA) both confirm the difficulty-amplification phenomenon is model-agnostic.}
 \end{figure}
 
 \subsection{General Benchmark Results}

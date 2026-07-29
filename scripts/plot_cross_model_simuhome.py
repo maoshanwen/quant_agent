@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """跨模型 SimuHome 分层难度对比图 — 论文 Figure 4.
 
-展示"任务难度放大量化损伤"跨架构、跨方法一致成立.
-四条线: Qwen3-14B FP16, Llama 3.1 8B FP16 / AWQ / Full-stack QAT.
+展示"任务难度放大量化损伤"跨架构一致成立.
+三条线: Qwen3-14B FP16, Llama 3.1 8B FP16 / AWQ.
 数据来源: 论文 Table 3.
 """
 
@@ -44,11 +44,6 @@ SERIES = [
         "name": "Llama 3.1 8B (AWQ W4G128)",
         "scores": [0.900, 0.067, 0.167, 0.000],
         "color": "#3498db", "marker": "^", "ls": "--",
-    },
-    {
-        "name": "Llama 3.1 8B (Full-stack QAT @2)",
-        "scores": [0.933, 0.000, 0.133, 0.000],
-        "color": "#27ae60", "marker": "D", "ls": "-.",
     },
 ]
 
