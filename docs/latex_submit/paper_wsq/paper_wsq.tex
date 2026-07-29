@@ -323,7 +323,7 @@ WSQ-Quantile & 63.2\% & 8.387 & 4.125 \\
 \label{tab:mseppl}
 \end{table}
 
-\begin{figure}[ht]
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=\columnwidth, height=0.15\textheight, keepaspectratio]{figures/fig_mse_ppl_scatter.png}
 \caption{MSE-PPL relationship (Qwen3-14B). X-axis: weight MSE (relative to Uniform, \%); Y-axis: PPL (log scale). $\mu$-law has MSE 353.6\% but PPL of 8.154---better than Uniform (8.239) despite the worst MSE, showing that MSE and PPL do not always agree. WSQ (Lloyd-Max centroid) is the best of the compared methods on both dimensions.}
@@ -334,7 +334,7 @@ WSQ-Quantile & 63.2\% & 8.387 & 4.125 \\
 
 A natural question arises: if WSQ provides optimal levels and GPTQ \citep{frantar2023gptqaccurateposttrainingquantization} provides optimal rounding, can they be combined for even better results? We design a $2\times2$ factorial experiment \{RTN \citep{dettmers2022llmint88bitmatrixmultiplication}, GPTQ\} $\times$ \{Uniform, WSQ\}, with results in Table~\ref{tab:interaction} and Figure~\ref{fig:gptq}. Under RTN, switching from Uniform to WSQ reduces PPL by 0.106 (significant gain), but under GPTQ the same switch yields only 0.016 improvement (nearly vanishing); conversely, GPTQ helps Uniform (improvement of 0.079) but hurts WSQ (degradation of 0.010).
 
-\begin{table}[ht]
+\begin{table}[htbp]
 \centering
 \small
 \begin{tabular}{cccc}
@@ -350,7 +350,7 @@ A natural question arises: if WSQ provides optimal levels and GPTQ \citep{franta
 \label{tab:interaction}
 \end{table}
 
-\begin{figure}[ht]
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=\columnwidth, height=0.15\textheight, keepaspectratio]{figures/fig_gptq_interaction.png}
 \caption{GPTQ $\times$ quantization level $2\times2$ factorial. Heatmap shows PPL for \{RTN, GPTQ\} $\times$ \{Uniform, WSQ\}. Under RTN, WSQ brings significant gain ($\Delta$=-0.106, dark arrow); under GPTQ, WSQ gain nearly vanishes ($\Delta$=-0.016, gray dashed arrow). GPTQ's error-correction mechanism modifies the weight distribution, breaking WSQ's optimality premise.}
