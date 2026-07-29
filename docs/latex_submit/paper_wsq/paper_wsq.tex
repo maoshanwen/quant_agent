@@ -27,13 +27,6 @@
 \addtolength{\intextsep}{-5pt}
 \addtolength{\floatsep}{-5pt}
 
-% Pack floats to the top of float columns/pages (avoid stretched gaps)
-\makeatletter
-\setlength{\@fptop}{0pt}
-\setlength{\@fpsep}{8pt plus 2pt}
-\setlength{\@fpbot}{0pt plus 1fil}
-\makeatother
-
 \title{From Jump Degradation to Warped-Space Quantization: Lifetime Tracking Reveals the Optimal Weight Quantizer for Large Language Models}
 \author{
     Anonymous Submission
@@ -74,7 +67,7 @@ Based on these findings, we propose \textbf{Warped-Space Quantization (WSQ)}: a 
 
 \subsection{Outliers and Distribution Properties}
 
-Two types of ``anomalies'' exist in LLMs: activation outliers, addressed by channel-scaling (SmoothQuant \citep{xiao2024smoothquantaccurateefficientposttraining}); and weight outliers, addressed by retaining outliers as FP16 (SpQR \citep{dettmers2023spqrsparsequantizedrepresentationnearlossless}) or non-uniform data types (QLoRA's NF4 \citep{dettmers2023qloraefficientfinetuningquantized}), with recent work revealing that outlier structure extends to block-level rather than channel-level granularity \citep{mao2026no}. Mainstream methods optimize from different angles: GPTQ \citep{frantar2023gptqaccurateposttrainingquantization} uses inverse Hessian diagonals for greedy rounding; AWQ \citep{lin2024awqactivationawareweightquantization} protects salient weights via channel scaling; QuIP\# \citep{tseng2024quipbetterllmquantization} combines Hadamard transforms with $E_8$ lattices; AQLM \citep{egiazarian2024extremecompressionlargelanguage} uses additive codebooks; LeanQuant \citep{zhang2025leanquant} introduces per-group KMeans non-uniform codebooks.
+Two types of ``anomalies'' exist in LLMs: activation outliers, addressed by channel-scaling (SmoothQuant \citep{xiao2024smoothquantaccurateefficientposttraining}); and weight outliers, addressed by retaining outliers as FP16 (SpQR \citep{dettmers2023spqrsparsequantizedrepresentationnearlossless}) or non-uniform data types (QLoRA's NF4 \citep{dettmers2023qloraefficientfinetuningquantized}), with recent work revealing that outlier structure extends to block-level rather than channel-level granularity \citep{mao2026no}. Mainstream methods optimize from different angles: GPTQ \citep{frantar2023gptqaccurateposttrainingquantization} uses inverse Hessian diagonals for greedy rounding; AWQ \citep{lin2024awqactivationawareweightquantization} protects salient weights via channel scaling; QuIP\# \citep{tseng2024quipbetterllmquantization} uses a Hadamard incoherence transform and $E_8$ lattice quantization; AQLM \citep{egiazarian2024extremecompressionlargelanguage} uses additive codebooks; LeanQuant \citep{zhang2025leanquant} introduces per-group KMeans non-uniform codebooks.
 
 These methods treat outliers as static channel attributes, whereas jump degradation is a dynamic phenomenon---certain layers suddenly produce 10$\times$ error amplification with cascading propagation. GPTQ/AWQ/QuIP\# keep uniform levels; LeanQuant uses non-uniform grids but requires per-group codebooks. WSQ adjusts level spacing from the source to match the weight distribution, requiring no calibration data and zero extra storage.
 
