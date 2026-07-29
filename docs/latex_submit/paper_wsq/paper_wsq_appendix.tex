@@ -56,12 +56,12 @@ Model & Method & Bits & PPL$\downarrow$ & MMLU$\uparrow$ & MNLI$\uparrow$ & QNLI
 }
 \end{table}
 
-WSQ is effective across architectures: Qwen3 (QK-Norm), Gemma 2 (sliding window attention), Llama 3.1 (GQA) all show consistent patterns. The unified operator $\hat{\mathbf{W}} = T^{-1}(Q_\Lambda(T(\mathbf{W})))$ exhibits different theoretical depth at different bit widths: 4-bit needs only scalar Lloyd-Max levels \citep{lloyd1982least,max1960quantizing}; 3-bit requires rotation as geometric warp; 2-bit extends to high-dimensional lattice ($E_8$ \citep{tseng2024quipbetterllmquantization}) and end-to-end refinement. This is not engineering patchwork but the natural unfolding of the same mathematical structure under more extreme compression; 3-bit WSQ approaches or exceeds FP16, and 2-bit WSQ recovers to the usable range.
+WSQ is effective across architectures: Qwen3 (QK-Norm), Gemma 2 (sliding window attention), Llama 3.1 (GQA) all show consistent patterns. The unified operator $\hat{\mathbf{W}} = T^{-1}(Q_\Lambda(T(\mathbf{W})))$ unfolds richer internal structure at lower bit widths: at 4-bit, scalar Lloyd-Max levels \citep{lloyd1982least,max1960quantizing} alone suffice; at 3-bit, the geometric warp $T$ takes the Hadamard rotation; at 2-bit, the sampling lattice $\Lambda$ rises to $E_8$ \citep{tseng2024quipbetterllmquantization} and end-to-end refinement completes the same operator. This is not engineering patchwork but the natural unfolding of the same mathematical structure under more extreme compression; 3-bit WSQ approaches or exceeds FP16, and 2-bit WSQ recovers to the usable range.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig6_cross_model_difficulty.png}
-\caption{Difficulty-stratified performance on edge tasks across three architectures (Qwen3-14B, Gemma 2 9B, Llama 3.1 8B). WSQ is effective on all architectures---at lower bits, the unified operator naturally unfolds richer mathematical structure (rotation $\to$ high-dim lattice $\to$ end-to-end optimization), validating cross-architecture universality of warped-space theory.}
+\caption{Difficulty-stratified performance on edge tasks across three architectures (Qwen3-14B, Gemma 2 9B, Llama 3.1 8B). WSQ is effective on all architectures---at lower bits, the unified operator naturally unfolds richer mathematical structure (rotation $\to$ high-dim lattice $\to$ end-to-end refinement), consistent with the cross-architecture applicability of warped-space theory.}
 \end{figure}
 
 \section{Element-Level Compensation Strategy Analysis}
@@ -87,7 +87,7 @@ $K$ (freq.\ components) & Low-freq.\ energy & MSE recovery & Extra bits/param \\
 \end{tabular}
 \end{table}
 
-Residual energy is uniformly distributed across all frequencies; $K=64$ recovers only 2.52\% MSE, exhibiting white-noise characteristics. This indicates that quantization residuals possess no exploitable low-frequency structure, rendering continuous-basis compression inapplicable.
+Residual energy is uniformly distributed across all frequencies; $K=64$ recovers only 2.52\% MSE, exhibiting white-noise characteristics. This suggests that quantization residuals possess little exploitable low-frequency structure, making continuous-basis compression unattractive here.
 
 \textbf{B.2 Sparse outlier correction}. We remove the top-$p$\% outlier elements by absolute value and store them as FP16, then re-quantize the remaining elements with recomputed group scales. Outlier removal shrinks the group scale, granting higher precision to normal elements (a ``quantization sharpening'' effect).
 
