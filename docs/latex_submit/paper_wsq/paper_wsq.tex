@@ -256,7 +256,7 @@ Model & Method & bits & PPL$\downarrow$ & MMLU$\uparrow$ & MNLI$\uparrow$ & QNLI
 
 Having established WSQ's overall advantage in \S4.2, we now zoom in to the per-layer dynamics that underpin it. We apply uniform and WSQ 4-bit quantization to all 36 layers of Qwen3-8B---using 4-bit (rather than the 2-bit in \S3.1) because at 4-bit all baseline methods produce usable models, enabling fair side-by-side comparison of error propagation. Two jump patterns emerge: \textbf{sudden jumps} manifest as single-layer MSE spikes, where one module's distribution mismatch causes a localized error burst (L16: 495$\times$ amplification); \textbf{cascading jumps} show error accelerating layer-by-layer (1.3--1.4$\times$ amplification), where cumulative energy buildup across consecutive layers eventually exceeds the amplification tolerance predicted by the Cauchy--Schwarz bound. Under uniform, the IQR threshold triggers at L16 and L31; under WSQ, the L16 jump is eliminated entirely and cascading begins at L31. Table~\ref{tab:tracking} shows WSQ eliminates the L16 sudden jump, compresses final-layer MSE to 67.2\% of uniform, mean MSE to 2.5\%, and reduces jump layers by one---consistent with \S3.2's prediction that lower $\|\mathbf{E}\|_F^2$ reduces both jump frequency and magnitude.
 
-The jump locations are not random: Figure~\ref{fig:kurtosis} shows MLP layers exhibit heavy-tail characteristics (excess kurtosis up to 27 in early layers), while attention layers are near-Gaussian ($<$1). This correlation has a direct mechanical explanation---high kurtosis means a sharper peak and heavier tails, so uniform levels are even more mismatched: the dense center is even denser (needing tighter spacing) and the tails are even heavier (wasting more levels). Figure~\ref{fig:distcmp} confirms this visually, showing that uniform levels lack precision in the dense center of heavy-tailed MLP distributions, explaining why these high-kurtosis layers are the ones that jump.
+The jump locations are not random: Figure~\ref{fig:kurtosis} shows MLP layers (especially down\_proj) have excess kurtosis 3--5, while attention layers are near-Gaussian ($<$1). This correlation has a direct mechanical explanation---high kurtosis means a sharper peak and heavier tails, so uniform levels are even more mismatched: the dense center is even denser (needing tighter spacing) and the tails are even heavier (wasting more levels). Figure~\ref{fig:distcmp} confirms this visually, showing that uniform levels lack precision in the dense center of heavy-tailed MLP distributions, explaining why these high-kurtosis layers are the ones that jump.
 
 \begin{table}[ht]
 \centering
@@ -279,25 +279,25 @@ Avg.\ weight MSE & 1.12e-05 & 6.95e-06 & 62.1\% \\
 
 \begin{figure}[ht]
 \centering
-\includegraphics[width=\columnwidth, height=0.16\textheight, keepaspectratio]{figures/fig1_kurtosis_vs_depth_8b.png}
-\caption{Excess kurtosis distribution across layers of Qwen3-8B. MLP layers exhibit heavy-tail characteristics (excess kurtosis up to 27 in early gate\_proj), while attention layers are near-Gaussian (excess kurtosis $<$1). High-kurtosis layers are more prone to jump degradation under uniform quantization.}
+\includegraphics[width=\columnwidth, height=0.16\textheight, keepaspectratio]{figures/fig1_kurtosis_vs_depth.png}
+\caption{Excess kurtosis distribution across layers of Qwen3-14B. MLP layers (especially down\_proj) show significant heavy-tail characteristics (excess kurtosis 3--5), while attention layers are near-Gaussian (excess kurtosis $<$1). High-kurtosis layers are more prone to jump degradation under uniform quantization.}
 \label{fig:kurtosis}
 \end{figure}
 
 \begin{figure}[ht]
 \centering
-\includegraphics[width=\columnwidth, height=0.16\textheight, keepaspectratio]{figures/fig3_distribution_comparison_8b.png}
+\includegraphics[width=\columnwidth, height=0.16\textheight, keepaspectratio]{figures/fig3_distribution_comparison.png}
 \caption{Weight distribution comparison by module type. Attention layer weights approximate a Gaussian distribution; MLP down\_proj shows clear heavy tails---uniform levels (equal spacing) lack precision in the dense center.}
 \label{fig:distcmp}
 \end{figure}
 
 \subsection{Root Cause: Weight Non-Uniformity and MSE-PPL Decoupling}
 
-Shapiro-Wilk tests \citep{shapiro1965analysis} on 200 weight groups of Qwen3-8B reveal: attention layers 92\%--95\% pass normality, while MLP down\_proj has 0\% pass rate (excess kurtosis 3--5). Figure~\ref{fig:qq} confirms attention-layer points hug the diagonal, while MLP points deviate in the tails. WSQ's Gaussian assumption holds for attention layers; MLP layers require rotation correction (\S3.3).
+Shapiro-Wilk tests \citep{shapiro1965analysis} on 200 weight groups of Qwen3-14B reveal: attention layers 92\%--95\% pass normality, while MLP down\_proj has 0\% pass rate (excess kurtosis 3--5). Figure~\ref{fig:qq} confirms attention-layer points hug the diagonal, while MLP points deviate in the tails. WSQ's Gaussian assumption holds for attention layers; MLP layers require rotation correction (\S3.3).
 
 \begin{figure}[ht]
 \centering
-\includegraphics[width=0.85\columnwidth, height=0.16\textheight, keepaspectratio]{figures/fig6_qq_plot_8b.png}
+\includegraphics[width=0.85\columnwidth, height=0.16\textheight, keepaspectratio]{figures/fig6_qq_plot.png}
 \caption{Normal QQ plots of weight distributions. Attention layers (blue) tightly follow the diagonal, confirming near-normality; MLP down\_proj (red) deviates significantly in the tails, exhibiting heavy-tail characteristics---consistent with WSQ's Gaussian assumption holding precisely for attention and requiring rotation correction for MLP.}
 \label{fig:qq}
 \end{figure}

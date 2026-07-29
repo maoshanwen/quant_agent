@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.6.7)  29 JUL 2026 04:19
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.6.7)  29 JUL 2026 08:47
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -387,22 +387,22 @@ Underfull \hbox (badness 4132) in paragraph at lines 176--177
 Underfull \vbox (badness 3668) has occurred while \output is active []
 
  [4{/Users/sharon/Library/TinyTeX/texmf-dist/fonts/enc/dvips/base/8r.enc}] [5]
-<figures/fig1_kurtosis_vs_depth_8b.png, id=46, 711.1368pt x 240.6591pt>
-File: figures/fig1_kurtosis_vs_depth_8b.png Graphic file (type png)
-<use figures/fig1_kurtosis_vs_depth_8b.png>
-Package pdftex.def Info: figures/fig1_kurtosis_vs_depth_8b.png  used on input line 282.
-(pdftex.def)             Requested size: 239.39607pt x 81.01514pt.
-<figures/fig3_distribution_comparison_8b.png, id=47, 711.1368pt x 240.6591pt>
-File: figures/fig3_distribution_comparison_8b.png Graphic file (type png)
-<use figures/fig3_distribution_comparison_8b.png>
-Package pdftex.def Info: figures/fig3_distribution_comparison_8b.png  used on input line 289.
-(pdftex.def)             Requested size: 239.39607pt x 81.01514pt.
-<figures/fig6_qq_plot_8b.png, id=48, 566.5968pt x 240.6591pt>
-File: figures/fig6_qq_plot_8b.png Graphic file (type png)
-<use figures/fig6_qq_plot_8b.png>
-Package pdftex.def Info: figures/fig6_qq_plot_8b.png  used on input line 300.
-(pdftex.def)             Requested size: 203.48189pt x 86.42789pt.
- [6 <./figures/fig1_kurtosis_vs_depth_8b.png> <./figures/fig3_distribution_comparison_8b.png>]
+<figures/fig1_kurtosis_vs_depth.png, id=46, 578.16pt x 216.81pt>
+File: figures/fig1_kurtosis_vs_depth.png Graphic file (type png)
+<use figures/fig1_kurtosis_vs_depth.png>
+Package pdftex.def Info: figures/fig1_kurtosis_vs_depth.png  used on input line 282.
+(pdftex.def)             Requested size: 239.39378pt x 89.77266pt.
+<figures/fig3_distribution_comparison.png, id=47, 578.16pt x 216.81pt>
+File: figures/fig3_distribution_comparison.png Graphic file (type png)
+<use figures/fig3_distribution_comparison.png>
+Package pdftex.def Info: figures/fig3_distribution_comparison.png  used on input line 289.
+(pdftex.def)             Requested size: 239.39378pt x 89.77266pt.
+<figures/fig6_qq_plot.png, id=48, 1437.2094pt x 281.6121pt>
+File: figures/fig6_qq_plot.png Graphic file (type png)
+<use figures/fig6_qq_plot.png>
+Package pdftex.def Info: figures/fig6_qq_plot.png  used on input line 300.
+(pdftex.def)             Requested size: 203.46674pt x 39.86801pt.
+ [6 <./figures/fig1_kurtosis_vs_depth.png> <./figures/fig3_distribution_comparison.png>]
 <figures/fig_mse_ppl_scatter.png, id=54, 713.66624pt x 279.6849pt>
 File: figures/fig_mse_ppl_scatter.png Graphic file (type png)
 <use figures/fig_mse_ppl_scatter.png>
@@ -420,7 +420,7 @@ Underfull \hbox (badness 1194) in paragraph at lines 364--365
 \T1/ntxtlf/m/n/10 WSQ's quan-ti-za-tion re-quires only a \T1/pcr/m/n/10 searchsorted
  []
 
-[7 <./figures/fig6_qq_plot_8b.png> <./figures/fig_mse_ppl_scatter.png> <./figures/fig_gptq_interaction.png>]
+[7 <./figures/fig6_qq_plot.png> <./figures/fig_mse_ppl_scatter.png> <./figures/fig_gptq_interaction.png>]
 Underfull \hbox (badness 2103) in paragraph at lines 368--369
 \T1/ntxtlf/m/n/10 the nor-mal weight distribution---and pro-posed WSQ,
  []
@@ -444,14 +444,14 @@ L3 programming layer <2020/03/25>
  ) 
 Here is how much of TeX's memory you used:
  7380 strings out of 469157
- 121666 string characters out of 5459492
- 560369 words of memory out of 5000000
+ 121603 string characters out of 5459492
+ 559369 words of memory out of 5000000
  36261 multiletter control sequences out of 15000+600000
  673118 words of font info for 82 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
  89i,11n,117p,2422b,384s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx9.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/symbols/msam10.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/tex-gyre/qtmr.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/urw/courier/ucrr8a.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/newtx/ztmb.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/newtx/ztmr.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/newtx/ztmri.pfb>
-Output written on paper_wsq.pdf (10 pages, 2480788 bytes).
+Output written on paper_wsq.pdf (10 pages, 2439017 bytes).
 PDF statistics:
  158 PDF objects out of 1000 (max. 8388607)
  89 compressed objects within 1 object stream
