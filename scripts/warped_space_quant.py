@@ -480,6 +480,8 @@ def main():
                         help="Only run MSE comparison")
     parser.add_argument("--dist-analysis", action="store_true",
                         help="Analyze weight distribution normality")
+    parser.add_argument("--ppl-indices", type=int, nargs="*", default=None,
+                        help="Only eval PPL for these method indices (0=FP16,1=Uniform,...); default=all")
     args = parser.parse_args()
 
     from transformers import AutoModelForCausalLM, AutoTokenizer
@@ -596,6 +598,10 @@ def main():
             ppl_methods.insert(6,
                 ("5.Bennett Optimal",
                  lambda w: quant_bennett_optimal(w, gs)))
+
+        # Optionally filter to a subset of methods for parallel execution
+        if args.ppl_indices is not None:
+            ppl_methods = [ppl_methods[i] for i in args.ppl_indices]
 
         ppl_results = []
         for mname, qfn in ppl_methods:
