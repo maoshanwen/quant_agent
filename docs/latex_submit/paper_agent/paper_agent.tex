@@ -145,7 +145,7 @@ Then $\mathbf{W}_{\text{merged}}$ undergoes the same quantization pipeline, gene
 
 \subsection{Edge Task Results}
 
-Table~\ref{tab:edge} reports stratified performance on the three edge Agent tasks under a fair-comparison protocol: the FP16 baseline is QAT-adapted on the edge data, and all PTQ methods are calibrated with the same edge data, so no method benefits from privileged data access. Even so, Q-agent leads its bit-width group on almost every metric. At 4-bit it is the only method that matches or exceeds the edge-QAT FP16 baseline (SH-Ov 0.46 vs.\ 0.44; MP-Ov 0.63 vs.\ 0.57); at 3-bit it keeps SimuHome L1 at the FP16 level (0.85) and MatPlot overall at 0.58, slightly above the baseline; at 2-bit the contrast is starkest---OmniQuant and QuIP\# zero out SimuHome at every level and fall below 0.1 exec\_success on MatPlot, while Q-agent retains SH-Ov 0.24, MP-Ov 0.27, and a ChinaTravel schema pass rate of 0.80. Since all methods see the same edge data, the widening gap at lower bits indicates the advantage comes from diagnosis-directed repair rather than data access.
+Table~\ref{tab:edge} reports stratified performance on the three edge Agent tasks under a fair-comparison protocol: the FP16 baseline is QAT-adapted on the edge data, and all PTQ methods are calibrated with the same edge data. Q-agent leads its bit-width group on almost every metric, and the contrast is starkest at 2-bit: OmniQuant and QuIP\# zero out SimuHome at every level and fall below 0.1 exec\_success on MatPlot, while Q-agent retains SH-Ov 0.24, MP-Ov 0.27, and a ChinaTravel schema pass rate of 0.80 (visualized at the sample level in Figure~4). Since all methods see the same edge data, the widening gap at lower bits indicates the advantage comes from diagnosis-directed repair rather than data access.
 
 
 \begin{table*}[t]
@@ -176,9 +176,7 @@ QuIP\# @2 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.05 & 0.10 & 0.05 & 0.00 & 0.33 
 \end{table*}
 
 
-Figure~4 visualizes this gap at the sample level. On four representative MatPlotAgent samples at 2-bit, OmniQuant and QuIP\# fail to produce executable plots in most cells, whereas Q-agent @2 still generates well-formed figures.
-
-Difficulty stratification reveals a dimension hidden by aggregate scores: methods with near-identical PPL diverge sharply as difficulty rises (Figure~3). On SimuHome, even the edge-QAT FP16 baseline falls from 0.85 (L1) to 0.05 (L4), and most quantized methods drop far faster---at L2, QuIP\# @4 falls to 0.15 while AWQ @4 holds 0.65; Q-agent degrades most gracefully at each bit width. This difficulty-amplification effect is invisible to standard perplexity benchmarks.
+Difficulty stratification reveals a dimension hidden by aggregate scores: methods with near-identical PPL diverge sharply as difficulty rises (Figure~3). On SimuHome, even the edge-QAT FP16 baseline falls from 0.85 (L1) to 0.05 (L4), and most quantized methods drop far faster---at L2, QuIP\# @4 falls to 0.15 while AWQ @4 holds 0.65; Q-agent degrades most gracefully at each bit width.
 
 \begin{figure}[t]
 \centering
@@ -192,7 +190,7 @@ Difficulty stratification reveals a dimension hidden by aggregate scores: method
 \caption{MatPlotAgent method $\times$ sample comparison at 2-bit. Rows: Q-agent @2, OmniQuant @2, QuIP\# @2, FP16. Columns: four representative samples. Each cell shows the generated plot, or a red $\times$ for execution failure.}
 \end{figure}
 
-The phenomenon is model-agnostic: Qwen3 (GQA + sliding window) and Llama~3.1 (RoPE + GQA) both cliff-drop from intermediate to high difficulty on SimuHome (Figure~5). Notably, Q-agent @2 on Llama~3.1~8B reaches 0.933 at L1---exceeding FP16---yet still collapses at L2: QAT recovers simple-task capability but not high-difficulty fragility, precisely motivating Agent online adaptation.
+The phenomenon is model-agnostic: Qwen3 (GQA + sliding window) and Llama~3.1 (RoPE + GQA) both cliff-drop from intermediate to high difficulty on SimuHome (Figure~5). Notably, on Llama~3.1~8B even Q-agent @2---which reaches 0.933 at L1, exceeding FP16---still collapses to 0 at L2: its offline QAT repair recovers simple-task capability but cannot cure high-difficulty fragility, precisely motivating Agent online adaptation.
 
 \begin{figure}[t]
 \centering
