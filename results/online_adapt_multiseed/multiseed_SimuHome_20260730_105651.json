@@ -1,0 +1,1855 @@
+{
+  "task": "SimuHome",
+  "n_seeds": 5,
+  "seeds": [
+    42,
+    123,
+    456,
+    789,
+    1024
+  ],
+  "max_rounds": 15,
+  "episodes_per_round": 100,
+  "stats": {
+    "learned": {
+      "initial_score": {
+        "mean": 0.12796680661764376,
+        "std": 0.02813299747743375,
+        "ci95": 0.02465965954998581
+      },
+      "final_score": {
+        "mean": 0.3983101156873977,
+        "std": 0.06163250430353842,
+        "ci95": 0.05402327194453401
+      },
+      "improvement": {
+        "mean": 0.27034330906975396,
+        "std": 0.04870213839772641,
+        "ci95": 0.042689306505912225
+      },
+      "n_triggers": {
+        "mean": 12.2,
+        "std": 6.260990336999411
+      },
+      "per_round_mean": [
+        0.24747408781900262,
+        0.29252190837997627,
+        0.3173585679637606,
+        0.33274782524020685,
+        0.34075146541240475,
+        0.34866449719299303,
+        0.3805944219297016,
+        0.385366707366385,
+        0.3882853276580924,
+        0.3897125783767336,
+        0.39179394734232875,
+        0.39451388057468595,
+        0.39630793382553026,
+        0.39730322845405064,
+        0.3983101156873977
+      ],
+      "per_round_std": [
+        0.05471933067100784,
+        0.07986129587332254,
+        0.09396290781482793,
+        0.1027277713142833,
+        0.10694515870472392,
+        0.11131798337379448,
+        0.05197225704027303,
+        0.054819059793286815,
+        0.05616887098123594,
+        0.05686421686969979,
+        0.058021117703853126,
+        0.05956297147201788,
+        0.06051239627313599,
+        0.06108224561707109,
+        0.06163250430353842
+      ],
+      "per_round_ci95": [
+        0.04796360808095578,
+        0.07000151224683726,
+        0.08236212010110057,
+        0.09004486169562982,
+        0.09374156473348028,
+        0.09757451455326235,
+        0.04555569187696786,
+        0.04805102451088263,
+        0.04923418618351588,
+        0.04984368372791209,
+        0.05085775202000218,
+        0.052209246436098575,
+        0.053041453966869705,
+        0.053540948939898934,
+        0.05402327194453401
+      ]
+    },
+    "fixed": {
+      "initial_score": {
+        "mean": 0.12796680661764376,
+        "std": 0.02813299747743375,
+        "ci95": 0.02465965954998581
+      },
+      "final_score": {
+        "mean": 0.4249559644520099,
+        "std": 0.0031435566516070258,
+        "ci95": 0.002755448894733054
+      },
+      "improvement": {
+        "mean": 0.2969891578343662,
+        "std": 0.02810198832507831,
+        "ci95": 0.024632478829529975
+      },
+      "n_triggers": {
+        "mean": 14.2,
+        "std": 0.8366600265340756
+      },
+      "per_round_mean": [
+        0.27543119661917886,
+        0.33157092628861323,
+        0.36145184678673353,
+        0.37334897153112806,
+        0.3854762280100297,
+        0.3956747083870994,
+        0.40136856305977064,
+        0.408245160987165,
+        0.4124383838700349,
+        0.4152879677441404,
+        0.4179854189752314,
+        0.42105541618890385,
+        0.422464902996314,
+        0.4242957374887869,
+        0.4249559644520099
+      ],
+      "per_round_std": [
+        0.009458890818858633,
+        0.009412980131424172,
+        0.010081876324431032,
+        0.010146877936569229,
+        0.009529515765645827,
+        0.006370583201987349,
+        0.0049758326581245274,
+        0.005281069942872033,
+        0.0035812059489956864,
+        0.00473362316137339,
+        0.004386511900369789,
+        0.004177700807589255,
+        0.004223357522580978,
+        0.002719012193577406,
+        0.0031435566516070258
+      ],
+      "per_round_ci95": [
+        0.008291083362184887,
+        0.008250840870329986,
+        0.008837154234452017,
+        0.008894130659620145,
+        0.008352988857498888,
+        0.005584062381617098,
+        0.004361509626746127,
+        0.004629061903387576,
+        0.0031390654178053514,
+        0.004149203642129755,
+        0.003844947206988744,
+        0.0036619162142067347,
+        0.0037019360894002588,
+        0.0023833192698240395,
+        0.002755448894733054
+      ]
+    },
+    "periodic": {
+      "initial_score": {
+        "mean": 0.12796680661764376,
+        "std": 0.02813299747743375,
+        "ci95": 0.02465965954998581
+      },
+      "final_score": {
+        "mean": 0.4262360796966734,
+        "std": 0.002172144849932933,
+        "ci95": 0.001903968908239038
+      },
+      "improvement": {
+        "mean": 0.2982692730790297,
+        "std": 0.027750891236990583,
+        "ci95": 0.024324728662908753
+      },
+      "n_triggers": {
+        "mean": 15.0,
+        "std": 0.0
+      },
+      "per_round_mean": [
+        0.27543119661917886,
+        0.33157092628861323,
+        0.36145184678673353,
+        0.37886408978547403,
+        0.389781029851469,
+        0.3986212619034653,
+        0.4038574442097592,
+        0.41020339883249923,
+        0.41394687878913794,
+        0.4167486048635373,
+        0.4192660325386515,
+        0.42222295327135917,
+        0.4241433582114878,
+        0.4251386528400082,
+        0.4262360796966734
+      ],
+      "per_round_std": [
+        0.009458890818858633,
+        0.009412980131424172,
+        0.010081876324431032,
+        0.010836357442468171,
+        0.008695099343410067,
+        0.007648285272480435,
+        0.005355107997666873,
+        0.007142359837922398,
+        0.0046163841692223205,
+        0.004625947950702717,
+        0.004410296453036348,
+        0.004036310161362992,
+        0.002632639052957385,
+        0.002638236978644704,
+        0.002172144849932933
+      ],
+      "per_round_ci95": [
+        0.008291083362184887,
+        0.008250840870329986,
+        0.008837154234452017,
+        0.009498486092979081,
+        0.007621590615567648,
+        0.006704017625986087,
+        0.004693959119777278,
+        0.006260554430004674,
+        0.00404643913455292,
+        0.004054822158633671,
+        0.0038657952866068693,
+        0.0035379818484396713,
+        0.0023076098739922856,
+        0.002312516672201262,
+        0.001903968908239038
+      ]
+    },
+    "random": {
+      "initial_score": {
+        "mean": 0.12796680661764376,
+        "std": 0.02813299747743375,
+        "ci95": 0.02465965954998581
+      },
+      "final_score": {
+        "mean": 0.3618176275445165,
+        "std": 0.029175498272645994,
+        "ci95": 0.02557345178670514
+      },
+      "improvement": {
+        "mean": 0.23385082092687282,
+        "std": 0.024248251903606268,
+        "ci95": 0.021254529920064897
+      },
+      "n_triggers": {
+        "mean": 3.4,
+        "std": 1.51657508881031
+      },
+      "per_round_mean": [
+        0.17576447275812757,
+        0.21236769510558826,
+        0.26452977014086293,
+        0.2765432976451672,
+        0.2765432976451672,
+        0.2892663910427862,
+        0.29649536328765613,
+        0.2992921389390847,
+        0.31186893029349505,
+        0.34200800585233015,
+        0.3479140389137494,
+        0.3505382950375947,
+        0.3521813485250145,
+        0.3521813485250145,
+        0.3618176275445165
+      ],
+      "per_round_std": [
+        0.057611112491614686,
+        0.0882082526215334,
+        0.0691283934730235,
+        0.07878883570092424,
+        0.07878883570092424,
+        0.08643511323163461,
+        0.08981975199874402,
+        0.09186177659801126,
+        0.09195708318738442,
+        0.0403633757411824,
+        0.041692013297400375,
+        0.0442871587056917,
+        0.046218078851088744,
+        0.046218078851088744,
+        0.029175498272645994
+      ],
+      "per_round_ci95": [
+        0.05049836660592998,
+        0.07731794242298329,
+        0.060593708496565056,
+        0.06906145945816893,
+        0.06906145945816893,
+        0.07576371722089999,
+        0.07873048390701479,
+        0.08052039738676459,
+        0.08060393729568108,
+        0.03538005876779072,
+        0.036544660933910456,
+        0.03881940617932931,
+        0.04051193231138808,
+        0.04051193231138808,
+        0.02557345178670514
+      ]
+    }
+  },
+  "raw_data": {
+    "42": {
+      "learned": [
+        {
+          "round": 0,
+          "post_score": 0.27882236379063774,
+          "triggered": true
+        },
+        {
+          "round": 1,
+          "post_score": 0.33714272953138735,
+          "triggered": true
+        },
+        {
+          "round": 2,
+          "post_score": 0.3680635336661116,
+          "triggered": true
+        },
+        {
+          "round": 3,
+          "post_score": 0.37934111101528084,
+          "triggered": true
+        },
+        {
+          "round": 4,
+          "post_score": 0.3923545121546145,
+          "triggered": true
+        },
+        {
+          "round": 5,
+          "post_score": 0.40127802489563497,
+          "triggered": true
+        },
+        {
+          "round": 6,
+          "post_score": 0.40774088476576925,
+          "triggered": true
+        },
+        {
+          "round": 7,
+          "post_score": 0.413791624063631,
+          "triggered": true
+        },
+        {
+          "round": 8,
+          "post_score": 0.41592261786034335,
+          "triggered": true
+        },
+        {
+          "round": 9,
+          "post_score": 0.41592261786034335,
+          "triggered": true
+        },
+        {
+          "round": 10,
+          "post_score": 0.4181200674720402,
+          "triggered": true
+        },
+        {
+          "round": 11,
+          "post_score": 0.42348282861526243,
+          "triggered": true
+        },
+        {
+          "round": 12,
+          "post_score": 0.4244557943694464,
+          "triggered": true
+        },
+        {
+          "round": 13,
+          "post_score": 0.426261328860146,
+          "triggered": true
+        },
+        {
+          "round": 14,
+          "post_score": 0.427996145088569,
+          "triggered": true
+        }
+      ],
+      "fixed": [
+        {
+          "round": 0,
+          "post_score": 0.27882236379063774,
+          "triggered": true
+        },
+        {
+          "round": 1,
+          "post_score": 0.33714272953138735,
+          "triggered": true
+        },
+        {
+          "round": 2,
+          "post_score": 0.3680635336661116,
+          "triggered": true
+        },
+        {
+          "round": 3,
+          "post_score": 0.37934111101528084,
+          "triggered": true
+        },
+        {
+          "round": 4,
+          "post_score": 0.3923545121546145,
+          "triggered": true
+        },
+        {
+          "round": 5,
+          "post_score": 0.40127802489563497,
+          "triggered": true
+        },
+        {
+          "round": 6,
+          "post_score": 0.40774088476576925,
+          "triggered": true
+        },
+        {
+          "round": 7,
+          "post_score": 0.413791624063631,
+          "triggered": true
+        },
+        {
+          "round": 8,
+          "post_score": 0.41592261786034335,
+          "triggered": true
+        },
+        {
+          "round": 9,
+          "post_score": 0.41592261786034335,
+          "triggered": true
+        },
+        {
+          "round": 10,
+          "post_score": 0.4181200674720402,
+          "triggered": true
+        },
+        {
+          "round": 11,
+          "post_score": 0.42348282861526243,
+          "triggered": true
+        },
+        {
+          "round": 12,
+          "post_score": 0.4244557943694464,
+          "triggered": true
+        },
+        {
+          "round": 13,
+          "post_score": 0.426261328860146,
+          "triggered": true
+        },
+        {
+          "round": 14,
+          "post_score": 0.427996145088569,
+          "triggered": true
+        }
+      ],
+      "periodic": [
+        {
+          "round": 0,
+          "post_score": 0.27882236379063774,
+          "triggered": true
+        },
+        {
+          "round": 1,
+          "post_score": 0.33714272953138735,
+          "triggered": true
+        },
+        {
+          "round": 2,
+          "post_score": 0.3680635336661116,
+          "triggered": true
+        },
+        {
+          "round": 3,
+          "post_score": 0.37934111101528084,
+          "triggered": true
+        },
+        {
+          "round": 4,
+          "post_score": 0.3923545121546145,
+          "triggered": true
+        },
+        {
+          "round": 5,
+          "post_score": 0.40127802489563497,
+          "triggered": true
+        },
+        {
+          "round": 6,
+          "post_score": 0.40774088476576925,
+          "triggered": true
+        },
+        {
+          "round": 7,
+          "post_score": 0.413791624063631,
+          "triggered": true
+        },
+        {
+          "round": 8,
+          "post_score": 0.41592261786034335,
+          "triggered": true
+        },
+        {
+          "round": 9,
+          "post_score": 0.41592261786034335,
+          "triggered": true
+        },
+        {
+          "round": 10,
+          "post_score": 0.4181200674720402,
+          "triggered": true
+        },
+        {
+          "round": 11,
+          "post_score": 0.42348282861526243,
+          "triggered": true
+        },
+        {
+          "round": 12,
+          "post_score": 0.4244557943694464,
+          "triggered": true
+        },
+        {
+          "round": 13,
+          "post_score": 0.426261328860146,
+          "triggered": true
+        },
+        {
+          "round": 14,
+          "post_score": 0.427996145088569,
+          "triggered": true
+        }
+      ],
+      "random": [
+        {
+          "round": 0,
+          "post_score": 0.27882236379063774,
+          "triggered": true
+        },
+        {
+          "round": 1,
+          "post_score": 0.33714272953138735,
+          "triggered": true
+        },
+        {
+          "round": 2,
+          "post_score": 0.33714272953138735,
+          "triggered": false
+        },
+        {
+          "round": 3,
+          "post_score": 0.33714272953138735,
+          "triggered": false
+        },
+        {
+          "round": 4,
+          "post_score": 0.33714272953138735,
+          "triggered": false
+        },
+        {
+          "round": 5,
+          "post_score": 0.33714272953138735,
+          "triggered": false
+        },
+        {
+          "round": 6,
+          "post_score": 0.33714272953138735,
+          "triggered": false
+        },
+        {
+          "round": 7,
+          "post_score": 0.33714272953138735,
+          "triggered": false
+        },
+        {
+          "round": 8,
+          "post_score": 0.33714272953138735,
+          "triggered": false
+        },
+        {
+          "round": 9,
+          "post_score": 0.33714272953138735,
+          "triggered": false
+        },
+        {
+          "round": 10,
+          "post_score": 0.33714272953138735,
+          "triggered": false
+        },
+        {
+          "round": 11,
+          "post_score": 0.33714272953138735,
+          "triggered": false
+        },
+        {
+          "round": 12,
+          "post_score": 0.33714272953138735,
+          "triggered": false
+        },
+        {
+          "round": 13,
+          "post_score": 0.33714272953138735,
+          "triggered": false
+        },
+        {
+          "round": 14,
+          "post_score": 0.33714272953138735,
+          "triggered": false
+        }
+      ]
+    },
+    "123": {
+      "learned": [
+        {
+          "round": 0,
+          "post_score": 0.15000000000000002,
+          "triggered": false
+        },
+        {
+          "round": 1,
+          "post_score": 0.15000000000000002,
+          "triggered": false
+        },
+        {
+          "round": 2,
+          "post_score": 0.15000000000000002,
+          "triggered": false
+        },
+        {
+          "round": 3,
+          "post_score": 0.15000000000000002,
+          "triggered": false
+        },
+        {
+          "round": 4,
+          "post_score": 0.15000000000000002,
+          "triggered": false
+        },
+        {
+          "round": 5,
+          "post_score": 0.15000000000000002,
+          "triggered": false
+        },
+        {
+          "round": 6,
+          "post_score": 0.28811668136000124,
+          "triggered": true
+        },
+        {
+          "round": 7,
+          "post_score": 0.28811668136000124,
+          "triggered": false
+        },
+        {
+          "round": 8,
+          "post_score": 0.28811668136000124,
+          "triggered": false
+        },
+        {
+          "round": 9,
+          "post_score": 0.28811668136000124,
+          "triggered": false
+        },
+        {
+          "round": 10,
+          "post_score": 0.28811668136000124,
+          "triggered": false
+        },
+        {
+          "round": 11,
+          "post_score": 0.28811668136000124,
+          "triggered": false
+        },
+        {
+          "round": 12,
+          "post_score": 0.28811668136000124,
+          "triggered": false
+        },
+        {
+          "round": 13,
+          "post_score": 0.28811668136000124,
+          "triggered": false
+        },
+        {
+          "round": 14,
+          "post_score": 0.28811668136000124,
+          "triggered": false
+        }
+      ],
+      "fixed": [
+        {
+          "round": 0,
+          "post_score": 0.28978554400088147,
+          "triggered": true
+        },
+        {
+          "round": 1,
+          "post_score": 0.3452450895431847,
+          "triggered": true
+        },
+        {
+          "round": 2,
+          "post_score": 0.3704663941148649,
+          "triggered": true
+        },
+        {
+          "round": 3,
+          "post_score": 0.3805813227263357,
+          "triggered": true
+        },
+        {
+          "round": 4,
+          "post_score": 0.39514782219532113,
+          "triggered": true
+        },
+        {
+          "round": 5,
+          "post_score": 0.39978382355236136,
+          "triggered": true
+        },
+        {
+          "round": 6,
+          "post_score": 0.40443179276028923,
+          "triggered": true
+        },
+        {
+          "round": 7,
+          "post_score": 0.41230013869057236,
+          "triggered": true
+        },
+        {
+          "round": 8,
+          "post_score": 0.4164244370152287,
+          "triggered": true
+        },
+        {
+          "round": 9,
+          "post_score": 0.4232968137940197,
+          "triggered": true
+        },
+        {
+          "round": 10,
+          "post_score": 0.4254771073416147,
+          "triggered": true
+        },
+        {
+          "round": 11,
+          "post_score": 0.42666204484336745,
+          "triggered": true
+        },
+        {
+          "round": 12,
+          "post_score": 0.427293803289789,
+          "triggered": true
+        },
+        {
+          "round": 13,
+          "post_score": 0.427293803289789,
+          "triggered": false
+        },
+        {
+          "round": 14,
+          "post_score": 0.427293803289789,
+          "triggered": false
+        }
+      ],
+      "periodic": [
+        {
+          "round": 0,
+          "post_score": 0.28978554400088147,
+          "triggered": true
+        },
+        {
+          "round": 1,
+          "post_score": 0.3452450895431847,
+          "triggered": true
+        },
+        {
+          "round": 2,
+          "post_score": 0.3704663941148649,
+          "triggered": true
+        },
+        {
+          "round": 3,
+          "post_score": 0.3805813227263357,
+          "triggered": true
+        },
+        {
+          "round": 4,
+          "post_score": 0.39514782219532113,
+          "triggered": true
+        },
+        {
+          "round": 5,
+          "post_score": 0.39978382355236136,
+          "triggered": true
+        },
+        {
+          "round": 6,
+          "post_score": 0.40443179276028923,
+          "triggered": true
+        },
+        {
+          "round": 7,
+          "post_score": 0.41230013869057236,
+          "triggered": true
+        },
+        {
+          "round": 8,
+          "post_score": 0.4164244370152287,
+          "triggered": true
+        },
+        {
+          "round": 9,
+          "post_score": 0.4232968137940197,
+          "triggered": true
+        },
+        {
+          "round": 10,
+          "post_score": 0.4254771073416147,
+          "triggered": true
+        },
+        {
+          "round": 11,
+          "post_score": 0.42666204484336745,
+          "triggered": true
+        },
+        {
+          "round": 12,
+          "post_score": 0.427293803289789,
+          "triggered": true
+        },
+        {
+          "round": 13,
+          "post_score": 0.427293803289789,
+          "triggered": true
+        },
+        {
+          "round": 14,
+          "post_score": 0.4277465014063796,
+          "triggered": true
+        }
+      ],
+      "random": [
+        {
+          "round": 0,
+          "post_score": 0.15000000000000002,
+          "triggered": false
+        },
+        {
+          "round": 1,
+          "post_score": 0.274695745996554,
+          "triggered": true
+        },
+        {
+          "round": 2,
+          "post_score": 0.274695745996554,
+          "triggered": false
+        },
+        {
+          "round": 3,
+          "post_score": 0.274695745996554,
+          "triggered": false
+        },
+        {
+          "round": 4,
+          "post_score": 0.274695745996554,
+          "triggered": false
+        },
+        {
+          "round": 5,
+          "post_score": 0.274695745996554,
+          "triggered": false
+        },
+        {
+          "round": 6,
+          "post_score": 0.274695745996554,
+          "triggered": false
+        },
+        {
+          "round": 7,
+          "post_score": 0.274695745996554,
+          "triggered": false
+        },
+        {
+          "round": 8,
+          "post_score": 0.33757970276860594,
+          "triggered": true
+        },
+        {
+          "round": 9,
+          "post_score": 0.33757970276860594,
+          "triggered": false
+        },
+        {
+          "round": 10,
+          "post_score": 0.36710986807570234,
+          "triggered": true
+        },
+        {
+          "round": 11,
+          "post_score": 0.36710986807570234,
+          "triggered": false
+        },
+        {
+          "round": 12,
+          "post_score": 0.36710986807570234,
+          "triggered": false
+        },
+        {
+          "round": 13,
+          "post_score": 0.36710986807570234,
+          "triggered": false
+        },
+        {
+          "round": 14,
+          "post_score": 0.36710986807570234,
+          "triggered": false
+        }
+      ]
+    },
+    "456": {
+      "learned": [
+        {
+          "round": 0,
+          "post_score": 0.2732413894028319,
+          "triggered": true
+        },
+        {
+          "round": 1,
+          "post_score": 0.32654133770686594,
+          "triggered": true
+        },
+        {
+          "round": 2,
+          "post_score": 0.3633680333398312,
+          "triggered": true
+        },
+        {
+          "round": 3,
+          "post_score": 0.39094362461156096,
+          "triggered": true
+        },
+        {
+          "round": 4,
+          "post_score": 0.3969776144272161,
+          "triggered": true
+        },
+        {
+          "round": 5,
+          "post_score": 0.40694594700546494,
+          "triggered": true
+        },
+        {
+          "round": 6,
+          "post_score": 0.4094649305968082,
+          "triggered": true
+        },
+        {
+          "round": 7,
+          "post_score": 0.4188432240116796,
+          "triggered": true
+        },
+        {
+          "round": 8,
+          "post_score": 0.4192140496896097,
+          "triggered": true
+        },
+        {
+          "round": 9,
+          "post_score": 0.41939389165058255,
+          "triggered": true
+        },
+        {
+          "round": 10,
+          "post_score": 0.42189261213638696,
+          "triggered": true
+        },
+        {
+          "round": 11,
+          "post_score": 0.42416013538248853,
+          "triggered": true
+        },
+        {
+          "round": 12,
+          "post_score": 0.4253264492832537,
+          "triggered": true
+        },
+        {
+          "round": 13,
+          "post_score": 0.4268440491657045,
+          "triggered": true
+        },
+        {
+          "round": 14,
+          "post_score": 0.4268440491657045,
+          "triggered": true
+        }
+      ],
+      "fixed": [
+        {
+          "round": 0,
+          "post_score": 0.2732413894028319,
+          "triggered": true
+        },
+        {
+          "round": 1,
+          "post_score": 0.32654133770686594,
+          "triggered": true
+        },
+        {
+          "round": 2,
+          "post_score": 0.3633680333398312,
+          "triggered": true
+        },
+        {
+          "round": 3,
+          "post_score": 0.3633680333398312,
+          "triggered": false
+        },
+        {
+          "round": 4,
+          "post_score": 0.3754536052200194,
+          "triggered": true
+        },
+        {
+          "round": 5,
+          "post_score": 0.39221317942363515,
+          "triggered": true
+        },
+        {
+          "round": 6,
+          "post_score": 0.39702052484686523,
+          "triggered": true
+        },
+        {
+          "round": 7,
+          "post_score": 0.4090520347850084,
+          "triggered": true
+        },
+        {
+          "round": 8,
+          "post_score": 0.4116715750940948,
+          "triggered": true
+        },
+        {
+          "round": 9,
+          "post_score": 0.41209070605359766,
+          "triggered": true
+        },
+        {
+          "round": 10,
+          "post_score": 0.41548954431928675,
+          "triggered": true
+        },
+        {
+          "round": 11,
+          "post_score": 0.41832244997021195,
+          "triggered": true
+        },
+        {
+          "round": 12,
+          "post_score": 0.4210317632978371,
+          "triggered": true
+        },
+        {
+          "round": 13,
+          "post_score": 0.4230552444944518,
+          "triggered": true
+        },
+        {
+          "round": 14,
+          "post_score": 0.4230552444944518,
+          "triggered": true
+        }
+      ],
+      "periodic": [
+        {
+          "round": 0,
+          "post_score": 0.2732413894028319,
+          "triggered": true
+        },
+        {
+          "round": 1,
+          "post_score": 0.32654133770686594,
+          "triggered": true
+        },
+        {
+          "round": 2,
+          "post_score": 0.3633680333398312,
+          "triggered": true
+        },
+        {
+          "round": 3,
+          "post_score": 0.39094362461156096,
+          "triggered": true
+        },
+        {
+          "round": 4,
+          "post_score": 0.3969776144272161,
+          "triggered": true
+        },
+        {
+          "round": 5,
+          "post_score": 0.40694594700546494,
+          "triggered": true
+        },
+        {
+          "round": 6,
+          "post_score": 0.4094649305968082,
+          "triggered": true
+        },
+        {
+          "round": 7,
+          "post_score": 0.4188432240116796,
+          "triggered": true
+        },
+        {
+          "round": 8,
+          "post_score": 0.4192140496896097,
+          "triggered": true
+        },
+        {
+          "round": 9,
+          "post_score": 0.41939389165058255,
+          "triggered": true
+        },
+        {
+          "round": 10,
+          "post_score": 0.42189261213638696,
+          "triggered": true
+        },
+        {
+          "round": 11,
+          "post_score": 0.42416013538248853,
+          "triggered": true
+        },
+        {
+          "round": 12,
+          "post_score": 0.4253264492832537,
+          "triggered": true
+        },
+        {
+          "round": 13,
+          "post_score": 0.4268440491657045,
+          "triggered": true
+        },
+        {
+          "round": 14,
+          "post_score": 0.4268440491657045,
+          "triggered": true
+        }
+      ],
+      "random": [
+        {
+          "round": 0,
+          "post_score": 0.15000000000000002,
+          "triggered": false
+        },
+        {
+          "round": 1,
+          "post_score": 0.15000000000000002,
+          "triggered": false
+        },
+        {
+          "round": 2,
+          "post_score": 0.28808060918324313,
+          "triggered": true
+        },
+        {
+          "round": 3,
+          "post_score": 0.34814824670476463,
+          "triggered": true
+        },
+        {
+          "round": 4,
+          "post_score": 0.34814824670476463,
+          "triggered": false
+        },
+        {
+          "round": 5,
+          "post_score": 0.37667569075104473,
+          "triggered": true
+        },
+        {
+          "round": 6,
+          "post_score": 0.37667569075104473,
+          "triggered": false
+        },
+        {
+          "round": 7,
+          "post_score": 0.37667569075104473,
+          "triggered": false
+        },
+        {
+          "round": 8,
+          "post_score": 0.37667569075104473,
+          "triggered": false
+        },
+        {
+          "round": 9,
+          "post_score": 0.37667569075104473,
+          "triggered": false
+        },
+        {
+          "round": 10,
+          "post_score": 0.37667569075104473,
+          "triggered": false
+        },
+        {
+          "round": 11,
+          "post_score": 0.389796971370271,
+          "triggered": true
+        },
+        {
+          "round": 12,
+          "post_score": 0.3980122388073699,
+          "triggered": true
+        },
+        {
+          "round": 13,
+          "post_score": 0.3980122388073699,
+          "triggered": false
+        },
+        {
+          "round": 14,
+          "post_score": 0.3980122388073699,
+          "triggered": false
+        }
+      ]
+    },
+    "789": {
+      "learned": [
+        {
+          "round": 0,
+          "post_score": 0.264956132583197,
+          "triggered": true
+        },
+        {
+          "round": 1,
+          "post_score": 0.32222224788559384,
+          "triggered": true
+        },
+        {
+          "round": 2,
+          "post_score": 0.34480471042959815,
+          "triggered": true
+        },
+        {
+          "round": 3,
+          "post_score": 0.36126907775858574,
+          "triggered": true
+        },
+        {
+          "round": 4,
+          "post_score": 0.37511891797980434,
+          "triggered": true
+        },
+        {
+          "round": 5,
+          "post_score": 0.38612522936676685,
+          "triggered": true
+        },
+        {
+          "round": 6,
+          "post_score": 0.39589232024004045,
+          "triggered": true
+        },
+        {
+          "round": 7,
+          "post_score": 0.40085752589531765,
+          "triggered": true
+        },
+        {
+          "round": 8,
+          "post_score": 0.4087585202751753,
+          "triggered": true
+        },
+        {
+          "round": 9,
+          "post_score": 0.4126896299433941,
+          "triggered": true
+        },
+        {
+          "round": 10,
+          "post_score": 0.41626641782955753,
+          "triggered": true
+        },
+        {
+          "round": 11,
+          "post_score": 0.4207464934245557,
+          "triggered": true
+        },
+        {
+          "round": 12,
+          "post_score": 0.4234798899333757,
+          "triggered": true
+        },
+        {
+          "round": 13,
+          "post_score": 0.4244652096373224,
+          "triggered": true
+        },
+        {
+          "round": 14,
+          "post_score": 0.42597059116278846,
+          "triggered": true
+        }
+      ],
+      "fixed": [
+        {
+          "round": 0,
+          "post_score": 0.264956132583197,
+          "triggered": true
+        },
+        {
+          "round": 1,
+          "post_score": 0.32222224788559384,
+          "triggered": true
+        },
+        {
+          "round": 2,
+          "post_score": 0.34480471042959815,
+          "triggered": true
+        },
+        {
+          "round": 3,
+          "post_score": 0.36126907775858574,
+          "triggered": true
+        },
+        {
+          "round": 4,
+          "post_score": 0.37511891797980434,
+          "triggered": true
+        },
+        {
+          "round": 5,
+          "post_score": 0.38612522936676685,
+          "triggered": true
+        },
+        {
+          "round": 6,
+          "post_score": 0.39589232024004045,
+          "triggered": true
+        },
+        {
+          "round": 7,
+          "post_score": 0.40085752589531765,
+          "triggered": true
+        },
+        {
+          "round": 8,
+          "post_score": 0.4087585202751753,
+          "triggered": true
+        },
+        {
+          "round": 9,
+          "post_score": 0.4126896299433941,
+          "triggered": true
+        },
+        {
+          "round": 10,
+          "post_score": 0.41626641782955753,
+          "triggered": true
+        },
+        {
+          "round": 11,
+          "post_score": 0.4207464934245557,
+          "triggered": true
+        },
+        {
+          "round": 12,
+          "post_score": 0.4234798899333757,
+          "triggered": true
+        },
+        {
+          "round": 13,
+          "post_score": 0.4244652096373224,
+          "triggered": true
+        },
+        {
+          "round": 14,
+          "post_score": 0.42597059116278846,
+          "triggered": true
+        }
+      ],
+      "periodic": [
+        {
+          "round": 0,
+          "post_score": 0.264956132583197,
+          "triggered": true
+        },
+        {
+          "round": 1,
+          "post_score": 0.32222224788559384,
+          "triggered": true
+        },
+        {
+          "round": 2,
+          "post_score": 0.34480471042959815,
+          "triggered": true
+        },
+        {
+          "round": 3,
+          "post_score": 0.36126907775858574,
+          "triggered": true
+        },
+        {
+          "round": 4,
+          "post_score": 0.37511891797980434,
+          "triggered": true
+        },
+        {
+          "round": 5,
+          "post_score": 0.38612522936676685,
+          "triggered": true
+        },
+        {
+          "round": 6,
+          "post_score": 0.39589232024004045,
+          "triggered": true
+        },
+        {
+          "round": 7,
+          "post_score": 0.40085752589531765,
+          "triggered": true
+        },
+        {
+          "round": 8,
+          "post_score": 0.4087585202751753,
+          "triggered": true
+        },
+        {
+          "round": 9,
+          "post_score": 0.4126896299433941,
+          "triggered": true
+        },
+        {
+          "round": 10,
+          "post_score": 0.41626641782955753,
+          "triggered": true
+        },
+        {
+          "round": 11,
+          "post_score": 0.4207464934245557,
+          "triggered": true
+        },
+        {
+          "round": 12,
+          "post_score": 0.4234798899333757,
+          "triggered": true
+        },
+        {
+          "round": 13,
+          "post_score": 0.4244652096373224,
+          "triggered": true
+        },
+        {
+          "round": 14,
+          "post_score": 0.42597059116278846,
+          "triggered": true
+        }
+      ],
+      "random": [
+        {
+          "round": 0,
+          "post_score": 0.15000000000000002,
+          "triggered": false
+        },
+        {
+          "round": 1,
+          "post_score": 0.15000000000000002,
+          "triggered": false
+        },
+        {
+          "round": 2,
+          "post_score": 0.2727297659931301,
+          "triggered": true
+        },
+        {
+          "round": 3,
+          "post_score": 0.2727297659931301,
+          "triggered": false
+        },
+        {
+          "round": 4,
+          "post_score": 0.2727297659931301,
+          "triggered": false
+        },
+        {
+          "round": 5,
+          "post_score": 0.3078177889349448,
+          "triggered": true
+        },
+        {
+          "round": 6,
+          "post_score": 0.34396265015929456,
+          "triggered": true
+        },
+        {
+          "round": 7,
+          "post_score": 0.35794652841643726,
+          "triggered": true
+        },
+        {
+          "round": 8,
+          "post_score": 0.35794652841643726,
+          "triggered": false
+        },
+        {
+          "round": 9,
+          "post_score": 0.3790691019752238,
+          "triggered": true
+        },
+        {
+          "round": 10,
+          "post_score": 0.3790691019752238,
+          "triggered": false
+        },
+        {
+          "round": 11,
+          "post_score": 0.3790691019752238,
+          "triggered": false
+        },
+        {
+          "round": 12,
+          "post_score": 0.3790691019752238,
+          "triggered": false
+        },
+        {
+          "round": 13,
+          "post_score": 0.3790691019752238,
+          "triggered": false
+        },
+        {
+          "round": 14,
+          "post_score": 0.3790691019752238,
+          "triggered": false
+        }
+      ]
+    },
+    "1024": {
+      "learned": [
+        {
+          "round": 0,
+          "post_score": 0.2703505533183464,
+          "triggered": true
+        },
+        {
+          "round": 1,
+          "post_score": 0.32670322677603447,
+          "triggered": true
+        },
+        {
+          "round": 2,
+          "post_score": 0.3605565623832618,
+          "triggered": true
+        },
+        {
+          "round": 3,
+          "post_score": 0.38218531281560675,
+          "triggered": true
+        },
+        {
+          "round": 4,
+          "post_score": 0.3893062825003888,
+          "triggered": true
+        },
+        {
+          "round": 5,
+          "post_score": 0.3989732846970985,
+          "triggered": true
+        },
+        {
+          "round": 6,
+          "post_score": 0.40175729268588883,
+          "triggered": true
+        },
+        {
+          "round": 7,
+          "post_score": 0.4052244815012954,
+          "triggered": true
+        },
+        {
+          "round": 8,
+          "post_score": 0.4094147691053325,
+          "triggered": true
+        },
+        {
+          "round": 9,
+          "post_score": 0.41244007106934694,
+          "triggered": true
+        },
+        {
+          "round": 10,
+          "post_score": 0.41457395791365786,
+          "triggered": true
+        },
+        {
+          "round": 11,
+          "post_score": 0.4160632640911216,
+          "triggered": true
+        },
+        {
+          "round": 12,
+          "post_score": 0.42016085418157395,
+          "triggered": true
+        },
+        {
+          "round": 13,
+          "post_score": 0.42082887324707907,
+          "triggered": true
+        },
+        {
+          "round": 14,
+          "post_score": 0.4226231116599255,
+          "triggered": true
+        }
+      ],
+      "fixed": [
+        {
+          "round": 0,
+          "post_score": 0.2703505533183464,
+          "triggered": true
+        },
+        {
+          "round": 1,
+          "post_score": 0.32670322677603447,
+          "triggered": true
+        },
+        {
+          "round": 2,
+          "post_score": 0.3605565623832618,
+          "triggered": true
+        },
+        {
+          "round": 3,
+          "post_score": 0.38218531281560675,
+          "triggered": true
+        },
+        {
+          "round": 4,
+          "post_score": 0.3893062825003888,
+          "triggered": true
+        },
+        {
+          "round": 5,
+          "post_score": 0.3989732846970985,
+          "triggered": true
+        },
+        {
+          "round": 6,
+          "post_score": 0.40175729268588883,
+          "triggered": true
+        },
+        {
+          "round": 7,
+          "post_score": 0.4052244815012954,
+          "triggered": true
+        },
+        {
+          "round": 8,
+          "post_score": 0.4094147691053325,
+          "triggered": true
+        },
+        {
+          "round": 9,
+          "post_score": 0.41244007106934694,
+          "triggered": true
+        },
+        {
+          "round": 10,
+          "post_score": 0.41457395791365786,
+          "triggered": true
+        },
+        {
+          "round": 11,
+          "post_score": 0.4160632640911216,
+          "triggered": true
+        },
+        {
+          "round": 12,
+          "post_score": 0.4160632640911216,
+          "triggered": false
+        },
+        {
+          "round": 13,
+          "post_score": 0.4204031011622253,
+          "triggered": true
+        },
+        {
+          "round": 14,
+          "post_score": 0.4204640382244513,
+          "triggered": true
+        }
+      ],
+      "periodic": [
+        {
+          "round": 0,
+          "post_score": 0.2703505533183464,
+          "triggered": true
+        },
+        {
+          "round": 1,
+          "post_score": 0.32670322677603447,
+          "triggered": true
+        },
+        {
+          "round": 2,
+          "post_score": 0.3605565623832618,
+          "triggered": true
+        },
+        {
+          "round": 3,
+          "post_score": 0.38218531281560675,
+          "triggered": true
+        },
+        {
+          "round": 4,
+          "post_score": 0.3893062825003888,
+          "triggered": true
+        },
+        {
+          "round": 5,
+          "post_score": 0.3989732846970985,
+          "triggered": true
+        },
+        {
+          "round": 6,
+          "post_score": 0.40175729268588883,
+          "triggered": true
+        },
+        {
+          "round": 7,
+          "post_score": 0.4052244815012954,
+          "triggered": true
+        },
+        {
+          "round": 8,
+          "post_score": 0.4094147691053325,
+          "triggered": true
+        },
+        {
+          "round": 9,
+          "post_score": 0.41244007106934694,
+          "triggered": true
+        },
+        {
+          "round": 10,
+          "post_score": 0.41457395791365786,
+          "triggered": true
+        },
+        {
+          "round": 11,
+          "post_score": 0.4160632640911216,
+          "triggered": true
+        },
+        {
+          "round": 12,
+          "post_score": 0.42016085418157395,
+          "triggered": true
+        },
+        {
+          "round": 13,
+          "post_score": 0.42082887324707907,
+          "triggered": true
+        },
+        {
+          "round": 14,
+          "post_score": 0.4226231116599255,
+          "triggered": true
+        }
+      ],
+      "random": [
+        {
+          "round": 0,
+          "post_score": 0.15000000000000002,
+          "triggered": false
+        },
+        {
+          "round": 1,
+          "post_score": 0.15000000000000002,
+          "triggered": false
+        },
+        {
+          "round": 2,
+          "post_score": 0.15000000000000002,
+          "triggered": false
+        },
+        {
+          "round": 3,
+          "post_score": 0.15000000000000002,
+          "triggered": false
+        },
+        {
+          "round": 4,
+          "post_score": 0.15000000000000002,
+          "triggered": false
+        },
+        {
+          "round": 5,
+          "post_score": 0.15000000000000002,
+          "triggered": false
+        },
+        {
+          "round": 6,
+          "post_score": 0.15000000000000002,
+          "triggered": false
+        },
+        {
+          "round": 7,
+          "post_score": 0.15000000000000002,
+          "triggered": false
+        },
+        {
+          "round": 8,
+          "post_score": 0.15000000000000002,
+          "triggered": false
+        },
+        {
+          "round": 9,
+          "post_score": 0.2795728042353888,
+          "triggered": true
+        },
+        {
+          "round": 10,
+          "post_score": 0.2795728042353888,
+          "triggered": false
+        },
+        {
+          "round": 11,
+          "post_score": 0.2795728042353888,
+          "triggered": false
+        },
+        {
+          "round": 12,
+          "post_score": 0.2795728042353888,
+          "triggered": false
+        },
+        {
+          "round": 13,
+          "post_score": 0.2795728042353888,
+          "triggered": false
+        },
+        {
+          "round": 14,
+          "post_score": 0.32775419933289923,
+          "triggered": true
+        }
+      ]
+    }
+  }
+}

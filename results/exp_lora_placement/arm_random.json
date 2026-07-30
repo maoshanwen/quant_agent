@@ -1,0 +1,24 @@
+{
+  "arm": "random",
+  "model": "/home/wangsf/maosw/used/model/qwen3_14B",
+  "bits": 2,
+  "vq_dim": 8,
+  "trainable_layers": [
+    1,
+    4,
+    7,
+    8,
+    30,
+    35,
+    39
+  ],
+  "n_trainable_layers": 7,
+  "n_replaced": 280,
+  "ppl_pre_qat": 15.325592634286053,
+  "trainable_params": 11239424,
+  "total_params": 14832532480,
+  "train_time_s": 1384.3,
+  "peak_mem_gb": 31.26,
+  "ppl_post_qat": 9.923406655045255,
+  "ppl_improvement": 5.402185979240798
+}

@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.6.7)  29 JUL 2026 13:46
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.6.7)  29 JUL 2026 19:54
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -421,21 +421,12 @@ Package pdftex.def Info: figures/fig6_cross_model_difficulty.png  used on input 
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-
-LaTeX Warning: `h' float specifier changed to `ht'.
-
-
-LaTeX Warning: `h' float specifier changed to `ht'.
-
-[6 <./figures/matplot_method_x_sample.png> <./figures/fig6_cross_model_difficulty.png>]
-<figures/fig5_agent_online_adapt.png, id=298, 741.7311pt x 503.2401pt>
+<figures/fig5_agent_online_adapt.png, id=292, 741.7311pt x 503.2401pt>
 File: figures/fig5_agent_online_adapt.png Graphic file (type png)
 <use figures/fig5_agent_online_adapt.png>
-Package pdftex.def Info: figures/fig5_agent_online_adapt.png  used on input line 299.
+Package pdftex.def Info: figures/fig5_agent_online_adapt.png  used on input line 260.
 (pdftex.def)             Requested size: 239.39438pt x 162.4223pt.
- [7] [8
-
- <./figures/fig5_agent_online_adapt.png>] (./paper_agent.bbl
+[6 <./figures/matplot_method_x_sample.png> <./figures/fig6_cross_model_difficulty.png>] [7 <./figures/fig5_agent_online_adapt.png>] (./paper_agent.bbl
 LaTeX Font Info:    Font shape `T1/ntxtlf/m/it' will be
 (Font)              scaled to size 10.0pt on input line 7.
 
@@ -448,9 +439,9 @@ Underfull \hbox (badness 2334) in paragraph at lines 85--88
 []\T1/ntxtlf/m/n/10 Lin, S.; Hilton, J.; and Evans, O. 2022.  Truth-
  []
 
-[9
+[8
 
-]) [10
+]) [9
 
 ] (./paper_agent.aux)
  ***********
@@ -461,16 +452,16 @@ L3 programming layer <2020/03/25>
 Here is how much of TeX's memory you used:
  9046 strings out of 469157
  146085 string characters out of 5459492
- 584561 words of memory out of 5000000
+ 586559 words of memory out of 5000000
  37917 multiletter control sequences out of 15000+600000
  672497 words of font info for 80 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
  89i,9n,117p,2135b,356s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx7.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi5.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/tex-gyre/qtmr.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/newtx/ztmb.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/newtx/ztmr.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/newtx/ztmri.pfb>
-Output written on paper_agent.pdf (10 pages, 2439655 bytes).
+Output written on paper_agent.pdf (9 pages, 2437436 bytes).
 PDF statistics:
- 380 PDF objects out of 1000 (max. 8388607)
- 151 compressed objects within 2 object streams
+ 377 PDF objects out of 1000 (max. 8388607)
+ 149 compressed objects within 2 object streams
  0 named destinations out of 1000 (max. 500000)
  31 words of extra memory for PDF output out of 10000 (max. 10000000)
 

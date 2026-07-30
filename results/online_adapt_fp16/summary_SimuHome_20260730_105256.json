@@ -1,0 +1,60 @@
+{
+  "task": "SimuHome",
+  "mode": "fp16",
+  "max_rounds": 15,
+  "episodes_per_round": 100,
+  "strategies": {
+    "learned": {
+      "initial_score": 0.38597020933977455,
+      "final_score": 0.4854794526730048,
+      "improvement": 0.09950924333323025,
+      "n_triggers": 15,
+      "trigger_efficiency": 0.006633949555548683,
+      "final_scores_by_diff": {
+        "L1": 0.8511573104174123,
+        "L2": 0.790760500274607,
+        "L3": 0.2,
+        "L4": 0.1
+      }
+    },
+    "fixed": {
+      "initial_score": 0.38597020933977455,
+      "final_score": 0.4854794526730048,
+      "improvement": 0.09950924333323025,
+      "n_triggers": 15,
+      "trigger_efficiency": 0.006633949555548683,
+      "final_scores_by_diff": {
+        "L1": 0.8511573104174123,
+        "L2": 0.790760500274607,
+        "L3": 0.2,
+        "L4": 0.1
+      }
+    },
+    "periodic": {
+      "initial_score": 0.38597020933977455,
+      "final_score": 0.4854794526730048,
+      "improvement": 0.09950924333323025,
+      "n_triggers": 15,
+      "trigger_efficiency": 0.006633949555548683,
+      "final_scores_by_diff": {
+        "L1": 0.8511573104174123,
+        "L2": 0.790760500274607,
+        "L3": 0.2,
+        "L4": 0.1
+      }
+    },
+    "random": {
+      "initial_score": 0.38597020933977455,
+      "final_score": 0.44632628858048834,
+      "improvement": 0.06035607924071379,
+      "n_triggers": 4,
+      "trigger_efficiency": 0.015089019810178447,
+      "final_scores_by_diff": {
+        "L1": 0.8109715329977749,
+        "L2": 0.7631746753240104,
+        "L3": 0.14408087785547222,
+        "L4": 0.06707806814469557
+      }
+    }
+  }
+}

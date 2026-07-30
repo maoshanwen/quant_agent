@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.6.7)  29 JUL 2026 19:16
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.6.7)  30 JUL 2026 10:47
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -252,54 +252,53 @@ Package caption Info: End \AtBeginDocument code.
 * \@reversemarginfalse
 * (1in=72.27pt=25.4mm, 1cm=28.453pt)
 
-LaTeX Font Info:    Trying to load font information for U+msa on input line 56.
-(/Users/sharon/Library/TinyTeX/texmf-dist/tex/latex/amsfonts/umsa.fd
-File: umsa.fd 2013/01/14 v3.01 AMS symbols A
-)
-LaTeX Font Info:    Trying to load font information for U+msb on input line 56.
- (/Users/sharon/Library/TinyTeX/texmf-dist/tex/latex/amsfonts/umsb.fd
-File: umsb.fd 2013/01/14 v3.01 AMS symbols B
-)
 <figures/fig6_cross_model_difficulty.png, id=1, 643.203pt x 281.853pt>
 File: figures/fig6_cross_model_difficulty.png Graphic file (type png)
 <use figures/fig6_cross_model_difficulty.png>
-Package pdftex.def Info: figures/fig6_cross_model_difficulty.png  used on input line 63.
+Package pdftex.def Info: figures/fig6_cross_model_difficulty.png  used on input line 33.
 (pdftex.def)             Requested size: 469.75502pt x 205.84988pt.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 34.
+(/Users/sharon/Library/TinyTeX/texmf-dist/tex/latex/amsfonts/umsa.fd
+File: umsa.fd 2013/01/14 v3.01 AMS symbols A
+)
+LaTeX Font Info:    Trying to load font information for U+msb on input line 34.
+ (/Users/sharon/Library/TinyTeX/texmf-dist/tex/latex/amsfonts/umsb.fd
+File: umsb.fd 2013/01/14 v3.01 AMS symbols B
+) [1
 
+{/Users/sharon/Library/TinyTeX/texmf-var/fonts/map/pdftex/updmap/pdftex.map}]
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-[1
-
-{/Users/sharon/Library/TinyTeX/texmf-var/fonts/map/pdftex/updmap/pdftex.map}] [2 <./figures/fig6_cross_model_difficulty.png>]
-
-LaTeX Warning: `h' float specifier changed to `ht'.
-
-[3]
-<figures/fig4_ablation_ladder.png, id=28, 570.933pt x 354.123pt>
+[2 <./figures/fig6_cross_model_difficulty.png>]
+<figures/fig4_ablation_ladder.png, id=24, 570.933pt x 354.123pt>
 File: figures/fig4_ablation_ladder.png Graphic file (type png)
 <use figures/fig4_ablation_ladder.png>
-Package pdftex.def Info: figures/fig4_ablation_ladder.png  used on input line 182.
+Package pdftex.def Info: figures/fig4_ablation_ladder.png  used on input line 152.
 (pdftex.def)             Requested size: 469.75502pt x 291.37695pt.
- [4] (./paper_wsq_appendix.bbl [5 <./figures/fig4_ablation_ladder.png>]) [6] (./paper_wsq_appendix.aux)
+ [3] (./paper_wsq_appendix.bbl [4 <./figures/fig4_ablation_ladder.png>]) [5] (./paper_wsq_appendix.aux)
  ***********
 LaTeX2e <2026-06-01>
 L3 programming layer <2026-05-26>
  ***********
+
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+
  ) 
 Here is how much of TeX's memory you used:
  5036 strings out of 469157
  80533 string characters out of 5459492
- 500872 words of memory out of 5000000
+ 497872 words of memory out of 5000000
  34007 multiletter control sequences out of 15000+600000
  635617 words of font info for 70 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
- 57i,9n,65p,928b,333s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 57i,9n,65p,928b,394s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx9.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr17.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmti10.pfb>
-Output written on paper_wsq_appendix.pdf (6 pages, 506462 bytes).
+Output written on paper_wsq_appendix.pdf (5 pages, 504621 bytes).
 PDF statistics:
- 98 PDF objects out of 1000 (max. 8388607)
- 57 compressed objects within 1 object stream
+ 95 PDF objects out of 1000 (max. 8388607)
+ 55 compressed objects within 1 object stream
  0 named destinations out of 1000 (max. 500000)
  11 words of extra memory for PDF output out of 10000 (max. 10000000)
 

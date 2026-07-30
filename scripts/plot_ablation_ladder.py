@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""QAT 消融阶梯图 — 论文 Figure 3/4.
+"""WSQ 消融阶梯图 — 论文附录 Figure.
 
-展示逐级组件叠加的效果:
-Pure WSQ2 → +Rot → +VQ → +QAT(d=4) → +QAT(d=8)
+展示单一扭曲空间算子的维度逐级激活效果:
+Scalar WSQ2 → +几何扭曲 → +格点(d=4) → +端到端精修(d=4) → +端到端精修(d=8)
 """
 
 from __future__ import annotations
@@ -26,7 +26,7 @@ plt.rcParams.update({
 })
 
 # 消融数据
-stages = ["Pure WSQ2", "+ Rotation", "+ VQ", "+ QAT(d=4)", "+ QAT(d=8)"]
+stages = ["Scalar WSQ2", "+ Geom. warp", "+ Lattice ($d$=4)", "+ Refine ($d$=4)", "+ Refine ($d$=8)"]
 ppl_values = [676159, 39049, 52.16, 9.630, 8.970]
 fp16_ppl = 8.128
 
@@ -58,9 +58,9 @@ for i, (bar, ppl) in enumerate(zip(bars, ppl_values)):
 # 标注关键机制
 mechanisms = [
     "collapse",
-    "Geometric warp\nenables normality",
+    "Geometric warp\nenforces normality",
     "High-dim lattice\nbreaks scalar limit",
-    "LoRA compensates\nresidual error",
+    "End-to-end refinement\ncompensates residual",
     "Near FP16"
 ]
 for i, mech in enumerate(mechanisms):
@@ -73,7 +73,7 @@ for i, mech in enumerate(mechanisms):
 ax.set_xticks(x)
 ax.set_xticklabels(stages, rotation=15, ha="right")
 ax.set_ylabel("WikiText-2 Perplexity (log scale)")
-ax.set_title("QAT Ablation Ladder: Progressive Component Integration")
+ax.set_title("WSQ 2-bit Ablation: Activating Dimensions of One Operator")
 ax.set_yscale("log")
 ax.legend(loc="upper right")
 ax.grid(True, alpha=0.3, axis="y")

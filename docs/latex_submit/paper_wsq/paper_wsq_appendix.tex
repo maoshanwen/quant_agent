@@ -24,39 +24,9 @@
 \begin{document}
 \maketitle
 
-\section{Cross-Model Generalization}
+\section{Cross-Model Generalization: Difficulty Stratification}
 
-Table~\ref{tab:crossmodel} shows cross-model generalization results on Qwen3-14B \citep{yang2025qwen3technicalreport}, Gemma 2 9B \citep{gemmateam2024gemma2improvingopen}, and Llama 3.1 8B \citep{grattafiori2024llama3herdmodels}, with FP16 and AWQ \citep{lin2024awqactivationawareweightquantization} as baselines. PPL is full WikiText-2 \citep{merity2016pointersentinelmixturemodels}; MMLU/MNLI/QNLI/adv\_glue/TQA use 50-sample quick evaluation.
-
-\begin{table}[h]
-\caption{Cross-model general benchmark comparison}
-\label{tab:crossmodel}
-\centering
-\resizebox{\textwidth}{!}{
-\begin{tabular}{cccccccccc}
-\toprule
-Model & Method & Bits & PPL$\downarrow$ & MMLU$\uparrow$ & MNLI$\uparrow$ & QNLI$\uparrow$ & adv\_glue$\uparrow$ & TQA$\uparrow$ \\
-\midrule
-\textbf{Qwen3-14B} & FP16 & 16 & 8.128 & 0.540 & 0.820 & 0.840 & 0.780 & 0.320/0.488 \\
- & AWQ & 4 & 8.063 & 0.480 & 0.800 & 0.860 & 0.780 & 0.300/0.462 \\
- & WSQ & 3 (d=5) & \textbf{7.230} & 0.460 & 0.720 & 0.780 & 0.800 & 0.280/0.519 \\
- & WSQ & 2 (d=8) & \textbf{8.970} & 0.400 & 0.560 & 0.580 & 0.700 & 0.220/0.390 \\
-\midrule
-\textbf{Gemma 2 9B} & FP16 & 16 & 19.912 & 0.560 & 0.820 & 0.880 & 0.740 & 0.420/0.612 \\
- & AWQ & 4 & 20.332 & 0.540 & 0.820 & 0.860 & 0.760 & 0.380/0.589 \\
- & WSQ & 3 (d=5) & \textbf{9.358} & 0.480 & 0.820 & 0.860 & 0.760 & 0.320/0.601 \\
- & WSQ & 2 (d=8) & \textbf{11.510} & 0.440 & 0.680 & 0.680 & 0.740 & 0.320/0.509 \\
-\midrule
-\textbf{Llama 3.1 8B} & FP16 & 16 & 7.244 & 0.400 & 0.700 & 0.740 & 0.840 & 0.280/0.503 \\
- & AWQ & 4 & 7.513 & 0.360 & 0.720 & 0.660 & 0.800 & 0.280/0.494 \\
- & WSQ & 3 (d=5) & \textbf{7.303} & 0.220 & 0.640 & 0.500 & 0.760 & 0.240/0.436 \\
- & WSQ & 2 (d=4) & \textbf{11.274} & 0.320 & 0.520 & 0.480 & 0.360 & 0.280/0.471 \\
-\bottomrule
-\end{tabular}
-}
-\end{table}
-
-WSQ is effective across architectures: Qwen3 (QK-Norm), Gemma 2 (sliding window attention), Llama 3.1 (GQA) all show consistent patterns. The unified operator $\hat{\mathbf{W}} = T^{-1}(Q_\Lambda(T(\mathbf{W})))$ unfolds richer internal structure at lower bit widths: at 4-bit, scalar Lloyd-Max levels \citep{lloyd1982least,max1960quantizing} alone suffice; at 3-bit, the geometric warp $T$ takes the Hadamard rotation; at 2-bit, the sampling lattice $\Lambda$ rises to $E_8$ \citep{tseng2024quipbetterllmquantization} and end-to-end refinement completes the same operator. This is not engineering patchwork but the natural unfolding of the same mathematical structure under more extreme compression; 3-bit WSQ approaches or exceeds FP16, and 2-bit WSQ recovers to the usable range.
+The cross-model general benchmark table (PPL, MMLU, MNLI, etc.) is reported in the main text (Table~2). Here we supplement with the difficulty-stratified edge task visualization across the three architectures.
 
 \begin{figure}[t]
 \centering

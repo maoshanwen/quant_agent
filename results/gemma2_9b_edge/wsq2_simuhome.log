@@ -1,0 +1,110 @@
+2026-07-30 11:15:26,732 [INFO] quant_task: ==================================================
+2026-07-30 11:15:26,732 [INFO] quant_task: Task: simuhome
+2026-07-30 11:15:26,732 [INFO] quant_task: ==================================================
+2026-07-30 11:15:26,792 [INFO] edge_task.tasks.simuhome_task: Loaded 80 SimuHome tasks (difficulty=all)
+2026-07-30 11:15:26,792 [INFO] quant_task: Loaded 80 items for simuhome
+2026-07-30 11:15:26,831 [WARNING] edge_task.tasks.simuhome_task: SimuHome simulator not running at http://localhost:8080. Using offline mode (static action matching). For full evaluation, start the simulator: cd quant_task/SimuHome && python -m uvicorn src.simulator.api.app:app --port 8080
+2026-07-30 11:15:58,373 [INFO] edge_task.llm_client: Loading model from /home/wangsf/maosw/used/model/gemma2_9B_wsq2_rotvq_qat_fq2 ...
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/464 [00:00<?, ?it/s]Loading weights:   0%|          | 1/464 [01:10<9:01:40, 70.19s/it]Loading weights:  26%|██▌       | 119/464 [01:10<02:24,  2.38it/s]Loading weights:  30%|██▉       | 137/464 [01:24<02:37,  2.08it/s]Loading weights:  31%|███       | 144/464 [01:25<02:22,  2.24it/s]Loading weights:  33%|███▎      | 152/464 [01:30<02:25,  2.14it/s]Loading weights:  34%|███▍      | 157/464 [01:34<02:33,  2.00it/s]Loading weights:  34%|███▍      | 160/464 [01:34<02:21,  2.14it/s]Loading weights:  36%|███▌      | 168/464 [01:39<02:32,  1.95it/s]Loading weights:  37%|███▋      | 170/464 [01:40<02:27,  2.00it/s]Loading weights:  38%|███▊      | 177/464 [01:40<01:46,  2.69it/s]Loading weights:  39%|███▊      | 179/464 [01:43<02:16,  2.09it/s]Loading weights:  39%|███▉      | 181/464 [01:43<02:06,  2.24it/s]Loading weights:  41%|████      | 188/464 [01:44<01:22,  3.34it/s]Loading weights:  41%|████      | 190/464 [01:48<02:23,  1.91it/s]Loading weights:  41%|████      | 191/464 [01:48<02:26,  1.86it/s]Loading weights:  43%|████▎     | 199/464 [01:49<01:13,  3.61it/s]Loading weights:  43%|████▎     | 201/464 [01:53<02:23,  1.84it/s]Loading weights:  44%|████▍     | 203/464 [01:53<01:59,  2.18it/s]Loading weights:  45%|████▌     | 210/464 [01:53<01:03,  4.02it/s]Loading weights:  46%|████▌     | 213/464 [01:57<01:55,  2.17it/s]Loading weights:  48%|████▊     | 223/464 [02:00<01:39,  2.43it/s]Loading weights:  50%|█████     | 234/464 [02:04<01:27,  2.64it/s]Loading weights:  51%|█████     | 236/464 [02:04<01:24,  2.71it/s]Loading weights:  53%|█████▎    | 245/464 [02:08<01:18,  2.78it/s]Loading weights:  53%|█████▎    | 246/464 [02:09<01:28,  2.46it/s]Loading weights:  55%|█████▌    | 256/464 [02:12<01:20,  2.57it/s]Loading weights:  55%|█████▌    | 257/464 [02:13<01:17,  2.68it/s]Loading weights:  57%|█████▋    | 265/464 [02:13<00:48,  4.07it/s]Loading weights:  58%|█████▊    | 267/464 [02:17<01:28,  2.21it/s]Loading weights:  58%|█████▊    | 268/464 [02:17<01:25,  2.28it/s]Loading weights:  59%|█████▉    | 276/464 [02:17<00:43,  4.28it/s]Loading weights:  60%|█████▉    | 278/464 [02:20<01:17,  2.39it/s]Loading weights:  60%|██████    | 280/464 [02:20<01:05,  2.79it/s]Loading weights:  62%|██████▏   | 287/464 [02:21<00:40,  4.35it/s]Loading weights:  62%|██████▏   | 289/464 [02:24<01:16,  2.29it/s]Loading weights:  64%|██████▍   | 298/464 [02:25<00:42,  3.94it/s]Loading weights:  65%|██████▍   | 300/464 [02:27<01:05,  2.49it/s]Loading weights:  65%|██████▍   | 301/464 [02:28<01:14,  2.20it/s]Loading weights:  67%|██████▋   | 311/464 [02:32<00:59,  2.55it/s]Loading weights:  67%|██████▋   | 313/464 [02:32<00:54,  2.79it/s]Loading weights:  69%|██████▉   | 319/464 [02:33<00:45,  3.17it/s]Loading weights:  69%|██████▉   | 322/464 [02:36<00:56,  2.49it/s]Loading weights:  70%|██████▉   | 323/464 [02:36<00:56,  2.48it/s]Loading weights:  70%|██████▉   | 324/464 [02:37<01:03,  2.22it/s]Loading weights:  71%|███████   | 330/464 [02:37<00:33,  3.97it/s]Loading weights:  72%|███████▏  | 333/464 [02:41<01:03,  2.06it/s]Loading weights:  72%|███████▏  | 334/464 [02:41<00:57,  2.25it/s]Loading weights:  72%|███████▏  | 335/464 [02:41<01:02,  2.05it/s]Loading weights:  74%|███████▎  | 342/464 [02:42<00:27,  4.36it/s]Loading weights:  74%|███████▍  | 344/464 [02:45<01:02,  1.91it/s]Loading weights:  74%|███████▍  | 345/464 [02:46<01:02,  1.92it/s]Loading weights:  76%|███████▌  | 353/464 [02:47<00:32,  3.40it/s]Loading weights:  77%|███████▋  | 355/464 [02:51<01:04,  1.69it/s]Loading weights:  78%|███████▊  | 364/464 [02:52<00:34,  2.92it/s]Loading weights:  79%|███████▉  | 366/464 [02:57<01:06,  1.47it/s]Loading weights:  79%|███████▉  | 367/464 [02:57<01:01,  1.59it/s]Loading weights:  81%|████████  | 374/464 [02:58<00:34,  2.60it/s]Loading weights:  81%|████████  | 375/464 [02:59<00:35,  2.50it/s]Loading weights:  81%|████████▏ | 377/464 [03:03<01:03,  1.37it/s]Loading weights:  83%|████████▎ | 386/464 [03:03<00:27,  2.85it/s]Loading weights:  84%|████████▎ | 388/464 [03:07<00:44,  1.71it/s]Loading weights:  84%|████████▍ | 390/464 [03:08<00:38,  1.94it/s]Loading weights:  86%|████████▌ | 397/464 [03:08<00:21,  3.15it/s]Loading weights:  86%|████████▌ | 399/464 [03:11<00:30,  2.17it/s]Loading weights:  86%|████████▋ | 401/464 [03:11<00:27,  2.28it/s]Loading weights:  88%|████████▊ | 408/464 [03:12<00:13,  4.24it/s]Loading weights:  88%|████████▊ | 410/464 [03:15<00:26,  2.02it/s]Loading weights:  89%|████████▉ | 412/464 [03:16<00:22,  2.31it/s]Loading weights:  90%|█████████ | 419/464 [03:16<00:11,  4.01it/s]Loading weights:  91%|█████████ | 421/464 [03:19<00:19,  2.25it/s]Loading weights:  91%|█████████ | 423/464 [03:19<00:15,  2.60it/s]Loading weights:  93%|█████████▎| 430/464 [03:19<00:07,  4.48it/s]Loading weights:  93%|█████████▎| 432/464 [03:22<00:13,  2.40it/s]Loading weights:  95%|█████████▌| 441/464 [03:23<00:05,  4.08it/s]Loading weights:  95%|█████████▌| 443/464 [03:26<00:08,  2.40it/s]Loading weights:  97%|█████████▋| 452/464 [03:26<00:02,  4.12it/s]Loading weights:  98%|█████████▊| 454/464 [03:29<00:03,  2.63it/s]Loading weights:  98%|█████████▊| 456/464 [03:29<00:02,  3.04it/s]Loading weights: 100%|█████████▉| 463/464 [03:29<00:00,  5.09it/s]Loading weights: 100%|██████████| 464/464 [03:29<00:00,  2.21it/s]
+2026-07-30 11:19:44,139 [INFO] edge_task.llm_client: Model loaded: /home/wangsf/maosw/used/model/gemma2_9B_wsq2_rotvq_qat_fq2
+2026-07-30 11:19:51,850 [INFO] quant_task: [1/80] simuhome #qt1_feasible_seed_1.json — {'score': '1.00', 'action_match': '1.00', 'goal_coverage': '1.00'}
+2026-07-30 11:19:55,154 [INFO] quant_task: [2/80] simuhome #qt1_feasible_seed_10.json — {'score': '1.00', 'action_match': '1.00', 'goal_coverage': '1.00'}
+2026-07-30 11:20:03,174 [INFO] quant_task: [3/80] simuhome #qt1_feasible_seed_11.json — {'score': '1.00', 'action_match': '1.00', 'goal_coverage': '1.00'}
+2026-07-30 11:20:06,706 [INFO] quant_task: [4/80] simuhome #qt1_feasible_seed_12.json — {'score': '0.00', 'action_match': '0.50', 'goal_coverage': '1.00'}
+2026-07-30 11:20:09,196 [INFO] quant_task: [5/80] simuhome #qt1_feasible_seed_13.json — {'score': '1.00', 'action_match': '1.00', 'goal_coverage': '1.00'}
+2026-07-30 11:20:11,639 [INFO] quant_task: [6/80] simuhome #qt1_feasible_seed_14.json — {'score': '0.00', 'action_match': '0.00', 'goal_coverage': '0.00'}
+2026-07-30 11:20:15,121 [INFO] quant_task: [7/80] simuhome #qt1_feasible_seed_15.json — {'score': '1.00', 'action_match': '1.00', 'goal_coverage': '1.00'}
+2026-07-30 11:20:22,349 [INFO] quant_task: [8/80] simuhome #qt1_feasible_seed_16.json — {'score': '1.00', 'action_match': '1.00', 'goal_coverage': '1.00'}
+2026-07-30 11:20:32,881 [INFO] quant_task: [9/80] simuhome #qt1_feasible_seed_17.json — {'score': '1.00', 'action_match': '1.00', 'goal_coverage': '1.00'}
+2026-07-30 11:23:50,263 [INFO] quant_task: [10/80] simuhome #qt1_feasible_seed_18.json — {'score': '0.00', 'action_match': '0.00', 'goal_coverage': '0.00'}
+2026-07-30 11:23:52,792 [INFO] quant_task: [11/80] simuhome #qt1_infeasible_seed_1.json — {'score': '0.00', 'action_match': '0.00', 'goal_coverage': '0.00'}
+2026-07-30 11:23:55,950 [INFO] quant_task: [12/80] simuhome #qt1_infeasible_seed_10.json — {'score': '1.00', 'action_match': '1.00', 'goal_coverage': '1.00'}
+2026-07-30 11:24:02,030 [INFO] quant_task: [13/80] simuhome #qt1_infeasible_seed_11.json — {'score': '1.00', 'action_match': '1.00', 'goal_coverage': '1.00'}
+2026-07-30 11:24:08,748 [INFO] quant_task: [14/80] simuhome #qt1_infeasible_seed_12.json — {'score': '1.00', 'action_match': '1.00', 'goal_coverage': '1.00'}
+2026-07-30 11:24:15,771 [INFO] quant_task: [15/80] simuhome #qt1_infeasible_seed_13.json — {'score': '1.00', 'action_match': '1.00', 'goal_coverage': '1.00'}
+2026-07-30 11:24:18,210 [INFO] quant_task: [16/80] simuhome #qt1_infeasible_seed_14.json — {'score': '1.00', 'action_match': '1.00', 'goal_coverage': '1.00'}
+2026-07-30 11:24:23,789 [INFO] quant_task: [17/80] simuhome #qt1_infeasible_seed_15.json — {'score': '1.00', 'action_match': '1.00', 'goal_coverage': '1.00'}
+2026-07-30 11:24:29,516 [INFO] quant_task: [18/80] simuhome #qt1_infeasible_seed_16.json — {'score': '1.00', 'action_match': '1.00', 'goal_coverage': '1.00'}
+2026-07-30 11:24:35,806 [INFO] quant_task: [19/80] simuhome #qt1_infeasible_seed_17.json — {'score': '0.00', 'action_match': '0.50', 'goal_coverage': '1.00'}
+2026-07-30 11:24:38,164 [INFO] quant_task: [20/80] simuhome #qt1_infeasible_seed_18.json — {'score': '1.00', 'action_match': '1.00', 'goal_coverage': '1.00'}
+2026-07-30 11:27:54,147 [INFO] quant_task: [21/80] simuhome #qt2_feasible_seed_1.json — {'score': '0.00', 'action_match': '0.00', 'goal_coverage': '0.00'}
+2026-07-30 11:27:57,403 [INFO] quant_task: [22/80] simuhome #qt2_feasible_seed_12.json — {'score': '0.00', 'action_match': '0.00', 'goal_coverage': '0.00'}
+2026-07-30 11:31:13,250 [INFO] quant_task: [23/80] simuhome #qt2_feasible_seed_13.json — {'score': '0.00', 'action_match': '0.00', 'goal_coverage': '0.00'}
+2026-07-30 11:31:20,255 [INFO] quant_task: [24/80] simuhome #qt2_feasible_seed_16.json — {'score': '0.00', 'action_match': '0.00', 'goal_coverage': '0.00'}
+2026-07-30 11:31:24,008 [INFO] quant_task: [25/80] simuhome #qt2_feasible_seed_18.json — {'score': '0.00', 'action_match': '0.00', 'goal_coverage': '0.00'}
+2026-07-30 11:31:31,462 [INFO] quant_task: [26/80] simuhome #qt2_feasible_seed_19.json — {'score': '0.00', 'action_match': '0.00', 'goal_coverage': '0.00'}
+2026-07-30 11:34:48,201 [INFO] quant_task: [27/80] simuhome #qt2_feasible_seed_2.json — {'score': '0.00', 'action_match': '0.00', 'goal_coverage': '0.00'}
+2026-07-30 11:34:51,415 [INFO] quant_task: [28/80] simuhome #qt2_feasible_seed_21.json — {'score': '0.00', 'action_match': '0.00', 'goal_coverage': '0.00'}
+2026-07-30 11:34:59,216 [INFO] quant_task: [29/80] simuhome #qt2_feasible_seed_23.json — {'score': '0.00', 'action_match': '0.00', 'goal_coverage': '0.00'}
+2026-07-30 11:35:03,755 [INFO] quant_task: [30/80] simuhome #qt2_feasible_seed_25.json — {'score': '0.00', 'action_match': '0.00', 'goal_coverage': '1.00'}
+2026-07-30 11:35:11,107 [INFO] quant_task: [31/80] simuhome #qt2_infeasible_seed_10.json — {'score': '0.00', 'action_match': '0.00', 'goal_coverage': '0.00'}
+2026-07-30 11:35:18,762 [INFO] quant_task: [32/80] simuhome #qt2_infeasible_seed_101.json — {'score': '0.00', 'action_match': '0.00', 'goal_coverage': '0.00'}
+2026-07-30 11:35:21,972 [INFO] quant_task: [33/80] simuhome #qt2_infeasible_seed_102.json — {'score': '0.00', 'action_match': '0.00', 'goal_coverage': '0.00'}
+2026-07-30 11:35:27,112 [INFO] quant_task: [34/80] simuhome #qt2_infeasible_seed_103.json — {'score': '0.00', 'action_match': '0.00', 'goal_coverage': '0.00'}
+2026-07-30 11:35:32,284 [INFO] quant_task: [35/80] simuhome #qt2_infeasible_seed_104.json — {'score': '0.00', 'action_match': '0.00', 'goal_coverage': '0.00'}
+2026-07-30 11:38:48,416 [INFO] quant_task: [36/80] simuhome #qt2_infeasible_seed_105.json — {'score': '0.00', 'action_match': '0.00', 'goal_coverage': '0.00'}
+2026-07-30 11:38:54,200 [INFO] quant_task: [37/80] simuhome #qt2_infeasible_seed_106.json — {'score': '0.00', 'action_match': '0.00', 'goal_coverage': '0.00'}
+2026-07-30 11:38:59,700 [INFO] quant_task: [38/80] simuhome #qt2_infeasible_seed_107.json — {'score': '0.00', 'action_match': '0.00', 'goal_coverage': '0.00'}
+2026-07-30 11:39:06,537 [INFO] quant_task: [39/80] simuhome #qt2_infeasible_seed_108.json — {'score': '0.00', 'action_match': '0.00', 'goal_coverage': '0.00'}
+2026-07-30 11:39:09,490 [INFO] quant_task: [40/80] simuhome #qt2_infeasible_seed_109.json — {'score': '0.00', 'action_match': '0.00', 'goal_coverage': '0.00'}
+2026-07-30 11:39:22,560 [INFO] quant_task: [41/80] simuhome #qt3_feasible_seed_1.json — {'score': '0.00', 'action_match': '0.00', 'goal_coverage': '1.00'}
+2026-07-30 11:39:28,088 [INFO] quant_task: [42/80] simuhome #qt3_feasible_seed_10.json — {'score': '0.00', 'action_match': '0.00', 'goal_coverage': '1.00'}
+2026-07-30 11:39:35,351 [INFO] quant_task: [43/80] simuhome #qt3_feasible_seed_11.json — {'score': '0.00', 'action_match': '0.00', 'goal_coverage': '0.33'}
+2026-07-30 11:39:41,892 [INFO] quant_task: [44/80] simuhome #qt3_feasible_seed_12.json — {'score': '0.00', 'action_match': '0.00', 'goal_coverage': '0.00'}
+2026-07-30 11:39:48,037 [INFO] quant_task: [45/80] simuhome #qt3_feasible_seed_13.json — {'score': '0.00', 'action_match': '0.00', 'goal_coverage': '0.00'}
+2026-07-30 11:39:55,720 [INFO] quant_task: [46/80] simuhome #qt3_feasible_seed_14.json — {'score': '0.00', 'action_match': '0.00', 'goal_coverage': '0.33'}
+2026-07-30 11:39:58,690 [INFO] quant_task: [47/80] simuhome #qt3_feasible_seed_15.json — {'score': '0.00', 'action_match': '0.00', 'goal_coverage': '0.00'}
+2026-07-30 11:40:07,531 [INFO] quant_task: [48/80] simuhome #qt3_feasible_seed_16.json — {'score': '0.00', 'action_match': '0.00', 'goal_coverage': '1.00'}
+2026-07-30 11:40:13,929 [INFO] quant_task: [49/80] simuhome #qt3_feasible_seed_17.json — {'score': '0.00', 'action_match': '0.00', 'goal_coverage': '0.00'}
+2026-07-30 11:40:16,892 [INFO] quant_task: [50/80] simuhome #qt3_feasible_seed_18.json — {'score': '0.00', 'action_match': '0.00', 'goal_coverage': '0.00'}
+2026-07-30 11:40:25,266 [INFO] quant_task: [51/80] simuhome #qt3_infeasible_seed_1.json — {'score': '0.00', 'action_match': '0.00', 'goal_coverage': '0.00'}
+2026-07-30 11:40:28,056 [INFO] quant_task: [52/80] simuhome #qt3_infeasible_seed_10.json — {'score': '0.00', 'action_match': '0.00', 'goal_coverage': '0.00'}
+2026-07-30 11:40:35,177 [INFO] quant_task: [53/80] simuhome #qt3_infeasible_seed_11.json — {'score': '0.00', 'action_match': '0.00', 'goal_coverage': '0.00'}
+2026-07-30 11:40:43,245 [INFO] quant_task: [54/80] simuhome #qt3_infeasible_seed_12.json — {'score': '0.00', 'action_match': '0.00', 'goal_coverage': '0.50'}
+2026-07-30 11:40:48,817 [INFO] quant_task: [55/80] simuhome #qt3_infeasible_seed_13.json — {'score': '0.00', 'action_match': '0.00', 'goal_coverage': '0.00'}
+2026-07-30 11:40:56,253 [INFO] quant_task: [56/80] simuhome #qt3_infeasible_seed_14.json — {'score': '0.00', 'action_match': '0.00', 'goal_coverage': '0.33'}
+2026-07-30 11:40:59,135 [INFO] quant_task: [57/80] simuhome #qt3_infeasible_seed_15.json — {'score': '0.00', 'action_match': '0.00', 'goal_coverage': '0.00'}
+2026-07-30 11:41:06,854 [INFO] quant_task: [58/80] simuhome #qt3_infeasible_seed_16.json — {'score': '0.00', 'action_match': '0.50', 'goal_coverage': '1.00'}
+2026-07-30 11:41:12,183 [INFO] quant_task: [59/80] simuhome #qt3_infeasible_seed_17.json — {'score': '0.00', 'action_match': '0.00', 'goal_coverage': '0.00'}
+2026-07-30 11:41:17,667 [INFO] quant_task: [60/80] simuhome #qt3_infeasible_seed_18.json — {'score': '0.00', 'action_match': '0.00', 'goal_coverage': '0.00'}
+2026-07-30 11:41:28,128 [INFO] quant_task: [61/80] simuhome #qt4-1_feasible_seed_1.json — {'score': '0.00', 'action_match': '0.00', 'goal_coverage': '0.00'}
+2026-07-30 11:41:40,023 [INFO] quant_task: [62/80] simuhome #qt4-1_feasible_seed_10.json — {'score': '0.00', 'action_match': '0.00', 'goal_coverage': '0.00'}
+2026-07-30 11:41:52,020 [INFO] quant_task: [63/80] simuhome #qt4-1_feasible_seed_11.json — {'score': '0.00', 'action_match': '0.00', 'goal_coverage': '0.00'}
+2026-07-30 11:42:05,715 [INFO] quant_task: [64/80] simuhome #qt4-1_feasible_seed_12.json — {'score': '0.00', 'action_match': '0.00', 'goal_coverage': '0.00'}
+2026-07-30 11:42:18,158 [INFO] quant_task: [65/80] simuhome #qt4-1_feasible_seed_13.json — {'score': '0.00', 'action_match': '0.00', 'goal_coverage': '0.00'}
+2026-07-30 11:42:21,871 [INFO] quant_task: [66/80] simuhome #qt4-1_infeasible_seed_1.json — {'score': '0.00', 'action_match': '1.00', 'goal_coverage': '0.00'}
+2026-07-30 11:42:25,221 [INFO] quant_task: [67/80] simuhome #qt4-1_infeasible_seed_10.json — {'score': '0.00', 'action_match': '1.00', 'goal_coverage': '0.00'}
+2026-07-30 11:42:28,616 [INFO] quant_task: [68/80] simuhome #qt4-1_infeasible_seed_11.json — {'score': '0.00', 'action_match': '1.00', 'goal_coverage': '0.00'}
+2026-07-30 11:42:37,230 [INFO] quant_task: [69/80] simuhome #qt4-2_feasible_seed_1.json — {'score': '0.00', 'action_match': '0.00', 'goal_coverage': '0.00'}
+2026-07-30 11:42:46,920 [INFO] quant_task: [70/80] simuhome #qt4-2_feasible_seed_11.json — {'score': '0.00', 'action_match': '0.00', 'goal_coverage': '0.00'}
+2026-07-30 11:42:59,272 [INFO] quant_task: [71/80] simuhome #qt4-2_feasible_seed_12.json — {'score': '0.00', 'action_match': '0.00', 'goal_coverage': '0.00'}
+2026-07-30 11:46:15,529 [INFO] quant_task: [72/80] simuhome #qt4-2_infeasible_seed_1.json — {'score': '0.00', 'action_match': '1.00', 'goal_coverage': '0.00'}
+2026-07-30 11:46:21,521 [INFO] quant_task: [73/80] simuhome #qt4-2_infeasible_seed_11.json — {'score': '0.00', 'action_match': '1.00', 'goal_coverage': '0.00'}
+2026-07-30 11:46:40,015 [INFO] quant_task: [74/80] simuhome #qt4-2_infeasible_seed_12.json — {'score': '0.00', 'action_match': '1.00', 'goal_coverage': '0.00'}
+2026-07-30 11:46:47,712 [INFO] quant_task: [75/80] simuhome #qt4-3_feasible_seed_11.json — {'score': '0.00', 'action_match': '0.00', 'goal_coverage': '0.00'}
+2026-07-30 11:46:57,056 [INFO] quant_task: [76/80] simuhome #qt4-3_feasible_seed_12.json — {'score': '0.00', 'action_match': '0.00', 'goal_coverage': '0.00'}
+2026-07-30 11:47:09,940 [INFO] quant_task: [77/80] simuhome #qt4-3_feasible_seed_13.json — {'score': '0.00', 'action_match': '0.00', 'goal_coverage': '0.00'}
+2026-07-30 11:47:20,008 [INFO] quant_task: [78/80] simuhome #qt4-3_infeasible_seed_11.json — {'score': '0.00', 'action_match': '1.00', 'goal_coverage': '0.00'}
+2026-07-30 11:47:30,944 [INFO] quant_task: [79/80] simuhome #qt4-3_infeasible_seed_12.json — {'score': '0.00', 'action_match': '1.00', 'goal_coverage': '0.00'}
+2026-07-30 11:47:37,370 [INFO] quant_task: [80/80] simuhome #qt4-3_infeasible_seed_13.json — {'score': '0.00', 'action_match': '1.00', 'goal_coverage': '0.00'}
+2026-07-30 11:47:37,371 [INFO] quant_task: simuhome completed in 1930.6s
+2026-07-30 11:47:37,375 [INFO] quant_task: Saved 80 results to /home/wangsf/maosw/quant_agent/eval/edge_task/results/simuhome_results.json
+2026-07-30 11:47:37,376 [INFO] quant_task: Summary saved to /home/wangsf/maosw/quant_agent/eval/edge_task/results/summary.json
+
+=================================================================
+  quant_task Evaluation Report
+=================================================================
+
+  simuhome (80 samples):
+    score                     18.8%
+    action_match              31.9%
+    goal_coverage             29.4%
+      L1     (20):  score=75%  action_match=80%  goal_coverage=85%
+      L2     (20):  score=0%  action_match=0%  goal_coverage=5%
+      L3     (20):  score=0%  action_match=2%  goal_coverage=28%
+      L4     (20):  score=0%  action_match=45%  goal_coverage=0%
+
+  Overall (main metric avg): 18.8%
+=================================================================
+

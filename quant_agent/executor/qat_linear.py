@@ -197,6 +197,7 @@ class RotVQFakeQuantLinear(WSQFakeQuantLinear):
         lora_rank: int = 16,
         lora_alpha: int = 32,
         lora_dropout: float = 0.05,
+        precomputed_weight: Optional[torch.Tensor] = None,
     ) -> None:
         nn.Module.__init__(self)
         self.in_features = base.in_features
@@ -207,7 +208,10 @@ class RotVQFakeQuantLinear(WSQFakeQuantLinear):
         self.seed = int(seed)
 
         # Precompute rot+VQ dequantized base (frozen) -> the forward weight.
-        w_fq = rot_vq_dequantize(base.weight.data, bits, vq_dim, group_size, seed)
+        if precomputed_weight is not None:
+            w_fq = precomputed_weight
+        else:
+            w_fq = rot_vq_dequantize(base.weight.data, bits, vq_dim, group_size, seed)
         self.weight = nn.Parameter(w_fq.to(base.weight.dtype), requires_grad=False)
         # Keep the original FP base on CPU only for merge_requant export. Store as a
         # plain attribute (NOT a registered buffer) so nn.Module.to()/.cuda() never
@@ -318,6 +322,8 @@ def replace_linears_with_rotvq_qat(
     cfg,
     group_size: int = 128,
     seed: int = 0,
+    iters: int = 12,
+    precomputed_weights: Optional[dict] = None,
 ) -> int:
     """Replace all target Linear modules with :class:`RotVQFakeQuantLinear`.
 
@@ -325,6 +331,11 @@ def replace_linears_with_rotvq_qat(
     the frozen base is precomputed once. Returns number of modules replaced.
     Keeps ``_orig_weight`` on CPU and only moves the trainable/forward tensors
     to the module device (avoids paying 28GB twice on GPU).
+
+    If ``precomputed_weights`` is provided (dict of layer_idx.name -> tensor),
+    the k-means computation is skipped and the cached dequantized weights are
+    used directly.  ``iters`` controls k-means iterations (ignored when
+    precomputed_weights is given).
     """
     decoder_layers = _get_decoder_layers(model)
     n_replaced = 0
@@ -337,16 +348,39 @@ def replace_linears_with_rotvq_qat(
         for name in targets:
             module = layer.get_submodule(name)
             dev = module.weight.device
-            new_module = RotVQFakeQuantLinear(
-                module,
-                bits=bits,
-                vq_dim=vq_dim,
-                group_size=group_size,
-                seed=seed,
-                lora_rank=cfg.lora_rank,
-                lora_alpha=cfg.lora_alpha,
-                lora_dropout=cfg.lora_dropout,
-            )
+            precomp_w = None
+            if precomputed_weights is not None:
+                key = f"{layer_idx}.{name}"
+                precomp_w = precomputed_weights.get(key)
+                if precomp_w is not None:
+                    precomp_w = precomp_w.to(dev)
+            if precomp_w is not None:
+                new_module = RotVQFakeQuantLinear(
+                    module,
+                    bits=bits,
+                    vq_dim=vq_dim,
+                    group_size=group_size,
+                    seed=seed,
+                    lora_rank=cfg.lora_rank,
+                    lora_alpha=cfg.lora_alpha,
+                    lora_dropout=cfg.lora_dropout,
+                    precomputed_weight=precomp_w,
+                )
+            else:
+                w_fq = rot_vq_dequantize(
+                    module.weight.data, bits, vq_dim, group_size, seed, iters=iters,
+                )
+                new_module = RotVQFakeQuantLinear(
+                    module,
+                    bits=bits,
+                    vq_dim=vq_dim,
+                    group_size=group_size,
+                    seed=seed,
+                    lora_rank=cfg.lora_rank,
+                    lora_alpha=cfg.lora_alpha,
+                    lora_dropout=cfg.lora_dropout,
+                    precomputed_weight=w_fq,
+                )
             # Move only forward/trainable tensors to device; keep _orig_weight on CPU.
             new_module.weight.data = new_module.weight.data.to(dev)
             new_module.lora_A.data = new_module.lora_A.data.to(dev)
@@ -413,3 +447,32 @@ def merge_and_restore_linears(model) -> int:
             n_restored += 1
     logger.info("merge_and_restore_linears: restored %d Linear modules", n_restored)
     return n_restored
+
+
+# ── RotVQ weight caching (avoid recomputing k-means) ─────────────────
+
+def save_rotvq_weights(model, path: str) -> int:
+    """Save dequantized weights from all RotVQFakeQuantLinear modules.
+
+    Returns the number of modules saved.  The saved dict maps
+    ``"{layer_idx}.{name}"`` -> CPU float16 tensor.
+    """
+    import torch
+    weights = {}
+    decoder_layers = _get_decoder_layers(model)
+    for layer_idx, layer in enumerate(decoder_layers):
+        for name, module in layer.named_modules():
+            if isinstance(module, RotVQFakeQuantLinear):
+                key = f"{layer_idx}.{name}"
+                weights[key] = module.weight.data.detach().to("cpu").clone()
+    torch.save(weights, path)
+    logger.info("save_rotvq_weights: saved %d modules to %s", len(weights), path)
+    return len(weights)
+
+
+def load_rotvq_weights(path: str) -> dict:
+    """Load precomputed dequantized weights from file."""
+    import torch
+    weights = torch.load(path, map_location="cpu", weights_only=True)
+    logger.info("load_rotvq_weights: loaded %d modules from %s", len(weights), path)
+    return weights

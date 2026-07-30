@@ -1,6 +1,6 @@
 \relax 
 \@writefile{toc}{\contentsline {section}{Cross-Model Generalization (WikiText-2 PPL)}{1}{}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Cross-model WikiText-2 PPL across three architectures. Each block groups one model's FP16 baseline, AWQ@4, WSQ@4, and Q-agent at 3-bit (d=5) and 2-bit (d=8).}}{1}{}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Cross-model WikiText-2 PPL across three architectures. Each block groups one model's FP16 baseline, AWQ@4, WSQ@4, and Q-Agent at 3-bit (d=5) and 2-bit (d=8).}}{1}{}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{Edge Task Detailed Results and Response Comparison}{1}{}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{ChinaTravel: Multi-Step Travel Planning (Sample strat\_hard\_05, L4-hard)}{1}{}\protected@file@percent }
 \@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces ChinaTravel hard-difficulty sample (strat\_hard\_05) scores across four methods. Columns: parse, schema\_full\_pass, days\_correct, total score, and output status. Evaluated on Qwen3-14B at temperature=0.}}{2}{}\protected@file@percent }
@@ -13,17 +13,45 @@
 \@writefile{toc}{\contentsline {section}{QAT Training Details and Baseline Comparison}{4}{}\protected@file@percent }
 \citation{grattafiori2024llama3herdmodels}
 \@writefile{toc}{\contentsline {subsection}{Comparison with Static QAT Baseline (EfficientQAT)}{5}{}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces Static QAT (EfficientQAT) vs.\ Q-agent's LoRA-QAT on Llama-3.1-8B (w4g128). Rows compare PPL, trainable parameter ratio, training time, peak GPU memory, optimizer state, and deployment properties. Both trained on WikiText-2 (2,000 samples).}}{5}{}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces Static QAT (EfficientQAT) vs.\ Q-Agent's LoRA-QAT on Llama-3.1-8B (w4g128). Rows compare PPL, trainable parameter ratio, training time, peak GPU memory, optimizer state, and deployment properties. Both trained on WikiText-2 (2,000 samples).}}{5}{}\protected@file@percent }
 \citation{roux2025taperedoffpolicyreinforcestable}
-\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces Data volume sensitivity (Q-agent, WikiText-2 PPL$\downarrow $)}}{6}{}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces Data volume sensitivity (Q-Agent, WikiText-2 PPL$\downarrow $)}}{6}{}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{Data Volume Sensitivity Analysis}{6}{}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{Weight Absorption vs.\ Parameter-Attached Deployment}{6}{}\protected@file@percent }
 \@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces Weight absorption vs.\ parameter-attached deployment on Qwen3-14B 2-bit (WSQ+Rot+VQ, d=8). Three strategies: absorb into quantized weights (A), quantized base + FP16 LoRA (B), and FP16 merged upper bound (C). Trained with WikiText-2 QAT (2,000 samples, 1 epoch).}}{6}{}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{Learnable Trigger Strategy Hyperparameter Sensitivity}{6}{}\protected@file@percent }
 \@writefile{lot}{\contentsline {table}{\numberline {8}{\ignorespaces Trigger strategy comparison under simulated distribution drift (200 steps, 4 phases). Three strategies: fixed threshold, fixed period, and learnable trigger with varying $c_{\text  {trigger}}$. Columns: trigger count, average success rate, cumulative reward.}}{7}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{Online Adaptation: Detailed Curves and Difficulty Heatmap}{7}{}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Per-task adaptation curves over 1{,}500 episodes (15 rounds $\times $ 100 episodes/round). Four trigger strategies are compared: learned (ours, green), fixed threshold (blue), periodic (gray), and random (red). Dashed vertical lines mark adaptation triggers for the learned strategy. The learned trigger achieves comparable final scores while intervening less frequently.}}{7}{}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {9}{\ignorespaces Online adaptation summary across three edge tasks. ``Improvement'' is the score gain from initial to final round. ``Triggers'' counts how many of the 15 rounds activated adaptation. ``Efficiency'' = improvement $/$ triggers (higher means fewer interventions for the same gain).}}{8}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{Difficulty--Damage Amplification Analysis (Bootstrap CI)}{8}{}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {10}{\ignorespaces Relative damage $D_m(L)$ with 95\% bootstrap CI across difficulty levels on SimuHome (Qwen3-14B). ``Mono.'' column indicates whether damage is monotonically non-decreasing across L1$\to $L2$\to $L3. ``$\Delta D$'' shows the increment between adjacent levels. N/A = FP16 baseline score is 0.}}{8}{}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Left: final task scores across four trigger strategies. Right: trigger efficiency (score improvement per trigger). The random strategy has high efficiency only because it rarely triggers---its final score is consistently the lowest. The learned strategy achieves the best balance of high final score and moderate trigger count.}}{9}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{LoRA Placement Ablation: Diagnosis-Guided vs.\ Random vs.\ All Layers}{9}{}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Difficulty-stratified adaptation heatmap for the learned strategy. Each cell shows the score at a given adaptation round broken down by difficulty level. L1 (easiest) converges fastest; L3/L4 remain challenging but still improve over rounds, confirming that online adaptation benefits all difficulty tiers.}}{10}{}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {11}{\ignorespaces LoRA placement ablation on Qwen3-14B 2-bit (WSQ+Rot+VQ, d=8). Three arms with identical training budget except which layers have trainable LoRA. ``Static'' = pre-QAT baseline (LoRA=0).}}{10}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{FP16 vs.\ 2-bit Quantized Adaptation Comparison}{11}{}\protected@file@percent }
+\newlabel{sec:fp16_control}{{}{11}{}{enumi.4}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {12}{\ignorespaces FP16 vs.\ 2-bit quantized online adaptation (learned trigger, 15 rounds).}}{11}{}\protected@file@percent }
+\providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
+\newlabel{tab:fp16_vs_quant}{{12}{11}{}{table.12}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces FP16 vs.\ 2-bit quantized adaptation curves across three edge tasks. The shaded region marks the ``adaptation gap''---the additional benefit that LoRA-QAT provides to the quantized model beyond what FP16 gains.}}{11}{}\protected@file@percent }
+\newlabel{fig:fp16_vs_quant}{{4}{11}{}{figure.4}{}}
+\@writefile{toc}{\contentsline {section}{Multi-Seed Statistical Significance}{12}{}\protected@file@percent }
+\newlabel{sec:multiseed}{{}{12}{}{enumi.4}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {13}{\ignorespaces Multi-seed SimuHome online adaptation ($n=5$ seeds, mean $\pm $ std).}}{12}{}\protected@file@percent }
+\newlabel{tab:multiseed}{{13}{12}{}{table.13}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Multi-seed SimuHome adaptation curves ($n=5$). Shaded regions denote 95\% confidence intervals. The learned trigger achieves comparable final scores to periodic adaptation with fewer trigger events ($12.2$ vs.\ $15.0$).}}{12}{}\protected@file@percent }
+\newlabel{fig:multiseed}{{5}{12}{}{figure.5}{}}
+\citation{frantar2023gptq}
+\@writefile{toc}{\contentsline {section}{Cross-Model Generalization: Gemma 2 9B}{13}{}\protected@file@percent }
+\newlabel{sec:gemma_cross_model}{{}{13}{}{enumi.4}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {14}{\ignorespaces Gemma 2 9B SimuHome stratified evaluation (80 samples, 20 per level).}}{13}{}\protected@file@percent }
+\newlabel{tab:gemma_simuhome}{{14}{13}{}{table.14}{}}
 \bibstyle{aaai2027}
 \bibdata{paper_agent_appendix}
 \bibcite{chen2025efficientqatefficientquantizationawaretraining}{{1}{2025}{{Chen et~al.}}{{Chen, Shao, Xu, Wang, Gao, Zhang, and Luo}}}
-\bibcite{grattafiori2024llama3herdmodels}{{2}{2024}{{Grattafiori et~al.}}{{Grattafiori, Dubey, Jauhri, Pandey, Kadian, Al-Dahle, Letman, Mathur, Schelten, Vaughan et~al.}}}
-\bibcite{roux2025taperedoffpolicyreinforcestable}{{3}{2025}{{Roux et~al.}}{{Roux, Bellemare, Lebensold, Bergeron, Greaves, Fréchette, Pelletier, Thibodeau-Laufer, Toth, and Work}}}
-\gdef \@abspage@last{8}
+\bibcite{frantar2023gptq}{{2}{2023}{{Frantar et~al.}}{{Frantar, Ashkboos, Hoefler, and Alistarh}}}
+\bibcite{grattafiori2024llama3herdmodels}{{3}{2024}{{Grattafiori et~al.}}{{Grattafiori, Dubey, Jauhri, Pandey, Kadian, Al-Dahle, Letman, Mathur, Schelten, Vaughan et~al.}}}
+\bibcite{roux2025taperedoffpolicyreinforcestable}{{4}{2025}{{Roux et~al.}}{{Roux, Bellemare, Lebensold, Bergeron, Greaves, Fréchette, Pelletier, Thibodeau-Laufer, Toth, and Work}}}
+\gdef \@abspage@last{14}

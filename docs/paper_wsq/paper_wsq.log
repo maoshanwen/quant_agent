@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.6.7)  28 JUL 2026 17:20
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.6.7)  29 JUL 2026 19:04
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -266,11 +266,7 @@ File: t1ntxtlf.fd 2021/05/24 v1.1 font definition file for T1/ntx/tlf
 )
 LaTeX Font Info:    Font shape `T1/ntxtlf/m/n' will be
 (Font)              scaled to size 10.0pt on input line 37.
- (./paper_wsq.aux
-
-LaTeX Warning: Label `fig:method' multiply defined.
-
-)
+ (./paper_wsq.aux)
 \openout1 = `paper_wsq.aux'.
 
 LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 37.
@@ -334,22 +330,29 @@ LaTeX Font Info:    Trying to load font information for U+msb on input line 42.
  (/Users/sharon/Library/TinyTeX/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
-<figures/fig_intro_motivation.png, id=1, 982.872pt x 333.1647pt>
-File: figures/fig_intro_motivation.png Graphic file (type png)
-<use figures/fig_intro_motivation.png>
-Package pdftex.def Info: figures/fig_intro_motivation.png  used on input line 47.
-(pdftex.def)             Requested size: 203.48668pt x 68.97533pt.
+<figures/fig_intro_motivation_8b.png, id=1, 989.73766pt x 333.1647pt>
+File: figures/fig_intro_motivation_8b.png Graphic file (type png)
+<use figures/fig_intro_motivation_8b.png>
+Package pdftex.def Info: figures/fig_intro_motivation_8b.png  used on input line 47.
+(pdftex.def)             Requested size: 203.48668pt x 68.49747pt.
 
-Overfull \vbox (36.27644pt too high) has occurred while \output is active []
+Underfull \hbox (badness 1221) in paragraph at lines 54--55
+\T1/ntxtlf/m/n/10 is the most di-rect com-pres-sion method, and ex-ist-ing
+ []
 
 
-Underfull \vbox (badness 1783) has occurred while \output is active []
+Overfull \vbox (37.27644pt too high) has occurred while \output is active []
+
+LaTeX Font Info:    Font shape `T1/ntxtlf/m/it' will be
+(Font)              scaled to size 10.0pt on input line 56.
+
+Underfull \vbox (badness 1715) has occurred while \output is active []
 
  [1{/Users/sharon/Library/TinyTeX/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{/Users/sharon/Library/TinyTeX/texmf-dist/fonts/enc/dvips/newtx/ntx-ec-tlf.enc}
 
 
 
- <./figures/fig_intro_motivation.png>]
+ <./figures/fig_intro_motivation_8b.png>]
 LaTeX Font Info:    Trying to load font information for TS1+ntxtlf on input line 61.
  (/Users/sharon/Library/TinyTeX/texmf-dist/tex/latex/newtx/ts1ntxtlf.fd
 File: ts1ntxtlf.fd 2015/01/18 v1.0 fd file for TS1/ntxtlf
@@ -360,12 +363,7 @@ LaTeX Font Info:    Font shape `T1/ntxtlf/m/n' will be
 (Font)              scaled to size 10.95pt on input line 68.
 LaTeX Font Info:    Font shape `T1/ntxtlf/b/n' will be
 (Font)              scaled to size 10.95pt on input line 68.
-
-Underfull \hbox (badness 1348) in paragraph at lines 70--71
-\T1/ntxtlf/m/n/10 Two types of ``anoma-lies'' ex-ist in LLMs: ac-ti-va-tion
- []
-
-<figures/wsq_method.pdf, id=16, 558.88799pt x 438.00038pt>
+<figures/wsq_method.pdf, id=17, 558.88799pt x 438.00038pt>
 File: figures/wsq_method.pdf Graphic file (type pdf)
 <use figures/wsq_method.pdf>
 Package pdftex.def Info: figures/wsq_method.pdf  used on input line 82.
@@ -374,96 +372,74 @@ LaTeX Font Info:    Font shape `T1/ntxtlf/m/n' will be
 (Font)              scaled to size 7.0pt on input line 91.
 LaTeX Font Info:    Font shape `T1/ntxtlf/m/n' will be
 (Font)              scaled to size 5.0pt on input line 91.
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [2{/Users/sharon/Library/TinyTeX/texmf-dist/fonts/enc/dvips/tex-gyre/q-ts1.enc}]
-
-Package natbib Warning: Citation `simuhome2024' on page 3 undefined on input line 97.
-
-
-Underfull \hbox (badness 2529) in paragraph at lines 101--102
-\T1/ntxtlf/m/n/10 Ÿ3.1 leaves an ap-par-ent para-dox: jumps are input-
- []
-
-[3 <./figures/wsq_method.pdf>]
-Overfull \hbox (13.13661pt too wide) in paragraph at lines 137--154
+ [2{/Users/sharon/Library/TinyTeX/texmf-dist/fonts/enc/dvips/tex-gyre/q-ts1.enc} <./figures/wsq_method.pdf>] [3]
+Overfull \hbox (17.37563pt too wide) in paragraph at lines 135--152
  [][] 
  []
 
-File: figures/wsq_method.pdf Graphic file (type pdf)
-<use figures/wsq_method.pdf>
-Package pdftex.def Info: figures/wsq_method.pdf  used on input line 160.
-(pdftex.def)             Requested size: 239.39612pt x 195.13344pt.
-[4]
-LaTeX Font Info:    Trying to load font information for T1+pcr on input line 177.
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+LaTeX Font Info:    Trying to load font information for T1+pcr on input line 170.
  (/Users/sharon/Library/TinyTeX/texmf-dist/tex/latex/psnfss/t1pcr.fd
 File: t1pcr.fd 2001/06/04 font definitions for T1/pcr.
 )
-Underfull \hbox (badness 4132) in paragraph at lines 183--184
+Underfull \hbox (badness 4132) in paragraph at lines 176--177
 []\T1/ntxtlf/m/n/10 High-dimensional ex-ten-sion. Scalar WSQ sam-ples
  []
 
-[5{/Users/sharon/Library/TinyTeX/texmf-dist/fonts/enc/dvips/base/8r.enc}]
+[4{/Users/sharon/Library/TinyTeX/texmf-dist/fonts/enc/dvips/base/8r.enc}]
+Underfull \vbox (badness 10000) has occurred while \output is active []
 
-Package natbib Warning: Citation `matplotagent2024' on page 6 undefined on input line 197.
-
-
-Package natbib Warning: Citation `chinatravel2024' on page 6 undefined on input line 197.
-
-
-Package natbib Warning: Citation `simuhome2024' on page 6 undefined on input line 197.
-
-<figures/fig1_kurtosis_vs_depth.png, id=45, 578.16pt x 216.81pt>
+ [5]
+<figures/fig1_kurtosis_vs_depth.png, id=46, 578.16pt x 216.81pt>
 File: figures/fig1_kurtosis_vs_depth.png Graphic file (type png)
 <use figures/fig1_kurtosis_vs_depth.png>
-Package pdftex.def Info: figures/fig1_kurtosis_vs_depth.png  used on input line 226.
+Package pdftex.def Info: figures/fig1_kurtosis_vs_depth.png  used on input line 282.
 (pdftex.def)             Requested size: 239.39378pt x 89.77266pt.
-<figures/fig3_distribution_comparison.png, id=46, 578.16pt x 216.81pt>
+<figures/fig3_distribution_comparison.png, id=47, 578.16pt x 216.81pt>
 File: figures/fig3_distribution_comparison.png Graphic file (type png)
 <use figures/fig3_distribution_comparison.png>
-Package pdftex.def Info: figures/fig3_distribution_comparison.png  used on input line 233.
+Package pdftex.def Info: figures/fig3_distribution_comparison.png  used on input line 289.
 (pdftex.def)             Requested size: 239.39378pt x 89.77266pt.
-<figures/fig6_qq_plot.png, id=47, 1084.05pt x 289.08pt>
+<figures/fig6_qq_plot.png, id=48, 1084.05pt x 289.08pt>
 File: figures/fig6_qq_plot.png Graphic file (type png)
 <use figures/fig6_qq_plot.png>
-Package pdftex.def Info: figures/fig6_qq_plot.png  used on input line 244.
-(pdftex.def)             Requested size: 203.48668pt x 54.2597pt.
-[6 <./figures/fig1_kurtosis_vs_depth.png>]
-<figures/fig_mse_ppl_scatter.png, id=52, 596.9502pt x 277.5168pt>
+Package pdftex.def Info: figures/fig6_qq_plot.png  used on input line 300.
+(pdftex.def)             Requested size: 203.4739pt x 54.2597pt.
+ [6 <./figures/fig1_kurtosis_vs_depth.png>]
+<figures/fig_mse_ppl_scatter.png, id=53, 596.9502pt x 277.5168pt>
 File: figures/fig_mse_ppl_scatter.png Graphic file (type png)
 <use figures/fig_mse_ppl_scatter.png>
-Package pdftex.def Info: figures/fig_mse_ppl_scatter.png  used on input line 272.
-(pdftex.def)             Requested size: 239.39523pt x 111.2927pt.
+Package pdftex.def Info: figures/fig_mse_ppl_scatter.png  used on input line 328.
+(pdftex.def)             Requested size: 209.85568pt x 97.56001pt.
 LaTeX Font Info:    Font shape `T1/ntxtlf/b/n' will be
-(Font)              scaled to size 9.0pt on input line 290.
-<figures/fig_gptq_interaction.png, id=53, 548.89066pt x 243.18855pt>
+(Font)              scaled to size 9.0pt on input line 344.
+<figures/fig_gptq_interaction.png, id=54, 548.89066pt x 243.18855pt>
 File: figures/fig_gptq_interaction.png Graphic file (type png)
 <use figures/fig_gptq_interaction.png>
-Package pdftex.def Info: figures/fig_gptq_interaction.png  used on input line 299.
-(pdftex.def)             Requested size: 239.39366pt x 106.06445pt.
- [7 <./figures/fig3_distribution_comparison.png> <./figures/fig6_qq_plot.png> <./figures/fig_mse_ppl_scatter.png>]
-Underfull \hbox (badness 10000) in paragraph at lines 371--372
-\T1/ntxtlf/m/n/10 WSQ's quan-ti-za-tion pro-cess re-quires only a
+Package pdftex.def Info: figures/fig_gptq_interaction.png  used on input line 355.
+(pdftex.def)             Requested size: 220.19727pt x 97.55942pt.
+ [7 <./figures/fig3_distribution_comparison.png> <./figures/fig6_qq_plot.png> <./figures/fig_mse_ppl_scatter.png> <./figures/fig_gptq_interaction.png>]
+Underfull \hbox (badness 1194) in paragraph at lines 364--365
+\T1/ntxtlf/m/n/10 WSQ's quan-ti-za-tion re-quires only a \T1/pcr/m/n/10 searchsorted
  []
 
-[8 <./figures/fig_gptq_interaction.png>] [9
+
+Underfull \hbox (badness 2103) in paragraph at lines 368--369
+\T1/ntxtlf/m/n/10 the nor-mal weight distribution---and pro-posed WSQ,
+ []
+
+[8
 
 ] (./paper_wsq.bbl
-LaTeX Font Info:    Font shape `T1/ntxtlf/m/it' will be
-(Font)              scaled to size 10.0pt on input line 7.
- [10
-
-]
-Underfull \hbox (badness 2261) in paragraph at lines 155--158
-[]\T1/ntxtlf/m/n/10 Yang, A.; et al. 2024.  Qwen3 Tech-ni-cal Re-port.
+Underfull \hbox (badness 2334) in paragraph at lines 95--98
+[]\T1/ntxtlf/m/n/10 Lin, S.; Hilton, J.; and Evans, O. 2022.  Truth-
  []
 
-)
+[9
 
-Package natbib Warning: There were undefined citations.
-
-[11
+]) [10
 
 ] (./paper_wsq.aux)
  ***********
@@ -472,22 +448,22 @@ L3 programming layer <2020/03/25>
  ***********
 
 
-LaTeX Warning: There were multiply-defined labels.
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
 
  ) 
 Here is how much of TeX's memory you used:
- 7359 strings out of 469157
- 118747 string characters out of 5459492
- 551617 words of memory out of 5000000
- 36240 multiletter control sequences out of 15000+600000
+ 7380 strings out of 469157
+ 121603 string characters out of 5459492
+ 561369 words of memory out of 5000000
+ 36261 multiletter control sequences out of 15000+600000
  673118 words of font info for 82 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
- 89i,11n,117p,1956b,350s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 89i,11n,117p,2192b,384s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx9.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/symbols/msam10.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/tex-gyre/qtmr.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/urw/courier/ucrr8a.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/newtx/ztmb.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/newtx/ztmr.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/newtx/ztmri.pfb>
-Output written on paper_wsq.pdf (11 pages, 3033200 bytes).
+Output written on paper_wsq.pdf (10 pages, 3033031 bytes).
 PDF statistics:
- 161 PDF objects out of 1000 (max. 8388607)
- 91 compressed objects within 1 object stream
+ 158 PDF objects out of 1000 (max. 8388607)
+ 89 compressed objects within 1 object stream
  0 named destinations out of 1000 (max. 500000)
  36 words of extra memory for PDF output out of 10000 (max. 10000000)
 
