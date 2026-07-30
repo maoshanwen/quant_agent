@@ -150,6 +150,13 @@ def evaluate_simuhome_stratified(
                 prompt = tokenizer.apply_chat_template(
                     messages, tokenize=False, add_generation_prompt=True,
                 )
+            except Exception:
+                # Some models (e.g. Gemma) don't support system role;
+                # merge system prompt into user message and retry.
+                merged = [{"role": "user", "content": f"{SIMUHOME_SYSTEM_PROMPT}\n\n{user_msg}"}]
+                prompt = tokenizer.apply_chat_template(
+                    merged, tokenize=False, add_generation_prompt=True,
+                )
         else:
             prompt = f"{SIMUHOME_SYSTEM_PROMPT}\n\n{user_msg}\nAssistant:"
         return user_msg, prompt
