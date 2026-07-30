@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.6.7)  30 JUL 2026 10:47
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.6.7)  30 JUL 2026 15:54
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -276,29 +276,29 @@ File: figures/fig4_ablation_ladder.png Graphic file (type png)
 <use figures/fig4_ablation_ladder.png>
 Package pdftex.def Info: figures/fig4_ablation_ladder.png  used on input line 152.
 (pdftex.def)             Requested size: 469.75502pt x 291.37695pt.
- [3] (./paper_wsq_appendix.bbl [4 <./figures/fig4_ablation_ladder.png>]) [5] (./paper_wsq_appendix.aux)
+ [3]
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+[4 <./figures/fig4_ablation_ladder.png>] [5] [6] (./paper_wsq_appendix.bbl) [7] (./paper_wsq_appendix.aux)
  ***********
 LaTeX2e <2026-06-01>
 L3 programming layer <2026-05-26>
  ***********
-
-
-LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
-
  ) 
 Here is how much of TeX's memory you used:
- 5036 strings out of 469157
- 80533 string characters out of 5459492
- 497872 words of memory out of 5000000
- 34007 multiletter control sequences out of 15000+600000
+ 5045 strings out of 469157
+ 80856 string characters out of 5459492
+ 499065 words of memory out of 5000000
+ 34016 multiletter control sequences out of 15000+600000
  635617 words of font info for 70 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
  57i,9n,65p,928b,394s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx9.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr17.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmti10.pfb>
-Output written on paper_wsq_appendix.pdf (5 pages, 504621 bytes).
+Output written on paper_wsq_appendix.pdf (7 pages, 522478 bytes).
 PDF statistics:
- 95 PDF objects out of 1000 (max. 8388607)
- 55 compressed objects within 1 object stream
+ 103 PDF objects out of 1000 (max. 8388607)
+ 61 compressed objects within 1 object stream
  0 named destinations out of 1000 (max. 500000)
  11 words of extra memory for PDF output out of 10000 (max. 10000000)
 
