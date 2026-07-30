@@ -228,6 +228,7 @@ Section~A presented cross-architecture generalization on general benchmarks (Tab
 Method & bits & L1$\uparrow$ & L2$\uparrow$ & L3$\uparrow$ & L4$\uparrow$ & Overall$\uparrow$ \\
 \midrule
 \textbf{FP16} & 16 & 0.30 & 0.00 & 0.15 & 0.00 & 0.113 \\
+AWQ & 4 & 0.50 & 0.00 & 0.00 & 0.00 & 0.125 \\
 WSQ+QAT & 3 & 0.30 & 0.05 & 0.00 & 0.00 & 0.088 \\
 WSQ+QAT & 2 & \textbf{0.75} & 0.00 & 0.00 & 0.00 & \textbf{0.188} \\
 \bottomrule
@@ -237,9 +238,11 @@ WSQ+QAT & 2 & \textbf{0.75} & 0.00 & 0.00 & 0.00 & \textbf{0.188} \\
 \textbf{Key observations}:
 
 \begin{enumerate}
-\item \textbf{QAT amplification on L1}: WSQ 2-bit + QAT achieves L1=0.75, exceeding FP16's 0.30 by 2.5$\times$. This is the QAT effect: task-specific fine-tuning on quantized models can surpass the FP16 baseline on easy tasks, because QAT adapts the model's decision boundaries to the quantization-induced perturbation. The effect is architecture-independent, confirming that QAT's benefit generalizes from Qwen3 to Gemma 2.
+\item \textbf{QAT amplification on L1}: WSQ 2-bit + QAT achieves L1=0.75, exceeding FP16's 0.30 and AWQ@4's 0.50. This is the QAT effect: task-specific fine-tuning on quantized models can surpass both the FP16 baseline and 4-bit PTQ on easy tasks, because QAT adapts the model's decision boundaries to the quantization-induced perturbation. The effect is architecture-independent, confirming that QAT's benefit generalizes from Qwen3 to Gemma 2.
 
 \item \textbf{Difficulty amplification persists}: Despite the QAT boost at L1, all methods collapse at L2--L4 (scores $\leq 0.05$), confirming that task difficulty amplifies quantization damage regardless of architecture or training strategy. The cross-architecture consistency (Qwen3-14B in Table~\ref{tab:edge_supp}, Gemma 2 9B here) reinforces that difficulty amplification is a fundamental property of low-bit quantization, not an artifact of a specific model family.
+
+\item \textbf{AWQ vs.\ FP16}: AWQ@4 (Overall=0.125) slightly outperforms FP16 (0.113) on Gemma 2 9B, driven by L1 (0.50 vs.\ 0.30). However, AWQ loses L3 capability (0.00 vs.\ FP16's 0.15), suggesting that 4-bit weight-only quantization preserves easy-task performance but degrades multi-step reasoning---consistent with the difficulty amplification phenomenon.
 
 \item \textbf{3-bit vs.\ FP16}: WSQ 3-bit + QAT (Overall=0.088) is comparable to FP16 (0.113), with the gap concentrated at L3 (0.00 vs.\ 0.15). At L1, both achieve 0.30, indicating that 3-bit WSQ preserves easy-task capability on Gemma 2 9B---consistent with the main text's finding that WSQ 3-bit PPL (9.358) improves upon AWQ 4-bit PPL (20.332) on Gemma 2 9B (Table~2).
 \end{enumerate}
@@ -247,7 +250,7 @@ WSQ+QAT & 2 & \textbf{0.75} & 0.00 & 0.00 & 0.00 & \textbf{0.188} \\
 \textbf{Llama 3.1 8B.} Table~\ref{tab:llama_simuhome} extends the cross-architecture analysis to Llama 3.1 8B \citep{grattafiori2024llama3herdmodels} (RoPE + GQA), the third architecture in the main text's cross-model comparison.
 
 \begin{table}[h]
-\caption{SimuHome difficulty-stratified scores (Llama 3.1 8B, $n{=}20$ per level).}
+\caption{SimuHome difficulty-stratified scores (Llama 3.1 8B, $n{=}30$ per level).}
 \label{tab:llama_simuhome}
 \centering
 \small
@@ -257,6 +260,7 @@ Method & bits & L1$\uparrow$ & L2$\uparrow$ & L3$\uparrow$ & L4$\uparrow$ & Over
 \midrule
 \textbf{FP16} & 16 & 0.867 & 0.033 & 0.067 & 0.00 & 0.242 \\
 AWQ & 4 & 0.900 & 0.067 & 0.167 & 0.00 & 0.283 \\
+WSQ+QAT & 3 & 0.900 & 0.000 & 0.033 & 0.00 & 0.233 \\
 WSQ+QAT & 2 & \textbf{0.933} & 0.000 & 0.133 & 0.00 & \textbf{0.267} \\
 \bottomrule
 \end{tabular}
@@ -265,9 +269,11 @@ WSQ+QAT & 2 & \textbf{0.933} & 0.000 & 0.133 & 0.00 & \textbf{0.267} \\
 \textbf{Key observations}:
 
 \begin{enumerate}
-\item \textbf{L1 QAT super-iteration}: WSQ 2-bit + QAT achieves L1=0.933, exceeding not only FP16 (0.867) but also AWQ@4 (0.900)---despite using half the bits. This confirms that the QAT amplification effect (observed on Gemma 2 9B in Table~\ref{tab:gemma_simuhome}) generalizes to a third architecture with fundamentally different attention (RoPE + GQA vs.\ sliding window vs.\ QK-Norm).
+\item \textbf{L1 QAT super-iteration}: WSQ 2-bit + QAT achieves L1=0.933, exceeding not only FP16 (0.867) but also AWQ@4 (0.900) and WSQ 3-bit + QAT (0.900)---despite using half the bits of AWQ. This confirms that the QAT amplification effect (observed on Gemma 2 9B in Table~\ref{tab:gemma_simuhome}) generalizes to a third architecture with fundamentally different attention (RoPE + GQA vs.\ sliding window vs.\ QK-Norm).
 
-\item \textbf{L2 cliff-drop is architecture-invariant}: On Llama 3.1 8B, FP16 itself drops from 0.867 (L1) to 0.033 (L2)---a 96\% collapse. This is even more severe than Qwen3-14B (0.75$\to$0.70, 7\% drop) or Gemma 2 9B (0.30$\to$0.00), indicating that L2 difficulty is intrinsically challenging for Llama 3.1's architecture, independent of quantization. All quantized methods follow the same cliff-drop pattern, confirming that difficulty amplification is a structural property of the task, not an artifact of quantization.
+\item \textbf{L2 cliff-drop is architecture-invariant}: On Llama 3.1 8B, FP16 itself drops from 0.867 (L1) to 0.033 (L2)---a 96\% collapse. This is even more severe than Qwen3-14B (0.75$\to$0.70, 7\% drop) or Gemma 2 9B (0.30$\to$0.00), indicating that L2 difficulty is intrinsically challenging for Llama 3.1's architecture, independent of quantization. All quantized methods (AWQ, WSQ@3, WSQ@2) follow the same cliff-drop pattern, confirming that difficulty amplification is a structural property of the task, not an artifact of quantization.
+
+\item \textbf{WSQ@3 vs.\ AWQ@4}: WSQ 3-bit + QAT matches AWQ 4-bit at L1 (0.900 vs.\ 0.900) despite using 25\% fewer bits, but collapses more at L2--L3 (0.000/0.033 vs.\ 0.067/0.167). This suggests that on Llama 3.1 8B, 3-bit quantization preserves easy-task capability but degrades multi-step reasoning more than 4-bit AWQ---the same difficulty-amplification pattern observed across all architectures.
 
 \item \textbf{Cross-architecture summary}: Across all three architectures (Tables~\ref{tab:edge_supp}, \ref{tab:gemma_simuhome}, \ref{tab:llama_simuhome}), the pattern is consistent: (i) QAT boosts L1 beyond FP16, (ii) L2--L4 collapse regardless of method, (iii) WSQ with end-to-end refinement preserves partial capability at 2-bit where other methods collapse entirely. This three-architecture consistency validates the warped-space operator's architecture-agnostic design: $\hat{\mathbf{W}} = T^{-1}(Q_\Lambda(T(\mathbf{W})))$ transfers because the warp $T$ and lattice $\Lambda$ operate on weight distribution properties (Gaussianity, correlations) that are shared across transformer architectures.
 \end{enumerate}
