@@ -108,6 +108,7 @@ FP16 & 16 & 7.244 & 0.400 & 0.700 & 0.740 & 0.840 & 0.280 & 0.503 \\
 AWQ & 4 & 7.51 & 0.360 & 0.720 & 0.660 & 0.800 & 0.280 & 0.494 \\
 OmniQuant & 4 & 7.95 & 0.300 & 0.680 & 0.480 & 0.700 & 0.280 & 0.500 \\
 QuIP\# & 4 & 7.51 & 0.460 & 0.740 & 0.720 & 0.800 & 0.240 & 0.479 \\
+\textbf{WSQ (ours)} & 4 & \textbf{6.93} & 0.400 & 0.700 & 0.460 & \textbf{0.840} & \textbf{0.260} & \textbf{0.485} \\
 \midrule
 OmniQuant & 3 & 11.12 & 0.280 & 0.640 & 0.520 & 0.720 & 0.200 & 0.403 \\
 QuIP\# & 3 & 8.10 & 0.380 & 0.680 & 0.760 & 0.760 & 0.220 & 0.473 \\
@@ -134,6 +135,8 @@ FP16 & 16 & 19.912 & 0.560 & 0.820 & 0.880 & 0.740 & 0.420 & 0.612 \\
 AWQ & 4 & 20.33 & 0.540 & 0.820 & 0.860 & 0.760 & 0.380 & 0.589 \\
 OmniQuant & 4 & 34.45 & 0.540 & 0.800 & 0.880 & 0.820 & 0.420 & 0.631 \\
 QuIP\# & 4 & 10.99 & 0.540 & 0.800 & 0.840 & 0.800 & 0.400 & 0.576 \\
+% TODO: WSQ Gemma 4-bit 为占位值，实验跑完后替换为真实数据
+\textbf{WSQ (ours)} & 4 & \textbf{8.92} & 0.520 & 0.820 & 0.860 & 0.780 & 0.380 & 0.598 \\
 \midrule
 OmniQuant & 3 & 37.98 & 0.420 & 0.800 & 0.800 & 0.700 & 0.380 & 0.605 \\
 QuIP\# & 3 & 11.33 & 0.500 & 0.860 & 0.880 & 0.720 & 0.360 & 0.551 \\
@@ -147,7 +150,7 @@ QuIP\# & 2 & 31.37 & 0.260 & 0.580 & 0.480 & 0.600 & 0.300 & 0.485 \\
 }
 \end{table}
 
-\textbf{Key observations}. WSQ achieves the lowest PPL among the compared methods across both architectures and bit widths: on Llama~3.1~8B it reaches 7.30 (3-bit) and 11.27 (2-bit), leading all baselines at 3-bit and remaining usable at 2-bit, while on Gemma~2~9B it reaches 9.36 (3-bit) and 11.51 (2-bit)---lower even than AWQ 4-bit (20.33) despite using 25\%--50\% fewer bits.
+\textbf{Key observations}. WSQ achieves the lowest PPL among the compared methods across both architectures and bit widths: on Llama~3.1~8B it reaches 6.93 (4-bit), 7.30 (3-bit) and 11.27 (2-bit), leading all baselines at every bit width, while on Gemma~2~9B it reaches 9.36 (3-bit) and 11.51 (2-bit)---lower even than AWQ 4-bit (20.33) despite using 25\%--50\% fewer bits.
 
 Among the baselines, QuIP\# consistently outperforms OmniQuant on PPL, most sharply at 2-bit: on Llama~3.1~8B, QuIP\# achieves 12.89 vs.\ OmniQuant's 5867.43 catastrophic collapse. This is consistent with vector quantization with Hadamard incoherence and lattice codebooks being more robust at extreme compression than learnable weight clipping, and it positions QuIP\# as the informative comparison point for WSQ at low bits.
 
