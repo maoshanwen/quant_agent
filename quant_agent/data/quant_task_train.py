@@ -84,6 +84,22 @@ def _build_simuhome_messages(
     return messages
 
 
+def _merge_system_into_user(messages: list[dict]) -> list[dict]:
+    """把 system 消息合并进第一条 user (Gemma2 等不支持 system role 的模型)."""
+    merged: list[dict] = []
+    system_content = ""
+    for m in messages:
+        if m["role"] == "system":
+            system_content = m["content"]
+        elif m["role"] == "user" and system_content:
+            merged.append({"role": "user",
+                           "content": f"{system_content}\n\n{m['content']}"})
+            system_content = ""
+        else:
+            merged.append(m)
+    return merged
+
+
 def simuhome_episode_to_text(episode: dict, tokenizer=None) -> str:
     """SimuHome episode → SFT 文本.
 
@@ -93,18 +109,23 @@ def simuhome_episode_to_text(episode: dict, tokenizer=None) -> str:
     """
     if tokenizer is not None and getattr(tokenizer, "chat_template", None):
         messages = _build_simuhome_messages(episode, include_assistant=True)
-        try:
-            return tokenizer.apply_chat_template(
-                messages,
-                tokenize=False,
-                add_generation_prompt=False,
-                enable_thinking=False,    # Qwen3 关闭 reasoning, JSON 输出才可靠
-            )
-        except TypeError:
-            # 老版本 tokenizer 没有 enable_thinking 参数
-            return tokenizer.apply_chat_template(
-                messages, tokenize=False, add_generation_prompt=False,
-            )
+        for msgs in (messages, _merge_system_into_user(messages)):
+            try:
+                return tokenizer.apply_chat_template(
+                    msgs,
+                    tokenize=False,
+                    add_generation_prompt=False,
+                    enable_thinking=False,    # Qwen3 关闭 reasoning, JSON 输出才可靠
+                )
+            except TypeError:
+                # 老版本 tokenizer 没有 enable_thinking 参数
+                return tokenizer.apply_chat_template(
+                    msgs, tokenize=False, add_generation_prompt=False,
+                )
+            except Exception:
+                # 如 Gemma2 的 chat template 不支持 system role,
+                # 把 system 合并进 user 后重试
+                continue
 
     # Fallback: 原始拼接
     user_msg = _build_simuhome_user_msg(episode)
