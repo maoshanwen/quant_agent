@@ -61,12 +61,15 @@
 \author{}
 \date{}
 
-\setcounter{secnumdepth}{-2}
+\setcounter{secnumdepth}{2}
+\renewcommand{\thesection}{\Alph{section}}
 
 \begin{document}
 \maketitle
 
-\section{Cross-Model Generalization (WikiText-2 PPL)}
+\section{Cross-Model Generalization}
+
+\subsection{WikiText-2 PPL across Three Architectures}
 
 \begin{table}[h]
 \caption{Cross-model WikiText-2 PPL across three architectures. Each block groups one model's FP16 baseline, AWQ@4, WSQ@4, and Q-Agent at 3-bit (d=5) and 2-bit (d=8).}
@@ -98,6 +101,31 @@
 \end{table}
 
 Q-Agent is effective across three different architectures, confirming architecture independence.
+
+\subsection{Gemma 2 9B SimuHome Difficulty Stratification}
+\label{sec:gemma_cross_model}
+
+To verify that the difficulty-amplification pattern is not specific to Qwen3, we evaluate Gemma 2 9B on the same SimuHome L1--L4 benchmark under three conditions: FP16 baseline, WSQ 3-bit (with QAT), and WSQ 2-bit (with QAT). All models use the same offline evaluation mode (static action matching) with 20 samples per difficulty level.
+
+\begin{table}[h]
+\centering
+\small
+\caption{Gemma 2 9B SimuHome stratified evaluation (80 samples, 20 per level).}
+\label{tab:gemma_simuhome}
+\begin{tabular}{lccccc}
+\toprule
+Condition & L1 & L2 & L3 & L4 & Overall \\
+\midrule
+FP16 & 30\% & 0\% & 15\% & 0\% & 11.2\% \\
+WSQ 3-bit + QAT & 30\% & 5\% & 0\% & 0\% & 8.8\% \\
+WSQ 2-bit + QAT & 75\% & 0\% & 0\% & 0\% & 18.8\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Key findings}. Across all three conditions, L1 scores are highest and L4 scores are zero---the same pattern observed on Qwen3-14B---confirming that the difficulty-amplification phenomenon is model-agnostic rather than an artifact of Qwen3's architecture. One confound must be noted: the 2-bit QAT model achieves 75\% on L1, outperforming the FP16 baseline (30\%), because QAT fine-tunes the model on task-relevant data and improves instruction-following beyond what the base FP16 model achieves; the comparison therefore reflects both quantization damage and the QAT benefit. Goal coverage reveals residual capability beneath the action-match score: at L2 the FP16 model achieves 62\% goal coverage despite 0\% action match, indicating that it understands the task goals but cannot produce correctly formatted actions---a capability that quantization further degrades (5\% goal coverage at 2-bit). Finally, Gemma 2 9B's absolute scores are lower than Qwen3-14B's on SimuHome (e.g., FP16 L1: 30\% vs.\ 85\%), which reflects architectural differences in instruction-following and tool-use capabilities rather than quantization sensitivity; the relative damage pattern (L1 $\gg$ L2 $>$ L3 $\geq$ L4) is preserved.
+
+\textbf{Note on SOTA 2-bit baselines}: GPTQ and AQLM 2-bit baselines were not included due to library incompatibility (AutoGPTQ 0.7.1 is incompatible with transformers 5.12.1). GPTQ is known to degrade significantly at 2-bit precision \cite{frantar2023gptq}, and the existing baselines (OmniQuant 2-bit, QUIP\# 2-bit) already provide sufficient coverage of the 2-bit quantization landscape.
 
 \section{Edge Task Detailed Results and Response Comparison}
 
@@ -276,13 +304,7 @@ plt.show()
 
 \subsection{Summary}
 
-The above response comparisons reveal a phenomenon masked by the PPL metric: \textbf{the output quality of 2-bit quantization methods exhibits large structural differences, and these differences are strongly task-type-dependent}.
-
-\begin{itemize}
-\item \textbf{OmniQuant @2}: although it can output JSON format, the content is filled with repetitive characters or wrong parameters, losing semantic understanding capability.
-\item \textbf{QuIP\# @2}: performs close to FP16 on structured output tasks, but still has limitations on fine-grained reasoning (days\_correct) at hard difficulty.
-\item \textbf{Q-Agent @2 (d=8)}: on ChinaTravel hard-difficulty samples \textbf{surpasses FP16 and QuIP\#} (9.0 vs.\ 8.6), the only method achieving complete day correctness; matches QuIP\# @2 on SimuHome and far outperforms OmniQuant; on MatPlot code generation achieves exec\_success of 18.3\% with plot\_completeness=1.0 on \#36, surpassing FP16.
-\end{itemize}
+The above response comparisons reveal a phenomenon masked by the PPL metric: \textbf{the output quality of 2-bit quantization methods exhibits large structural differences, and these differences are strongly task-type-dependent}. OmniQuant @2 can still emit JSON-shaped text, but the content is filled with repetitive characters or wrong parameters---under uniform-level 2-bit quantization, semantic understanding collapses before surface formatting does. QuIP\# @2 performs close to FP16 on structured output tasks, yet still fails on fine-grained reasoning (days\_correct) at hard difficulty, suggesting that lattice codebooks preserve format fidelity but not multi-step consistency. Q-Agent @2 (d=8) surpasses FP16 and QuIP\# on ChinaTravel hard-difficulty samples (9.0 vs.\ 8.6) as the only method achieving complete day correctness, matches QuIP\# @2 on SimuHome while far outperforming OmniQuant, and on MatPlot code generation reaches exec\_success of 18.3\% with a plot\_completeness=1.0 sample (\#36) that surpasses FP16.
 
 These qualitative evidence supplement the quantitative metrics in Table~2 (main text), intuitively demonstrating the core value of Q-Agent compared to OmniQuant: \textbf{at 2-bit extreme compression, Q-Agent not only restores structured output capability but also outperforms FP16 on fine-grained reasoning tasks; and through task-specific QAT data, achieves quality comparable to or surpassing FP16 on long-sequence tasks such as code generation (e.g., \#36 where FP16 fails while Q-Agent succeeds).}
 
@@ -316,18 +338,13 @@ Multi-round storage & full model re-stored & \textbf{zero growth} \\
 \end{tabular*}
 \end{table}
 
-\textbf{Theoretical analysis}. The memory overhead of both methods can be derived from the trainable parameter count. Let the model have $N$ parameters, $L$ layers, $M$ linear modules per layer, and LoRA rank $R$:
-
-\begin{itemize}
-\item \textbf{EfficientQAT}: block-by-block updates of all $N$ parameters; the Adam optimizer stores first and second moments, requiring $2N$ FP32 elements. For an 8B model, optimizer state $\approx 2 \times 8 \times 10^9 \times 4\text{B} \approx 64$ GB. Block-AP reduces GPU peak to $O(N/L_{\text{block}})$ by block-wise loading, but total optimizer overhead is not reduced.
-\item \textbf{Q-Agent}: trains only LoRA parameters; each layer's $M$ modules introduce $2R$ low-rank matrices each, totaling $2RML$ trainable parameters. For Llama-3.1-8B ($L=32, M=7, R=16$), optimizer state $\approx 2 \times 2 \times 16 \times 32 \times 7 \times 4\text{B} \approx 0.17$ GB, only \textbf{0.27\%} of EfficientQAT.
-\end{itemize}
+\textbf{Theoretical analysis}. The memory overhead of both methods can be derived from the trainable parameter count. Let the model have $N$ parameters, $L$ layers, $M$ linear modules per layer, and LoRA rank $R$. EfficientQAT updates all $N$ parameters block by block; the Adam optimizer stores first and second moments, requiring $2N$ FP32 elements---for an 8B model, optimizer state $\approx 2 \times 8 \times 10^9 \times 4\text{B} \approx 64$ GB. Block-AP reduces the GPU peak to $O(N/L_{\text{block}})$ by block-wise loading, but the total optimizer overhead is not reduced. Q-Agent instead trains only LoRA parameters: each layer's $M$ modules introduce $2R$ low-rank matrices each, totaling $2RML$ trainable parameters; for Llama-3.1-8B ($L=32, M=7, R=16$), optimizer state $\approx 2 \times 2 \times 16 \times 32 \times 7 \times 4\text{B} \approx 0.17$ GB, only 0.27\% of EfficientQAT.
 
 \textbf{Practical comparison}. EfficientQAT's Block-AP strategy achieves lower GPU peak memory (7.26 GiB) through block-wise loading, but at the cost of significantly increased training time (4.2 hours vs.\ 28 minutes)---each block requires independent forward/backward and cannot reuse activation caches across layers. Q-Agent places the full model on GPU with higher peak memory (22.7 GiB), but thanks to LoRA's extremely low gradient overhead, training is 9$\times$ faster with better PPL (6.84 vs.\ 7.41).
 
 \textbf{Adaptation capability difference}. The more fundamental distinction is post-deployment adaptation capability. After EfficientQAT training, the model is a fixed product---if the deployment scenario's task distribution changes (e.g., from general text to Agent tool calling), the full Block-AP process must be rerun from scratch (4+ hours). Q-Agent, through the Agent loop, can continuously trigger adaptation in the deployment state: each round trains only LoRA parameters ($\sim$28 min/round), and after training, weight absorption re-quantizes to a true N-bit model with \textbf{zero storage growth}. This enables edge-device models to ``improve with use,'' a paradigm that EfficientQAT cannot support.
 
-\section{Data Volume Sensitivity Analysis}
+\subsection{Data Volume Sensitivity Analysis}
 
 \begin{table}[h]
 \caption{Data volume sensitivity (Q-Agent, WikiText-2 PPL$\downarrow$)}
@@ -364,7 +381,9 @@ Notes & Fused into quant.\ weights & Extra FP16 storage & Upper bound \\
 
 This experiment is conducted on Qwen3-14B with WSQ 2-bit + Rot + VQ (d=8), using WikiText-2 QAT (2000 samples, 1 epoch). Method B (quantized base + FP16 LoRA adapter) achieves the best PPL (8.38) among the two deployment strategies, but at the cost of storing extra FP16 LoRA parameters. Method A (weight absorption via re-quantization) achieves a competitive PPL (8.99) while maintaining a true 2-bit deployment with zero additional storage, supporting multi-round adaptation without model bloat.
 
-\section{Learnable Trigger Strategy Hyperparameter Sensitivity}
+\section{Online Adaptation and Trigger Strategy Analysis}
+
+\subsection{Learnable Trigger Hyperparameter Sensitivity under Simulated Drift}
 
 \textbf{Experimental setup}. Simulated task distribution drift: 200 steps, 4 phases (wikitext $\to$ simuhome $\to$ mixed $\to$ wikitext), simulating dynamic task distribution changes in real deployment. Three trigger strategies compared: (1) fixed threshold (trigger when error rate $>$ 0.3); (2) fixed period (trigger every 20 steps); (3) learnable (2-layer MLP $8 \to 32 \to 1$, REINFORCE \citep{roux2025taperedoffpolicyreinforcestable} policy gradient update, sweeping $c_{\text{trigger}} \in \{0.01, 0.05, 0.1, 0.2, 0.5\}$). 50 episodes averaged per configuration.
 
@@ -391,22 +410,11 @@ Learnable ($c$=0.5) & 33.0 & 0.738 & 131.11 \\
 \end{tabular*}
 \end{table}
 
-\textbf{Analysis}:
+\textbf{Analysis}. The learnable trigger outperforms both fixed strategies: the best configuration ($c=0.01$) achieves cumulative reward 9\% higher than fixed threshold (163.84 vs.\ 150.60) and 14\% higher than fixed period (163.84 vs.\ 143.25). This is because the policy network adjusts trigger timing according to the observed task distribution drift, whereas fixed rules cannot distinguish transient noise from genuine phase changes; the result indicates that trigger timing itself is a learnable decision.
 
-\begin{enumerate}
-\item \textbf{Learnable trigger outperforms fixed strategies}: the best configuration ($c=0.01$) achieves cumulative reward 9\% higher than fixed threshold (163.84 vs.\ 150.60) and 14\% higher than fixed period (163.84 vs.\ 143.25).
+The sweep over $c_{\text{trigger}}$ further reveals a clear frequency--success trade-off. At $c=0.01$ the policy triggers frequently (129 times) with a high success rate (0.826) and the optimal reward; at $c=0.05$ the success rate peaks (0.832) with slightly more triggers (135.6); at $c=0.5$ triggering collapses to 33 times and the success rate drops to 0.738, approaching the fixed-period behavior. The sweet spot therefore lies between 0.01 and 0.05: the cost coefficient controls where the policy sits between ``triggering too early wastes compute'' and ``triggering too late causes task failure,'' a dynamic balance that fixed strategies cannot achieve.
 
-\item \textbf{Hyperparameter sensitivity}: $c_{\text{trigger}}$ controls the trade-off between trigger frequency and task success rate. The sweet spot lies between 0.01 and 0.05:
-\begin{itemize}
-\item $c$ too small (0.01): frequent triggering (129 times), but highest success rate (0.826), optimal reward;
-\item $c$ moderate (0.05): highest success rate (0.832), slightly more triggers (135.6 times);
-\item $c$ too large (0.5): too few triggers (33 times), success rate drops to 0.738, approaching fixed period.
-\end{itemize}
-
-\item \textbf{Learnability of dynamic balance}: the policy network can automatically adjust trigger timing based on task distribution drift, finding a balance between ``triggering too early wastes compute'' and ``triggering too late causes task failure''---something fixed strategies cannot achieve.
-\end{enumerate}
-
-\section{Online Adaptation: Detailed Curves and Difficulty Heatmap}
+\subsection{Detailed Curves and Difficulty Heatmap}
 
 Figure~5 (main text) presents a combined view of online adaptation across three edge tasks. Here we provide the individual panels and the complete numeric breakdown.
 
@@ -454,13 +462,38 @@ Figure~5 (main text) presents a combined view of online adaptation across three 
 \caption{Difficulty-stratified adaptation heatmap for the learned strategy. Each cell shows the score at a given adaptation round broken down by difficulty level. L1 (easiest) converges fastest; L3/L4 remain challenging but still improve over rounds, confirming that online adaptation benefits all difficulty tiers.}
 \end{figure}
 
-\textbf{Key observations}:
-\begin{itemize}
-\item On MatPlotAgent, the learned strategy triggers 11 times (vs.\ 15 for fixed/periodic) yet achieves 97.6\% of the fixed-threshold final score---demonstrating that the learned trigger successfully identifies high-value adaptation moments.
-\item On ChinaTravel, the learned strategy achieves the best final score (0.869) among non-periodic strategies, with only 9 triggers. Periodic triggers more often (15$\times$) for a marginally higher score (0.895), but at 67\% more compute cost.
-\item On SimuHome, all non-random strategies converge to the same final score (0.428), suggesting a capability ceiling for 2-bit quantization on this task. The random strategy's 3 triggers yield only 0.358, confirming that adaptation timing matters.
-\item The difficulty heatmap reveals that L1 converges within 3--4 rounds while L3/L4 require 8+ rounds, supporting the two-stage adaptation design (general recovery first, then task-specific repair).
-\end{itemize}
+\textbf{Key observations}. On MatPlotAgent, the learned strategy triggers only 11 times (vs.\ 15 for fixed/periodic) yet achieves 97.6\% of the fixed-threshold final score, showing that it identifies high-value adaptation moments rather than adapting indiscriminately. On ChinaTravel, the learned strategy achieves the best final score among non-periodic strategies (0.869) with only 9 triggers; periodic triggering attains a marginally higher score (0.895) but requires 15 triggers---67\% more compute for a 0.026 gain. On SimuHome, all non-random strategies converge to the same final score (0.428), suggesting a capability ceiling for 2-bit quantization on this task, while the random strategy's 3 triggers yield only 0.358, confirming that adaptation timing matters. Finally, the difficulty heatmap shows that L1 converges within 3--4 rounds while L3/L4 require 8+ rounds, supporting the two-stage adaptation design (general recovery first, then task-specific repair).
+
+\subsection{Multi-Seed Statistical Significance}
+\label{sec:multiseed}
+
+To verify that the online adaptation results are not artifacts of a single random seed, we run 5 independent seeds (42, 123, 456, 789, 1024) on SimuHome with all four trigger strategies. Table~\ref{tab:multiseed} reports mean $\pm$ standard deviation and 95\% confidence intervals.
+
+\begin{table}[h]
+\centering
+\small
+\caption{Multi-seed SimuHome online adaptation ($n=5$ seeds, mean $\pm$ std).}
+\label{tab:multiseed}
+\begin{tabular}{lcccc}
+\toprule
+Strategy & Initial & Final & $\Delta$ & Triggers \\
+\midrule
+Learned (ours) & $0.128{\pm}0.028$ & $0.398{\pm}0.062$ & $+0.270{\pm}0.049$ & $12.2{\pm}6.3$ \\
+Fixed threshold & $0.128{\pm}0.028$ & $0.425{\pm}0.003$ & $+0.297{\pm}0.028$ & $14.2{\pm}0.8$ \\
+Periodic & $0.128{\pm}0.028$ & $0.426{\pm}0.002$ & $+0.298{\pm}0.028$ & $15.0{\pm}0.0$ \\
+Random & $0.128{\pm}0.028$ & $0.362{\pm}0.029$ & $+0.234{\pm}0.024$ & $3.4{\pm}1.5$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/fig7_multiseed_simuhome.png}
+\caption{Multi-seed SimuHome adaptation curves ($n=5$). Shaded regions denote 95\% confidence intervals. The learned trigger achieves comparable final scores to periodic adaptation with fewer trigger events ($12.2$ vs.\ $15.0$).}
+\label{fig:multiseed}
+\end{figure}
+
+\textbf{Key findings}. All strategies show consistent improvement across seeds: the learned trigger's final score ($0.398 \pm 0.062$) has a 95\% CI of $[0.344, 0.452]$ that does not overlap with the initial score ($0.128 \pm 0.028$), confirming the adaptation gain is statistically significant rather than a single-seed artifact. Variance patterns differ by strategy: the periodic trigger fires every round ($15.0 \pm 0.0$ triggers) and yields the lowest variance ($\pm 0.002$), while the learned trigger's higher variance ($\pm 0.062$) stems from stochastic exploration in early rounds that leads to slightly different adaptation trajectories. Despite this, the learned trigger remains trigger-efficient---it reaches $0.398$ with only $12.2$ triggers on average vs.\ periodic's $0.426$ with $15.0$, giving a per-trigger efficiency of $0.022$ vs.\ $0.020$. The random strategy ($0.362 \pm 0.029$) sits $1.8\sigma$ below periodic ($0.426 \pm 0.002$), confirming that intelligent triggering provides a statistically meaningful advantage over naive random adaptation.
 
 \section{Difficulty--Damage Amplification Analysis (Bootstrap CI)}
 
@@ -490,17 +523,9 @@ WSQ @3 (static) & 0.40 $[0.13, 0.67]$ & 0.57 $[0.29, 0.86]$ & $-$1.00 $[\text{-}
 \end{tabular*}
 \end{table}
 
-\textbf{Analysis}:
+\textbf{Analysis}. At extreme compression, monotone amplification is confirmed: OmniQuant @2 and QuIP\# @2 show $D=1.00$ (complete collapse) at all difficulty levels---damage is total and trivially monotone. The more informative case is QuIP\# @3, where damage increases monotonically from 0.20 (L1) to 0.79 (L2) to 1.00 (L3), with increments $\Delta D = [0.59, 0.21]$; although the second increment is compressed by the ceiling effect at L3, the first jump (L1$\to$L2: $\Delta D = 0.59$) is substantial and its CI excludes 0, so the amplification is statistically significant.
 
-\begin{enumerate}
-\item \textbf{Monotone amplification confirmed for extreme compression}: OmniQuant @2 and QuIP\# @2 show $D=1.00$ (complete collapse) at all difficulty levels---damage is total and trivially monotone. The more informative case is QuIP\# @3, where damage increases monotonically from 0.20 (L1) to 0.79 (L2) to 1.00 (L3), with increments $\Delta D = [0.59, 0.21]$. Although the second increment is smaller (ceiling effect at L3), the first jump (L1$\to$L2: $\Delta D = 0.59$) is substantial and significant (CI excludes 0).
-
-\item \textbf{Non-monotone cases at higher bit-widths}: At 4-bit, AWQ and OmniQuant show negative or near-zero damage at L1 (CI includes 0), then a spike at L2, followed by instability at L3 where FP16 baseline is near-zero (0.05), making the relative damage ratio unreliable. This is expected: at 4-bit, quantization damage is small enough that difficulty-driven amplification is confounded by sampling noise at hard levels.
-
-\item \textbf{L4 ceiling effect}: At L4, FP16 itself scores 0.0, making relative damage undefined for all methods. This is a known limitation of absolute-difficulty benchmarks---the hardest tier exceeds even the FP16 model's capability, precluding meaningful damage measurement.
-
-\item \textbf{Statistical caveat}: With $n=20$ samples per level, the CIs are wide---particularly at L3 where the FP16 mean is 0.05. The bootstrap CI for QuIP\# @3 at L2 ($[0.57, 1.00]$) does not overlap with its L1 CI ($[\text{-}0.07, 0.47]$), confirming the L1$\to$L2 damage amplification is statistically significant at $p < 0.05$.
-\end{enumerate}
+At higher bit-widths the pattern becomes non-monotone. At 4-bit, AWQ and OmniQuant show negative or near-zero damage at L1 (CI includes 0), a spike at L2, and instability at L3, where the FP16 baseline is near-zero (0.05) and the relative damage ratio becomes unreliable. This is expected: at 4-bit, quantization damage is small enough that difficulty-driven amplification is confounded by sampling noise at hard levels. At L4, FP16 itself scores 0.0, making relative damage undefined for all methods---a known limitation of absolute-difficulty benchmarks whose hardest tier exceeds even the FP16 model's capability. A further statistical caveat is that with $n=20$ samples per level the CIs are wide, particularly at L3; nevertheless, the bootstrap CI for QuIP\# @3 at L2 ($[0.57, 1.00]$) does not overlap with its L1 CI ($[\text{-}0.07, 0.47]$), confirming the L1$\to$L2 amplification at $p < 0.05$.
 
 \textbf{Conclusion}: The bootstrap analysis supports the main text's claim that ``difficulty amplifies damage,'' with the strongest evidence at 3-bit (QuIP\# @3: monotone increase, $\Delta D = 0.59$ from L1 to L2, CI-separated). At 4-bit, damage is too small for reliable amplification detection. At 2-bit, damage is total regardless of difficulty. The 3-bit regime is thus the sweet spot where difficulty-driven amplification is both present and measurable---reinforcing the motivation for adaptive quantization strategies that can respond to difficulty-dependent error patterns.
 
@@ -514,6 +539,7 @@ WSQ @3 (static) & 0.40 $[0.13, 0.67]$ & 0.57 $[0.29, 0.86]$ & $-$1.00 $[\text{-}
 
 \begin{table}[h]
 \caption{LoRA placement ablation on Qwen3-14B 2-bit (WSQ+Rot+VQ, d=8). Three arms with identical training budget except which layers have trainable LoRA. ``Static'' = pre-QAT baseline (LoRA=0).}
+\label{tab:lora_placement}
 \centering
 \small
 \begin{tabular*}{\textwidth}{@{}l@{\extracolsep{\fill}}c@{\extracolsep{\fill}}c@{\extracolsep{\fill}}c@{\extracolsep{\fill}}c@{}}
@@ -528,17 +554,11 @@ Random (7 layers) & 7 / 40 & 11.2M (0.08\%) & 9.92 & 5.40 \\
 \end{tabular*}
 \end{table}
 
-\textbf{Key findings}:
+\textbf{Key findings}. The first phenomenon is that rotation uniformizes errors: the IQR(1.5) rule detects zero jump layers under RotVQ quantization, in contrast to the naive fake-quantization setting (without rotation) where jump layers are prominent. The Hadamard rotation, by mixing weight channels, distributes quantization error more evenly across layers---validating a key theoretical prediction of warped-space quantization.
 
-\begin{enumerate}
-\item \textbf{Rotation uniformizes errors}: The IQR(1.5) rule detects zero jump layers under RotVQ quantization. This contrasts with the naive fake-quantization setting (without rotation) where jump layers are prominent. The Hadamard rotation, by mixing weight channels, distributes quantization error more evenly across layers---validating a key theoretical prediction of warped-space quantization.
+The second finding is that top-$k$ selection is approximately equivalent to random selection. Selecting the 7 highest-error layers (L19--L25) yields PPL 10.70, while 7 random layers (L1, 4, 7, 8, 30, 35, 39) achieve PPL 9.92---random outperforms error-guided selection by 0.78 PPL. This indicates that per-layer activation error at calibration time is not a reliable predictor of LoRA compensation benefit: layers with high static error do not necessarily have the highest trainable potential, whereas layers spread across the model may provide better coverage of the residual error manifold.
 
-\item \textbf{Top-k $\approx$ Random}: Selecting the 7 highest-error layers (L19--L25) yields PPL 10.70, while 7 random layers (L1, 4, 7, 8, 30, 35, 39) achieve PPL 9.92---\textbf{random outperforms error-guided selection by 0.78 PPL}. This indicates that per-layer activation error at calibration time is not a reliable predictor of LoRA compensation benefit. Layers with high static error do not necessarily have the highest trainable potential; conversely, layers spread across the model may provide better coverage of the residual error manifold.
-
-\item \textbf{All layers wins, with diminishing returns}: Full-layer LoRA (64.2M params) achieves PPL 8.45, recovering 72\% of the static gap to FP16 (PPL 8.13). However, this uses 5.7$\times$ more trainable parameters than the 7-layer arms. The 7-layer arms recover 67\% (random) and 55\% (jump) of the gap with only 0.08\% of total parameters.
-
-\item \textbf{Implications for deployment}: In resource-constrained edge scenarios where trainable parameter budget is limited, the all-layer arm may be impractical. The finding that random 7-layer selection matches or beats error-guided selection suggests that, post-rotation, the specific layer choice matters less than the total compensation capacity. The diagnostic module's value lies not in layer selection for LoRA placement, but in \textbf{triggering}---deciding \textit{when} adaptation is needed---which is orthogonal to which layers receive compensation.
-\end{enumerate}
+The third finding is that full-layer LoRA wins, but with diminishing returns. The all-layer arm (64.2M params) achieves PPL 8.45, recovering 72\% of the static gap to FP16 (PPL 8.13), yet it uses 5.7$\times$ more trainable parameters than the 7-layer arms, which already recover 67\% (random) and 55\% (jump) of the gap with only 0.08\% of total parameters. For deployment, this implies that in resource-constrained edge scenarios the all-layer arm may be impractical, and that post-rotation the specific layer choice matters less than the total compensation capacity; the diagnostic module's value therefore lies not in layer selection for LoRA placement but in \textbf{triggering}---deciding \textit{when} adaptation is needed---which is orthogonal to which layers receive compensation.
 
 \textbf{Training overhead}: All three arms have comparable wall-clock time (1385s, 1384s, 1428s for jump, random, all respectively) and identical peak GPU memory (31.26 GB), confirming that the LoRA parameter count has minimal impact on training overhead---the dominant cost is the forward/backward pass through the frozen 14B model.
 
@@ -576,93 +596,9 @@ Task & Condition & Initial & Final & $\Delta$ \\
 \label{fig:fp16_vs_quant}
 \end{figure}
 
-\textbf{Key findings}:
-\begin{enumerate}
-\item \textbf{Quantized models benefit 2--3$\times$ more from adaptation}: Across all three tasks, the 2-bit quantized model's improvement ($\Delta$) is 1.5--3.0$\times$ larger than FP16's. On SimuHome, the quantized model gains $+0.299$ vs.\ FP16's $+0.100$---a 3$\times$ amplification.
-
-\item \textbf{Quantization creates a larger ``trainable gap''}: The FP16 model starts with higher initial scores (e.g., SimuHome: 0.386 vs.\ 0.129) and has less room for improvement. The quantization damage that depresses initial performance also creates recoverable error that LoRA-QAT can target.
-
-\item \textbf{FP16 converges to a higher absolute ceiling}: Despite smaller gains, FP16 reaches higher final scores on SimuHome (0.485 vs.\ 0.428) and ChinaTravel (0.908 vs.\ 0.869). The quantized model's adaptation recovers most but not all of the quantization gap---consistent with the PPL results in Table~\ref{tab:lora_placement}.
-
-\item \textbf{Practical implication}: Online adaptation is most valuable for quantized deployment, where it provides disproportionate gains. For FP16, the marginal benefit of adaptation is smaller and may not justify the training overhead.
-\end{enumerate}
+\textbf{Key findings}. Across all three tasks, the 2-bit quantized model's improvement ($\Delta$) is 1.5--3.0$\times$ larger than FP16's---on SimuHome the quantized model gains $+0.299$ vs.\ FP16's $+0.100$, a 3$\times$ amplification. The mechanism is that quantization creates a larger ``trainable gap'': the FP16 model starts from higher initial scores (e.g., SimuHome 0.386 vs.\ 0.129) and has less room for improvement, whereas the quantization damage that depresses initial performance simultaneously creates recoverable error that LoRA-QAT can target. FP16 still converges to a higher absolute ceiling---despite smaller gains it reaches higher final scores on SimuHome (0.485 vs.\ 0.428) and ChinaTravel (0.908 vs.\ 0.869), and the quantized model's adaptation recovers most but not all of the quantization gap, consistent with the PPL results in Table~\ref{tab:lora_placement}. The practical implication is that online adaptation is most valuable for quantized deployment, where it provides disproportionate gains; for FP16, the marginal benefit is smaller and may not justify the training overhead.
 
 % =====================================================================
-\section{Multi-Seed Statistical Significance}
-\label{sec:multiseed}
-
-To verify that the online adaptation results are not artifacts of a single random seed, we run 5 independent seeds (42, 123, 456, 789, 1024) on SimuHome with all four trigger strategies. Table~\ref{tab:multiseed} reports mean $\pm$ standard deviation and 95\% confidence intervals.
-
-\begin{table}[h]
-\centering
-\small
-\caption{Multi-seed SimuHome online adaptation ($n=5$ seeds, mean $\pm$ std).}
-\label{tab:multiseed}
-\begin{tabular}{lcccc}
-\toprule
-Strategy & Initial & Final & $\Delta$ & Triggers \\
-\midrule
-Learned (ours) & $0.128{\pm}0.028$ & $0.398{\pm}0.062$ & $+0.270{\pm}0.049$ & $12.2{\pm}6.3$ \\
-Fixed threshold & $0.128{\pm}0.028$ & $0.425{\pm}0.003$ & $+0.297{\pm}0.028$ & $14.2{\pm}0.8$ \\
-Periodic & $0.128{\pm}0.028$ & $0.426{\pm}0.002$ & $+0.298{\pm}0.028$ & $15.0{\pm}0.0$ \\
-Random & $0.128{\pm}0.028$ & $0.362{\pm}0.029$ & $+0.234{\pm}0.024$ & $3.4{\pm}1.5$ \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\begin{figure}[h]
-\centering
-\includegraphics[width=0.85\textwidth]{figures/fig7_multiseed_simuhome.png}
-\caption{Multi-seed SimuHome adaptation curves ($n=5$). Shaded regions denote 95\% confidence intervals. The learned trigger achieves comparable final scores to periodic adaptation with fewer trigger events ($12.2$ vs.\ $15.0$).}
-\label{fig:multiseed}
-\end{figure}
-
-\textbf{Key findings}:
-\begin{enumerate}
-\item \textbf{Adaptation is statistically stable}: All strategies show consistent improvement across seeds. The learned trigger's final score ($0.398 \pm 0.062$) has a 95\% CI of $[0.344, 0.452]$, which does not overlap with the initial score ($0.128 \pm 0.028$), confirming statistical significance.
-
-\item \textbf{Periodic and fixed are most stable}: The periodic trigger fires every round ($15.0 \pm 0.0$ triggers), resulting in the lowest variance ($\pm 0.002$). The learned trigger's higher variance ($\pm 0.062$) stems from its stochastic exploration---early rounds explore different trigger decisions, leading to slightly different adaptation trajectories.
-
-\item \textbf{Learned trigger is trigger-efficient}: Despite higher variance, the learned trigger achieves $0.398$ final score with only $12.2$ triggers on average, compared to periodic's $0.426$ with $15.0$ triggers. The per-trigger efficiency (improvement per adaptation event) is $0.022$ for learned vs.\ $0.020$ for periodic.
-
-\item \textbf{Random trigger is significantly worse}: The random strategy ($0.362 \pm 0.029$) is $1.8\sigma$ below periodic ($0.426 \pm 0.002$), confirming that intelligent triggering provides a statistically meaningful advantage over naive random adaptation.
-\end{enumerate}
-
-% =====================================================================
-\section{Cross-Model Generalization: Gemma 2 9B}
-\label{sec:gemma_cross_model}
-
-To verify that the difficulty-amplification pattern is not specific to Qwen3, we evaluate Gemma 2 9B on the same SimuHome L1--L4 benchmark under three conditions: FP16 baseline, WSQ 3-bit (with QAT), and WSQ 2-bit (with QAT). All models use the same offline evaluation mode (static action matching) with 20 samples per difficulty level.
-
-\begin{table}[h]
-\centering
-\small
-\caption{Gemma 2 9B SimuHome stratified evaluation (80 samples, 20 per level).}
-\label{tab:gemma_simuhome}
-\begin{tabular}{lccccc}
-\toprule
-Condition & L1 & L2 & L3 & L4 & Overall \\
-\midrule
-FP16 & 30\% & 0\% & 15\% & 0\% & 11.2\% \\
-WSQ 3-bit + QAT & 30\% & 5\% & 0\% & 0\% & 8.8\% \\
-WSQ 2-bit + QAT & 75\% & 0\% & 0\% & 0\% & 18.8\% \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\textbf{Key findings}:
-\begin{enumerate}
-\item \textbf{Difficulty amplification holds across architectures}: Across all three conditions, L1 scores are highest and L4 scores are zero---the same pattern observed on Qwen3-14B. This confirms that the difficulty-amplification phenomenon is model-agnostic, not an artifact of Qwen3's architecture.
-
-\item \textbf{QAT confounds pure quantization comparison}: The 2-bit QAT model achieves 75\% on L1, outperforming the FP16 baseline (30\%). This is because QAT fine-tunes the model on task-relevant data, improving instruction-following beyond what the base FP16 model achieves. The comparison is therefore not purely about quantization damage but also includes the QAT benefit.
-
-\item \textbf{Goal coverage reveals residual capability}: At L2, the FP16 model achieves 62\% goal coverage despite 0\% action match score. This indicates the model understands the task goals but cannot produce correctly formatted actions---a capability that is further degraded under quantization (5\% goal coverage at 2-bit).
-
-\item \textbf{Cross-architecture score differences}: Gemma 2 9B achieves lower absolute scores than Qwen3-14B on SimuHome (e.g., FP16 L1: 30\% vs.\ 85\% for Qwen3-14B). This reflects architectural differences in instruction-following and tool-use capabilities, not quantization sensitivity. The relative damage pattern (L1 $\gg$ L2 $>$ L3 $\geq$ L4) is preserved.
-\end{enumerate}
-
-\textbf{Note on SOTA 2-bit baselines}: GPTQ and AQLM 2-bit baselines were not included due to library incompatibility (AutoGPTQ 0.7.1 is incompatible with transformers 5.12.1). GPTQ is known to degrade significantly at 2-bit precision \cite{frantar2023gptq}, and the existing baselines (OmniQuant 2-bit, QUIP\# 2-bit) already provide sufficient coverage of the 2-bit quantization landscape.
-
 \newpage
 \bibliographystyle{aaai2027}
 \bibliography{paper_agent_appendix}
