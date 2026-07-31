@@ -310,8 +310,6 @@ These qualitative evidence supplement the quantitative metrics in Table~2 (main 
 
 \section{QAT Training Details and Baseline Comparison}
 
-\textbf{Training configuration}. Adaptation parameter scale, learning rate, data ratio, training time, convergence curves, and other details (to be supplemented).
-
 \subsection{Comparison with Static QAT Baseline (EfficientQAT)}
 
 \textbf{Motivation}. Both Q-Agent and EfficientQAT \citep{chen2025efficientqatefficientquantizationawaretraining} involve quantization-aware training (QAT), but their design philosophies are fundamentally different: EfficientQAT is one-time static QAT that updates all model parameters block-by-block during training; Q-Agent trains only LoRA adapter parameters ($\sim$0.5\% trainable parameters) and achieves transparent deployment via weight absorption and re-quantization. This experiment aims to compare the two approaches' training overhead and adaptation capability from both practical and theoretical perspectives under controlled similar precision starting points.
