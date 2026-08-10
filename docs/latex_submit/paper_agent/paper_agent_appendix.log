@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.6.7)  30 JUL 2026 11:50
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.6.7)  1 AUG 2026 02:24
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -464,20 +464,20 @@ File: l3backend-pdftex.def 2026-02-18 L3 backend support: PDF output (pdfTeX)
 ) (./paper_agent_appendix.aux)
 \openout1 = `paper_agent_appendix.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 66.
-LaTeX Font Info:    ... okay on input line 66.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 66.
-LaTeX Font Info:    ... okay on input line 66.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 66.
-LaTeX Font Info:    ... okay on input line 66.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 66.
-LaTeX Font Info:    ... okay on input line 66.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 66.
-LaTeX Font Info:    ... okay on input line 66.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 66.
-LaTeX Font Info:    ... okay on input line 66.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 66.
-LaTeX Font Info:    ... okay on input line 66.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 67.
+LaTeX Font Info:    ... okay on input line 67.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 67.
+LaTeX Font Info:    ... okay on input line 67.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 67.
+LaTeX Font Info:    ... okay on input line 67.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 67.
+LaTeX Font Info:    ... okay on input line 67.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 67.
+LaTeX Font Info:    ... okay on input line 67.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 67.
+LaTeX Font Info:    ... okay on input line 67.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 67.
+LaTeX Font Info:    ... okay on input line 67.
  (/Users/sharon/Library/TinyTeX/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
 \scratchcounter=\count347
@@ -538,137 +538,137 @@ Package: upquote 2012/04/19 v1.3 upright-quote and grave-accent glyphs in verbat
 * \@reversemarginfalse
 * (1in=72.27pt=25.4mm, 1cm=28.453pt)
 
-LaTeX Font Info:    Trying to load font information for U+msa on input line 75.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 78.
 (/Users/sharon/Library/TinyTeX/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 75.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 78.
  (/Users/sharon/Library/TinyTeX/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
-)
+) [1
 
-LaTeX Warning: `h' float specifier changed to `ht'.
-
+{/Users/sharon/Library/TinyTeX/texmf-var/fonts/map/pdftex/updmap/pdftex.map}]
 \g__tcobox_out_iow=\write5
 \openout5 = `paper_agent_appendix.listing'.
 
-LaTeX Font Info:    Trying to load font information for OT1+zi4 on input line 140.
-(/Users/sharon/Library/TinyTeX/texmf-dist/tex/latex/inconsolata/ot1zi4.fd
+LaTeX Font Info:    Trying to load font information for OT1+zi4 on input line 165.
+ (/Users/sharon/Library/TinyTeX/texmf-dist/tex/latex/inconsolata/ot1zi4.fd
 File: ot1zi4.fd 2018/01/14 OT1/zi4 (Inconsolata)
 )
 LaTeX Font Info:    Font shape `OT1/zi4/m/n' will be
-(Font)              scaled to size 10.0pt on input line 140.
+(Font)              scaled to size 10.0pt on input line 165.
 LaTeX Font Info:    Font shape `OT1/zi4/m/n' will be
-(Font)              scaled to size 7.0pt on input line 140.
- (./paper_agent_appendix.listing) [1
-
-{/Users/sharon/Library/TinyTeX/texmf-var/fonts/map/pdftex/updmap/pdftex.map}]
-\openout5 = `paper_agent_appendix.listing'.
-
+(Font)              scaled to size 7.0pt on input line 165.
  (./paper_agent_appendix.listing)
 \openout5 = `paper_agent_appendix.listing'.
 
  (./paper_agent_appendix.listing)
-Overfull \hbox (1.89647pt too wide) in paragraph at lines 178--179
+\openout5 = `paper_agent_appendix.listing'.
+
+ (./paper_agent_appendix.listing) [2{/Users/sharon/Library/TinyTeX/texmf-dist/fonts/enc/dvips/inconsolata/i4-ot1-0.enc}]
+Overfull \hbox (1.89647pt too wide) in paragraph at lines 203--204
 \OT1/cmr/m/n/10 with cross-day or-der-ing er-rors (days[]correct=0.6). \OT1/cmr/bx/n/10 Q-Agent is the only one achiev-ing days[]correct=1.0\OT1/cmr/m/n/10 ,
  []
 
 
-Overfull \hbox (22.64987pt too wide) in paragraph at lines 180--181
+Overfull \hbox (22.64987pt too wide) in paragraph at lines 205--206
 []\OT1/cmr/bx/n/10 Commonsense rea-son-ing break-through (strat[]hard[]18, L3-hard)\OT1/cmr/m/n/10 : Q-Agent achieves cs[]attractions=1.0
  []
 
 
-Overfull \hbox (31.08475pt too wide) in paragraph at lines 180--181
+Overfull \hbox (31.08475pt too wide) in paragraph at lines 205--206
 \OT1/cmr/m/n/10 trac-tion visit on day 3 (cs[]attractions=1.0), with all three days' sched-ule or-der com-pletely cor-rect (days[]correct=1.0).
  []
 
-[2{/Users/sharon/Library/TinyTeX/texmf-dist/fonts/enc/dvips/inconsolata/i4-ot1-0.enc}]
 \openout5 = `paper_agent_appendix.listing'.
 
- (./paper_agent_appendix.listing)
+(./paper_agent_appendix.listing)
 \openout5 = `paper_agent_appendix.listing'.
 
- (./paper_agent_appendix.listing)
-Overfull \hbox (1.15138pt too wide) in paragraph at lines 219--220
+ (./paper_agent_appendix.listing) [3]
+Overfull \hbox (1.15138pt too wide) in paragraph at lines 244--245
 []\OT1/cmr/m/n/10 On the full 80 SimuHome sam-ples, Q-Agent achieves score$\OML/cmm/m/it/10 >$\OT1/cmr/m/n/10 0 on 14 sam-ples (17.5%) and ac-tion[]match=1.0
  []
 
 \openout5 = `paper_agent_appendix.listing'.
 
-(./paper_agent_appendix.listing) [3] [4{/Users/sharon/Library/TinyTeX/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc}]
-
-LaTeX Warning: `h' float specifier changed to `ht'.
-
-[5]
-
-LaTeX Warning: `h' float specifier changed to `ht'.
+(./paper_agent_appendix.listing) [4] [5]
+Overfull \hbox (2.57695pt too wide) in paragraph at lines 377--378
+[]\OT1/cmr/m/n/10 This ex-per-i-ment is con-ducted on Qwen3-14B with the 2-bit ro-ta-tion+VQ quan-tizer (d=8), us-ing WikiText-
+ []
 
 [6]
-<figures/fig5_online_adapt_curves.png, id=36, 968.418pt x 245.4771pt>
+<figures/fig5_online_adapt_curves.png, id=35, 968.418pt x 245.4771pt>
 File: figures/fig5_online_adapt_curves.png Graphic file (type png)
 <use figures/fig5_online_adapt_curves.png>
-Package pdftex.def Info: figures/fig5_online_adapt_curves.png  used on input line 415.
+Package pdftex.def Info: figures/fig5_online_adapt_curves.png  used on input line 418.
 (pdftex.def)             Requested size: 469.75502pt x 119.07497pt.
 
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-<figures/fig5_trigger_efficiency.png, id=38, 570.6921pt x 245.4771pt>
+<figures/fig5_trigger_efficiency.png, id=37, 570.6921pt x 245.4771pt>
 File: figures/fig5_trigger_efficiency.png Graphic file (type png)
 <use figures/fig5_trigger_efficiency.png>
-Package pdftex.def Info: figures/fig5_trigger_efficiency.png  used on input line 447.
+Package pdftex.def Info: figures/fig5_trigger_efficiency.png  used on input line 450.
 (pdftex.def)             Requested size: 469.75502pt x 202.06038pt.
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-<figures/fig5_difficulty_heatmap.png, id=39, 850.6179pt x 281.853pt>
+<figures/fig5_difficulty_heatmap.png, id=38, 850.6179pt x 281.853pt>
 File: figures/fig5_difficulty_heatmap.png Graphic file (type png)
 <use figures/fig5_difficulty_heatmap.png>
-Package pdftex.def Info: figures/fig5_difficulty_heatmap.png  used on input line 453.
+Package pdftex.def Info: figures/fig5_difficulty_heatmap.png  used on input line 456.
 (pdftex.def)             Requested size: 469.75502pt x 155.65613pt.
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-[7 <./figures/fig5_online_adapt_curves.png>] [8] [9 <./figures/fig5_trigger_efficiency.png>] [10 <./figures/fig5_difficulty_heatmap.png>]
-<figures/fig6_fp16_vs_quant.png, id=60, 1004.553pt x 281.853pt>
-File: figures/fig6_fp16_vs_quant.png Graphic file (type png)
-<use figures/fig6_fp16_vs_quant.png>
-Package pdftex.def Info: figures/fig6_fp16_vs_quant.png  used on input line 574.
-(pdftex.def)             Requested size: 469.75502pt x 131.8pt.
 
+Overfull \hbox (9.06052pt too wide) in paragraph at lines 460--461
+[]\OT1/cmr/bx/n/10 Key ob-ser-va-tions\OT1/cmr/m/n/10 . On Mat-PlotA-gent, the learned strat-egy trig-gers only 11 times (vs. 15 for fixed/periodic)
+ []
 
-LaTeX Warning: Reference `tab:lora_placement' on page 11 undefined on input line 585.
-
-[11 <./figures/fig6_fp16_vs_quant.png>]
-<figures/fig7_multiseed_simuhome.png, id=66, 498.4221pt x 317.988pt>
+[7 <./figures/fig5_online_adapt_curves.png>]
+<figures/fig7_multiseed_simuhome.png, id=45, 498.4221pt x 317.988pt>
 File: figures/fig7_multiseed_simuhome.png Graphic file (type png)
 <use figures/fig7_multiseed_simuhome.png>
-Package pdftex.def Info: figures/fig7_multiseed_simuhome.png  used on input line 615.
+Package pdftex.def Info: figures/fig7_multiseed_simuhome.png  used on input line 486.
 (pdftex.def)             Requested size: 399.29463pt x 254.74979pt.
- [12 <./figures/fig7_multiseed_simuhome.png>] [13] (./paper_agent_appendix.bbl) [14] (./paper_agent_appendix.aux)
+
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+[8] [9 <./figures/fig5_trigger_efficiency.png>]
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+<figures/fig6_fp16_vs_quant.png, id=54, 1004.553pt x 281.853pt>
+File: figures/fig6_fp16_vs_quant.png Graphic file (type png)
+<use figures/fig6_fp16_vs_quant.png>
+Package pdftex.def Info: figures/fig6_fp16_vs_quant.png  used on input line 555.
+(pdftex.def)             Requested size: 469.75502pt x 131.8pt.
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+[10 <./figures/fig5_difficulty_heatmap.png>] (./paper_agent_appendix.bbl) [11 <./figures/fig7_multiseed_simuhome.png>] [12 <./figures/fig6_fp16_vs_quant.png>] (./paper_agent_appendix.aux)
  ***********
 LaTeX2e <2026-06-01>
 L3 programming layer <2026-05-26>
  ***********
-
-
-LaTeX Warning: There were undefined references.
-
  ) 
 Here is how much of TeX's memory you used:
- 20708 strings out of 469157
- 413751 string characters out of 5459492
- 898585 words of memory out of 5000000
- 49378 multiletter control sequences out of 15000+600000
- 637012 words of font info for 75 fonts, out of 8000000 for 9000
+ 20698 strings out of 469157
+ 413560 string characters out of 5459492
+ 896632 words of memory out of 5000000
+ 49371 multiletter control sequences out of 15000+600000
+ 636332 words of font info for 73 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
- 98i,11n,108p,864b,1510s stack positions out of 10000i,1000n,20000p,200000b,200000s
-</Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/inconsolata/Inconsolata-zi4r.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx9.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr17.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmti10.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmti9.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/symbols/msam10.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/cm-super/sfrm1000.pfb>
-Output written on paper_agent_appendix.pdf (14 pages, 1184735 bytes).
+ 98i,10n,108p,1295b,1510s stack positions out of 10000i,1000n,20000p,200000b,200000s
+</Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/inconsolata/Inconsolata-zi4r.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx9.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr17.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb></Users/sharon/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmti10.pfb>
+Output written on paper_agent_appendix.pdf (12 pages, 1152546 bytes).
 PDF statistics:
- 151 PDF objects out of 1000 (max. 8388607)
- 90 compressed objects within 1 object stream
+ 128 PDF objects out of 1000 (max. 8388607)
+ 75 compressed objects within 1 object stream
  0 named destinations out of 1000 (max. 500000)
  38 words of extra memory for PDF output out of 10000 (max. 10000000)
 

@@ -490,40 +490,6 @@ Random & $0.128{\pm}0.028$ & $0.362{\pm}0.029$ & $+0.234{\pm}0.024$ & $3.4{\pm}1
 
 \textbf{Key findings}. All strategies show consistent improvement across seeds: the learned trigger's final score ($0.398 \pm 0.062$) has a 95\% CI of $[0.344, 0.452]$ that does not overlap with the initial score ($0.128 \pm 0.028$), confirming the adaptation gain is statistically significant rather than a single-seed artifact. Variance patterns differ by strategy: the periodic trigger fires every round ($15.0 \pm 0.0$ triggers) and yields the lowest variance ($\pm 0.002$), while the learned trigger's higher variance ($\pm 0.062$) stems from stochastic exploration in early rounds that leads to slightly different adaptation trajectories. Despite this, the learned trigger remains trigger-efficient---it reaches $0.398$ with only $12.2$ triggers on average vs.\ periodic's $0.426$ with $15.0$, giving a per-trigger efficiency of $0.022$ vs.\ $0.020$. The random strategy ($0.362 \pm 0.029$) sits $1.8\sigma$ below periodic ($0.426 \pm 0.002$), suggesting that informed triggering provides a meaningful advantage over naive random adaptation.
 
-\section{Difficulty--Damage Amplification Analysis (Bootstrap CI)}
-
-\textbf{Motivation}. The main text (Figure~3) observes that ``task difficulty disproportionately amplifies quantization damage.'' Here we provide the full statistical evidence with 95\% bootstrap confidence intervals.
-
-\textbf{Method}. For each quantization method $m$ and difficulty level $L \in \{L1, L2, L3, L4\}$, we compute the relative damage:
-$$D_m(L) = 1 - \frac{\text{score}_m(L)}{\text{score}_{\text{FP16}}(L)}$$
-using 20 samples per difficulty level on SimuHome (Qwen3-14B, temperature=0). We perform 10{,}000 bootstrap resamples to obtain 95\% CIs. Levels where $\text{score}_{\text{FP16}}(L)=0$ are marked as N/A (damage undefined).
-
-\begin{table}[h]
-\caption{Relative damage $D_m(L)$ with 95\% bootstrap CI across difficulty levels on SimuHome (Qwen3-14B). ``Mono.'' column indicates whether damage is monotonically non-decreasing across L1$\to$L2$\to$L3. ``$\Delta D$'' shows the increment between adjacent levels. N/A = FP16 baseline score is 0.}
-\centering
-\small
-\setlength{\tabcolsep}{3pt}
-\begin{tabular*}{\textwidth}{@{}l@{\extracolsep{\fill}}c@{\extracolsep{\fill}}c@{\extracolsep{\fill}}c@{\extracolsep{\fill}}c@{\extracolsep{\fill}}c@{}}
-\toprule
-\textbf{Method} & \textbf{$D(L1)$} & \textbf{$D(L2)$} & \textbf{$D(L3)$} & \textbf{Mono.} & \textbf{$\Delta D$} \\
-\midrule
-AWQ @4 & 0.00 $[\text{-}0.27, 0.27]$ & $-$0.21 $[\text{-}0.43, 0.00]$ & 0.00 $[\text{-}2.00, 1.00]$ & \textit{No} & --- \\
-OmniQuant @4 & $-$0.13 $[\text{-}0.33, 0.07]$ & 0.43 $[0.14, 0.71]$ & $-$2.00 $[\text{-}5.00, 1.00]$ & \textit{No} & --- \\
-OmniQuant @3 & 0.07 $[\text{-}0.20, 0.33]$ & 0.43 $[0.14, 0.71]$ & 0.00 $[\text{-}2.00, 1.00]$ & \textit{No} & --- \\
-OmniQuant @2 & 1.00 $[1.00, 1.00]$ & 1.00 $[1.00, 1.00]$ & 1.00 $[1.00, 1.00]$ & \checkmark & 0.00 \\
-QuIP\# @2 & 1.00 $[1.00, 1.00]$ & 1.00 $[1.00, 1.00]$ & 1.00 $[1.00, 1.00]$ & \checkmark & 0.00 \\
-QuIP\# @3 & 0.20 $[\text{-}0.07, 0.47]$ & 0.79 $[0.57, 1.00]$ & 1.00 $[1.00, 1.00]$ & \checkmark & \textbf{0.59, 0.21} \\
-Q-Agent @3 (static) & 0.40 $[0.13, 0.67]$ & 0.57 $[0.29, 0.86]$ & $-$1.00 $[\text{-}4.00, 1.00]$ & \textit{No} & --- \\
-\bottomrule
-\end{tabular*}
-\end{table}
-
-\textbf{Analysis}. At extreme compression, monotone amplification is confirmed: OmniQuant @2 and QuIP\# @2 show $D=1.00$ (complete collapse) at all difficulty levels---damage is total and trivially monotone. The more informative case is QuIP\# @3, where damage increases monotonically from 0.20 (L1) to 0.79 (L2) to 1.00 (L3), with increments $\Delta D = [0.59, 0.21]$; although the second increment is compressed by the ceiling effect at L3, the first jump (L1$\to$L2: $\Delta D = 0.59$) is substantial and its CI excludes 0, so the amplification is statistically significant.
-
-At higher bit-widths the pattern becomes non-monotone. At 4-bit, AWQ and OmniQuant show negative or near-zero damage at L1 (CI includes 0), a spike at L2, and instability at L3, where the FP16 baseline is near-zero (0.05) and the relative damage ratio becomes unreliable. This is expected: at 4-bit, quantization damage is small enough that difficulty-driven amplification is confounded by sampling noise at hard levels. At L4, FP16 itself scores 0.0, making relative damage undefined for all methods---a known limitation of absolute-difficulty benchmarks whose hardest tier exceeds even the FP16 model's capability. A further statistical caveat is that with $n=20$ samples per level the CIs are wide, particularly at L3; nevertheless, the bootstrap CI for QuIP\# @3 at L2 ($[0.57, 1.00]$) does not overlap with its L1 CI ($[\text{-}0.07, 0.47]$), confirming the L1$\to$L2 amplification at $p < 0.05$.
-
-\textbf{Conclusion}: The bootstrap analysis supports the main text's claim that ``difficulty amplifies damage,'' with the strongest evidence at 3-bit (QuIP\# @3: monotone increase, $\Delta D = 0.59$ from L1 to L2, CI-separated). At 4-bit, damage is too small for reliable amplification detection. At 2-bit, damage is total regardless of difficulty. The 3-bit regime is thus the sweet spot where difficulty-driven amplification is both present and measurable---reinforcing the motivation for adaptive quantization strategies that can respond to difficulty-dependent error patterns.
-
 \section{LoRA Placement Ablation: Diagnosis-Guided vs.\ Random vs.\ All Layers}
 
 \textbf{Motivation}. The main text claims that ``compensators are deployed specifically on diagnosis-identified jump layers.'' This experiment tests whether diagnostic layer selection yields better PPL recovery than random selection or full-layer training, under a controlled training budget.
