@@ -116,3 +116,12 @@
 ## 五、补充实验计划
 
 （待补充）
+
+## 六、实验环境
+
+- **SSH 主机**：`quant_agent`
+- **远程项目路径**：`/home/wangsf/maosw/quant_agent/`
+- **GPU**：2 × NVIDIA A100-SXM4-40GB
+- **Conda 环境**：`quant_agent`（激活命令：`conda activate quant_agent`）
+- **模型路径**：`/home/wangsf/maosw/used/model/` 下
+- **代码同步**：远程无法访问 GitHub，本地修改后通过 `scp` 直传对应文件到远程路径
