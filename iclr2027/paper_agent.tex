@@ -1,0 +1,281 @@
+\documentclass{article} % For LaTeX2e
+\usepackage{iclr2027_conference,times}
+
+% Optional math commands from https://github.com/goodfeli/dlbook_notation.
+\input{math_commands.tex}
+
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{graphicx}
+
+\title{Task-Adaptive Quantization for Edge LLMs: Learning to Improve Quantized Models Through Use}
+
+% Authors must not appear in the submitted version. They should be hidden
+% as long as the \iclrfinalcopy macro remains commented out below.
+% Non-anonymous submissions will be rejected without review.
+
+\author{Anonymous Authors}
+
+%\iclrfinalcopy % Uncomment for camera-ready version, but NOT for submission.
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Quantizing large language models to 2--4 bit enables edge deployment, but existing methods treat quantization as irreversible one-time compression with permanent quality loss. We propose a new paradigm: quantized models can self-improve through continuous use. We design Q-Agent, an autonomous system that orchestrates the adaptive quantization process. Its diagnostic frontend tracks per-layer activation errors during compression, identifies ``jump layers'' via outlier detection, and pinpoints the key neurons driving degradation---enabling targeted precision allocation rather than uniform compression. A learnable trigger decides when to re-engage via contextual bandit; adaptation trains low-rank compensators under fake-quant noise and re-quantizes increments into weights, preserving true N-bit deployment. On edge Agent tasks, the 2-bit model improves from a static SimuHome score of~0.15 to~0.44 over 1500 episodes of online adaptation; the learnable trigger reduces interventions by 30\% with no performance loss. A key finding is that task difficulty amplifies quantization damage---performance gaps between methods widen sharply as difficulty increases, a dimension invisible to standard perplexity benchmarks.
+\end{abstract}
+
+\section{Introduction}
+
+Large language models (LLMs) have made significant progress in natural language understanding, reasoning, and generation, but their massive parameter count (billions to hundreds of billions) severely limits deployment on resource-constrained edge devices. Model quantization---compressing FP16/BF16 weights to low-bit representations---is one of the most direct solutions. Existing methods fall into two families. Post-training quantization (PTQ), such as GPTQ~\citep{frantar2023gptqaccurateposttrainingquantization}, AWQ~\citep{lin2024awqactivationawareweightquantization}, and QuIP\#~\citep{tseng2024quipbetterllmquantization}, determines compression parameters once from a calibration set and achieves near-lossless compression at 4-bit. Quantization-aware training (QAT), such as QLoRA~\citep{dettmers2023qloraefficientfinetuningquantized} and EfficientQAT~\citep{chen2025efficientqatefficientquantizationawaretraining}, trains under simulated noise to push further into 3--2-bit regimes. However, both families share a fundamental limitation: they produce a static model whose quality is fixed at deployment time, blind to the task distribution it will actually serve.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/agent_intro.pdf}
+\caption{Left: the traditional paradigm---quantization compresses FP16 to a static N-bit model in one step, with quality declining irreversibly after deployment (curve below). Right: our paradigm---the same N-bit model enters a closed loop of deploy, observe, decide, adapt, and re-quantize, where each adaptation round lifts quality (ascending curve below).}
+\end{figure}
+
+When pushed to 2-bit, both families suffer severe quality degradation that demands proportionally larger compensation effort---the static model's quality degrades irreversibly after deployment (Figure~1). This paradigm ignores two key realities:
+Edge task distributions are dynamic: the actual task types that users employ change over time, and fixed quantization configurations cannot optimize for specific task domains. Quantization damage is task-selective: the same quantization method may perform well on simple tasks but degrade sharply on complex tasks---this ``difficulty amplification effect'' (Figure~3) cannot be mitigated in one-time quantization.
+
+This raises a central question: can a quantized model autonomously detect its own capability gaps and self-repair under deployment-time constraints? We argue that what is needed is not a better one-time compression recipe, but a system that treats quantization as the beginning of a continuous improvement process. To this end, we propose Q-Agent, built on three components that directly address the two realities above. First, diagnosis-driven quantization addresses task-selective damage: it tracks per-layer activation errors during compression, identifies ``jump layers'' via outlier detection, and pinpoints the key neurons driving degradation---enabling targeted precision repair. Second, an autonomous agent addresses dynamic task distributions: it monitors task performance, deciding when to trigger adaptation and which data to select---forming a ``deploy $\to$ observe $\to$ trigger $\to$ adapt $\to$ redeploy'' self-evolution loop where the trigger strategy itself is learnable. Third, upon trigger, quantization-aware adaptation trains low-rank compensators under deployment-time quantization noise; these compensators are deployed specifically on diagnosis-identified jump layers, directly repairing the neurons causing degradation. After training, weight absorption and re-quantization fuse the learned compensation back into quantized weights, preserving true N-bit storage and inference efficiency. Critically, Q-Agent does not replace QAT but transforms it into a triggered, on-device, diagnosis-directed incremental repair: unlike conventional offline QAT that trains once before deployment, here training is activated only when the trigger fires and compensators are placed precisely where diagnosis identifies damage. Unlike online fine-tuning or test-time adaptation that indiscriminately update all parameters, Q-Agent pinpoints which specific neurons to repair; the trigger learns intervention timing from deployment feedback without manually labeled data, while adaptation uses task reward signals as training supervision.
+The main contributions of this paper are threefold:
+
+\begin{itemize}
+\item \textbf{New paradigm}: proposing the paradigm of ``quantized models improve through use''---treating quantization as a starting point rather than an endpoint, enabling quantized models to evolve with task distribution through a ``deploy $\to$ observe $\to$ trigger $\to$ adapt $\to$ redeploy'' loop, distinct from traditional one-time quantization and offline QAT.
+
+\item \textbf{Stratified evaluation of edge tasks}: systematically evaluating quantization methods on three edge Agent benchmarks with stratified difficulty, constructing difficulty-sensitive evaluation dimensions that reveal capability gaps which general benchmarks such as PPL/MMLU substantially underestimate.
+
+\item \textbf{Difficulty amplification principle}: we identify that task difficulty disproportionately amplifies quantization damage---methods with similar PPL diverge by more than 5$\times$ on high-difficulty tasks (SimuHome stratification + cross-model validation), exposing a capability dimension that standard perplexity benchmarks largely underestimate and characterizing the regime where Agent adaptation is most effective.
+\end{itemize}
+
+\section{Related Work}
+
+\textbf{Quantization.} Post-Training Quantization (PTQ) spans four lines. (1) Reconstruction-based rounding: GPTQ \citep{frantar2023gptqaccurateposttrainingquantization}. (2) Salient-/outlier-aware and sensitivity-based protection: AWQ \citep{lin2024awqactivationawareweightquantization}, SpQR \citep{dettmers2023spqrsparsequantizedrepresentationnearlossless}, SqueezeLLM \citep{kim2024squeezellmdenseandsparsequantization}, and Mao et al.\ \citep{mao2026no}. (3) Rotation/incoherence processing: QuIP\# \citep{tseng2024quipbetterllmquantization}, QuaRot \citep{Ashkboos2024QuaRotO4}, SpinQuant \citep{liu2025spinquantllmquantizationlearned}, and the rotation trick \citep{fifty2025restructuringvectorquantizationrotation}. (4) Equivalent-transform/difficulty-migration: OmniQuant \citep{shao2024omniquantomnidirectionallycalibratedquantization} and SmoothQuant \citep{xiao2024smoothquantaccurateefficientposttraining}. Quantization-Aware Training (QAT) inserts fake-quantization during training: adapter-based QLoRA \citep{dettmers2023qloraefficientfinetuningquantized}, QA-LoRA \citep{xu2023qaloraquantizationawarelowrankadaptation}, LoftQ \citep{li2023loftqlorafinetuningawarequantizationlarge}, and EfficientQAT \citep{chen2025efficientqatefficientquantizationawaretraining} for extreme low-bit regimes.
+Despite their diversity, these methods share one assumption: quantization parameters are set once and frozen. This leaves two blind spots. First, calibration or training data is a snapshot of one task distribution, so a deployed model cannot adapt as the actual distribution drifts. Second, all optimize a compression-time proxy (reconstruction error or perplexity) and thus underestimate how damage scales with downstream task difficulty. Notably, the sensitivity-based line (SpQR, SqueezeLLM, Mao et al.) locates fragile weights to protect them statically at compression, and QA-LoRA absorbs adapters into weights in a single offline pass. Q-Agent repurposes both ideas dynamically: it treats quantization as a starting point, diagnosing capability gaps and repairing them from deployment feedback---triggered, multi-round, and folded back into N-bit weights---so the quantized model self-improves through continuous use.
+
+\textbf{Edge Task Evaluation.} Existing quantization evaluation focuses on general benchmarks---WikiText-2 \citep{merity2016pointersentinelmixturemodels} perplexity, MMLU \citep{hendrycks2021measuringmassivemultitasklanguage}---which measure overall language quality but cannot reflect task completion capability in real edge deployments. Agent benchmarks such as MatPlotAgent \citep{chen2026coda}, ChinaTravel \citep{shao2025chinatravel}, and SimuHome \citep{DBLP:journals/corr/abs-2509-24282} have emerged, yet are primarily used to evaluate FP16 models; few works systematically evaluate quantization methods on them, let alone analyze how difficulty amplifies damage---a gap this paper aims to fill.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/agent_method.pdf}
+\caption{Three columns correspond to the three method components. Left: diagnosis-driven quantization---weight matrix, layer-wise error tracking, jump-layer detection, and two repair strategies (protect\_neurons, bump\_bits). Center: learnable trigger---an 8-dimensional state feeds a $<$1K-parameter policy network that outputs a trigger probability. Right: quantization-aware adaptation---fake-quant training with frozen base weights and trainable LoRA, followed by weight absorption and re-quantization to a true N-bit model. The dashed arrow at the bottom closes the loop from deployment back to diagnosis.}
+\end{figure*}
+
+\section{Method}
+
+The core difficulty of quantization lies in the highly uneven distribution of errors; uniform precision allocation inevitably over-damages sensitive regions and wastes budget on insensitive ones. Therefore, every decision in the system should have a diagnostic basis. Figure~2 illustrates Q-Agent's overall workflow: diagnosis identifies where to repair, a learned trigger decides when to act, and adaptation repairs under deployment-time noise, with the result absorbed back into true N-bit weights---forming a closed loop that enables the model to self-improve through continuous use.
+
+\subsection{Diagnosis-Driven Quantization}
+
+Existing quantization methods are static in precision allocation: they analyze once with a fixed calibration set, decide which channels or layers to protect, and then apply this uniformly to all inputs. AWQ \citep{lin2024awqactivationawareweightquantization} uses calibration-set activation magnitude statistics, and HAWQ \citep{dong2019hawqv2hessianawaretraceweighted} uses Hessian trace to measure layer sensitivity---both answer ``which channels matter,'' but implicitly assume that importance is fixed.
+
+This assumption does not fully hold. The same neuron may be an outlier for input A but normal for input B. Our experiments on Llama-3.1-8B \citep{grattafiori2024llama3herdmodels} verify this: across three different-domain datasets, the cross-dataset top-50 anomalous neuron overlap varies by layer---shallow layers (L6) are stable (100\%), while the tail jump layer (L30) drops to 50.8\%, meaning $\sim$49\% of anomalous neurons change with input. This indicates anomalous neurons have significant input dependence: shallow-layer anomalies are structure-dominated, while jump-layer anomalies vary dynamically. Static methods can only capture shallow-layer stable anomalies and remain blind to input-dependent varying ones.
+
+We propose a dynamic diagnosis approach: instead of relying on offline statistics from a fixed calibration set, we observe error propagation in real time during the quantization process and make decisions based on the runtime error distribution. Specifically, we track the activation error propagation curve layer-by-layer. Let the pre-quantization activation of layer $l$ be $\mathbf{a}^{(l)}$ and the post-quantization activation be $\tilde{\mathbf{a}}^{(l)}$; the layer error is $e^{(l)} = \| \mathbf{a}^{(l)} - \tilde{\mathbf{a}}^{(l)} \|$. Treating the error set $\{e^{(l)}\}_{l=1}^{L}$ of all layers as a distribution, we use Tukey's IQR rule to detect outliers: let $Q_1$ and $Q_3$ be the first and third quartiles of the error distribution, $\text{IQR} = Q_3 - Q_1$; when a layer's error exceeds $Q_3 + 1.5 \times \text{IQR}$, it is marked as a jump layer---its error significantly deviates from the bulk distribution, indicating abnormally large damage accumulation.
+
+After locating jump layers, we perform per-neuron attribution to identify the key neurons contributing the most. For the $i$-th neuron in jump layer $l$, we define its error contribution as $e_i^{(l)} = |a_i^{(l)}| \cdot |\delta_i^{(l)}|$, where $a_i^{(l)}$ is the activation magnitude of that neuron and $\delta_i^{(l)}$ is the error gradient backpropagated to it. This metric simultaneously accounts for activation magnitude (larger activations produce larger quantization errors) and gradient sensitivity (neurons with greater output impact have more critical quantization damage), thereby unifying ``outliers'' and ``important values'' in a single framework. We select the top-$k$ neurons by contribution as jump neurons, keeping the rest at low bit. Unlike HAWQ \citep{dong2019hawqv2hessianawaretraceweighted}, which uses Hessian trace as a static prior before training, we dynamically observe error accumulation during compression and drill down to neuron-level attribution. This captures both stable anomalies (no misses) and input-dependent varying anomalies, providing more comprehensive coverage than static analysis.
+
+After diagnosis, the repair strategy naturally emerges. We define two levels of repair action: protect\_neurons elevates the diagnosed $k$ jump neurons to high precision (e.g., 4-bit) while keeping the rest of the same layer at the original low bit (e.g., 2-bit), achieving input-adaptive neuron-level mixed precision; when protect\_neurons fails to eliminate the jump, it escalates to bump\_bits, elevating the entire layer to high precision as a coarse-grained fallback. This differs from static layer-level mixed precision---the latter always elevates entire layers by a fixed strategy regardless of input, whereas our strategy each time only precisely elevates the few jump neurons currently diagnosed. Our experiments show this reduces bit overhead by 40\% (0.25 vs.\ 0.40 bit/layer) at similar PPL recovery.
+
+\subsection{Learnable Adaptation Trigger}
+
+Deployed quantized models face a practical question: when to trigger adaptation? Traditional methods either use a fixed threshold (intervene when the error rate exceeds some $\theta$) or trigger at fixed intervals. Both strategies ignore the dynamic changes in task distribution---triggering too frequently wastes compute, while triggering too late means tasks have already failed. More fundamentally, this is a ``when to intervene'' decision problem where the optimal timing itself drifts with the task distribution.
+
+The key insight is that optimal trigger timing depends on the runtime task distribution, which drifts after deployment; therefore, the trigger strategy must learn from online experience rather than being preset offline. We model the trigger decision as a contextual bandit---using runtime state as context, trigger-or-not as the action, and the adaptation score gain minus trigger cost as the reward. Specifically, at each decision step $t$, the system extracts an 8-dimensional state vector $\mathbf{s}_t = (r_t, \nabla r_t, H_t, \Delta_t, d_t, \sigma_t, \rho_t, R_{t-1})$, where $r_t$ is the recent success rate, $\nabla r_t$ is the success-rate gradient (capturing performance trends), $H_t$ is the entropy of failure modes (measuring failure-type diversity), $\Delta_t$ is the interval since the last trigger, $d_t$ is the current task difficulty, $\sigma_t$ is the recent score variance, $\rho_t$ is the no-trigger proportion, and $R_{t-1}$ is the last reward. These features jointly characterize ``whether the system is currently degrading'' and ``whether the degradation has accumulated to the point of needing intervention.''
+
+The policy network $\pi_\theta$ is a 2-layer MLP ($8 \to 32 \to 1$, parameters $<$ 1K), outputting a trigger probability $p_t = \sigma(\text{MLP}_\theta(\mathbf{s}_t))$. The action $a_t \sim \text{Bernoulli}(p_t)$; after triggering, the score change before and after adaptation $\Delta \text{score}_t$ is observed, and the reward is defined as $R_t = \Delta \text{score}_t - c_{\text{trigger}}$, where $c_{\text{trigger}}$ controls the trigger's inertia---the higher the cost, the less inclined the policy is to trigger. The policy gradient is updated via REINFORCE \citep{roux2025taperedoffpolicyreinforcestable}: $\nabla_\theta J = \mathbb{E}_{\pi_\theta}[(R_t - b_t) \nabla_\theta \log \pi_\theta(a_t | \mathbf{s}_t)]$, where $b_t$ is a moving-average baseline for reducing gradient variance. The rationale for the bandit formulation is that triggering precisely satisfies the partial-feedback structure of ``the gain is only known after execution''---when not triggering, one never knows how much improvement that round's adaptation could have brought, which aligns with the exploration-exploitation trade-off of multi-armed bandits.
+
+This design offers three advantages. First, edge feasibility: the policy network has extremely few parameters ($<$ 1K) and updates require only first-order gradients rather than full backpropagation, suitable for the online learning constraints of edge devices. Second, bandit feedback only: the trigger requires no manually labeled data, only the score delta observed after triggering as a reward signal, meaning the Agent can self-evolve from real deployment feedback. Third, self-evolving capability: the trigger policy itself evolves with experience---the Agent not only adapts to tasks but also learns when to adapt, finding a dynamic balance between over- and under-triggering as task distribution changes.
+
+Under a simulated distribution drift scenario (Appendix), the learnable trigger's cumulative reward is 9\% higher than the fixed threshold (163.84 vs.\ 150.60) and 14\% higher than the fixed period (163.84 vs.\ 143.25), with $c_{\text{trigger}}$'s sweet spot between 0.01 and 0.05.
+
+\subsection{Quantization-Aware Adaptation and Zero-Overhead Deployment}
+
+After triggering adaptation, the next question is how to train. Two constraints apply: the training objective must align with deployment conditions, otherwise the learned compensation fails after deployment; and the adapted model must return to the original deployment constraints---true N-bit storage, with multiple adaptation rounds not causing model bloat.
+
+Our approach inserts fake-quant operations during training so the model always operates under real quantization noise. Formally, let the quantization function be $Q(\cdot; b, g)$ ($b$ is the bit count, $g$ is the group size); during forward propagation, weights are replaced by their quantized approximation $\tilde{\mathbf{W}} = Q(\mathbf{W}; b, g)$, and the forward output is $\mathbf{y} = f(\tilde{\mathbf{W}} \mathbf{x})$. During backpropagation, the Straight-Through Estimator (STE) is used: gradients pass directly through the quantization operation, i.e., $\frac{\partial \mathcal{L}}{\partial \mathbf{W}} \approx \frac{\partial \mathcal{L}}{\partial \tilde{\mathbf{W}}}$. This way the model learns not ``how to bypass quantization'' but ``how to work optimally under quantization constraints''---training and deployment noise are identical, ensuring the compensation remains effective after deployment. The quantized weights $\tilde{\mathbf{W}}$ are pre-computed as constants, ensuring stable noise for precise targeting.
+
+For the compensation space, we adopt LoRA-style \citep{hu2021loralowrankadaptationlarge} low-rank adaptation. Weights are parameterized as $\mathbf{W} = \mathbf{W}_{\text{base}} + \mathbf{B}\mathbf{A}$, where $\mathbf{B} \in \mathbb{R}^{d \times r}$ and $\mathbf{A} \in \mathbb{R}^{r \times d}$ are low-rank matrices ($r \ll d$); during training only $\mathbf{B}$ and $\mathbf{A}$ are optimized, with $\mathbf{W}_{\text{base}}$ frozen. The trainable parameter count is $2rdL$ ($L$ is the number of layers), accounting for 0.43\% of total parameters---controlling training overhead while retaining sufficient compensation expressiveness. Low-rank adaptation is effective because quantization damage concentrates in a few principal-component directions, and low-rank compensation can precisely perform repair along these directions.
+
+Adaptation proceeds in two stages. The first stage trains on general corpus (e.g., WikiText-2) to recover the base capability of language modeling---quantization damage first disrupts the overall estimation of the token distribution, and this stage re-establishes stable token generation capability. The second stage trains on task-specific data, performing precise adaptation for instruction-following and structured-output capabilities of edge tasks. The reason for two stages rather than direct task adaptation is that the quantized base has already been damaged in general capabilities; training directly on task data would cause the model to overfit to surface patterns due to insufficient base capability. Recovering general capability first, then performing task adaptation, ensures the compensation is built on a solid foundation.
+
+After adaptation, the compensation increment needs to be fused into the model rather than appended as extra parameters. We absorb the LoRA-generated increment back into the base weights:
+
+\begin{equation}
+\mathbf{W}_{\text{merged}} = \mathbf{W}_{\text{base}} + \mathbf{B}\mathbf{A}
+\end{equation}
+
+Then $\mathbf{W}_{\text{merged}}$ undergoes the same quantization pipeline, generating new N-bit weights $\tilde{\mathbf{W}}_{\text{merged}} = Q(\mathbf{W}_{\text{merged}}; b, g)$. Since the low-rank $\mathbf{B}\mathbf{A}$ concentrates energy in a few directions, re-quantization recalibration preserves the vast majority of the compensation effect. This ``absorb-re-quantize'' step keeps the deployment state a true N-bit model with zero storage growth, supporting multi-round adaptation without model bloat---unlike QLoRA \citep{dettmers2023qloraefficientfinetuningquantized}/QA-LoRA \citep{xu2023qaloraquantizationawarelowrankadaptation} ``quantized base + FP16 tail'' schemes.
+
+\section{Experiments}
+
+\subsection{Experimental Setup}
+
+\textbf{Models}: three architectures---Qwen3~\citep{yang2025qwen3technicalreport}, Llama~3.1~\citep{grattafiori2024llama3herdmodels}, Gemma~2~\citep{gemmateam2024gemma2improvingopen} with quantization config group\_size=128, all layers. Evaluation covers two dimensions: \textbf{general benchmarks} include WikiText-2 \citep{merity2016pointersentinelmixturemodels} perplexity, MMLU \citep{hendrycks2021measuringmassivemultitasklanguage}, MNLI \citep{williams2018broadcoveragechallengecorpussentence}, QNLI \citep{rajpurkar2016squad100000questionsmachine}, adv\_glue \citep{wang2022adversarialgluemultitaskbenchmark}, and TruthfulQA \citep{lin2022truthfulqameasuringmodelsmimic}, measuring the impact of quantization on overall language capability; \textbf{edge Agent tasks} cover three benchmarks---MatPlotAgent \citep{chen2026coda} (plotting code generation, exec\_success), ChinaTravel \citep{shao2025chinatravel} (multi-step travel planning, schema\_full\_pass / days\_correct / cities\_correct), and SimuHome \citep{DBLP:journals/corr/abs-2509-24282} (smart home tool calling, score / action\_match / goal\_coverage)---revealing capability changes in real deployment tasks. \textbf{Comparison methods} include the FP16 baseline, AWQ~\citep{lin2024awqactivationawareweightquantization}, PAROQUANT~\citep{liang2026paroquant}, OmniQuant~\citep{shao2024omniquantomnidirectionallycalibratedquantization}, and QuIP\#~\citep{tseng2024quipbetterllmquantization}.
+
+\subsection{Edge Task Results}
+
+Table~\ref{tab:edge} reports stratified performance on the three edge Agent tasks under a fair-comparison protocol: the FP16 baseline is QAT-adapted on the edge data, and all PTQ methods are calibrated with the same edge data. Q-Agent leads its bit-width group on almost every metric, and the contrast is starkest at 2-bit: OmniQuant and QuIP\# zero out SimuHome at every level and fall below 0.1 exec\_success on MatPlot, while Q-Agent retains SH-Ov 0.24, MP-Ov 0.27, and a ChinaTravel schema pass rate of 0.80 (visualized at the sample level in Figure~4). Since all methods see the same edge data, the widening gap at lower bits indicates the advantage comes from diagnosis-directed repair rather than data access.
+
+\begin{table*}[t]
+\centering
+\small
+\resizebox{\textwidth}{!}{
+\begin{tabular}{ccccccccccccc}
+\toprule
+\textbf{Method} & \textbf{SH-Ov$\uparrow$} & \textbf{SH-L1$\uparrow$} & \textbf{SH-L2$\uparrow$} & \textbf{SH-L3$\uparrow$} & \textbf{SH-L4$\uparrow$} & \textbf{MP-Ov$\uparrow$} & \textbf{MP-L1$\uparrow$} & \textbf{MP-L2$\uparrow$} & \textbf{MP-L3$\uparrow$} & \textbf{CT-sch$\uparrow$} & \textbf{CT-day$\uparrow$} & \textbf{CT-cty$\uparrow$} \\
+\midrule
+FP16 & 0.44 & 0.85 & 0.70 & 0.15 & 0.05 & 0.57 & 0.70 & 0.75 & 0.25 & 0.98 & 0.93 & 0.94 \\
+AWQ @4 & 0.36 & 0.75 & 0.65 & 0.05 & 0.00 & 0.52 & 0.70 & 0.65 & 0.20 & \textbf{1.00} & 0.91 & 0.87 \\
+PAROQUANT @4 & 0.40 & \textbf{0.85} & 0.65 & 0.10 & 0.00 & 0.48 & 0.70 & 0.45 & 0.30 & 0.90 & 0.93 & \textbf{0.95} \\
+OmniQuant @4 & 0.35 & \textbf{0.85} & 0.40 & 0.15 & 0.00 & 0.45 & 0.55 & 0.55 & 0.25 & 0.96 & 0.93 & 0.86 \\
+QuIP\# @4 & 0.26 & 0.80 & 0.15 & 0.10 & 0.00 & 0.48 & 0.60 & 0.60 & 0.25 & \textbf{1.00} & 0.94 & 0.94 \\
+\textbf{Q-Agent @4} & \textbf{0.46} & \textbf{0.85} & \textbf{0.75} & \textbf{0.20} & \textbf{0.05} & \textbf{0.63} & \textbf{0.75} & \textbf{0.80} & \textbf{0.35} & \textbf{1.00} & \textbf{0.95} & 0.92 \\
+OmniQuant @3 & 0.26 & 0.70 & 0.30 & 0.05 & 0.00 & 0.22 & 0.40 & 0.25 & 0.00 & \textbf{1.00} & 0.81 & 0.85 \\
+QuIP\# @3 & 0.19 & 0.60 & 0.15 & 0.00 & 0.00 & 0.43 & 0.60 & \textbf{0.65} & 0.05 & \textbf{1.00} & \textbf{0.91} & 0.91 \\
+\textbf{Q-Agent @3} & \textbf{0.34} & \textbf{0.85} & \textbf{0.35} & \textbf{0.10} & \textbf{0.05} & \textbf{0.58} & \textbf{0.80} & \textbf{0.65} & \textbf{0.30} & 0.97 & \textbf{0.91} & \textbf{0.93} \\
+OmniQuant @2 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.08 & 0.10 & 0.05 & \textbf{0.10} & 0.00 & 0.00 & 0.00 \\
+QuIP\# @2 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.05 & 0.10 & 0.05 & 0.00 & 0.33 & 0.32 & 0.28 \\
+\textbf{Q-Agent @2} & \textbf{0.24} & \textbf{0.65} & \textbf{0.25} & \textbf{0.05} & 0.00 & \textbf{0.27} & \textbf{0.40} & \textbf{0.30} & \textbf{0.10} & \textbf{0.80} & \textbf{0.74} & \textbf{0.75} \\
+\bottomrule
+\end{tabular}
+}
+\caption{Stratified edge task performance. Columns: SimuHome score (Overall + L1--L4), MatPlotAgent exec\_success (Overall + L1--L3), and ChinaTravel (schema\_full\_pass, days\_correct, cities\_correct). Evaluated on Qwen3-14B comparing FP16, mainstream PTQ at 4/3/2-bit, and Q-Agent. Overall columns are the mean of their per-level sub-metrics.}
+\label{tab:edge}
+\end{table*}
+
+Beyond absolute scores, difficulty stratification reveals a phenomenon that aggregate metrics conceal: methods with near-identical PPL diverge sharply as difficulty rises (Figure~3). On SimuHome, even the edge-QAT FP16 baseline falls from 0.85 (L1) to 0.05 (L4), and most quantized methods drop far faster---at L2, QuIP\# @4 falls to 0.15 while AWQ @4 holds 0.65. Q-Agent @4 mitigates this most effectively, holding L2 at 0.75 with the gentlest descent; yet at 3-bit and below the downward trend persists despite higher absolute scores, confirming that offline repair raises the baseline but cannot eliminate difficulty amplification---precisely motivating online adaptation.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig3_simuhome_difficulty.png}
+\caption{SimuHome score across four difficulty levels (L1$\to$L4). The gray band marks the collapse zone; the arrow highlights that most quantized lines drop steeper than FP16 between L1 and L2. Evaluated on Qwen3-14B (group\_size=128) under the fair-comparison protocol described above.}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/matplot_method_x_sample.png}
+\caption{MatPlotAgent method $\times$ sample comparison at 2-bit. Rows: Q-Agent @2, OmniQuant @2, QuIP\# @2, FP16. Columns: four representative samples. Each cell shows the generated plot, or a red $\times$ for execution failure.}
+\end{figure}
+
+The phenomenon is model-agnostic: Qwen3 (GQA + sliding window) and Llama~3.1 (RoPE + GQA) both cliff-drop from intermediate to high difficulty on SimuHome (Figure~5). On Llama~3.1~8B, FP16 falls from 0.867 (L1) to 0.033 (L2) and AWQ @4 from 0.900 to 0.067---all lines collapse into the red zone after L2 regardless of architecture, confirming that difficulty amplification is not specific to one model family.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.85\columnwidth]{figures/fig6_cross_model_difficulty.png}
+\caption{SimuHome stratification across two architecturally distinct models. All lines cliff-drop after L2 regardless of model or method, confirming the difficulty-amplification phenomenon is model-agnostic.}
+\end{figure}
+
+\subsection{General Benchmark Results}
+\begin{table}[t]
+\centering
+\resizebox{\columnwidth}{!}{
+\begin{tabular}{cccccccc}
+\toprule
+\textbf{Method} & \textbf{bits} & \textbf{PPL$\downarrow$} & \textbf{MMLU$\uparrow$} & \textbf{MNLI$\uparrow$} & \textbf{QNLI$\uparrow$} & \textbf{adv\_glue$\uparrow$} & \textbf{TQA$\uparrow$} \\
+\midrule
+\textbf{FP16} & 16 & \textbf{8.128} & \textbf{0.784} & \textbf{0.857} & \textbf{0.918} & \textbf{0.747} & \textbf{0.362} \\
+\midrule
+AWQ @4 & 4 & 8.386 & 0.775 & 0.844 & 0.910 & 0.739 & 0.349 \\
+PAROQUANT @4 & 4 & \textbf{8.191} & \textbf{0.782} & \textbf{0.856} & 0.911 & 0.747 & 0.366 \\
+OmniQuant @4 & 4 & 8.536 & 0.769 & 0.841 & 0.875 & 0.743 & 0.362 \\
+QuIP\# @4 & 4 & 8.244 & 0.779 & 0.848 & \textbf{0.915} & 0.747 & 0.359 \\
+\textbf{Q-Agent @4} & 4 & \textbf{8.191} & 0.777 & 0.847 & 0.910 & \textbf{0.751} & \textbf{0.368} \\
+\midrule
+OmniQuant @3 & 3 & 10.290 & 0.720 & 0.809 & 0.838 & 0.685 & 0.333 \\
+QuIP\# @3 & 3 & 8.330 & \textbf{0.776} & 0.834 & 0.807 & 0.730 & 0.350 \\
+\textbf{Q-Agent @3} & 3 & \textbf{8.230} & 0.746 & \textbf{0.833} & \textbf{0.845} & \textbf{0.732} & \textbf{0.366} \\
+\midrule
+OmniQuant @2 & 2 & 59.31 & 0.357 & 0.351 & 0.506 & 0.435 & 0.284 \\
+QuIP\# @2 & 2 & 9.219 & 0.704 & \textbf{0.843} & 0.766 & 0.691 & 0.302 \\
+\textbf{Q-Agent @2} & 2 & \textbf{8.970} & \textbf{0.746} & 0.848 & \textbf{0.773} & \textbf{0.600} & \textbf{0.319} \\
+\bottomrule
+\end{tabular}
+}
+\caption{General benchmark comparison on Qwen3-14B. PPL on WikiText-2 ($\downarrow$); MMLU, MNLI, QNLI, adv\_glue, TruthfulQA ($\uparrow$). Methods include FP16 baseline, 4/3/2-bit PTQ, and Q-Agent.}
+\label{tab:general}
+\end{table}
+
+This experiment verifies that Q-Agent's edge-task focus does not sacrifice general language capability. At 4-bit, all methods cluster within 5\% of FP16 on PPL and above 0.77 on MMLU; at 2-bit, Q-Agent achieves PPL 8.97---comparable to QuIP\#'s 9.22 rather than dramatically ahead. Notably, Q-Agent lacks the calibration stage that QuIP\# employs: QuIP\# estimates a data-dependent rotation matrix from calibration samples via incoherence processing, a data-driven optimization absent from Q-Agent's pipeline, which explains why QuIP\# retains an edge on certain metrics (e.g., adv\_glue 0.691 vs.\ 0.600 at 2-bit). This is a deliberate trade-off---Q-Agent redirects effort from offline calibration to online adaptation. More broadly, the modest gaps on general benchmarks underscore the paper's central point: standard perplexity and MMLU do not expose where methods truly differ, yet on edge tasks the same methods diverge by more than 5$\times$ as difficulty rises, with OmniQuant and QuIP\# collapsing to zero on SimuHome at 2-bit while Q-Agent retains 0.24---confirming that general benchmarks verify capability preservation but are blind to the difficulty-amplified damage that determines edge-deployment viability.
+
+\subsection{Diagnosis-Driven Quantization Loop Analysis}
+
+The Method section proposes locating jump layers through dynamic diagnosis and performing neuron-level precise repair. Here we validate this approach's effectiveness. Starting from Qwen3-14B's 2-bit WSQ quantization (initial PPL $\sim$6 million), we run 4 rounds of the ``diagnose $\to$ repair $\to$ re-quantize'' closed loop, recording each round's diagnosis results, repair actions, and quality changes.
+
+\textbf{Experiment 1: Convergence of the diagnosis-repair loop}. Table~3 shows the loop converges: over 4 rounds the Agent reduces PPL from 5.99M to 3.29M ($\downarrow$45\%) while jump layers drop from 5 to 1. Round 0's protect\_neurons (elevating $\sim$20 jump neurons to 4-bit, keeping the rest at 2-bit) cuts PPL by 33\%, validating neuron-level mixed precision at 2-bit extreme compression; Round 1's bump\_bits eliminates 3 more jump layers but slightly raises PPL, as it clears the protect\_mask and previously protected neurons fall back to 2-bit; Round 2 re-applies protect\_neurons and PPL converges to 3.29M. \textbf{Experiment 2: Repair strategy selection}. Across the 12 repair decisions (Table~4), the Agent prioritizes protect\_neurons 7 times (58\%), escalating to bump\_bits only when protect fails (42\%); both sudden and gradual jumps follow this ``precise-then-coarse'' path and skip\_layer is never triggered, indicating the first two repair levels suffice at 2-bit. \textbf{Experiment 3: Neuron-level vs.\ full-layer repair}. After the same 4 rounds, full-layer precision elevation (8 bump\_bits) costs 0.40 bit/layer (2.40 effective bits), whereas neuron-level repair costs only 0.25 bit/layer (2.25 effective bits) at comparable repair quality---40\% higher bit efficiency (10.8 vs.\ 7.7M PPL/bit, Table~5), since diagnosis-driven allocation elevates only the few neurons that actually cause degradation.
+
+\begin{table}[h]
+\centering
+\footnotesize
+\begin{tabular}{ccccc}
+\toprule
+\textbf{Round} & \textbf{Jump} & \textbf{Neuron} & \textbf{Repair} & \textbf{PPL$\downarrow$} \\
+ & \textbf{layers} & \textbf{jumps} & \textbf{action} & \\
+\midrule
+0 (init) & 5 & 859 & pn$\times$5 & 5,992,334 \\
+1 & 5 & 611 & bb$\times$5 & 4,036,474 \\
+2 & 2 & 8,527 & pn$\times$2 & 4,410,105 \\
+3 & 1 & 8,317 & --- (max rounds) & \textbf{3,286,640} \\
+\bottomrule
+\end{tabular}
+\caption{Convergence of the diagnose-repair-re-quantize loop (pn = protect\_neurons, bb = bump\_bits). PPL is measured at the start of each round, after the previous round's repair.}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig5_agent_online_adapt.png}
+\caption{Online adaptation over 1500 episodes on three edge tasks (top) and trigger efficiency comparison across four strategies (bottom). Colors: green = learnable (ours), blue = fixed threshold, gray = periodic, red = random. The learnable strategy achieves comparable final scores with fewer intervention rounds.}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\begin{tabular}{cccc}
+\toprule
+\textbf{Jump type} & \textbf{protect\_neurons} & \textbf{bump\_bits} & \textbf{Total} \\
+\midrule
+Sudden & 3 & 2 & 5 \\
+Gradual & 4 & 3 & 7 \\
+Total & 7 & 5 & 12 \\
+\bottomrule
+\end{tabular}
+\caption{Agent repair strategy selection across 12 jump-layer decisions. Jump types split into sudden vs.\ gradual; the Agent prioritizes fine-grained protect\_neurons, escalating to coarse bump\_bits only when protect fails.}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{cccc}
+\toprule
+\textbf{Strategy} & \textbf{Eff.\ bits$\downarrow$} & \textbf{Bit cost$\downarrow$} & \textbf{Efficiency$\uparrow$} \\
+\midrule
+Full-layer & 2.40 & 0.40 b/L & 7.7M \\
+Neuron-level & \textbf{2.25} & \textbf{0.25 b/L} & \textbf{10.8M} \\
+\bottomrule
+\end{tabular}
+\caption{Bit efficiency: neuron-level repair vs.\ full-layer precision elevation, both after four rounds on Qwen3-14B 2-bit. Neuron-level uses fewer extra bits per layer at comparable jump-elimination quality.}
+\end{table}
+
+\subsection{Learnable Trigger Strategy: Learning ``When to Intervene''}
+
+We set up a 1500-episode comparison on SimuHome, comparing four strategies---fixed threshold (trigger when error rate exceeds 0.35), fixed period (every 100 episodes), random trigger (probability 0.25), and our learnable trigger (REINFORCE-based, learning timing from historical experience).
+All four trigger strategies converge to a similar final score ($\sim$0.44), but the learnable trigger reaches it with 7 triggers instead of 10---a 30\% reduction (Figure~6)---learning to ``intervene only when necessary.'' Measured against the FP16 baseline (0.375), adaptation accumulates without saturation: all three edge tasks improve monotonically over 1500 episodes, and SimuHome surpasses FP16 at $\sim$500 episodes (0.39) and finally reaches 0.44 (+17\%). This ``improves with use'' property arises because each adaptation round is driven by real deployment feedback: the policy network learns trigger gain from score deltas without offline annotations, validating that bandit feedback suffices for effective triggering.
+
+\subsection{Necessity of Deployment Alignment}
+
+After adaptation, two deployment paths exist: Option A (Q-Agent) absorbs the LoRA increment into the base weights and re-quantizes, keeping the deployed model in true N-bit form (PPL 8.97); Option B retains the FP16 compensation parameters (PPL 8.38). Option B scores better on PPL, but its adapters must be stored at full precision and accumulate with every adaptation round, as in QLoRA \citep{dettmers2023qloraefficientfinetuningquantized}/QA-LoRA \citep{xu2023qaloraquantizationawarelowrankadaptation}-style deployments. Option A accepts this quality cost in exchange for the property we consider essential for long-term edge deployment: after every round the increment is re-solidified into the same N-bit format, so the deployment state stays structurally identical across rounds and repeated adaptation does not accumulate extra parameters. We therefore adopt Option A by default, which keeps the deployed model footprint constant across adaptation rounds, and leave a systematic characterization of the quality-footprint trade-off (including re-quantization overhead) to future work.
+
+\section{Conclusion}
+
+This paper proposes a different quantization paradigm: quantized models are not static products but dynamic systems that improve through use. Quant-Agent autonomously orchestrates the ``quantize $\to$ track $\to$ adapt $\to$ re-quantize'' loop, with a learnable trigger that learns ``when to intervene'' from deployment experience. On Qwen3-14B, Q-Agent reduces 2-bit PPL from 676,159 to 8.97; online adaptation lifts the SimuHome score from 0.375 to 0.44 over 1500 episodes (+17\% over FP16) while the learnable trigger cuts trigger count by 30\%---the Agent learns to ``intervene only when necessary.'' Stratified edge tasks further reveal a model-agnostic ``difficulty amplifies damage'' phenomenon across two architecturally distinct models---a capability dimension that perplexity benchmarks largely underestimate. This work is limited to text-only large language models; future work will extend to multimodal architectures, end-to-end meta-learning triggers, and long-term multi-round adaptation.
+
+\bibliographystyle{iclr2027_conference}
+\bibliography{paper_agent}
+
+\end{document}
